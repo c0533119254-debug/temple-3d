@@ -1643,6 +1643,10 @@ function build(){
     const NM2=pl.findIndex(p=>p[1]!==0),b2=FIG.mesh(pl.length,FIG.mat(0xffffff),{ctx:"mount"}),h2=new THREE.InstancedMesh(headG,M.people,pl.length);
     pl.forEach((p,i)=>{b2.setAmp(i,0);d.rotation.set(0,r2()*6.28,0);d.position.set(p[0],p[1],-p[2]);d.updateMatrix();b2.setMatrixAt(i,d.matrix);b2.dress(i,NM2>=0&&i>=NM2?"old":"mount",p[3]||null,i);d.position.y=p[1]+1.52;d.updateMatrix();h2.setMatrixAt(i,d.matrix);c.setHex(0xb38b6d);h2.setColorAt(i,c)});
     group.add(b2);group.add(h2);FIG.LOD.add([b2,h2]);window.__CRW.push(b2,h2);
+    /* 146.3 · באזור התפילה של הגברים בבוקר: טלית ⚖ (ציצית ביום, מנחות מג ע״א), ותפילין רק בימי חול ⚖ (מנחות לו ע״ב: לא בשבת וביום טוב). 💡 כמה מהם */
+    {const PM=[];pl.forEach((p,i)=>{if(p[3]==="m")PM.push(i)});let key="";const TLb=1<<FIG.B.TL,TFb=1<<FIG.B.TF,hsh=k=>((Math.imul(k+7,2654435761)>>>0)%1000)/1000;
+     const pray=()=>{const morn=TIME==="morning",tef=morn&&DAY==="chol"&&!SHOW_FEST,k=morn+"|"+tef;if(k===key||!b2.L)return;key=k;PM.forEach((i,n)=>{const L=b2.L[i];if(!L)return;let f=L.f&~(TLb|TFb);if(morn&&hsh(n)<0.55)f|=TLb;if(tef&&hsh(n+333)<0.7)f|=TFb;if(f!==L.f){L.f=f;b2.look(i,L)}})};
+     pray();BEAST.flow(b2,pray);window.__PRAYM={n:PM.length,pray,b2,PM}}
   }
   ACTS=buildActors(W);
   const findI=k=>{const o=cPick.find(m=>m.userData&&m.userData.n===k)||cPick.find(m=>m.userData&&m.userData.n&&m.userData.n.indexOf(k)>=0);return o?o.userData:{n:k,r:"",t:""}};
