@@ -1653,6 +1653,22 @@ function build(){
       let key="";const vis=()=>{let f=0.2;try{f=DOY===FEST.sukkot.doy?1:(DOY===FEST.pesach.doy||DOY===FEST.shavuot.doy)?0.4:0.2}catch(e){}const k=String(f);if(k===key)return;key=k;
         NAT_.forEach((p,i)=>{d.rotation.set(0,rot[i],0);d.position.set(p[0],p[1],-p[2]);d.scale.setScalar(ord[i]<f?1:0);d.updateMatrix();b3.setMatrixAt(i,d.matrix);d.position.y=p[1]+1.52;d.updateMatrix();h3.setMatrixAt(i,d.matrix)});d.scale.setScalar(1);b3.instanceMatrix.needsUpdate=h3.instanceMatrix.needsUpdate=true};
       vis();group.add(b3);group.add(h3);FIG.LOD.add([b3,h3]);window.__CRW.push(b3,h3);BEAST.flow(b3,vis);window.__NATM={n:NAT_.length,b3}}
+    /* 146.8 · "שטיח" קהל רחוק בחג: בפסח, בשבועות ובסוכות 📜 "שלוש פעמים בשנה יראה כל זכורך" (דברים טז, טז) ההר מלא. 💡 מרחוק (מ־110 מ׳ ומעלה) כל אדם הוא נקודה אחת עם צללית אדם שפונה למצלמה: קריאת ציור אחת, בלי משולשים, ומקרוב רואים רק את האנשים האמיתיים */
+    {const rC=rng(808),CP=[],CC=[],NC=SMALL?5000:12000,cl=new THREE.Color(),PALC=[0xf4f1ea,0xefe9dc,0xe8e0cf,0xd9cfb8,0x3e4a5c,0x2b4a6e,0x6b5b4a,0x8a7a62,0xf6f4ee,0x1d1f24];
+      for(let t=0;CP.length<NC*3*0.55&&t<NC*6;t++){const u=12+rC()*476,v=12+rC()*476;if(!okP(u,v))continue;const w=W(u,v);CP.push(w[0],3.5*A,w[1])}
+      for(let t=0;CP.length<NC*3&&t<NC*12;t++){const x=bx0+rC()*(bx1-bx0),n=bn0+rC()*(bn1-bn0);if(!inPoly(x,n,MOUNT_S))continue;const u=(x-X0)/A,v=(N0-n)/A;if(u>-14&&u<514&&v>-14&&v<514)continue;if((u>-44&&u<170&&v>-130&&v<-86)||(u>334&&u<402&&v>-150&&v<-62)||(u<-62)||(v>548&&v<562))continue;CP.push(x,0,-n)}
+      for(let i=0;i<CP.length/3;i++){cl.setHex(PALC[Math.floor(rC()*PALC.length)]);const s=0.85+rC()*0.3;CC.push(cl.r*s,cl.g*s,cl.b*s)}
+      const cg=new THREE.BufferGeometry();cg.setAttribute("position",new THREE.Float32BufferAttribute(CP,3));cg.setAttribute("color",new THREE.Float32BufferAttribute(CC,3));
+      const cv=document.createElement("canvas");cv.width=32;cv.height=64;{const x=cv.getContext("2d");x.fillStyle="#fff";x.beginPath();x.arc(16,9,5.5,0,6.283);x.fill();x.beginPath();x.moveTo(9,17);x.lineTo(23,17);x.lineTo(25,40);x.lineTo(22,63);x.lineTo(10,63);x.lineTo(7,40);x.closePath();x.fill()}
+      const ctex=new THREE.CanvasTexture(cv);
+      const cm=new THREE.ShaderMaterial({fog:true,uniforms:THREE.UniformsUtils.merge([THREE.UniformsLib.fog,{uS:{value:400},uL:{value:1}}]),vertexColors:true,
+        vertexShader:"uniform float uS;varying vec3 vC;varying float vA;\n#include <fog_pars_vertex>\nvoid main(){vC=color;vec4 mvPosition=modelViewMatrix*vec4(position+vec3(0.,0.9,0.),1.);float d=-mvPosition.z;vA=smoothstep(110.,170.,d);gl_PointSize=vA<0.01?0.:1.8*uS/d;gl_Position=projectionMatrix*mvPosition;\n#include <fog_vertex>\n}",
+        fragmentShader:"uniform sampler2D uT;uniform float uL;varying vec3 vC;varying float vA;\n#include <fog_pars_fragment>\nvoid main(){vec2 q=gl_PointCoord;q.x=(q.x-0.5)*2.+0.5;if(q.x<0.||q.x>1.)discard;float a=texture2D(uT,q).a;if(a<0.5||vA<0.5)discard;gl_FragColor=vec4(vC*uL*(0.75+0.25*(1.-q.y)),1.);\n#include <fog_fragment>\n}"});
+      cm.uniforms.uT={value:ctex};
+      const cpts=new THREE.Points(cg,cm);cpts.frustumCulled=false;cpts.userData.noLOD=true;const NALL=CP.length/3;let ck="";
+      const cvis=()=>{let on=false;try{on=DOY===FEST.sukkot.doy||DOY===FEST.pesach.doy||DOY===FEST.shavuot.doy}catch(e){}const k=String(on);if(k!==ck){ck=k;cg.setDrawRange(0,on?NALL:0)}if(!on)return;
+        try{cm.uniforms.uS.value=renderer.domElement.height/2/Math.tan(camera.fov*Math.PI/360);cm.uniforms.uL.value=Math.min(1.1,Math.max(0.14,hemi.intensity*0.7+sun.intensity*0.45))}catch(e){}};
+      cvis();group.add(cpts);BEAST.flow(cpts,cvis);window.__CARPET={n:NALL,cpts,cvis}}
     /* 146.3 · באזור התפילה של הגברים בבוקר: טלית ⚖ (ציצית ביום, מנחות מג ע״א), ותפילין רק בימי חול ⚖ (מנחות לו ע״ב: לא בשבת וביום טוב). 💡 כמה מהם */
     {const PM=[];pl.forEach((p,i)=>{if(p[3]==="m")PM.push(i)});let key="";const TLb=1<<FIG.B.TL,TFb=1<<FIG.B.TF,hsh=k=>((Math.imul(k+7,2654435761)>>>0)%1000)/1000;
      const pray=()=>{const morn=TIME==="morning",tef=morn&&DAY==="chol"&&!SHOW_FEST,k=morn+"|"+tef;if(k===key||!b2.L)return;key=k;PM.forEach((i,n)=>{const L=b2.L[i];if(!L)return;let f=L.f&~(TLb|TFb);if(morn&&hsh(n)<0.55)f|=TLb;if(tef&&hsh(n+333)<0.7)f|=TFb;if(f!==L.f){L.f=f;b2.look(i,L)}})};
