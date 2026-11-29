@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<script>window.__ERRS=[];addEventListener("error",function(e){__ERRS.push((e.message||"")+" @"+(e.lineno||"")+":"+(e.colno||""))});addEventListener("unhandledrejection",function(e){__ERRS.push("P: "+String(e.reason&&e.reason.message||e.reason))});setTimeout(function(){var v=document.createElement("div");v.id="verTag";v.textContent="גרסה 146.3"+(__ERRS.length?" · שגיאה: "+__ERRS.slice(0,2).join(" | "):"");v.style.cssText="position:fixed;left:6px;top:6px;z-index:99999;font:11px/1.3 Arial,sans-serif;color:#F0D58C;background:rgba(9,13,10,.75);padding:2px 7px;border-radius:8px;max-width:90vw;pointer-events:none;direction:rtl";document.body.appendChild(v);0},12000)
+<script>window.__ERRS=[];addEventListener("error",function(e){__ERRS.push((e.message||"")+" @"+(e.lineno||"")+":"+(e.colno||""))});addEventListener("unhandledrejection",function(e){__ERRS.push("P: "+String(e.reason&&e.reason.message||e.reason))});setTimeout(function(){var v=document.createElement("div");v.id="verTag";v.textContent="גרסה 146.4"+(__ERRS.length?" · שגיאה: "+__ERRS.slice(0,2).join(" | "):"");v.style.cssText="position:fixed;left:6px;top:6px;z-index:99999;font:11px/1.3 Arial,sans-serif;color:#F0D58C;background:rgba(9,13,10,.75);padding:2px 7px;border-radius:8px;max-width:90vw;pointer-events:none;direction:rtl";document.body.appendChild(v);0},12000)
 /* גרסה 120: טעינת מרקם עם ניסיון חוזר אחד, כדי שרצפה לא תישאר שחורה אחרי תקלת רשת רגעית */window.LTX=function(u){var t=new THREE.TextureLoader().load(u,undefined,undefined,function(){setTimeout(function(){new THREE.ImageLoader().load(u,function(img){t.image=img;t.needsUpdate=true})},2500)});return t};
 </script>
 <title>והראנו בבניינו · הדמיית בית המקדש השלישי</title>
@@ -11367,23 +11367,36 @@ let LIFE_LG=null;const LIFE=(function(){const WK=[[[-1086.5,-713.1],[-1083.9,-70
   const d=new THREE.Object3D();
   /* גרסה 115: הולכי הרגל בעיר עומדים על הקרקע שרואים (נמדד: 248 מהם ריחפו או שקעו יותר מ-25 ס״מ). הגובה נדגם פעם ב-8 פריימים ומוחלק */
   let GF=0;const gG=(x,n)=>{const s=G2S(x,n);return groundAt(s[0],-s[1])}; /* v116: הולכי הרגל והרכבים כאן בקואורדינטות העיר (G); groundAt מקבל קואורדינטות סצנה — קודם נדגמה הקרקע במקום אחר לגמרי */const gYc=(o,k,x,n,fb,dt)=>{if(o.gy===undefined||((k+GF)&7)===0){const g=gG(x,n);o.gt=(isFinite(g)&&Math.abs(g-fb)<8)?g:fb;if(o.gy===undefined)o.gy=o.gt}o.gy+=(o.gt-o.gy)*Math.min(1,dt*8);return o.gy};
+  /* 146.4: רשת השבילים: איפה שבילים נפגשים (עד 2 מ׳) */
+  window.__LIFEP=P;/* לבדיקות */
+  const WBK=new Map();let WGV=0,WGM=null,WGv=-1;const WK15=(x,n)=>Math.round(x/1.5)+"_"+Math.round(n/1.5);
+  const wgraph=()=>{if(WGv===WGV&&WGM)return WGM;WGM=new Map();walks.forEach(q=>q.p.forEach((p,i)=>{const k=WK15(p[0],p[1]);let L=WGM.get(k);if(!L){L=[];WGM.set(k,L)}L.push([q,i])}));WGv=WGV;return WGM};
+  const hop=o=>{const q=o.q,e=o.v>0?q.p[q.p.length-1]:q.p[0],m=wgraph(),cx=Math.round(e[0]/1.5),cn=Math.round(e[1]/1.5),C=[];for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const L=m.get((cx+a)+"_"+(cn+b));if(L)for(const t of L){if(t[0]===q)continue;const p=t[0].p[t[1]];if(Math.hypot(p[0]-e[0],p[1]-e[1])<2)C.push(t)}}
+    if(!C.length)return false;const t=C[Math.floor(Math.random()*C.length)],nq=t[0],i=t[1],last=nq.p.length-1,dir=i===0?1:i===last?-1:(Math.random()<0.5?1:-1);o.q=nq;o.t=nq.l[i];o.v=Math.abs(o.v)*dir;o.gy=undefined;return true};
   return{
     /* v116: רכבים והולכי רגל לא נוסעים ולא הולכים לאורך המסילה: מקטעי דרך שרצים על המסילה יוצאים מהמסלולים, וחצייה שלה נשארת */
     avoid(bad){const split=(q,minL)=>{const runs=[];let cur=[],hh=[];q.p.forEach((p,i)=>{const b=q.p[Math.min(q.p.length-1,i+1)],a=q.p[Math.max(0,i-1)],dx=b[0]-a[0],dn=b[1]-a[1],l=Math.hypot(dx,dn)||1;
         if(bad(p[0],p[1],dx/l,dn/l,q.w||0)){if(cur.length>1)runs.push([cur,hh]);cur=[];hh=[]}else{cur.push(p);hh.push(q.h?q.h[i]:0)}});if(cur.length>1)runs.push([cur,hh]);
         return runs.map(([p,h])=>{const r=mkPath(p,h);r.w=q.w;r.c=q.c;return r}).filter(r=>r.len>minL)};
       const b0=[drives.length,walks.length],nd=[],nw=[];drives.forEach(q=>nd.push(...split(q,40)));walks.forEach(q=>nw.push(...split(q,15)));
-      if(nd.length){drives.length=0;nd.forEach(q=>drives.push(q))}if(nw.length){walks.length=0;nw.forEach(q=>walks.push(q))}
+      if(nd.length){drives.length=0;nd.forEach(q=>drives.push(q))}if(nw.length){walks.length=0;nw.forEach(q=>walks.push(q))}WGV++;
       const rr=rng(9091);C.forEach(o=>{o.q=drives[Math.floor(rr()*drives.length)];o.t=rr()*o.q.len;o.side=-(o.v>0?1:-1)*(o.q.w/4);o.gf=undefined;o.x=undefined});C._grp=0;
       P.forEach(o=>{o.q=walks[Math.floor(rr()*walks.length)];o.t=rr()*o.q.len;o.gy=undefined});P.forEach(o=>{if(o.par!=null)o.q=P[o.par].q});return{drives:[b0[0],drives.length],walks:[b0[1],walks.length]}},
-    tick(dt,tt){GF=(GF+1)&7;if(SHB&&sb.visible){for(let k=0;k<NS;k++){const o=SP[k];o.t+=o.v*dt;if(o.t<0||o.t>o.q.len){o.v=-o.v;o.t=Math.max(0,Math.min(o.q.len,o.t))}const a=at(o.q,o.t),x=a[0]-Math.sin(a[2])*o.off,n=a[1]+Math.cos(a[2])*o.off,y=gYc(o,k,x,n,(a[3]??TY(x,n))+0.17+0.04*(o.q.c||0),dt),bob=0;
-        d.position.set(x,y+bob,-n);d.rotation.set(0,HD(o,a[2]+(o.v<0?Math.PI:0),dt),0);d.scale.setScalar(o.s);d.updateMatrix();sb.setMatrixAt(k,d.matrix);d.position.y=y+bob+1.56*o.s;d.updateMatrix();sh.setMatrixAt(k,d.matrix)}sb.instanceMatrix.needsUpdate=sh.instanceMatrix.needsUpdate=true}
+    tick(dt,tt){GF=(GF+1)&7;if(SHB&&sb.visible){for(let k=0;k<NS;k++){const o=SP[k];let hid=false;if(o.door>0){o.door-=dt;hid=true}else{o.t+=o.v*dt;if(o.t<0||o.t>o.q.len){o.v=-o.v;o.t=Math.max(0,Math.min(o.q.len,o.t));o.door=2+Math.random()*7;hid=true}}const a=at(o.q,o.t),x=a[0]-Math.sin(a[2])*o.off,n=a[1]+Math.cos(a[2])*o.off,y=gYc(o,k,x,n,(a[3]??TY(x,n))+0.17+0.04*(o.q.c||0),dt),bob=0;
+        d.position.set(x,y+bob,-n);d.rotation.set(0,HD(o,a[2]+(o.v<0?Math.PI:0),dt),0);d.scale.setScalar(hid?0:o.s);d.updateMatrix();sb.setMatrixAt(k,d.matrix);d.position.y=y+bob+1.56*o.s;d.updateMatrix();sh.setMatrixAt(k,d.matrix)}sb.instanceMatrix.needsUpdate=sh.instanceMatrix.needsUpdate=true}
     const hrN=HOUR==null?new Date().getHours():HOUR,ngt=hrN>=22||hrN<5;
-    for(let k=0;k<NP;k++){const o=P[k];if(o.par!=null){const pa=P[o.par];if(o.v!==pa.v){o.v=pa.v;ib.setSp(k,o.v)}o.t=pa.t}else{o.t+=o.v*dt;if(o.t<0||o.t>o.q.len){o.v=-o.v;o.t=Math.max(0,Math.min(o.q.len,o.t))}}let a=at(o.q,o.t);if(o.side)a=[a[0]-Math.sin(a[2])*o.side,a[1]+Math.cos(a[2])*o.side,a[2],a[3]];const y=gYc(o,k,a[0],a[1],a[3],dt),bob=0;
-      d.position.set(a[0],y+bob,-a[1]);d.rotation.set(0,HD(o,a[2]+(o.v<0?Math.PI:0),dt),0);d.scale.setScalar(ngt&&o.nh?0:o.s);d.updateMatrix();ib.setMatrixAt(k,d.matrix);d.position.y=y+bob+1.56*o.s;d.updateMatrix();ih.setMatrixAt(k,d.matrix)}
+    /* 146.4 · הליכה חכמה בעיר (💡 כל הכללים): בסוף שביל ממשיכים לשביל שמתחבר אליו, ולא חוזרים הלוך ושוב. בשביל ללא המשך נכנסים "לבית" לכמה שניות ויוצאים בכיוון ההפוך. כל אחד הולך בצד ימין, ומי שמשיג איטי ממנו מאט מאחוריו. ליד רמזור, מי שחוצה את הכביש מחכה כשלרכבים ירוק */
+    const TT=(performance.now()/1000)%22;
+    if((GF&3)===0){WBK.clear();for(let k=0;k<NP;k++){const o=P[k];o.f=1;if(o.par!=null||o.door>0)continue;let L=WBK.get(o.q);if(!L){L=[];WBK.set(o.q,L)}L.push(o)}
+      for(const L of WBK.values()){if(L.length<2)continue;for(const o of L){const sg=o.v>0?1:-1,av=Math.abs(o.v);for(const p2 of L){if(p2===o||(p2.v>0)!==(o.v>0))continue;const gap=(p2.t-o.t)*sg;if(gap>0&&gap<1.5){const f=Math.abs(p2.v)*(p2.hold?0:1)/av;if(f<o.f)o.f=Math.max(0,f-(gap<0.8?0.3:0))}}}}}
+    for(let k=0;k<NP;k++){const o=P[k];let hid=false;if(o.par!=null){const pa=P[o.par];if(o.v!==pa.v){o.v=pa.v;ib.setSp(k,o.v)}o.q=pa.q;o.t=pa.t;hid=pa.door>0}else if(o.door>0){o.door-=dt;hid=true}else{o.t+=o.v*dt*(o.hold?0:(o.f==null?1:o.f));if(o.t<0||o.t>o.q.len){o.t=Math.max(0,Math.min(o.q.len,o.t));if(!hop(o)){o.v=-o.v;o.door=2+Math.random()*7;hid=true}}}
+      let a=at(o.q,o.t);{const sd=-(o.v>0?1:-1)*(o.kr||(o.kr=0.45+Math.random()*0.4))+(o.side||0);a=[a[0]-Math.sin(a[2])*sd,a[1]+Math.cos(a[2])*sd,a[2],a[3]]}o.x=a[0];o.n=a[1];o.h=a[2]+(o.v<0?Math.PI:0);
+      if(LIFE_LG&&o.par==null&&((k+GF)&3)===0){o.hold=false;const hx=Math.cos(o.h),hn=Math.sin(o.h),gx=Math.floor(o.x/20),gn=Math.floor(o.n/20);for(let ii=-1;ii<=1&&!o.hold;ii++)for(let jj=-1;jj<=1&&!o.hold;jj++){const LL=LIFE_LG[(gx+ii)+"_"+(gn+jj)];if(LL)for(const L of LL){const dx=L[0]-o.x,dn=L[2]-o.n,ah=dx*hx+dn*hn;if(ah<0.3||ah>4.5||Math.abs(-dx*hn+dn*hx)>6)continue;if(Math.abs(Math.cos(L[3]-o.h))>0.5)continue;const A=Math.cos(2*L[3])>=0,t=A?TT:(TT+11)%22;if(t<9){o.hold=true;break}}}}
+      const y=gYc(o,k,a[0],a[1],a[3],dt),bob=0;
+      d.position.set(a[0],y+bob,-a[1]);d.rotation.set(0,HD(o,o.h,dt),0);d.scale.setScalar((ngt&&o.nh)||hid?0:o.s);d.updateMatrix();ib.setMatrixAt(k,d.matrix);d.position.y=y+bob+1.56*o.s;d.updateMatrix();ih.setMatrixAt(k,d.matrix)}
     ib.instanceMatrix.needsUpdate=true;ih.instanceMatrix.needsUpdate=true;if(SHB)return;
     if(!LIFE_LG&&window.__T4L){LIFE_LG={};window.__T4L.forEach(L=>{const key=Math.floor(L[0]/20)+"_"+Math.floor(L[2]/20);(LIFE_LG[key]||(LIFE_LG[key]=[])).push(L)})}
-    const TT=(performance.now()/1000)%22;window.__CF=((window.__CF||0)+1)&3;const CF=window.__CF;
+    window.__CF=((window.__CF||0)+1)&3;const CF=window.__CF;
     for(let k=0;k<NC;k++){const o=C[k];let hold=false;if(LIFE_LG&&o.x!==undefined&&!window.__T4OFF){const hx=Math.cos(o.h),hn=Math.sin(o.h),gx=Math.floor(o.x/20),gn=Math.floor(o.n/20);
         for(let ii=-1;ii<=1&&!hold;ii++)for(let jj=-1;jj<=1&&!hold;jj++)(LIFE_LG[(gx+ii)+"_"+(gn+jj)]||[]).forEach(L=>{if(hold)return;const dx=L[0]-o.x,dn=L[2]-o.n,ahead=dx*hx+dn*hn,lat=Math.abs(-dx*hn+dn*hx);if(ahead<1.5||ahead>9||lat>9)return;if(Math.cos(L[3]-o.h)<0.85)return;const A=Math.cos(2*L[3])>=0,t=A?TT:(TT+11)%22;if(t>=9)hold=true})}
       /* גרסה 115: שומרים מרחק מהרכב שלפנים באותו נתיב; הרכב יושב על פני הכביש שרואים ונוטה עם השיפוע; בקצה הדרך הוא מאט ונעלם בהדרגה במקום לקפוץ */
