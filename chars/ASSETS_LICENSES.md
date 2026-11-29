@@ -53,3 +53,18 @@ posed here, because it is not stated in those mishnayot.
   shots, and its “Working” clip read as a crouch.
 - **Kenney “Blocky Characters” 2.0** (CC0): still too blocky for close-ups.
 - **Papyszoo `animated_human.glb`**: static mesh, no skin or clips.
+
+## People kit (146.0): MakeHuman base mesh
+
+- **What:** the body of every person in the crowds (city, Temple Mount, courts) since 146.0.
+  The MakeHuman base mesh, its macro shape targets (male / female / child),
+  the default skeleton weights, and the eye helpers. Built offline by
+  `tools/people/build_people.py` (arms lowered from the A-pose, decimated to
+  two levels of detail, clothes as shells taken from the body itself) and
+  stored as data inside `src/main/20-living-city.js` (`PKIT`).
+- **Source:** https://github.com/makehumancommunity/makehuman (`makehuman/data/3dobjs/base.obj`,
+  `targets/macrodetails/*`, `rigs/default_weights.mhw`).
+- **License:** the MakeHuman assets are released under
+  [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
+  (see the repository's LICENSE.md, section C, and the headers of each file).
+  Courtesy credit: the MakeHuman team / Data Collection AB.
