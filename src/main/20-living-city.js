@@ -33,17 +33,17 @@ const FIG=(function(){const U={uT:{value:0}};
     const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(P,3));g.setAttribute("normal",new T.Float32BufferAttribute(N,3));const F=new Float32Array(A.lg.length*4);for(let i=0;i<A.lg.length;i++){F[i*4]=A.lg[i];F[i*4+1]=A.pt[i];F[i*4+2]=A.gp[i];F[i*4+3]=A.hd[i]}g.setAttribute("fv",new T.BufferAttribute(F,4));/* 146.0: לצללית אין שינויי צורה; fw.w=-1 מסמן "גוף ישן" (גפיים קשיחות סביב 0.92/1.37) */const FW=new Float32Array(A.lg.length*4),Z3=new Float32Array(A.lg.length*3);for(let i=0;i<A.lg.length;i++){const ar=Math.abs(A.lg[i])>1.5;FW[i*4]=A.lg[i]?1:0;FW[i*4+2]=ar?1.37:0.92;FW[i*4+3]=-1}g.setAttribute("fw",new T.BufferAttribute(FW,4));g.setAttribute("dF",new T.BufferAttribute(Z3,3));g.setAttribute("dK",new T.BufferAttribute(Z3.slice(),3));g.computeBoundingSphere();return g}
   /* 146.0 · גוף אדם אמיתי (MakeHuman). עור אחד רציף; בגדים הם "קליפה" מתוך הגוף; גבר/אישה/ילד = שינוי צורה באותה גיאומטריה (dF, dK), לכל אדם בנפרד */
   const PK=(function(){const b64=x=>{const q=atob(x),u=new Uint8Array(q.length);for(let i=0;i<q.length;i++)u[i]=q.charCodeAt(i);return u.buffer};
-    const dec=L=>({n:L.n,t:L.t,pos:new Int16Array(b64(L.pos)),dF:new Int16Array(b64(L.dF)),dK:new Int16Array(b64(L.dK)),fv:new Int8Array(b64(L.fv)),fw:new Int16Array(b64(L.fw)),idx:new Uint16Array(b64(L.idx))});
+    const dec=L=>({n:L.n,t:L.t,pos:new Int16Array(b64(L.pos)),dF:new Int16Array(b64(L.dF)),dK:new Int16Array(b64(L.dK)),fv:new Int8Array(b64(L.fv)),fw:new Int16Array(b64(L.fw)),idx:new Uint16Array(b64(L.idx)),ski:L.ski?new Uint8Array(b64(L.ski)):null,skw:L.skw?new Uint8Array(b64(L.skw)):null});
     return{near:dec(PKIT.near),mid:dec(PKIT.mid),H:PKIT.heights,J:PKIT.joints}})();
   const HJ=(w,j,k)=>PK.J[w][j][k];
   function buildMH(kit,level){const K=PK[level],has=g=>g<0||(kit==="all"?true:kit==="koh"?[B.RB,B.AV,B.MG,B.HS,B.BD,B.BL,B.LS,B.KP].includes(g):![B.RB,B.AV,B.MG].includes(g));
-    const keep=new Int32Array(K.n).fill(-1),pos=[],dF=[],dK=[],fv=[],fw=[],idx=[];let nv=0;
+    const keep=new Int32Array(K.n).fill(-1),pos=[],dF=[],dK=[],fv=[],fw=[],idx=[],SI=[],SW=[],SK=!!K.ski,BI=n=>Math.max(0,PKIT.bones.indexOf(n));let nv=0;
     for(let t=0;t<K.t*3;t+=3){const a=K.idx[t],b=K.idx[t+1],c=K.idx[t+2];if(!has(K.fv[a*4+2]))continue;
-      for(const v of[a,b,c]){if(keep[v]<0){keep[v]=nv++;for(let k=0;k<3;k++){pos.push(K.pos[v*3+k]/1e4);dF.push(K.dF[v*3+k]/1e4);dK.push(K.dK[v*3+k]/1e4)}for(let k=0;k<4;k++){fv.push(K.fv[v*4+k]);fw.push(K.fw[v*4+k]/1e4)}}idx.push(keep[v])}}
+      for(const v of[a,b,c]){if(keep[v]<0){keep[v]=nv++;for(let k=0;k<3;k++){pos.push(K.pos[v*3+k]/1e4);dF.push(K.dF[v*3+k]/1e4);dK.push(K.dK[v*3+k]/1e4)}for(let k=0;k<4;k++){fv.push(K.fv[v*4+k]);fw.push(K.fw[v*4+k]/1e4);if(SK){SI.push(K.ski[v*4+k]);SW.push(K.skw[v*4+k]/255)}}}idx.push(keep[v])}}
     /* חלקים קשיחים שיושבים על הראש (כובע, מגבעת) או מתחת לסנטר (זקן ארוך): זזים עם הראש בשינוי הצורה */
     const prim=(g,pt,gp,jn)=>{if(!has(gp))return;g=g.index?g:g;const p=g.attributes.position,ix=g.index?g.index.array:null,base=nv;
       const df=[0,1,2].map(k=>HJ("F",jn,k)-HJ("M",jn,k)),dk=[0,1,2].map(k=>HJ("K",jn,k)-HJ("M",jn,k));
-      for(let i=0;i<p.count;i++){pos.push(p.getX(i),p.getY(i),p.getZ(i));dF.push(...df);dK.push(...dk);fv.push(0,pt,gp,1);fw.push(0,0,0,0);nv++}
+      for(let i=0;i<p.count;i++){pos.push(p.getX(i),p.getY(i),p.getZ(i));dF.push(...df);dK.push(...dk);fv.push(0,pt,gp,1);fw.push(0,0,0,0);if(SK){SI.push(BI(jn==="waist"?"spine_01":"Head"),0,0,0);SW.push(1,0,0,0)}nv++}
       if(ix)for(let i=0;i<ix.length;i++)idx.push(base+ix[i]);else for(let i=0;i<p.count;i++)idx.push(base+i)};
     const top=HJ("M","head-2",1),hx=HJ("M","head-2",0)-0.012,mid=level==="mid";
     {const c=new T.CylinderGeometry(0.17,0.17,0.012,mid?6:10,1,false);c.translate(hx,top-0.045,0);prim(c,PT.ACC,B.HT,"head-2");
@@ -54,7 +54,7 @@ const FIG=(function(){const U={uT:{value:0}};
     {const w=PK.J.M.waist,c=new T.CylinderGeometry(1,1,0.075,mid?6:12,1,true);c.scale(w[2]+0.035,1,w[3]+0.035);c.translate(w[0],w[1],0);prim(c,PT.ACC,B.AV,"waist")}
     {const c=new T.ConeGeometry(0.06,0.17,mid?4:7);c.rotateZ(Math.PI);c.translate(HJ("M","mouth",0)+0.045,HJ("M","mouth",1)-0.1,0);prim(c,PT.HAIR,B.BL,"mouth")}
     const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(pos,3));g.setAttribute("dF",new T.Float32BufferAttribute(dF,3));g.setAttribute("dK",new T.Float32BufferAttribute(dK,3));
-    g.setAttribute("fv",new T.Float32BufferAttribute(fv,4));g.setAttribute("fw",new T.Float32BufferAttribute(fw,4));g.setIndex(idx);g.computeVertexNormals();g.computeBoundingSphere();g.boundingSphere.radius=Math.max(g.boundingSphere.radius,1.2);return g}
+    g.setAttribute("fv",new T.Float32BufferAttribute(fv,4));g.setAttribute("fw",new T.Float32BufferAttribute(fw,4));g.setIndex(idx);/* 146.1: משקלות שלד לדמויות הסיורים (רק בדרגה הקרובה) */if(SK){g.userData.ski=SI;g.userData.skw=SW}g.computeVertexNormals();g.computeBoundingSphere();g.boundingSphere.radius=Math.max(g.boundingSphere.radius,1.2);return g}
   const GEO={},geo=(kit,far)=>{const k=kit+(far==="mid"?"M":far?"F":"");return GEO[k]||(GEO[k]=build(kit,far))};
   /* 16 מאפיינים לכל היותר ב־WebGL: לכן הכול ארוז. fv = גף, חלק, קבוצה, ראש. ian = מופע, תנועה, קצב. ilk = דגלים, גובה, רוחב, נעל+כיפה. icx = צבעי מכנסיים, שיער, עור, אביזר (כל צבע = מספר 0xRRGGBB) */
   const VS="attribute vec4 fv;attribute vec4 fw;attribute vec3 dF;attribute vec3 dK;attribute vec3 ian;attribute vec4 ilk;attribute vec4 icx;uniform float uT;varying vec3 vFC;varying float vFG;\nfloat fbit(float f,float b){return mod(floor(f/exp2(b)+0.001),2.0);}\nvec3 unp(float v){float r=floor(v/65536.0+0.00001);float g=floor((v-r*65536.0)/256.0+0.00001);return vec3(r,g,v-r*65536.0-g*256.0)/255.0;}\n";

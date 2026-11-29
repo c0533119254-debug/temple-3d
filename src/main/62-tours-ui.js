@@ -248,6 +248,72 @@ const TOURFIGS=(function(){
       if(isPil(kind)){seg(th,ca,0.085,0.07,pantM);seg(ca,ft,0.064,0.052,pantM)}else seg(ca,ft,0.055,0.045,skinM);
       if(ft){const fp=bp(ft),bb=ba?bp(ba):fp.clone().add(new THREE.Vector3(0,-0.05,0.12)),d=bb.clone().sub(fp);d.y=0;const L=Math.max(0.2,d.length()+0.1);d.normalize();const g=new THREE.BoxGeometry(0.09,0.065,L);const fm=isPil(kind)?shoeM:skinM;const fq=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,0,1),d);att(ft,new THREE.Mesh(g,fm),new THREE.Vector3((fp.x+bb.x)/2,Math.max(0.035,fp.y-0.05),(fp.z+bb.z)/2),fq)}}
   }
+
+  /* 146.1 · דמויות הסיורים על גוף האדם של MakeHuman (CC0), כמו כל שאר האנשים במודל: אותו עור, פנים, ידיים ובגדים, מחובר לשלד של הדמות (chars/kohen.glb) עם משקלות העור של MakeHuman. התנועות (הליכה, נשיאת כפיים, השתחוויה) לא השתנו.
+     הגוף "נמתח" לשלד: הגו לפי הגובה, וכל איבר (זרוע, אמה, ירך, שוק) מסובב ומוזז כך שהמפרקים שלו יושבים על המפרקים של השלד. הצמדה בתנוחת העמידה (Idle), שבה הידיים למטה כמו בגוף של MakeHuman.
+     לבוש: 📜 כהנים בארבעה בגדים, יחפים ⚖; הכהן הגדול ביום הכיפורים בבגדי לבן 📜 (ויקרא טז, ד); לויים בבוץ 📜 (דברי הימים ב ה, יב); עולי רגל בבגדי יום ויחפים בהר הבית ⚖ (ברכות ט, ה) */
+  let MHB=null;const MHMAT=new THREE.MeshStandardMaterial({vertexColors:true,roughness:0.82,metalness:0.02});MHMAT.skinning=true;
+  function mhBind(){
+    if(MHB!==null)return MHB;MHB=false;
+    try{
+      if(typeof FIG==="undefined"||!FIG.geo||typeof PKIT==="undefined"||!PKIT.bones||!proto||!clips.Idle)return MHB;
+      const V=THREE.Vector3,BN=PKIT.bones,mx=new THREE.AnimationMixer(proto);mx.clipAction(clips.Idle).play();mx.update(0);proto.updateMatrixWorld(true);
+      const iw=new THREE.Matrix4().copy(proto.matrixWorld).invert(),pel=findBone(proto,"pelvis");
+      const M=BN.map(n=>new THREE.Matrix4().multiplyMatrices(iw,(findBone(proto,n)||pel).matrixWorld));
+      const P={};BN.forEach((n,i)=>P[n]=new V().setFromMatrixPosition(M[i]));
+      mx.stopAllAction();mx.uncacheRoot(proto);resetBind(proto);proto.updateMatrixWorld(true);
+      const J=PKIT.joints.M,lat=Math.sign(P.upperarm_l.x-P.pelvis.x)||1,fw=Math.sign(P.ball_l.z-P.foot_l.z)||1;
+      const R=(a,sd)=>new V(-a[2]*lat*sd,a[1],a[0]*fw);
+      const k=(P.Head.y-P.foot_l.y)/(J.head[1]-J["l-ankle"][1]),t=P.pelvis.clone().sub(R(J.pelvis,1).multiplyScalar(k));
+      const G=(a,sd)=>R(a,sd).multiplyScalar(k).add(t);
+      const TF={};
+      for(const s of["l","r"]){const sd=s==="l"?1:-1;
+        for(const q of[["upperarm","lowerarm","l-shoulder","l-elbow"],["lowerarm","hand","l-elbow",null],["thigh","calf","l-upper-leg","l-knee"],["calf","foot","l-knee","l-ankle"]]){
+          const a=G(J[q[2]],sd),c=q[3]?G(J[q[3]],sd):a.clone().multiplyScalar(2).sub(G(J["l-shoulder"],sd)),pb=P[q[0]+"_"+s],pc=P[q[1]+"_"+s];
+          TF[q[0]+"_"+s]={q:new THREE.Quaternion().setFromUnitVectors(c.sub(a).normalize(),pc.clone().sub(pb).normalize()),a,b:pb}}
+        TF["hand_"+s]=TF["lowerarm_"+s];TF["foot_"+s]=TF["ball_"+s]=TF["calf_"+s]}
+      MHB={BN,INV:M.map(m=>m.clone().invert()),TF:BN.map(n=>TF[n]||null),k,t,lat,fw};
+    }catch(e){console.warn("mhBind",e);MHB=false}
+    return MHB;
+  }
+  const isKoh=k=>!isPil(k);
+  function mhLook(kind){const r=Math.random,F=FIG,b=F.B;let L;
+    if(isPil(kind)){L=F.LOOK(r,"azara","m");L.shoe=3;L.f&=~(1<<b.HT)}
+    else{L=F.KOH(r,kind==="levite"?"levi":(kind==="gadolW"||kind==="gadolG"||kind==="king")?"hp":"kohen");
+      if(kind==="king"){L.f&=~(1<<b.MG);L.f|=(1<<b.BD)|(1<<b.BL);L.top=L.bot=robeCol.king;L.acc=0xc9a227;L.hair=0x3b2a1d}
+      if(kind==="gadolG"){L.top=robeCol.gadolG;L.acc=0xb8861e;L.f|=1<<b.BD}
+      if(kind==="gadolW")L.f|=1<<b.BD}
+    return L}
+  function mhBody(body,kind){
+    const mb=mhBind();if(!mb)return false;
+    const src=FIG.geo(isKoh(kind)?"koh":"civ",false);if(!src||!src.userData.ski)return false;
+    const L=mhLook(kind),FL=L.f,on=g=>((FL>>g)&1)===1,bare=(L.shoe%4)>2.5;
+    const pa=src.attributes.position.array,fv=src.attributes.fv.array,dF=src.attributes.dF.array,SI=src.userData.ski,SW=src.userData.skw,n=pa.length/3,ix=src.index.array;
+    const C=h=>new THREE.Color(h),TOP=C(L.top),BOT=C(L.bot),HAIR=C(L.hair),SKN=C(L.skin),ACC=C(L.acc),WH=C(0xf4f1e8),
+      SHO=[C(0x0d0d0d),C(0x38241a),C(0xdbdbdb),SKN][L.shoe%4],KIP=[C(0x0a0a0a),C(0xebebeb),C(0x1a1f4d),C(0x6b5438)][Math.floor(L.kip||0)%4];
+    const gg=kind==="gadolG",col=p=>{switch(p){case 1:return TOP;case 2:return BOT;case 3:return HAIR;case 4:return ACC;case 5:case 20:return SHO;case 6:return C(0x100d0b);
+      case 7:return gg?WH:on(2)?ACC:TOP;case 8:return on(0)?BOT:on(15)?C(0x171414):SKN;case 9:return KIP;case 10:return WH;
+      case 11:return gg?WH:on(3)?(on(2)?ACC:TOP):SKN;case 12:return on(0)?BOT:on(15)?C(0x171414):SKN;case 13:return(on(4)||on(5))?HAIR:SKN.clone().multiplyScalar(0.92);
+      case 14:return HAIR.clone().lerp(SKN,0.25).multiplyScalar(0.8);case 15:return SKN.clone().multiply(C(0xdba89e));case 16:return C(0xebe8de);case 17:return on(7)?HAIR:SKN;
+      case 18:return gg?TOP:on(2)?ACC:TOP;case 19:return on(2)?ACC:on(3)?TOP:SKN;default:return SKN}};
+    const pos=new Float32Array(n*3),cl=new Float32Array(n*3),si=new Float32Array(n*4),sw=new Float32Array(n*4),v=new THREE.Vector3(),o=new THREE.Vector3(),acc=new THREE.Vector3();
+    const fem=0;
+    for(let i=0;i<n;i++){
+      const a=[pa[i*3]+dF[i*3]*fem,pa[i*3+1]+dF[i*3+1]*fem,pa[i*3+2]+dF[i*3+2]*fem];
+      v.set(-a[2]*mb.lat,a[1],a[0]*mb.fw).multiplyScalar(mb.k).add(mb.t);acc.set(0,0,0);let ws=0;
+      for(let q=0;q<4;q++){const w=SW[i*4+q];if(w<=0)continue;const tf=mb.TF[SI[i*4+q]];if(tf)o.copy(v).sub(tf.a).applyQuaternion(tf.q).add(tf.b);else o.copy(v);acc.addScaledVector(o,w);ws+=w}
+      if(ws>0)acc.multiplyScalar(1/ws);else acc.copy(v);
+      pos[i*3]=acc.x;pos[i*3+1]=acc.y;pos[i*3+2]=acc.z;
+      const c=col(fv[i*4+1]|0);cl[i*3]=c.r;cl[i*3+1]=c.g;cl[i*3+2]=c.b;
+      for(let q=0;q<4;q++){si[i*4+q]=SI[i*4+q];sw[i*4+q]=SW[i*4+q]}}
+    const keep=[];for(let t3=0;t3<ix.length;t3+=3){const v0=ix[t3],g=fv[v0*4+2],p=fv[v0*4+1];if(g>=0&&!on(g))continue;if(p===20&&bare)continue;keep.push(ix[t3],ix[t3+1],ix[t3+2])}
+    const geo=new THREE.BufferGeometry();geo.setAttribute("position",new THREE.BufferAttribute(pos,3));geo.setAttribute("color",new THREE.BufferAttribute(cl,3));
+    geo.setAttribute("skinIndex",new THREE.BufferAttribute(si,4));geo.setAttribute("skinWeight",new THREE.BufferAttribute(sw,4));geo.setIndex(keep);geo.computeVertexNormals();geo.computeBoundingSphere();
+    body.traverse(q=>{if(q.isSkinnedMesh)q.visible=false});
+    const bones=mb.BN.map(nm=>findBone(body,nm)||findBone(body,"pelvis"));
+    const sk=new THREE.SkinnedMesh(geo,MHMAT);sk.name="mhBody";sk.frustumCulled=false;body.add(sk);sk.bind(new THREE.Skeleton(bones,mb.INV),new THREE.Matrix4());
+    body.userData.mh=L;return true;
+  }
   function addKit(root,kind){
     const pelvis=findBone(root,"pelvis"), spine=findBone(root,"spine_02")||findBone(root,"spine_03"), spine3=findBone(root,"spine_03");
     const head=findBone(root,"Head");
@@ -643,7 +709,7 @@ const TOURFIGS=(function(){
         }
       }
     });
-    addKit(body,kind);try{newBody(body,kind)}catch(e){console.warn("newBody",e)}try{kitMerge(body)}catch(e){}
+    let mh=false;try{mh=mhBody(body,kind)}catch(e){console.warn("mhBody",e)}if(!mh||kind==="gadolG")addKit(body,kind);if(!mh)try{newBody(body,kind)}catch(e){console.warn("newBody",e)}try{kitMerge(body)}catch(e){}
     root.add(body);
     const mixer=new THREE.AnimationMixer(body);
     let clipName=spec.clip||"Idle";
@@ -1050,6 +1116,7 @@ const wrapEnter=(st,fn)=>{const e=st.enter;st.enter=()=>{fn(st);if(e)e()}};
 (function hookStory(){
   if(!STORY_API)return;
   const stop0=STORY_API.stop;
+  window.__TF=TOURFIGS;/* 146.1: לבדיקות */
   STORY_API.stop=function(){try{TOURFIGS.clear()}catch(e){}if(camera){camera.fov=40;camera.updateProjectionMatrix()}return stop0.apply(this,arguments)};
 const startArm=STORY_API.start;STORY_API.start=function(){try{TOURFIGS.arm()}catch(e){}return startArm.apply(this,arguments)};
 })();
