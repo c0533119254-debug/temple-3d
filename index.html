@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<script>window.__ERRS=[];addEventListener("error",function(e){__ERRS.push((e.message||"")+" @"+(e.lineno||"")+":"+(e.colno||""))});addEventListener("unhandledrejection",function(e){__ERRS.push("P: "+String(e.reason&&e.reason.message||e.reason))});setTimeout(function(){var v=document.createElement("div");v.id="verTag";v.textContent="גרסה 146.0"+(__ERRS.length?" · שגיאה: "+__ERRS.slice(0,2).join(" | "):"");v.style.cssText="position:fixed;left:6px;top:6px;z-index:99999;font:11px/1.3 Arial,sans-serif;color:#F0D58C;background:rgba(9,13,10,.75);padding:2px 7px;border-radius:8px;max-width:90vw;pointer-events:none;direction:rtl";document.body.appendChild(v);0},12000)
+<script>window.__ERRS=[];addEventListener("error",function(e){__ERRS.push((e.message||"")+" @"+(e.lineno||"")+":"+(e.colno||""))});addEventListener("unhandledrejection",function(e){__ERRS.push("P: "+String(e.reason&&e.reason.message||e.reason))});setTimeout(function(){var v=document.createElement("div");v.id="verTag";v.textContent="גרסה 146.4"+(__ERRS.length?" · שגיאה: "+__ERRS.slice(0,2).join(" | "):"");v.style.cssText="position:fixed;left:6px;top:6px;z-index:99999;font:11px/1.3 Arial,sans-serif;color:#F0D58C;background:rgba(9,13,10,.75);padding:2px 7px;border-radius:8px;max-width:90vw;pointer-events:none;direction:rtl";document.body.appendChild(v);0},12000)
 /* גרסה 120: טעינת מרקם עם ניסיון חוזר אחד, כדי שרצפה לא תישאר שחורה אחרי תקלת רשת רגעית */window.LTX=function(u){var t=new THREE.TextureLoader().load(u,undefined,undefined,function(){setTimeout(function(){new THREE.ImageLoader().load(u,function(img){t.image=img;t.needsUpdate=true})},2500)});return t};
 </script>
 <title>והראנו בבניינו · הדמיית בית המקדש השלישי</title>
@@ -11149,8 +11149,8 @@ function cardoY(x,n){const C=cardoGeom.C;if(!C)return null;const dx=x-C.cx,dn=n-
 /* 132.0 · ערכת אנשים חדשה (תוכנית: people/תוכנית-אנשים.md). במקום הדמות האחת עם גלימה עד הקרסול: גבר, אישה, נער וילד בבגדים של היום, עם פנים, שיער, זקן, כיפה, כובע ומטפחת. כהנים ולויים: כתונת לבנה ואבנט, יחפים. הגוף בנוי כאן בקוד (לא מקובץ Blender). כל החלקים בגיאומטריה אחת; לכל אדם דגלים שקובעים אילו חלקים מוצגים, וצבעים משלו. API נשאר: FIG.mesh(n,mat,opt), FIG.head(), FIG.mat(color,ext), FIG.LOD */
 const FIG=(function(){const U={uT:{value:0}};
   /* קבוצות (ביט לכל אחת): TR מכנסיים, SK חצאית, JK מעיל/ז׳קט, LS שרוול ארוך, HS שיער קצר, HL שיער ארוך, TI מטפחת, BD זקן, BL זקן ארוך, KP כיפה, HT כובע, RB כתונת, SV חולצה לבנה מתחת לז׳קט, AV אבנט, MG מגבעת, ST גרביונים כהים */
-  const B={TR:0,SK:1,JK:2,LS:3,HS:4,HL:5,TI:6,BD:7,BL:8,KP:9,HT:10,RB:11,SV:12,AV:13,MG:14,ST:15};
-  const PT={SKIN:0,TOP:1,BOT:2,HAIR:3,ACC:4,SHOE:5,EYE:6,SLV:7,LEG:8,KIP:9,WHITE:10};
+  const B={TR:0,SK:1,JK:2,LS:3,HS:4,HL:5,TI:6,BD:7,BL:8,KP:9,HT:10,RB:11,SV:12,AV:13,MG:14,ST:15,TL:16,TF:17,BG:18,BP:19};/* 146.3: TL טלית, TF תפילין, BG תיק צד, BP תיק גב */
+  const PT={SKIN:0,TOP:1,BOT:2,HAIR:3,ACC:4,SHOE:5,EYE:6,SLV:7,LEG:8,KIP:9,WHITE:10,TLW:21,TLS:22,BLK:23,BAG:24};
   const T=THREE;
   function build(kit,far){const P=[],N=[],A={lg:[],pt:[],gp:[],hd:[]};
     const add=(g,pt,gp,lg,hd)=>{g=g.index?g.toNonIndexed():g;if(!g.attributes.normal)g.computeVertexNormals();const p=g.attributes.position.array,n=g.attributes.normal.array,c=p.length/3;for(let i=0;i<p.length;i++){P.push(p[i]);N.push(n[i])}for(let i=0;i<c;i++){A.lg.push(lg||0);A.pt.push(pt);A.gp.push(gp==null?-1:gp);A.hd.push(hd?1:0)}};
@@ -11177,17 +11177,17 @@ const FIG=(function(){const U={uT:{value:0}};
     const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(P,3));g.setAttribute("normal",new T.Float32BufferAttribute(N,3));const F=new Float32Array(A.lg.length*4);for(let i=0;i<A.lg.length;i++){F[i*4]=A.lg[i];F[i*4+1]=A.pt[i];F[i*4+2]=A.gp[i];F[i*4+3]=A.hd[i]}g.setAttribute("fv",new T.BufferAttribute(F,4));/* 146.0: לצללית אין שינויי צורה; fw.w=-1 מסמן "גוף ישן" (גפיים קשיחות סביב 0.92/1.37) */const FW=new Float32Array(A.lg.length*4),Z3=new Float32Array(A.lg.length*3);for(let i=0;i<A.lg.length;i++){const ar=Math.abs(A.lg[i])>1.5;FW[i*4]=A.lg[i]?1:0;FW[i*4+2]=ar?1.37:0.92;FW[i*4+3]=-1}g.setAttribute("fw",new T.BufferAttribute(FW,4));g.setAttribute("dF",new T.BufferAttribute(Z3,3));g.setAttribute("dK",new T.BufferAttribute(Z3.slice(),3));g.computeBoundingSphere();return g}
   /* 146.0 · גוף אדם אמיתי (MakeHuman). עור אחד רציף; בגדים הם "קליפה" מתוך הגוף; גבר/אישה/ילד = שינוי צורה באותה גיאומטריה (dF, dK), לכל אדם בנפרד */
   const PK=(function(){const b64=x=>{const q=atob(x),u=new Uint8Array(q.length);for(let i=0;i<q.length;i++)u[i]=q.charCodeAt(i);return u.buffer};
-    const dec=L=>({n:L.n,t:L.t,pos:new Int16Array(b64(L.pos)),dF:new Int16Array(b64(L.dF)),dK:new Int16Array(b64(L.dK)),fv:new Int8Array(b64(L.fv)),fw:new Int16Array(b64(L.fw)),idx:new Uint16Array(b64(L.idx))});
+    const dec=L=>({n:L.n,t:L.t,pos:new Int16Array(b64(L.pos)),dF:new Int16Array(b64(L.dF)),dK:new Int16Array(b64(L.dK)),fv:new Int8Array(b64(L.fv)),fw:new Int16Array(b64(L.fw)),idx:new Uint16Array(b64(L.idx)),ski:L.ski?new Uint8Array(b64(L.ski)):null,skw:L.skw?new Uint8Array(b64(L.skw)):null});
     return{near:dec(PKIT.near),mid:dec(PKIT.mid),H:PKIT.heights,J:PKIT.joints}})();
   const HJ=(w,j,k)=>PK.J[w][j][k];
-  function buildMH(kit,level){const K=PK[level],has=g=>g<0||(kit==="all"?true:kit==="koh"?[B.RB,B.AV,B.MG,B.HS,B.BD,B.BL,B.LS,B.KP].includes(g):![B.RB,B.AV,B.MG].includes(g));
-    const keep=new Int32Array(K.n).fill(-1),pos=[],dF=[],dK=[],fv=[],fw=[],idx=[];let nv=0;
+  function buildMH(kit,level){const K=PK[level],X3=[B.TL,B.TF,B.BG,B.BP],has=g=>g<0||(X3.includes(g)?(kit==="civ"&&level!=="mid"):kit==="all"?true:kit==="koh"?[B.RB,B.AV,B.MG,B.HS,B.BD,B.BL,B.LS,B.KP].includes(g):![B.RB,B.AV,B.MG].includes(g));
+    const keep=new Int32Array(K.n).fill(-1),pos=[],dF=[],dK=[],fv=[],fw=[],idx=[],SI=[],SW=[],SK=!!K.ski,BI=n=>Math.max(0,PKIT.bones.indexOf(n));let nv=0;
     for(let t=0;t<K.t*3;t+=3){const a=K.idx[t],b=K.idx[t+1],c=K.idx[t+2];if(!has(K.fv[a*4+2]))continue;
-      for(const v of[a,b,c]){if(keep[v]<0){keep[v]=nv++;for(let k=0;k<3;k++){pos.push(K.pos[v*3+k]/1e4);dF.push(K.dF[v*3+k]/1e4);dK.push(K.dK[v*3+k]/1e4)}for(let k=0;k<4;k++){fv.push(K.fv[v*4+k]);fw.push(K.fw[v*4+k]/1e4)}}idx.push(keep[v])}}
+      for(const v of[a,b,c]){if(keep[v]<0){keep[v]=nv++;for(let k=0;k<3;k++){pos.push(K.pos[v*3+k]/1e4);dF.push(K.dF[v*3+k]/1e4);dK.push(K.dK[v*3+k]/1e4)}for(let k=0;k<4;k++){fv.push(K.fv[v*4+k]);fw.push(K.fw[v*4+k]/1e4);if(SK){SI.push(K.ski[v*4+k]);SW.push(K.skw[v*4+k]/255)}}}idx.push(keep[v])}}
     /* חלקים קשיחים שיושבים על הראש (כובע, מגבעת) או מתחת לסנטר (זקן ארוך): זזים עם הראש בשינוי הצורה */
     const prim=(g,pt,gp,jn)=>{if(!has(gp))return;g=g.index?g:g;const p=g.attributes.position,ix=g.index?g.index.array:null,base=nv;
       const df=[0,1,2].map(k=>HJ("F",jn,k)-HJ("M",jn,k)),dk=[0,1,2].map(k=>HJ("K",jn,k)-HJ("M",jn,k));
-      for(let i=0;i<p.count;i++){pos.push(p.getX(i),p.getY(i),p.getZ(i));dF.push(...df);dK.push(...dk);fv.push(0,pt,gp,1);fw.push(0,0,0,0);nv++}
+      for(let i=0;i<p.count;i++){pos.push(p.getX(i),p.getY(i),p.getZ(i));dF.push(...df);dK.push(...dk);fv.push(0,pt,gp,1);fw.push(0,0,0,0);if(SK){SI.push(BI(jn==="waist"?"spine_01":"Head"),0,0,0);SW.push(1,0,0,0)}nv++}
       if(ix)for(let i=0;i<ix.length;i++)idx.push(base+ix[i]);else for(let i=0;i<p.count;i++)idx.push(base+i)};
     const top=HJ("M","head-2",1),hx=HJ("M","head-2",0)-0.012,mid=level==="mid";
     {const c=new T.CylinderGeometry(0.17,0.17,0.012,mid?6:10,1,false);c.translate(hx,top-0.045,0);prim(c,PT.ACC,B.HT,"head-2");
@@ -11196,20 +11196,31 @@ const FIG=(function(){const U={uT:{value:0}};
     {const hy=HJ("M","l-eye",1),ny=HJ("M","neck",1),c=new T.CylinderGeometry(0.098,0.13,hy-ny+0.09,mid?5:9,1,true,Math.PI*1.04,Math.PI*0.92);c.translate(HJ("M","head",0)-0.012,(hy+ny-0.09)/2,0);prim(c,PT.HAIR,B.HL,"head");
      const bn=new T.SphereGeometry(0.06,mid?4:6,mid?2:4);bn.scale(0.9,0.8,1.05);bn.translate(HJ("M","head",0)-0.115,HJ("M","mouth",1)+0.005,0);prim(bn,PT.ACC,B.TI,"head")}
     {const w=PK.J.M.waist,c=new T.CylinderGeometry(1,1,0.075,mid?6:12,1,true);c.scale(w[2]+0.035,1,w[3]+0.035);c.translate(w[0],w[1],0);prim(c,PT.ACC,B.AV,"waist")}
+    /* 146.3 · ⚖ טלית בתפילת שחרית (ציצית ביום, מנחות מג ע״א): בד לבן על הכתפיים והגב עם שני פסים שחורים למטה, פתוח מלפנים. 💡 הצבעים והמידות */
+    {const sh=HJ("M","l-shoulder",1)+0.045,bot=HJ("M","pelvis",1)-0.06,H=sh-bot,seg=11,band=(t0,t1,pt)=>{const y0=bot+H*t0,y1=bot+H*t1,k0=1+0.08*(1-t0),k1=1+0.08*(1-t1),c=new T.CylinderGeometry(k1,k0,y1-y0,seg,1,true,Math.PI/2+0.62,Math.PI*2-1.24);c.scale(0.155,1,0.265);c.translate(-0.012,(y0+y1)/2,0);prim(c,pt,B.TL,"neck")};
+     band(0,0.07,PT.TLW);band(0.07,0.13,PT.TLS);band(0.13,0.18,PT.TLW);band(0.18,0.24,PT.TLS);band(0.24,1,PT.TLW);
+     /* צווארון: הטלית מונחת על הכתפיים */const r=new T.CylinderGeometry(0.17,0.26,0.07,seg,1,true,Math.PI/2+0.62,Math.PI*2-1.24);r.scale(0.62,1,1);r.translate(-0.012,sh+0.025,0);prim(r,PT.TLW,B.TL,"neck")}
+    /* ⚖ תפילין של ראש מעל המצח, ותפילין של יד על הזרוע השמאלית (מנחות לו ע״ב: לא בשבת ויום טוב). 💡 המידות */
+    {const b=new T.BoxGeometry(0.048,0.044,0.048);b.rotateZ(-0.45);b.translate(HJ("M","head-2",0)+0.058,HJ("M","head-2",1)-0.03,0);prim(b,PT.BLK,B.TF,"head-2");
+     const y=new T.BoxGeometry(0.05,0.045,0.04),sx=HJ("M","l-shoulder",0),sy=HJ("M","l-shoulder",1),ex=HJ("M","l-elbow",0),ey=HJ("M","l-elbow",1),ez=HJ("M","l-elbow",2);y.translate(sx+(ex-sx)*0.45+0.035,sy+(ey-sy)*0.45,ez-0.005);prim(y,PT.BLK,B.TF,"l-shoulder")}
+    /* 💡 תיק צד על הירך ותיק גב (בעיר, לא בהר הבית: ברכות ט, ה "לא יכנס... בתרמילו") */
+    {const w=PK.J.M.waist,b=new T.BoxGeometry(0.2,0.16,0.06);b.translate(w[0]+0.02,w[1]-0.12,w[3]+0.05);prim(b,PT.BAG,B.BG,"waist");
+     const s=new T.CylinderGeometry(0.008,0.008,0.62,4);s.rotateX(-0.55);s.translate(w[0]+0.02,w[1]+0.2,0.01);prim(s,PT.BAG,B.BG,"waist");
+     const k=new T.BoxGeometry(0.13,0.36,0.27);k.translate(w[0]-w[2]-0.1,HJ("M","l-shoulder",1)-0.2,0);prim(k,PT.BAG,B.BP,"neck")}
     {const c=new T.ConeGeometry(0.06,0.17,mid?4:7);c.rotateZ(Math.PI);c.translate(HJ("M","mouth",0)+0.045,HJ("M","mouth",1)-0.1,0);prim(c,PT.HAIR,B.BL,"mouth")}
     const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(pos,3));g.setAttribute("dF",new T.Float32BufferAttribute(dF,3));g.setAttribute("dK",new T.Float32BufferAttribute(dK,3));
-    g.setAttribute("fv",new T.Float32BufferAttribute(fv,4));g.setAttribute("fw",new T.Float32BufferAttribute(fw,4));g.setIndex(idx);g.computeVertexNormals();g.computeBoundingSphere();g.boundingSphere.radius=Math.max(g.boundingSphere.radius,1.2);return g}
+    g.setAttribute("fv",new T.Float32BufferAttribute(fv,4));g.setAttribute("fw",new T.Float32BufferAttribute(fw,4));g.setIndex(idx);/* 146.1: משקלות שלד לדמויות הסיורים (רק בדרגה הקרובה) */if(SK){g.userData.ski=SI;g.userData.skw=SW}g.computeVertexNormals();g.computeBoundingSphere();g.boundingSphere.radius=Math.max(g.boundingSphere.radius,1.2);return g}
   const GEO={},geo=(kit,far)=>{const k=kit+(far==="mid"?"M":far?"F":"");return GEO[k]||(GEO[k]=build(kit,far))};
   /* 16 מאפיינים לכל היותר ב־WebGL: לכן הכול ארוז. fv = גף, חלק, קבוצה, ראש. ian = מופע, תנועה, קצב. ilk = דגלים, גובה, רוחב, נעל+כיפה. icx = צבעי מכנסיים, שיער, עור, אביזר (כל צבע = מספר 0xRRGGBB) */
   const VS="attribute vec4 fv;attribute vec4 fw;attribute vec3 dF;attribute vec3 dK;attribute vec3 ian;attribute vec4 ilk;attribute vec4 icx;uniform float uT;varying vec3 vFC;varying float vFG;\nfloat fbit(float f,float b){return mod(floor(f/exp2(b)+0.001),2.0);}\nvec3 unp(float v){float r=floor(v/65536.0+0.00001);float g=floor((v-r*65536.0)/256.0+0.00001);return vec3(r,g,v-r*65536.0-g*256.0)/255.0;}\n";
   /* ext.ang: קוד GLSL שקובע את זווית הגף a (יש sd, arm, la). ext.bob: תזוזת גוף. ext.decl: מאפיינים נוספים */
   /* 146.0: ilk.z = רוחב + 2*קוד (אישה 1, ילד 2/4 = חצי/מלא, זקן 6). הגפיים מסתובבות במפרקים אמיתיים: ירך וברך, כתף ומרפק, לפי משקלות השלד */
   const VB=ext=>"#include <begin_vertex>\nfloat lg=fv.x,pt=fv.y,gp=fv.z,hd=fv.w,iph=ian.x,iam=ian.y,isp=ian.z;float FL=ilk.x;float bc=floor(ilk.z/2.0+0.0001),iw=ilk.z-bc*2.0,fem=mod(bc,2.0),kid=mod(floor(bc/2.0+0.001),3.0)*0.5,old=floor(bc/6.0+0.001),mf=fem*(1.0-kid);bool oldk=fw.w<-0.5;"+
-    "if((gp>-0.5&&fbit(FL,gp)<0.5)||(pt>19.5&&mod(ilk.w,4.0)>2.5)){transformed=vec3(0.0);}else{float hs=ilk.y;transformed+=dF*mf+dK*kid;if(oldk){float hm=mix(mix(1.7300,1.5898,mf),1.3579,kid)/1.70;hs*=hm;if(hd>0.5&&hs<0.95){float hk=pow(hs/0.95,-0.6);transformed=vec3(0.0,1.45,0.0)+(transformed-vec3(0.0,1.45,0.0))*hk;}}\n"+
+    "if((gp>-0.5&&fbit(FL,gp)<0.5)||(abs(pt-20.0)<0.5&&mod(ilk.w,4.0)>2.5)){transformed=vec3(0.0);}else{float hs=ilk.y;transformed+=dF*mf+dK*kid;if(oldk){float hm=mix(mix(1.7300,1.5898,mf),1.3579,kid)/1.70;hs*=hm;if(hd>0.5&&hs<0.95){float hk=pow(hs/0.95,-0.6);transformed=vec3(0.0,1.45,0.0)+(transformed-vec3(0.0,1.45,0.0))*hk;}}\n"+
     "if(abs(lg)>0.5){float sd=sign(lg);bool arm=abs(lg)>1.5;float la=fbit(FL,11.0)>0.5?0.1:(fbit(FL,1.0)>0.5?0.3:0.42);float a;"+((ext&&ext.ang)||"a=sin(uT*7.0*isp+iph)*iam*(arm?-0.45:la)*sd;")+"vec2 PH=vec2(-0.0076,0.9187)+vec2(0.0251,-0.1050)*mf+vec2(0.0049,-0.2156)*kid,PK=vec2(0.0269,0.5047)+vec2(0.0210,-0.0589)*mf+vec2(0.0145,-0.1116)*kid,PS=vec2(0.0178,1.3791)+vec2(0.0030,-0.1173)*mf+vec2(-0.0061,-0.3280)*kid,PE=vec2(0.0156,1.1277)+vec2(0.0090,-0.0976)*mf+vec2(-0.0031,-0.2617)*kid;float ph=uT*7.0*isp+iph;vec2 P0=oldk?vec2(0.0,fw.z):(arm?PS:PH),P1=arm?PE:PK;float b=arm?(0.2+0.25*max(0.0,a*sd*-1.0)):(0.75*iam*max(0.0,cos(ph)*sd)+0.15*abs(a));if(oldk)b=0.0;vec2 q=transformed.xy-P1;float cb=cos(arm?b:-b),sb=sin(arm?b:-b);transformed.xy=mix(transformed.xy,P1+vec2(cb*q.x-sb*q.y,sb*q.x+cb*q.y),fw.y);q=transformed.xy-P0;float c=cos(a),s=sin(a);transformed.xy=mix(transformed.xy,P0+vec2(c*q.x-s*q.y,s*q.x+c*q.y),fw.x);}"+((ext&&ext.bob)||"")+
     "if(old>0.5&&!oldk){float u=smoothstep(0.95,1.25,transformed.y);vec2 q=transformed.xy-vec2(0.0,0.95);float c=cos(-0.13*u),s=sin(-0.13*u);transformed.xy=vec2(0.0,0.95)+vec2(c*q.x-s*q.y,s*q.x+c*q.y);}"+
     "if(hd<0.5)transformed.xz*=iw;transformed*=hs;}\n"+
-    "vec3 TOPC=vec3(1.0);\n#ifdef USE_INSTANCING_COLOR\nTOPC=instanceColor.rgb;\n#endif\nint P=int(pt+0.5);if(P==20)P=5;vec3 ic2=unp(icx.x),ic3=unp(icx.y),ic4=unp(icx.z),ic5=unp(icx.w);vec3 C=ic4;if(P==1)C=TOPC;else if(P==2)C=ic2;else if(P==3)C=ic3;else if(P==4)C=ic5;else if(P==5){float si=mod(ilk.w,4.0);C=si<0.5?vec3(0.05):si<1.5?vec3(0.22,0.14,0.09):si<2.5?vec3(0.86):ic4;}else if(P==6)C=vec3(0.06,0.05,0.045);else if(P==7)C=fbit(FL,2.0)>0.5?ic5:TOPC;else if(P==8)C=fbit(FL,0.0)>0.5?ic2:(fbit(FL,15.0)>0.5?vec3(0.09,0.08,0.08):ic4);else if(P==9){float ki=floor(ilk.w/4.0+0.001);C=ki<0.5?vec3(0.04):ki<1.5?vec3(0.92):ki<2.5?vec3(0.1,0.12,0.3):vec3(0.42,0.33,0.22);}else if(P==10)C=vec3(0.97,0.96,0.92);else if(P==11)C=fbit(FL,3.0)>0.5?(fbit(FL,2.0)>0.5?ic5:TOPC):ic4;else if(P==12)C=fbit(FL,0.0)>0.5?ic2:(fbit(FL,15.0)>0.5?vec3(0.09,0.08,0.08):ic4);else if(P==13)C=(fbit(FL,4.0)>0.5||fbit(FL,5.0)>0.5)?ic3:ic4*0.92;else if(P==14)C=mix(ic3,ic4,0.25)*0.8;else if(P==15)C=ic4*vec3(0.86,0.66,0.62);else if(P==16)C=vec3(0.92,0.91,0.87);else if(P==17)C=fbit(FL,7.0)>0.5?ic3:ic4;else if(P==18)C=fbit(FL,2.0)>0.5?ic5:TOPC;else if(P==19)C=fbit(FL,2.0)>0.5?ic5:(fbit(FL,3.0)>0.5?TOPC:ic4);vFC=C;vFG=(P==1||P==2||P==4||P==7||(P==11&&fbit(FL,3.0)>0.5)||P==18||(P==19&&(fbit(FL,2.0)>0.5||fbit(FL,3.0)>0.5))||(P==12&&fbit(FL,0.0)>0.5))?1.0:0.0;";
+    "vec3 TOPC=vec3(1.0);\n#ifdef USE_INSTANCING_COLOR\nTOPC=instanceColor.rgb;\n#endif\nint P=int(pt+0.5);if(P==20)P=5;vec3 ic2=unp(icx.x),ic3=unp(icx.y),ic4=unp(icx.z),ic5=unp(icx.w);vec3 C=ic4;if(P==1)C=TOPC;else if(P==2)C=ic2;else if(P==3)C=ic3;else if(P==4)C=ic5;else if(P==5){float si=mod(ilk.w,4.0);C=si<0.5?vec3(0.05):si<1.5?vec3(0.22,0.14,0.09):si<2.5?vec3(0.86):ic4;}else if(P==6)C=vec3(0.06,0.05,0.045);else if(P==7)C=fbit(FL,2.0)>0.5?ic5:TOPC;else if(P==8)C=fbit(FL,0.0)>0.5?ic2:(fbit(FL,15.0)>0.5?vec3(0.09,0.08,0.08):ic4);else if(P==9){float ki=floor(ilk.w/4.0+0.001);C=ki<0.5?vec3(0.04):ki<1.5?vec3(0.92):ki<2.5?vec3(0.1,0.12,0.3):vec3(0.42,0.33,0.22);}else if(P==10)C=vec3(0.97,0.96,0.92);else if(P==21)C=vec3(0.95,0.94,0.9);else if(P==22)C=vec3(0.06,0.06,0.08);else if(P==23)C=vec3(0.025);else if(P==24)C=ic5*0.8+vec3(0.04);else if(P==11)C=fbit(FL,3.0)>0.5?(fbit(FL,2.0)>0.5?ic5:TOPC):ic4;else if(P==12)C=fbit(FL,0.0)>0.5?ic2:(fbit(FL,15.0)>0.5?vec3(0.09,0.08,0.08):ic4);else if(P==13)C=(fbit(FL,4.0)>0.5||fbit(FL,5.0)>0.5)?ic3:ic4*0.92;else if(P==14)C=mix(ic3,ic4,0.25)*0.8;else if(P==15)C=ic4*vec3(0.86,0.66,0.62);else if(P==16)C=vec3(0.92,0.91,0.87);else if(P==17)C=fbit(FL,7.0)>0.5?ic3:ic4;else if(P==18)C=fbit(FL,2.0)>0.5?ic5:TOPC;else if(P==19)C=fbit(FL,2.0)>0.5?ic5:(fbit(FL,3.0)>0.5?TOPC:ic4);vFC=C;vFG=(P==1||P==2||P==4||P==7||(P==11&&fbit(FL,3.0)>0.5)||P==18||(P==19&&(fbit(FL,2.0)>0.5||fbit(FL,3.0)>0.5))||(P==12&&fbit(FL,0.0)>0.5))?1.0:0.0;";
   const mat=(color,ext)=>{const m=new T.MeshStandardMaterial({color:color==null?0xffffff:color,roughness:0.88});m.onBeforeCompile=sh=>{sh.uniforms.uT=U.uT;sh.vertexShader=VS+((ext&&ext.decl)||"")+sh.vertexShader.replace("#include <begin_vertex>",VB(ext));sh.fragmentShader="varying vec3 vFC;varying float vFG;\n"+sh.fragmentShader.replace("#include <color_fragment>","diffuseColor.rgb=mix(vec3(1.0),diffuseColor.rgb,vFG)*vFC;")};const key="fig132"+((ext&&ext.key)||"");m.customProgramCacheKey=()=>key;return m};
   const depthMat=()=>{const m=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking});m.onBeforeCompile=sh=>{sh.uniforms.uT=U.uT;sh.vertexShader=VS+sh.vertexShader.replace("#include <begin_vertex>",VB(null).replace(/vec3 TOPC[\s\S]*$/,""))};m.customProgramCacheKey=()=>"fig132d";return m};
   const shared=mat();let DM=null;
@@ -11224,7 +11235,23 @@ const FIG=(function(){const U={uT:{value:0}};
     SKIRT=[0x1d2028,0x2a3040,0x3b3f4a,0x2f3a52,0x4a4038,0x5a4a5e,0x6b5b4a,0x2b3b36],
     SCARF=[0x2a3040,0x5c3f5e,0x8a6a8a,0x3d5c56,0x1d2028,0x7a8fa6,0x9a5f5a,0x4a6a8a,0x6a2a3a],
     KID=[0xd84a4a,0x4a7ad8,0x5aa05a,0xe8b84a,0xe87aa0,0x7a5ad8,0x48b0b0,0xf2efe6,0x2b4a6e];
-  function LOOK(r,ctx,force){ctx=ctx||"city";const mx=MIX[ctx]||MIX.city,st=STY[ctx]||STY.city,pk=a=>a[Math.floor(r()*a.length)];
+  /* 146.3 · תיקים בעיר (💡 אחוזים). לא בשבת (אין הוצאה) ולא בהר הבית (⚖ ברכות ט, ה) */
+  const BARE={mount:1,ezrat:1,azara:1,fest:1,hakhel:1};
+  const BAGC=[0x3a2a20,0x1d1f24,0x6b4a2e,0x8a6a4a,0x2a3446,0x5c3f3a,0xb08a5a,0x4a5a3a];
+  function LOOK(r,ctx,force){const L=LOOK0(r,ctx,force);if((ctx==="city"||ctx==="old"||ctx==="night")&&L.who!=="c"||(ctx==="city"&&L.hs>0.8)){const u=r();if(u<(L.who==="w"?0.3:0.12)){L.f|=1<<B.BG;if(!(L.f&((1<<B.JK)|(1<<B.TI))))L.acc=BAGC[Math.floor(r()*BAGC.length)]}else if(u<(L.who==="w"?0.38:0.24)){L.f|=1<<B.BP;if(!(L.f&((1<<B.JK)|(1<<B.TI))))L.acc=BAGC[Math.floor(r()*BAGC.length)]}}return L}
+  /* 146.3 · בני כל העמים (📜 ישעיהו נו, ז; זכריה ח, כג): פנים וגוון עור מכל העולם, ובגדי היום של כל ארץ, בצניעות ובלי סמלים של עבודה זרה. 💡 הסגנונות והצבעים. LOOK(r,ctx,"n") */
+  const NSK={af:[0x5c3b28,0x4a2f20,0x6b4630,0x3b2519],as:[0xe8c9a8,0xd9b48e,0xcfa982,0xe2c19c],sa:[0xb07c56,0x9a6a48,0x8a5c3e,0xc48f66],eu:[0xf0d5be,0xe8c4a4,0xdcb08c,0xf2dccb],me:[0xc99a74,0xd2a47e,0xb08560]};
+  function NAT(r,ctx){const pk=a=>a[Math.floor(r()*a.length)],reg=pk(["af","af","as","as","sa","eu","eu","me"]),u=r();const who=u<0.52?"m":u<0.92?"w":"c";
+    const L={who,nat:reg,f:(1<<B.HS),hs:who==="c"?0.66+r()*0.2:who==="w"?0.93+r()*0.08:0.97+r()*0.1,w:1,top:0xffffff,bot:0x222222,hair:reg==="eu"&&r()<0.4?pk([0x6e4f33,0x9a7a4e,0xb89a68]):pk([0x0d0b0a,0x15110e,0x1f1712]),skin:pk(NSK[reg]),acc:0x222222,shoe:0,kip:0};
+    const on=(...k)=>k.forEach(b=>L.f|=1<<B[b]),BR=[0xd9822b,0x2a7a3a,0x1f4fa0,0xc23b2b,0xe0b030,0x7a2a6a,0x18908a];
+    if(who==="c"){on("TR","LS");L.top=pk(BR);L.bot=pk([0x1c1f26,0x2a3446]);return L}
+    if(reg==="af"){on("RB","TR","LS");L.top=pk(BR);if(who==="w"){on("TI");L.acc=L.top}else L.acc=pk(BR);if(r()<0.4)on("AV");return L}
+    if(reg==="me"){if(who==="m"){on("RB","TR","LS");L.top=pk([0xf4f2ec,0xefe8d8,0xd9cfb8]);if(r()<0.5)on("BD")}else{on("RB","TR","LS","TI");L.top=pk([0x1d1f24,0x2a3040,0x4a4038]);L.acc=L.top}return L}
+    if(reg==="sa"){if(who==="w"){on("SK","TI");L.top=pk([0xd6336c,0xe07b1a,0x7a2a9a,0x1a8a7a,0xd4a017]);L.bot=L.top;L.acc=L.top}else{on("RB","TR","LS");L.top=pk([0xf4f2ec,0xe8dcc0,0x3e5c7a]);if(r()<0.4)on("BD")}return L}
+    if(reg==="as"){if(r()<0.35){on("RB","TR","LS","AV");L.top=pk([0x2a3a5a,0x6a2a3a,0x3a5a4a,0x9a8a6a,0xd9c9b0]);L.acc=pk([0xc9a227,0x8a1a2a,0xe8e0d0]);return L}}
+    /* חליפה או בגדי יום רגילים */if(who==="m"){on("TR");if(r()<0.5){on("JK","SV","LS");L.acc=pk([0x1d1f24,0x2a3446,0x4a4a52]);L.top=0xf2f0ea;L.bot=L.acc}else{L.top=pk([0x2b4a6e,0x6f8fae,0xc9b48a,0xe8e4da,0x8a2f2a]);L.bot=pk([0x1c1f26,0x3b4e6e,0x5c5246])}}else{on("SK","LS");L.top=pk([0x2a3e5c,0x7a8fa6,0xb7a7c9,0x8a4a4a,0x3d5c56]);L.bot=pk([0x1d2028,0x2f3a52,0x4a4038]);if(r()<0.6)on("HL")}
+    return L}
+  function LOOK0(r,ctx,force){if(force==="n")return NAT(r,ctx);ctx=ctx||"city";const mx=MIX[ctx]||MIX.city,st=STY[ctx]||STY.city,pk=a=>a[Math.floor(r()*a.length)];
     let u=r()*100,who=force||(u<mx[0]?"m":u<mx[0]+mx[1]?"w":"c");const L={who,f:0,hs:1,w:1,top:0xffffff,bot:0x222222,hair:pk(HAIR),skin:pk(SKIN),acc:0x111111,shoe:0,kip:0};
     const on=(...k)=>k.forEach(b=>L.f|=1<<B[b]);
     let s=r()*100,sty=s<st[0]?0:s<st[0]+st[1]?1:2;const white=ctx==="kippur"||ctx==="shabbat"||ctx==="fest";
@@ -11259,7 +11286,7 @@ const FIG=(function(){const U={uT:{value:0}};
     m.look=(i,L)=>{const bd=BODY(L);lk[i*4]=L.f;lk[i*4+1]=bd.s;lk[i*4+2]=L.w+2*bd.code;lk[i*4+3]=L.shoe+4*L.kip;m.setColorAt(i,C3.setHex(L.top));cx[i*4]=L.bot;cx[i*4+1]=L.hair;cx[i*4+2]=L.skin;cx[i*4+3]=L.acc;m.L=m.L||[];m.L[i]=L;g.attributes.ilk.needsUpdate=g.attributes.icx.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true};
     /* dress(i, ctx|role): בוחר לבוש ואדם לפי המקום; r = מחולל אקראי (ברירת מחדל: קבוע לפי מספר) */
     let seed=(opt.seed||count*7919+13)>>>0;const rr=opt.rng||(()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296});
-    m.dress=(i,ctx,force,sd)=>{let R=rr;if(sd!=null){let z=(Math.imul(sd|0,2654435761)^0x5bd1e995)>>>0;R=()=>{z=(Math.imul(z,1664525)+1013904223)>>>0;return z/4294967296};R();R()}const L=(ctx==="kohen"||ctx==="levi"||ctx==="hp"||ctx==="young")?KOH(R,ctx):LOOK(R,ctx,force);if(opt.hat===false)L.f&=~(1<<B.MG);m.look(i,L);return L};
+    m.dress=(i,ctx,force,sd)=>{let R=rr;if(sd!=null){let z=(Math.imul(sd|0,2654435761)^0x5bd1e995)>>>0;R=()=>{z=(Math.imul(z,1664525)+1013904223)>>>0;return z/4294967296};R();R()}const L=(ctx==="kohen"||ctx==="levi"||ctx==="hp"||ctx==="young")?KOH(R,ctx):LOOK(R,ctx,force);/* 146.3 · ⚖ בהר הבית יחפים (ברכות ט, ה; רמב״ם בית הבחירה ז, ב). opt.shod = בדרך מהעיר */if(!opt.shod&&BARE[ctx])L.shoe=3;if(opt.hat===false)L.f&=~(1<<B.MG);m.look(i,L);return L};
     const def=opt.role||opt.ctx||(kit==="koh"?"kohen":"mount");for(let i=0;i<count;i++)m.dress(i,def,opt.who);
     if(opt.top!=null)for(let i=0;i<count;i++)m.setColorAt(i,C3.setHex(opt.top));
     return m}
@@ -11340,23 +11367,36 @@ let LIFE_LG=null;const LIFE=(function(){const WK=[[[-1086.5,-713.1],[-1083.9,-70
   const d=new THREE.Object3D();
   /* גרסה 115: הולכי הרגל בעיר עומדים על הקרקע שרואים (נמדד: 248 מהם ריחפו או שקעו יותר מ-25 ס״מ). הגובה נדגם פעם ב-8 פריימים ומוחלק */
   let GF=0;const gG=(x,n)=>{const s=G2S(x,n);return groundAt(s[0],-s[1])}; /* v116: הולכי הרגל והרכבים כאן בקואורדינטות העיר (G); groundAt מקבל קואורדינטות סצנה — קודם נדגמה הקרקע במקום אחר לגמרי */const gYc=(o,k,x,n,fb,dt)=>{if(o.gy===undefined||((k+GF)&7)===0){const g=gG(x,n);o.gt=(isFinite(g)&&Math.abs(g-fb)<8)?g:fb;if(o.gy===undefined)o.gy=o.gt}o.gy+=(o.gt-o.gy)*Math.min(1,dt*8);return o.gy};
+  /* 146.4: רשת השבילים: איפה שבילים נפגשים (עד 2 מ׳) */
+  window.__LIFEP=P;/* לבדיקות */
+  const WBK=new Map();let WGV=0,WGM=null,WGv=-1;const WK15=(x,n)=>Math.round(x/1.5)+"_"+Math.round(n/1.5);
+  const wgraph=()=>{if(WGv===WGV&&WGM)return WGM;WGM=new Map();walks.forEach(q=>q.p.forEach((p,i)=>{const k=WK15(p[0],p[1]);let L=WGM.get(k);if(!L){L=[];WGM.set(k,L)}L.push([q,i])}));WGv=WGV;return WGM};
+  const hop=o=>{const q=o.q,e=o.v>0?q.p[q.p.length-1]:q.p[0],m=wgraph(),cx=Math.round(e[0]/1.5),cn=Math.round(e[1]/1.5),C=[];for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const L=m.get((cx+a)+"_"+(cn+b));if(L)for(const t of L){if(t[0]===q)continue;const p=t[0].p[t[1]];if(Math.hypot(p[0]-e[0],p[1]-e[1])<2)C.push(t)}}
+    if(!C.length)return false;const t=C[Math.floor(Math.random()*C.length)],nq=t[0],i=t[1],last=nq.p.length-1,dir=i===0?1:i===last?-1:(Math.random()<0.5?1:-1);o.q=nq;o.t=nq.l[i];o.v=Math.abs(o.v)*dir;o.gy=undefined;return true};
   return{
     /* v116: רכבים והולכי רגל לא נוסעים ולא הולכים לאורך המסילה: מקטעי דרך שרצים על המסילה יוצאים מהמסלולים, וחצייה שלה נשארת */
     avoid(bad){const split=(q,minL)=>{const runs=[];let cur=[],hh=[];q.p.forEach((p,i)=>{const b=q.p[Math.min(q.p.length-1,i+1)],a=q.p[Math.max(0,i-1)],dx=b[0]-a[0],dn=b[1]-a[1],l=Math.hypot(dx,dn)||1;
         if(bad(p[0],p[1],dx/l,dn/l,q.w||0)){if(cur.length>1)runs.push([cur,hh]);cur=[];hh=[]}else{cur.push(p);hh.push(q.h?q.h[i]:0)}});if(cur.length>1)runs.push([cur,hh]);
         return runs.map(([p,h])=>{const r=mkPath(p,h);r.w=q.w;r.c=q.c;return r}).filter(r=>r.len>minL)};
       const b0=[drives.length,walks.length],nd=[],nw=[];drives.forEach(q=>nd.push(...split(q,40)));walks.forEach(q=>nw.push(...split(q,15)));
-      if(nd.length){drives.length=0;nd.forEach(q=>drives.push(q))}if(nw.length){walks.length=0;nw.forEach(q=>walks.push(q))}
+      if(nd.length){drives.length=0;nd.forEach(q=>drives.push(q))}if(nw.length){walks.length=0;nw.forEach(q=>walks.push(q))}WGV++;
       const rr=rng(9091);C.forEach(o=>{o.q=drives[Math.floor(rr()*drives.length)];o.t=rr()*o.q.len;o.side=-(o.v>0?1:-1)*(o.q.w/4);o.gf=undefined;o.x=undefined});C._grp=0;
       P.forEach(o=>{o.q=walks[Math.floor(rr()*walks.length)];o.t=rr()*o.q.len;o.gy=undefined});P.forEach(o=>{if(o.par!=null)o.q=P[o.par].q});return{drives:[b0[0],drives.length],walks:[b0[1],walks.length]}},
-    tick(dt,tt){GF=(GF+1)&7;if(SHB&&sb.visible){for(let k=0;k<NS;k++){const o=SP[k];o.t+=o.v*dt;if(o.t<0||o.t>o.q.len){o.v=-o.v;o.t=Math.max(0,Math.min(o.q.len,o.t))}const a=at(o.q,o.t),x=a[0]-Math.sin(a[2])*o.off,n=a[1]+Math.cos(a[2])*o.off,y=gYc(o,k,x,n,(a[3]??TY(x,n))+0.17+0.04*(o.q.c||0),dt),bob=0;
-        d.position.set(x,y+bob,-n);d.rotation.set(0,HD(o,a[2]+(o.v<0?Math.PI:0),dt),0);d.scale.setScalar(o.s);d.updateMatrix();sb.setMatrixAt(k,d.matrix);d.position.y=y+bob+1.56*o.s;d.updateMatrix();sh.setMatrixAt(k,d.matrix)}sb.instanceMatrix.needsUpdate=sh.instanceMatrix.needsUpdate=true}
+    tick(dt,tt){GF=(GF+1)&7;if(SHB&&sb.visible){for(let k=0;k<NS;k++){const o=SP[k];let hid=false;if(o.door>0){o.door-=dt;hid=true}else{o.t+=o.v*dt;if(o.t<0||o.t>o.q.len){o.v=-o.v;o.t=Math.max(0,Math.min(o.q.len,o.t));o.door=2+Math.random()*7;hid=true}}const a=at(o.q,o.t),x=a[0]-Math.sin(a[2])*o.off,n=a[1]+Math.cos(a[2])*o.off,y=gYc(o,k,x,n,(a[3]??TY(x,n))+0.17+0.04*(o.q.c||0),dt),bob=0;
+        d.position.set(x,y+bob,-n);d.rotation.set(0,HD(o,a[2]+(o.v<0?Math.PI:0),dt),0);d.scale.setScalar(hid?0:o.s);d.updateMatrix();sb.setMatrixAt(k,d.matrix);d.position.y=y+bob+1.56*o.s;d.updateMatrix();sh.setMatrixAt(k,d.matrix)}sb.instanceMatrix.needsUpdate=sh.instanceMatrix.needsUpdate=true}
     const hrN=HOUR==null?new Date().getHours():HOUR,ngt=hrN>=22||hrN<5;
-    for(let k=0;k<NP;k++){const o=P[k];if(o.par!=null){const pa=P[o.par];if(o.v!==pa.v){o.v=pa.v;ib.setSp(k,o.v)}o.t=pa.t}else{o.t+=o.v*dt;if(o.t<0||o.t>o.q.len){o.v=-o.v;o.t=Math.max(0,Math.min(o.q.len,o.t))}}let a=at(o.q,o.t);if(o.side)a=[a[0]-Math.sin(a[2])*o.side,a[1]+Math.cos(a[2])*o.side,a[2],a[3]];const y=gYc(o,k,a[0],a[1],a[3],dt),bob=0;
-      d.position.set(a[0],y+bob,-a[1]);d.rotation.set(0,HD(o,a[2]+(o.v<0?Math.PI:0),dt),0);d.scale.setScalar(ngt&&o.nh?0:o.s);d.updateMatrix();ib.setMatrixAt(k,d.matrix);d.position.y=y+bob+1.56*o.s;d.updateMatrix();ih.setMatrixAt(k,d.matrix)}
+    /* 146.4 · הליכה חכמה בעיר (💡 כל הכללים): בסוף שביל ממשיכים לשביל שמתחבר אליו, ולא חוזרים הלוך ושוב. בשביל ללא המשך נכנסים "לבית" לכמה שניות ויוצאים בכיוון ההפוך. כל אחד הולך בצד ימין, ומי שמשיג איטי ממנו מאט מאחוריו. ליד רמזור, מי שחוצה את הכביש מחכה כשלרכבים ירוק */
+    const TT=(performance.now()/1000)%22;
+    if((GF&3)===0){WBK.clear();for(let k=0;k<NP;k++){const o=P[k];o.f=1;if(o.par!=null||o.door>0)continue;let L=WBK.get(o.q);if(!L){L=[];WBK.set(o.q,L)}L.push(o)}
+      for(const L of WBK.values()){if(L.length<2)continue;for(const o of L){const sg=o.v>0?1:-1,av=Math.abs(o.v);for(const p2 of L){if(p2===o||(p2.v>0)!==(o.v>0))continue;const gap=(p2.t-o.t)*sg;if(gap>0&&gap<1.5){const f=Math.abs(p2.v)*(p2.hold?0:1)/av;if(f<o.f)o.f=Math.max(0,f-(gap<0.8?0.3:0))}}}}}
+    for(let k=0;k<NP;k++){const o=P[k];let hid=false;if(o.par!=null){const pa=P[o.par];if(o.v!==pa.v){o.v=pa.v;ib.setSp(k,o.v)}o.q=pa.q;o.t=pa.t;hid=pa.door>0}else if(o.door>0){o.door-=dt;hid=true}else{o.t+=o.v*dt*(o.hold?0:(o.f==null?1:o.f));if(o.t<0||o.t>o.q.len){o.t=Math.max(0,Math.min(o.q.len,o.t));if(!hop(o)){o.v=-o.v;o.door=2+Math.random()*7;hid=true}}}
+      let a=at(o.q,o.t);{const sd=-(o.v>0?1:-1)*(o.kr||(o.kr=0.45+Math.random()*0.4))+(o.side||0);a=[a[0]-Math.sin(a[2])*sd,a[1]+Math.cos(a[2])*sd,a[2],a[3]]}o.x=a[0];o.n=a[1];o.h=a[2]+(o.v<0?Math.PI:0);
+      if(LIFE_LG&&o.par==null&&((k+GF)&3)===0){o.hold=false;const hx=Math.cos(o.h),hn=Math.sin(o.h),gx=Math.floor(o.x/20),gn=Math.floor(o.n/20);for(let ii=-1;ii<=1&&!o.hold;ii++)for(let jj=-1;jj<=1&&!o.hold;jj++){const LL=LIFE_LG[(gx+ii)+"_"+(gn+jj)];if(LL)for(const L of LL){const dx=L[0]-o.x,dn=L[2]-o.n,ah=dx*hx+dn*hn;if(ah<0.3||ah>4.5||Math.abs(-dx*hn+dn*hx)>6)continue;if(Math.abs(Math.cos(L[3]-o.h))>0.5)continue;const A=Math.cos(2*L[3])>=0,t=A?TT:(TT+11)%22;if(t<9){o.hold=true;break}}}}
+      const y=gYc(o,k,a[0],a[1],a[3],dt),bob=0;
+      d.position.set(a[0],y+bob,-a[1]);d.rotation.set(0,HD(o,o.h,dt),0);d.scale.setScalar((ngt&&o.nh)||hid?0:o.s);d.updateMatrix();ib.setMatrixAt(k,d.matrix);d.position.y=y+bob+1.56*o.s;d.updateMatrix();ih.setMatrixAt(k,d.matrix)}
     ib.instanceMatrix.needsUpdate=true;ih.instanceMatrix.needsUpdate=true;if(SHB)return;
     if(!LIFE_LG&&window.__T4L){LIFE_LG={};window.__T4L.forEach(L=>{const key=Math.floor(L[0]/20)+"_"+Math.floor(L[2]/20);(LIFE_LG[key]||(LIFE_LG[key]=[])).push(L)})}
-    const TT=(performance.now()/1000)%22;window.__CF=((window.__CF||0)+1)&3;const CF=window.__CF;
+    window.__CF=((window.__CF||0)+1)&3;const CF=window.__CF;
     for(let k=0;k<NC;k++){const o=C[k];let hold=false;if(LIFE_LG&&o.x!==undefined&&!window.__T4OFF){const hx=Math.cos(o.h),hn=Math.sin(o.h),gx=Math.floor(o.x/20),gn=Math.floor(o.n/20);
         for(let ii=-1;ii<=1&&!hold;ii++)for(let jj=-1;jj<=1&&!hold;jj++)(LIFE_LG[(gx+ii)+"_"+(gn+jj)]||[]).forEach(L=>{if(hold)return;const dx=L[0]-o.x,dn=L[2]-o.n,ahead=dx*hx+dn*hn,lat=Math.abs(-dx*hn+dn*hx);if(ahead<1.5||ahead>9||lat>9)return;if(Math.cos(L[3]-o.h)<0.85)return;const A=Math.cos(2*L[3])>=0,t=A?TT:(TT+11)%22;if(t>=9)hold=true})}
       /* גרסה 115: שומרים מרחק מהרכב שלפנים באותו נתיב; הרכב יושב על פני הכביש שרואים ונוטה עם השיפוע; בקצה הדרך הוא מאט ונעלם בהדרגה במקום לקפוץ */
@@ -11639,7 +11679,7 @@ const GATEG=new THREE.Group();WG.add(GATEG);
   {const w=wallAt(-93,-147),fx=Math.cos(w.a),fn=Math.sin(w.a),P=(nn,al)=>[w.x+w.ox*nn+fx*al,w.n+w.on*nn+fn*al],Y=(PLZ+0.25);const north=fn>0?1:-1;
     {const p=P(14,0);SCR.push([p[0],Y+0.9,p[1],w.a+Math.PI/2,22,1.8,0.12,0])}
     /* גרסה 122.2: ברחבה מחיצה אחת בלבד בין הגברים לנשים. המעקה הנמוך עם הפתחים הוסר */
-    const q1=G2S(...P(12,13*north)),q2=G2S(...P(12,-13*north)),q3=G2S(...P(31,0));
+    const q1=G2S(...P(12,13*north)),q2=G2S(...P(12,-13*north)),q3=G2S(...P(31,0));/* 146.2: מסגרת אזור התפילה, כדי שהאנשים יעמדו בצד הנכון: גברים בצפון, נשים בדרום */window.__KPRAY={x:w.x,n:w.n,ox:w.ox,on:w.on,fx,fn,north,S:(nn,al)=>{const q=G2S(...P(nn,al));return[q[0],Y,-q[1]]},c:(()=>{const c=G2S(...P(13,0)),o=G2S(...P(60,0));return[c[0],Y,-c[1],o[0],-o[1]]})()};
     label("תפילה — גברים",q1[0],Y+4,-q1[1],null,{n:"עזרת הגברים ליד הכותל",r:"כמו היום",t:"💡 אזור התפילה נשאר כמו היום. זה הצד הצפוני, של הגברים, הקרוב לקשת וילסון. מחיצה מפרידה בינו לבין עזרת הנשים שבדרום, והמעבר אליו מהרחבה פתוח, בלי מעקה."}).m=true;
     label("תפילה — נשים",q2[0],Y+4,-q2[1],null,{n:"עזרת הנשים ליד הכותל",r:"כמו היום",t:"💡 אזור התפילה נשאר כמו היום. זה הצד הדרומי, של הנשים. מחיצה מפרידה בינו לבין עזרת הגברים שבצפון, והמעבר אליו מהרחבה פתוח, בלי מעקה."}).m=true}
   /* גרסה 122.2: ירידה מסודרת אל רחבת הכותל, מהרובע היהודי במערב: גרם מדרגות רחב אחד עם רחבות מנוחה, מעקות ורחבה למעלה, במקום שביל קטן על מדרון. 💡 המיקום והמידות הצעה שלי */
@@ -12126,7 +12166,7 @@ const VC=(()=>{const U=THREE.BufferGeometryUtils,strip=g=>{g=g.index?g.toNonInde
       const q=G2S(P[0][0],P[0][1]),dn=DEST[p.n]||"הר הבית";label("דרך העולים: מ"+p.n,q[0],H(P[0][0],P[0][1])+8,-q[1],null,{n:"דרך העולים מ"+p.n+" אל "+dn,r:"הצעה של התוכנית",t:"💡 הדרך שבה הולכים עולי הרגל מ"+p.n+" אל "+dn+", ברחובות של היום. היא מסומנת בפס זהוב על הקרקע, ולאורכה הולכים עולי הרגל במודל. ⚖️ מי שבא להר נכנס בשער ובדרך, ולא עושה את ההר קיצור דרך (ברכות ט, ה)."}).m=true});
     const gg=new THREE.BufferGeometry();gg.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));gg.setIndex(idx);gg.computeVertexNormals();const rib=new THREE.Mesh(gg,rm);rib.renderOrder=3;rib.receiveShadow=true;rib.visible=false;WG.add(rib);window.PILRIB=rib;(function rv(){requestAnimationFrame(rv);let on=false;try{on=!!STORY}catch(e){}if(rib.visible!==on){rib.visible=on;try{needRender&&needRender()}catch(e){}}})()}
   const NPg0=SMALL?160:420,NPg=NPg0*(SMALL?2:3);
-  const pgB=FIG.mesh(NPg,FIG.mat(0xffffff)),
+  const pgB=FIG.mesh(NPg,FIG.mat(0xffffff),{shod:true}),
     pgH=new THREE.InstancedMesh(FIG.head(),new THREE.MeshStandardMaterial({color:0xffffff,roughness:0.8}),NPg),
     shp=new THREE.InstancedMesh((()=>{const b=new THREE.SphereGeometry(0.42,6,4);b.scale(1.4,0.8,0.8);b.translate(0,0.55,0);return b})(),new THREE.MeshStandardMaterial({color:0xefe9dc,roughness:1}),NPg);
   const pcl=[0xf2efe6,0xf2efe6,0xe8e2d2,0x2f4a6b,0xd9cfb8,0x5b4a3a,0xffffff,0x3b5f86],skin=[0xe0b896,0xc99a74,0xa7764f,0xf0cfb2];
@@ -14547,10 +14587,14 @@ function build(){
       if(blocked(x,z,gy)||Math.abs(gy-o.y)>0.3){o.w=-o.w;return} /* v101 · משימה 07: בזמן תנועה בודקים את הצעד מול blocked ו-groundAt; גובה הדמות לפי משטח ההליכה */
       o.a=na;o.y=gy;d.rotation.set(0,HD(o,-o.a+(o.w>0?-Math.PI/2:Math.PI/2),dt),0);d.position.set(x,o.y,z);d.updateMatrix();bm.setMatrixAt(o.i,d.matrix);d.position.y=o.y+1.56;d.updateMatrix();hm.setMatrixAt(o.i,d.matrix)});bm.instanceMatrix.needsUpdate=hm.instanceMatrix.needsUpdate=true};
     const r2=rng(202),pl=[];const mx=MOUNT_S.map(q=>q[0]),mn=MOUNT_S.map(q=>q[1]),bx0=Math.min(...mx),bx1=Math.max(...mx),bn0=Math.min(...mn),bn1=Math.max(...mn);for(let k=0;k<900;k++){const x=bx0+r2()*(bx1-bx0),n=bn0+r2()*(bn1-bn0);if(!inPoly(x,n,MOUNT_S))continue;const u=(x-X0)/A,v=(N0-n)/A;if(u>-14&&u<514&&v>-14&&v<514)continue;/* 137.4: לא בתוך בתי הכהנים, השוק והסטיו המערבי, ולא באמצע דרכי העולים (שם הולכים העולים) */if((u>-44&&u<170&&v>-130&&v<-86)||(u>334&&u<402&&v>-150&&v<-62)||(u<-62)||(v>-62&&v<-48)||(u>-62&&u<-48)||(v>548&&v<562))continue;pl.push([x,0,n])}
-    for(let k=0,t=0;k<260&&t<4000;t++){const x=-182+r2()*96,n=-248+r2()*133;if(!inPoly(x,n,PLAZA))continue;const q=G2S(x,n);pl.push([q[0],PLZ+0.4,q[1]]);k++}
+    for(let k=0,t=0;k<260&&t<4000;t++){const x=-182+r2()*96,n=-248+r2()*133;if(!inPoly(x,n,PLAZA))continue;/* 146.2 · ⚖ אזור התפילה ליד הכותל: גברים בצד הצפוני ונשים בצד הדרומי של המחיצה, כמו היום. מחוץ לאזור התפילה: משפחות יחד */let who=null;const KP=window.__KPRAY;if(KP){const dx=x-KP.x,dn=n-KP.n,nn=dx*KP.ox+dn*KP.on,al=dx*KP.fx+dn*KP.fn;if(nn>-0.5&&nn<26.5&&al>-25.5&&al<24.5){if(Math.abs(al)<1.1)continue;who=al*KP.north>0?"m":"w"}}const q=G2S(x,n);pl.push([q[0],PLZ+0.4,q[1],who]);k++}
     const NM2=pl.findIndex(p=>p[1]!==0),b2=FIG.mesh(pl.length,FIG.mat(0xffffff),{ctx:"mount"}),h2=new THREE.InstancedMesh(headG,M.people,pl.length);
-    pl.forEach((p,i)=>{b2.setAmp(i,0);d.rotation.set(0,r2()*6.28,0);d.position.set(p[0],p[1],-p[2]);d.updateMatrix();b2.setMatrixAt(i,d.matrix);b2.dress(i,NM2>=0&&i>=NM2?"old":"mount",null,i);d.position.y=p[1]+1.52;d.updateMatrix();h2.setMatrixAt(i,d.matrix);c.setHex(0xb38b6d);h2.setColorAt(i,c)});
+    pl.forEach((p,i)=>{b2.setAmp(i,0);d.rotation.set(0,r2()*6.28,0);d.position.set(p[0],p[1],-p[2]);d.updateMatrix();b2.setMatrixAt(i,d.matrix);b2.dress(i,NM2>=0&&i>=NM2?"old":"mount",p[3]||null,i);d.position.y=p[1]+1.52;d.updateMatrix();h2.setMatrixAt(i,d.matrix);c.setHex(0xb38b6d);h2.setColorAt(i,c)});
     group.add(b2);group.add(h2);FIG.LOD.add([b2,h2]);window.__CRW.push(b2,h2);
+    /* 146.3 · באזור התפילה של הגברים בבוקר: טלית ⚖ (ציצית ביום, מנחות מג ע״א), ותפילין רק בימי חול ⚖ (מנחות לו ע״ב: לא בשבת וביום טוב). 💡 כמה מהם */
+    {const PM=[];pl.forEach((p,i)=>{if(p[3]==="m")PM.push(i)});let key="";const TLb=1<<FIG.B.TL,TFb=1<<FIG.B.TF,hsh=k=>((Math.imul(k+7,2654435761)>>>0)%1000)/1000;
+     const pray=()=>{const morn=TIME==="morning",tef=morn&&DAY==="chol"&&!SHOW_FEST,k=morn+"|"+tef;if(k===key||!b2.L)return;key=k;PM.forEach((i,n)=>{const L=b2.L[i];if(!L)return;let f=L.f&~(TLb|TFb);if(morn&&hsh(n)<0.55)f|=TLb;if(tef&&hsh(n+333)<0.7)f|=TFb;if(f!==L.f){L.f=f;b2.look(i,L)}})};
+     pray();BEAST.flow(b2,pray);window.__PRAYM={n:PM.length,pray,b2,PM}}
   }
   ACTS=buildActors(W);
   const findI=k=>{const o=cPick.find(m=>m.userData&&m.userData.n===k)||cPick.find(m=>m.userData&&m.userData.n&&m.userData.n.indexOf(k)>=0);return o?o.userData:{n:k,r:"",t:""}};
@@ -15751,6 +15795,72 @@ const TOURFIGS=(function(){
       if(isPil(kind)){seg(th,ca,0.085,0.07,pantM);seg(ca,ft,0.064,0.052,pantM)}else seg(ca,ft,0.055,0.045,skinM);
       if(ft){const fp=bp(ft),bb=ba?bp(ba):fp.clone().add(new THREE.Vector3(0,-0.05,0.12)),d=bb.clone().sub(fp);d.y=0;const L=Math.max(0.2,d.length()+0.1);d.normalize();const g=new THREE.BoxGeometry(0.09,0.065,L);const fm=isPil(kind)?shoeM:skinM;const fq=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,0,1),d);att(ft,new THREE.Mesh(g,fm),new THREE.Vector3((fp.x+bb.x)/2,Math.max(0.035,fp.y-0.05),(fp.z+bb.z)/2),fq)}}
   }
+
+  /* 146.1 · דמויות הסיורים על גוף האדם של MakeHuman (CC0), כמו כל שאר האנשים במודל: אותו עור, פנים, ידיים ובגדים, מחובר לשלד של הדמות (chars/kohen.glb) עם משקלות העור של MakeHuman. התנועות (הליכה, נשיאת כפיים, השתחוויה) לא השתנו.
+     הגוף "נמתח" לשלד: הגו לפי הגובה, וכל איבר (זרוע, אמה, ירך, שוק) מסובב ומוזז כך שהמפרקים שלו יושבים על המפרקים של השלד. הצמדה בתנוחת העמידה (Idle), שבה הידיים למטה כמו בגוף של MakeHuman.
+     לבוש: 📜 כהנים בארבעה בגדים, יחפים ⚖; הכהן הגדול ביום הכיפורים בבגדי לבן 📜 (ויקרא טז, ד); לויים בבוץ 📜 (דברי הימים ב ה, יב); עולי רגל בבגדי יום ויחפים בהר הבית ⚖ (ברכות ט, ה) */
+  let MHB=null;const MHMAT=new THREE.MeshStandardMaterial({vertexColors:true,roughness:0.82,metalness:0.02});MHMAT.skinning=true;
+  function mhBind(){
+    if(MHB!==null)return MHB;MHB=false;
+    try{
+      if(typeof FIG==="undefined"||!FIG.geo||typeof PKIT==="undefined"||!PKIT.bones||!proto||!clips.Idle)return MHB;
+      const V=THREE.Vector3,BN=PKIT.bones,mx=new THREE.AnimationMixer(proto);mx.clipAction(clips.Idle).play();mx.update(0);proto.updateMatrixWorld(true);
+      const iw=new THREE.Matrix4().copy(proto.matrixWorld).invert(),pel=findBone(proto,"pelvis");
+      const M=BN.map(n=>new THREE.Matrix4().multiplyMatrices(iw,(findBone(proto,n)||pel).matrixWorld));
+      const P={};BN.forEach((n,i)=>P[n]=new V().setFromMatrixPosition(M[i]));
+      mx.stopAllAction();mx.uncacheRoot(proto);resetBind(proto);proto.updateMatrixWorld(true);
+      const J=PKIT.joints.M,lat=Math.sign(P.upperarm_l.x-P.pelvis.x)||1,fw=Math.sign(P.ball_l.z-P.foot_l.z)||1;
+      const R=(a,sd)=>new V(-a[2]*lat*sd,a[1],a[0]*fw);
+      const k=(P.Head.y-P.foot_l.y)/(J.head[1]-J["l-ankle"][1]),t=P.pelvis.clone().sub(R(J.pelvis,1).multiplyScalar(k));
+      const G=(a,sd)=>R(a,sd).multiplyScalar(k).add(t);
+      const TF={};
+      for(const s of["l","r"]){const sd=s==="l"?1:-1;
+        for(const q of[["upperarm","lowerarm","l-shoulder","l-elbow"],["lowerarm","hand","l-elbow",null],["thigh","calf","l-upper-leg","l-knee"],["calf","foot","l-knee","l-ankle"]]){
+          const a=G(J[q[2]],sd),c=q[3]?G(J[q[3]],sd):a.clone().multiplyScalar(2).sub(G(J["l-shoulder"],sd)),pb=P[q[0]+"_"+s],pc=P[q[1]+"_"+s];
+          TF[q[0]+"_"+s]={q:new THREE.Quaternion().setFromUnitVectors(c.sub(a).normalize(),pc.clone().sub(pb).normalize()),a,b:pb}}
+        TF["hand_"+s]=TF["lowerarm_"+s];TF["foot_"+s]=TF["ball_"+s]=TF["calf_"+s]}
+      MHB={BN,INV:M.map(m=>m.clone().invert()),TF:BN.map(n=>TF[n]||null),k,t,lat,fw};
+    }catch(e){console.warn("mhBind",e);MHB=false}
+    return MHB;
+  }
+  const isKoh=k=>!isPil(k);
+  function mhLook(kind){const r=Math.random,F=FIG,b=F.B;let L;
+    if(isPil(kind)){L=F.LOOK(r,"azara","m");L.shoe=3;L.f&=~(1<<b.HT)}
+    else{L=F.KOH(r,kind==="levite"?"levi":(kind==="gadolW"||kind==="gadolG"||kind==="king")?"hp":"kohen");
+      if(kind==="king"){L.f&=~(1<<b.MG);L.f|=(1<<b.BD)|(1<<b.BL);L.top=L.bot=robeCol.king;L.acc=0xc9a227;L.hair=0x3b2a1d}
+      if(kind==="gadolG"){L.top=robeCol.gadolG;L.acc=0xb8861e;L.f|=1<<b.BD}
+      if(kind==="gadolW")L.f|=1<<b.BD}
+    return L}
+  function mhBody(body,kind){
+    const mb=mhBind();if(!mb)return false;
+    const src=FIG.geo(isKoh(kind)?"koh":"civ",false);if(!src||!src.userData.ski)return false;
+    const L=mhLook(kind),FL=L.f,on=g=>((FL>>g)&1)===1,bare=(L.shoe%4)>2.5;
+    const pa=src.attributes.position.array,fv=src.attributes.fv.array,dF=src.attributes.dF.array,SI=src.userData.ski,SW=src.userData.skw,n=pa.length/3,ix=src.index.array;
+    const C=h=>new THREE.Color(h),TOP=C(L.top),BOT=C(L.bot),HAIR=C(L.hair),SKN=C(L.skin),ACC=C(L.acc),WH=C(0xf4f1e8),
+      SHO=[C(0x0d0d0d),C(0x38241a),C(0xdbdbdb),SKN][L.shoe%4],KIP=[C(0x0a0a0a),C(0xebebeb),C(0x1a1f4d),C(0x6b5438)][Math.floor(L.kip||0)%4];
+    const gg=kind==="gadolG",col=p=>{switch(p){case 1:return TOP;case 2:return BOT;case 3:return HAIR;case 4:return ACC;case 5:case 20:return SHO;case 6:return C(0x100d0b);
+      case 7:return gg?WH:on(2)?ACC:TOP;case 8:return on(0)?BOT:on(15)?C(0x171414):SKN;case 9:return KIP;case 10:return WH;
+      case 11:return gg?WH:on(3)?(on(2)?ACC:TOP):SKN;case 12:return on(0)?BOT:on(15)?C(0x171414):SKN;case 13:return(on(4)||on(5))?HAIR:SKN.clone().multiplyScalar(0.92);
+      case 14:return HAIR.clone().lerp(SKN,0.25).multiplyScalar(0.8);case 15:return SKN.clone().multiply(C(0xdba89e));case 16:return C(0xebe8de);case 17:return on(7)?HAIR:SKN;
+      case 18:return gg?TOP:on(2)?ACC:TOP;case 19:return on(2)?ACC:on(3)?TOP:SKN;default:return SKN}};
+    const pos=new Float32Array(n*3),cl=new Float32Array(n*3),si=new Float32Array(n*4),sw=new Float32Array(n*4),v=new THREE.Vector3(),o=new THREE.Vector3(),acc=new THREE.Vector3();
+    const fem=0;
+    for(let i=0;i<n;i++){
+      const a=[pa[i*3]+dF[i*3]*fem,pa[i*3+1]+dF[i*3+1]*fem,pa[i*3+2]+dF[i*3+2]*fem];
+      v.set(-a[2]*mb.lat,a[1],a[0]*mb.fw).multiplyScalar(mb.k).add(mb.t);acc.set(0,0,0);let ws=0;
+      for(let q=0;q<4;q++){const w=SW[i*4+q];if(w<=0)continue;const tf=mb.TF[SI[i*4+q]];if(tf)o.copy(v).sub(tf.a).applyQuaternion(tf.q).add(tf.b);else o.copy(v);acc.addScaledVector(o,w);ws+=w}
+      if(ws>0)acc.multiplyScalar(1/ws);else acc.copy(v);
+      pos[i*3]=acc.x;pos[i*3+1]=acc.y;pos[i*3+2]=acc.z;
+      const c=col(fv[i*4+1]|0);cl[i*3]=c.r;cl[i*3+1]=c.g;cl[i*3+2]=c.b;
+      for(let q=0;q<4;q++){si[i*4+q]=SI[i*4+q];sw[i*4+q]=SW[i*4+q]}}
+    const keep=[];for(let t3=0;t3<ix.length;t3+=3){const v0=ix[t3],g=fv[v0*4+2],p=fv[v0*4+1];if(g>=0&&!on(g))continue;if(p===20&&bare)continue;keep.push(ix[t3],ix[t3+1],ix[t3+2])}
+    const geo=new THREE.BufferGeometry();geo.setAttribute("position",new THREE.BufferAttribute(pos,3));geo.setAttribute("color",new THREE.BufferAttribute(cl,3));
+    geo.setAttribute("skinIndex",new THREE.BufferAttribute(si,4));geo.setAttribute("skinWeight",new THREE.BufferAttribute(sw,4));geo.setIndex(keep);geo.computeVertexNormals();geo.computeBoundingSphere();
+    body.traverse(q=>{if(q.isSkinnedMesh)q.visible=false});
+    const bones=mb.BN.map(nm=>findBone(body,nm)||findBone(body,"pelvis"));
+    const sk=new THREE.SkinnedMesh(geo,MHMAT);sk.name="mhBody";sk.frustumCulled=false;body.add(sk);sk.bind(new THREE.Skeleton(bones,mb.INV),new THREE.Matrix4());
+    body.userData.mh=L;return true;
+  }
   function addKit(root,kind){
     const pelvis=findBone(root,"pelvis"), spine=findBone(root,"spine_02")||findBone(root,"spine_03"), spine3=findBone(root,"spine_03");
     const head=findBone(root,"Head");
@@ -16146,7 +16256,7 @@ const TOURFIGS=(function(){
         }
       }
     });
-    addKit(body,kind);try{newBody(body,kind)}catch(e){console.warn("newBody",e)}try{kitMerge(body)}catch(e){}
+    let mh=false;try{mh=mhBody(body,kind)}catch(e){console.warn("mhBody",e)}if(!mh||kind==="gadolG")addKit(body,kind);if(!mh)try{newBody(body,kind)}catch(e){console.warn("newBody",e)}try{kitMerge(body)}catch(e){}
     root.add(body);
     const mixer=new THREE.AnimationMixer(body);
     let clipName=spec.clip||"Idle";
@@ -16553,6 +16663,7 @@ const wrapEnter=(st,fn)=>{const e=st.enter;st.enter=()=>{fn(st);if(e)e()}};
 (function hookStory(){
   if(!STORY_API)return;
   const stop0=STORY_API.stop;
+  window.__TF=TOURFIGS;/* 146.1: לבדיקות */
   STORY_API.stop=function(){try{TOURFIGS.clear()}catch(e){}if(camera){camera.fov=40;camera.updateProjectionMatrix()}return stop0.apply(this,arguments)};
 const startArm=STORY_API.start;STORY_API.start=function(){try{TOURFIGS.arm()}catch(e){}return startArm.apply(this,arguments)};
 })();
