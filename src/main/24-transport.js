@@ -221,7 +221,7 @@ const VC=(()=>{const U=THREE.BufferGeometryUtils,strip=g=>{g=g.index?g.toNonInde
       const q=G2S(P[0][0],P[0][1]),dn=DEST[p.n]||"הר הבית";label("דרך העולים: מ"+p.n,q[0],H(P[0][0],P[0][1])+8,-q[1],null,{n:"דרך העולים מ"+p.n+" אל "+dn,r:"הצעה של התוכנית",t:"💡 הדרך שבה הולכים עולי הרגל מ"+p.n+" אל "+dn+", ברחובות של היום. היא מסומנת בפס זהוב על הקרקע, ולאורכה הולכים עולי הרגל במודל. ⚖️ מי שבא להר נכנס בשער ובדרך, ולא עושה את ההר קיצור דרך (ברכות ט, ה)."}).m=true});
     const gg=new THREE.BufferGeometry();gg.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));gg.setIndex(idx);gg.computeVertexNormals();const rib=new THREE.Mesh(gg,rm);rib.renderOrder=3;rib.receiveShadow=true;rib.visible=false;WG.add(rib);window.PILRIB=rib;(function rv(){requestAnimationFrame(rv);let on=false;try{on=!!STORY}catch(e){}if(rib.visible!==on){rib.visible=on;try{needRender&&needRender()}catch(e){}}})()}
   const NPg0=SMALL?160:420,NPg=NPg0*(SMALL?2:3);
-  const pgB=FIG.mesh(NPg,FIG.mat(0xffffff)),
+  const pgB=FIG.mesh(NPg,FIG.mat(0xffffff),{shod:true}),
     pgH=new THREE.InstancedMesh(FIG.head(),new THREE.MeshStandardMaterial({color:0xffffff,roughness:0.8}),NPg),
     shp=new THREE.InstancedMesh((()=>{const b=new THREE.SphereGeometry(0.42,6,4);b.scale(1.4,0.8,0.8);b.translate(0,0.55,0);return b})(),new THREE.MeshStandardMaterial({color:0xefe9dc,roughness:1}),NPg);
   const pcl=[0xf2efe6,0xf2efe6,0xe8e2d2,0x2f4a6b,0xd9cfb8,0x5b4a3a,0xffffff,0x3b5f86],skin=[0xe0b896,0xc99a74,0xa7764f,0xf0cfb2];
