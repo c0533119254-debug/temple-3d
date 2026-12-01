@@ -44,6 +44,7 @@ async function sample(pg) {
       calls: d && d.calls,
       triangles: d && d.triangles,
       dpr: d && d.dpr,
+      sharp: d && d.sharp, // 155.0: חדות כשהמצלמה עומדת (בתנועה dpr)
       ql: d && d.ql,
       small: d && d.small,
       shadow: d && d.shadow,
@@ -95,6 +96,7 @@ function check(dev, data, fails) {
   if (!s || s.dancers < c.dancers) fails.push(dev + " מרקדים " + (s && s.dancers));
   if (!s || s.levites < c.levites) fails.push(dev + " לוויים " + (s && s.levites));
   if (s && s.lights > s.cap) fails.push(dev + " אורות " + s.lights + " > " + s.cap);
+  if (dev === "phone" && data.opening && data.opening.sharp > 2) fails.push("טלפון חדות בעמידה " + data.opening.sharp);
   if (dev === "phone" && data.opening && data.opening.dpr > 1.05) fails.push("טלפון יחס פיקסלים " + data.opening.dpr);
 }
 
