@@ -85,6 +85,11 @@ const DR={};
 [["tours","tour","סיורים"],["places","pin","מקומות"],["method","ruler","שיטה"],["view","layers","תצוגה"],["help","help","עזרה"]].forEach(a=>{
   const b=mk("button",null,I(a[1]));b.type="button";b.dataset.tip=a[2];b.setAttribute("aria-pressed","false");b.setAttribute("aria-label",a[2]);b.onclick=()=>toggleDr(a[0]);rail.appendChild(b);
   const d=mk("section","dr gl ui",'<div class="grab"></div><button type="button" class="x" aria-label="סגירה">'+I("x")+'</button><h2>'+a[2]+'</h2>');d.id="dr-"+a[0];d.setAttribute("aria-label",a[2]);d.querySelector(".x").onclick=closeDr;stage.appendChild(d);DR[a[0]]={b,d}});
+/* 154.0: חדר הכלים — כפתור "כלים" לפני "עזרה". הקובץ showroom/showroom.js נטען רק בלחיצה הראשונה */
+{const b=mk("button",null,I("vessel"));b.type="button";b.id="showroomB";b.dataset.tip="כלים";b.setAttribute("aria-pressed","false");b.setAttribute("aria-label","כלים");
+  const go=()=>{try{window.TempleShowroom.open({altar:(typeof GATE!=="undefined"&&GATE==="high")?"torah":"ezekiel"})}catch(e){}};
+  b.onclick=()=>{closeDr();try{closeInfo()}catch(e){}if(window.TempleShowroom)return go();if(b.dataset.ld)return;b.dataset.ld="1";const s=document.createElement("script");s.src="showroom/showroom.js?v=154.0";s.onload=()=>{delete b.dataset.ld;go()};s.onerror=()=>{delete b.dataset.ld};document.head.appendChild(s)};
+  rail.insertBefore(b,DR.help.b)}
 function drMore(d){d.classList.toggle("more",d.classList.contains("open")&&d.scrollHeight-d.scrollTop-d.clientHeight>12)}
 Object.values(DR).forEach(x=>{x.d.addEventListener("scroll",()=>drMore(x.d),{passive:true});window.addEventListener("resize",()=>drMore(x.d))});
 function closeDr(refocus){let last=null;document.body.classList.remove("drawer");Object.values(DR).forEach(x=>{if(x.d.classList.contains("open"))last=x.b;x.d.classList.remove("open","full","more");x.b.setAttribute("aria-pressed","false")});if(refocus===true&&last)try{last.focus()}catch(e){}return !!last}
