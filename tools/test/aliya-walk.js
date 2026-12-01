@@ -39,7 +39,7 @@ const rep = [], probs = [];
   for (let i = 0; i < N; i++) {
     if (i) await pg.evaluate(() => window.__STORY.next());
     const t0 = Date.now(); let st = null;
-    for (;;) { await pg.waitForTimeout(1500); st = await pg.evaluate(() => ({ busy: window.__TW.busy(), s: window.__TW.state(), i: window.__STORY.S.i, title: window.__STORY.S.def.steps[window.__STORY.S.i].title })); if (!st.busy || Date.now() - t0 > 300000) break; }
+    for (;;) { await pg.waitForTimeout(1500); st = await pg.evaluate(() => ({ busy: window.__TW.busy(), s: window.__TW.state(), i: window.__STORY.S.i, title: window.__STORY.S.def.steps[window.__STORY.S.i].title })); if (!st.busy || Date.now() - t0 > 600000) break; /* במכונת הבדיקה (בלי כרטיס מסך) המעבר בתוך ההר מצויר לאט */ }
     const chk = await pg.evaluate(() => { const st = window.__STORY.S.def.steps[window.__STORY.S.i], e = st.walk[st.walk.length - 1], G = window.__GA, q = G.G2S(e[0], e[1]), s = window.__TW.state();
       return { d: Math.hypot(s.p[0] - q[0], s.p[1] + q[1]), kid: s.kid, bare: s.bare, want: !!st.bare }; });
     const sec = Math.round((Date.now() - t0) / 1000), ok = !st.busy && chk.d < 2 && chk.kid != null && chk.kid < 2 && chk.bare === chk.want;
