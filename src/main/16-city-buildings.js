@@ -453,18 +453,33 @@ setTimeout(()=>{fetch(SMALL?"bld_outer_s.bin":"bld_outer.bin").then(r=>r.ok?r.ar
   for(let i=0;i<4;i++)for(let j=0;j<4;j++){const win=(i*3+j*5)%4!==0;if(win){x.fillStyle="#968c7a";x.fillRect(i*64+26,j*64+22,12,18)}x.fillStyle="#cfbd9a";x.fillRect(i*64,j*64+58,64,6);if(win&&(i*7+j*5+i*j*3)%8<3){xl.fillStyle="#ffcf8a";xl.fillRect(i*64+26,j*64+22,12,18)}}
   const tx=new THREE.CanvasTexture(cv),tl=new THREE.CanvasTexture(cl);[tx,tl].forEach(t=>{t.wrapS=t.wrapT=THREE.RepeatWrapping;t.encoding=THREE.sRGBEncoding;t.anisotropy=4});
   const mat=new THREE.MeshStandardMaterial({roughness:0.95,envMapIntensity:0.55,map:tx,vertexColors:true,emissiveMap:tl,emissive:0x000000,emissiveIntensity:1.3});if(typeof BLDMAT!=="undefined"&&BLDMAT){mat.emissive.copy(BLDMAT.emissive);BLDMAT.userData.sky=mat}
-  const Q=[0,1,2,3].map(()=>({p:[],u:[],c:[]}));let o=0;const rnd=k=>{const s=Math.sin(k*12.9898)*43758.5453;return s-Math.floor(s)};let bi=0;
-  while(o+2<=ab.byteLength){const fl=v.getUint8(o),nv=v.getUint8(o+1);o+=2;const P=[];for(let i=0;i<nv;i++){P.push([v.getInt16(o,true)/2,v.getInt16(o+2,true)/2]);o+=4}bi++;
+  const Q=[0,1,2,3].map(()=>({p:[],u:[],c:[],r:[],rc:[]}));let o=0;const rnd=k=>{const s=Math.sin(k*12.9898)*43758.5453;return s-Math.floor(s)};let bi=0,nh=0;
+  /* 147.0: גג רעפים בארבעה שיפועים, רק על בית שהמפה הפתוחה מסמנת כך (roof:shape=hipped, roof:material=roof_tiles). 📜 1,137 בתים בשכונות שמסביב: המושבה הגרמנית, בקעה, קטמון, טלביה, רחביה, מאה שערים, גאולה ומרכז העיר.
+     בקובץ: הסיבית העליונה של בית הקומות. בית שצורתו רחוקה ממלבן (פחות מ־70% מהמלבן שעוטף אותו) לא סומן, כדי שהגג לא יבלוט מעבר לקירות.
+     💡 השיפוע (כ־30°, עד 4 מ׳) והבליטה (0.3 מ׳) מידות רגילות, כמו 168 הגגות שבאזור המפורט (128.7) */
+  const hipT=(P,y,R,RC,k)=>{let bl=0,ang=0;for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(l>bl){bl=l;ang=Math.atan2(b[1]-a[1],b[0]-a[0])}}
+    const ux=Math.cos(ang),un=Math.sin(ang),vx=-un,vn=ux;let u0=1e9,u1=-1e9,v0=1e9,v1=-1e9;P.forEach(q=>{const u=q[0]*ux+q[1]*un,w=q[0]*vx+q[1]*vn;u0=Math.min(u0,u);u1=Math.max(u1,u);v0=Math.min(v0,w);v1=Math.max(v1,w)});
+    u0-=0.3;u1+=0.3;v0-=0.3;v1+=0.3;const L=u1-u0,W=v1-v0,sw=W>L,X=(u,w,h)=>[u*ux+w*vx,y+h,-(u*un+w*vn)],rh=Math.min(4,Math.min(L,W)*0.29),um=(u0+u1)/2,vm=(v0+v1)/2;
+    const c=new THREE.Color(0xa9583a).multiplyScalar(0.85+rnd(k+5)*0.25),A=X(u0,v0,0),B=X(u1,v0,0),C=X(u1,v1,0),D=X(u0,v1,0);let T;
+    if(!sw){const e=W/2,R1=X(Math.min(um,u0+e),vm,rh),R2=X(Math.max(um,u1-e),vm,rh);T=[[A,B,R2],[A,R2,R1],[C,D,R1],[C,R1,R2],[B,C,R2],[D,A,R1]]}
+    else{const e=L/2,R1=X(um,Math.min(vm,v0+e),rh),R2=X(um,Math.max(vm,v1-e),rh);T=[[B,C,R2],[B,R2,R1],[D,A,R1],[D,R1,R2],[A,B,R1],[C,D,R2]]}
+    T.forEach(t=>t.forEach(q=>{R.push(q[0],q[1],q[2]);RC.push(c.r,c.g,c.b)}))};
+  while(o+2<=ab.byteLength){const f0=v.getUint8(o),fl=f0&127,hip=f0>127,nv=v.getUint8(o+1);o+=2;const P=[];for(let i=0;i<nv;i++){P.push([v.getInt16(o,true)/2,v.getInt16(o+2,true)/2]);o+=4}bi++;
     let cx=0,cn=0,lo=1e9,hi=-1e9;P.forEach(q=>{cx+=q[0];cn+=q[1];const h=H(q[0],q[1]);lo=Math.min(lo,h);hi=Math.max(hi,h)});cx/=nv;cn/=nv;
     if(bldTop(cx,cn)>-1e3||STQ.clear(cx,cn))continue;
     const G=Q[Math.abs(cx)>Math.abs(cn)?(cx>0?0:1):(cn>0?2:3)],y0=lo-1.5,y1=Math.max(hi+2.5,(lo+hi)/2+fl*3.2),r=0.84+0.1*rnd(bi),c=[r,r*(0.97+0.03*rnd(bi+7)),r*(0.9+0.06*rnd(bi+3))];
     for(let i=0;i<nv;i++){const a=P[i],b=P[(i+1)%nv],L=Math.hypot(b[0]-a[0],b[1]-a[1])/16,vt=(y1-y0)/12.8;
       G.p.push(a[0],y0,-a[1],b[0],y0,-b[1],b[0],y1,-b[1],a[0],y0,-a[1],b[0],y1,-b[1],a[0],y1,-a[1]);G.u.push(0,0,L,0,L,vt,0,0,L,vt,0,vt);for(let k=0;k<6;k++)G.c.push(c[0],c[1],c[2])}
     /* 143.0: גג לפי הצורה האמיתית (גם לבניין בצורת ח׳ או ר׳). קודם בניין עם יותר מ־8 פינות הפך למלבן גדול שעוטף אותו, ובניינים גדולים כמו בקמפוס הר הצופים נראו כגוש אחד */
+    if(hip){hipT(P,y1,G.r,G.rc,bi);nh++;continue}
     const TR=nv===3?[[0,1,2]]:THREE.ShapeUtils.triangulateShape(P.map(q=>new THREE.Vector2(q[0],q[1])),[]);
     TR.forEach(t=>{const a=P[t[0]],b=P[t[1]],d=P[t[2]],cw=(b[0]-a[0])*(d[1]-a[1])-(b[1]-a[1])*(d[0]-a[0])<0;(cw?[a,d,b]:[a,b,d]).forEach(q=>{G.p.push(q[0],y1,-q[1]);G.u.push(0.125,0.985);G.c.push(c[0]*0.93,c[1]*0.93,c[2]*0.93)})})}
   Q.forEach(G=>{if(!G.p.length)return;const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(G.p,3));g.setAttribute("uv",new THREE.Float32BufferAttribute(G.u,2));g.setAttribute("color",new THREE.Float32BufferAttribute(G.c,3));g.computeVertexNormals();g.computeBoundingSphere();
     const m=new THREE.Mesh(g,mat);m.name="skylineBld";m.matrixAutoUpdate=false;m.updateMatrix();m.userData={n:"השכונות מסביב",r:"Overture Maps (OpenStreetMap, Microsoft ML Buildings), ODbL",t:"📜 טביעות הרגל של הבניינים מחוץ לאזור המפורט. 💡 הגובה משוער לפי השטח, חוץ מבניינים שמספר הקומות שלהם מסומן במפה."};WG.add(m)})
+  /* 147.0: הגגות, חומר אחד לכל ארבעת החלקים, כמו הגגות שבאזור המפורט */
+  const RM=new THREE.MeshStandardMaterial({vertexColors:true,roughness:0.85,side:THREE.DoubleSide,envMapIntensity:0.3});
+  Q.forEach(G=>{if(!G.r.length)return;const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(G.r,3));g.setAttribute("color",new THREE.Float32BufferAttribute(G.rc,3));g.computeVertexNormals();g.computeBoundingSphere();
+    const m=new THREE.Mesh(g,RM);m.name="skylineRoofs";m.matrixAutoUpdate=false;m.updateMatrix();m.userData={n:"גג רעפים",r:"OpenStreetMap (roof:shape=hipped, roof:material=roof_tiles) דרך Overture Maps, ODbL",t:"📜 גג רעפים בארבעה שיפועים, רק על בית שהמפה הפתוחה מסמנת כך: בתי הטמפלרים במושבה הגרמנית, הבתים בבקעה, בקטמון, בטלביה וברחביה, ובתי מאה שערים וגאולה. 💡 השיפוע (כ־30°) והבליטה מעבר לקיר הם מידות רגילות, לא מדידה."};WG.add(m)});window.__ROOF147={roofs:nh}
 }).catch(()=>{})},SMALL?8000:4000);
 /* 141.9: היערות, הפארקים והמטעים מסביב לעיר כעצים בתלת־ממד. עד עכשיו מחוץ לאזור המפורט היה רק צילום לוויין שטוח, ובקו הרקיע לא היה אף עץ.
    📜 היכן: השטחים המסומנים במפה הפתוחה כיער, חורש, פארק, גינה או מטע (Overture Maps, מתוך OpenStreetMap), וגם עצים בודדים המסומנים במפה.
