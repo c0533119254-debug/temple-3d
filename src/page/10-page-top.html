@@ -649,6 +649,19 @@ body:has(.infocard.full) #chips{display:none!important}
 #plist button .kd .ico{width:12px!important;height:12px!important;stroke:#fff!important;stroke-width:2.4}
 @media (max-width:700px){#mplate{display:none!important}}
 #sres .ri[class*="k-"]{background:var(--pc)!important;color:#fff!important}#sres .ri[class*="k-"] .ico{stroke:#fff}
+/* 152.6 · חלון השכבות */
+#floorSeg.tiles{display:grid!important;grid-template-columns:repeat(3,1fr);gap:8px;background:none!important;border:0!important;padding:0!important}
+#floorSeg.tiles button{display:flex!important;flex-direction:column;align-items:center;gap:4px;background:none!important;border:0!important;padding:0!important;min-height:0!important;font:600 12.5px var(--f-body)!important;color:inherit!important;box-shadow:none!important}
+#floorSeg.tiles .th{width:100%;aspect-ratio:4/3;border-radius:10px;border:2px solid transparent;background:#d9cbaa center/cover no-repeat;box-sizing:border-box;position:relative;overflow:hidden}
+#floorSeg.tiles button[aria-pressed="true"] .th{border-color:#2F5D8A;box-shadow:0 0 0 2px rgba(47,93,138,.35)}
+#floorSeg.tiles button[aria-pressed="true"]{color:#2F5D8A!important;font-weight:800!important}
+.th-sat{background-image:url(sat_mount.jpg)!important}.th-satm{background-image:url(sat_mount.jpg)!important;background-position:40% 60%!important;filter:saturate(.8)}
+.th-sat::after,.th-model::after{content:"";position:absolute;left:38%;top:30%;width:24%;height:40%;background:linear-gradient(#f4ead2,#d8c79e);border:1px solid #9a7b3c;border-radius:2px;box-shadow:0 2px 4px rgba(0,0,0,.4)}
+.th-model{background:linear-gradient(135deg,#e7dcc2,#cdbd98)!important}
+#optSeg.otiles{display:grid!important;grid-template-columns:repeat(3,1fr);gap:6px;background:none!important;border:0!important;padding:0!important}
+#optSeg.otiles button{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:10px!important;padding:8px 4px!important;min-height:58px!important;font:600 12px var(--f-body)!important;text-align:center;line-height:1.2}
+#optSeg.otiles button .ico{width:20px;height:20px}
+#optSeg.otiles button[aria-pressed="false"]{background:rgba(255,255,255,.55)!important;border:1px solid rgba(138,106,58,.28)!important;box-shadow:none!important}
 .ic-h{margin:14px 18px 0;font:700 13px var(--f-body);opacity:.75}
 </style>
 </head>

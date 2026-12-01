@@ -649,6 +649,19 @@ body:has(.infocard.full) #chips{display:none!important}
 #plist button .kd .ico{width:12px!important;height:12px!important;stroke:#fff!important;stroke-width:2.4}
 @media (max-width:700px){#mplate{display:none!important}}
 #sres .ri[class*="k-"]{background:var(--pc)!important;color:#fff!important}#sres .ri[class*="k-"] .ico{stroke:#fff}
+/* 152.6 · חלון השכבות */
+#floorSeg.tiles{display:grid!important;grid-template-columns:repeat(3,1fr);gap:8px;background:none!important;border:0!important;padding:0!important}
+#floorSeg.tiles button{display:flex!important;flex-direction:column;align-items:center;gap:4px;background:none!important;border:0!important;padding:0!important;min-height:0!important;font:600 12.5px var(--f-body)!important;color:inherit!important;box-shadow:none!important}
+#floorSeg.tiles .th{width:100%;aspect-ratio:4/3;border-radius:10px;border:2px solid transparent;background:#d9cbaa center/cover no-repeat;box-sizing:border-box;position:relative;overflow:hidden}
+#floorSeg.tiles button[aria-pressed="true"] .th{border-color:#2F5D8A;box-shadow:0 0 0 2px rgba(47,93,138,.35)}
+#floorSeg.tiles button[aria-pressed="true"]{color:#2F5D8A!important;font-weight:800!important}
+.th-sat{background-image:url(sat_mount.jpg)!important}.th-satm{background-image:url(sat_mount.jpg)!important;background-position:40% 60%!important;filter:saturate(.8)}
+.th-sat::after,.th-model::after{content:"";position:absolute;left:38%;top:30%;width:24%;height:40%;background:linear-gradient(#f4ead2,#d8c79e);border:1px solid #9a7b3c;border-radius:2px;box-shadow:0 2px 4px rgba(0,0,0,.4)}
+.th-model{background:linear-gradient(135deg,#e7dcc2,#cdbd98)!important}
+#optSeg.otiles{display:grid!important;grid-template-columns:repeat(3,1fr);gap:6px;background:none!important;border:0!important;padding:0!important}
+#optSeg.otiles button{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:10px!important;padding:8px 4px!important;min-height:58px!important;font:600 12px var(--f-body)!important;text-align:center;line-height:1.2}
+#optSeg.otiles button .ico{width:20px;height:20px}
+#optSeg.otiles button[aria-pressed="false"]{background:rgba(255,255,255,.55)!important;border:1px solid rgba(138,106,58,.28)!important;box-shadow:none!important}
 .ic-h{margin:14px 18px 0;font:700 13px var(--f-body);opacity:.75}
 </style>
 </head>
@@ -16823,7 +16836,7 @@ const P={search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',x:'<path
  gate:'<path d="M5 21V10a7 7 0 0 1 14 0v11"/><path d="M9 21v-7a3 3 0 0 1 6 0v7M3 21h18"/>',room:'<path d="M3 10 12 4l9 6"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',fire:'<path d="M12 21c-4 0-6-2.7-6-6 0-4 4-6 4-10 2 1 5 4 5 7 1-1 1-2 1-3 2 2 2 4 2 6 0 3.3-2 6-6 6z"/>',
  vessel:'<path d="M12 3v18M6 21h12"/><path d="M5 6v3a7 7 0 0 0 14 0V6"/><path d="M8.5 6v3a3.5 3.5 0 0 0 7 0V6"/>',house:'<path d="M4 21V9l8-5 8 5v12z"/><path d="M9 21v-6h6v6"/>',city:'<path d="M3 21V8l5-3 5 3v13M13 21V11h8v10M3 21h18"/>',
  fly:'<path d="M2 16 22 8l-6 12-3-6z"/>',door:'<path d="M5 21V4h11v17M16 7l3 1v12l-3 1"/><path d="M12 12v.01"/>',near:'<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/>',share:'<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.6M8.2 13.2l7.6 4.6"/>',
- book:'<path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"/><path d="M20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/>',size:'<path d="M3 7V3h4M21 7V3h-4M3 17v4h4M21 17v4h-4"/>',plus:'<path d="M12 5v14M5 12h14"/>',minus:'<path d="M5 12h14"/>',full:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',joy:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/>',diamond:'<path d="m12 3 8 9-8 9-8-9z"/>',walk:'<circle cx="13" cy="4.5" r="1.8"/><path d="m9 21 2-6 3 3v3M10 12l2-4 4 3 2 1M12 8l-3 1-2 3"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',more:'<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>'};
+ book:'<path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"/><path d="M20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/>',size:'<path d="M3 7V3h4M21 7V3h-4M3 17v4h4M21 17v4h-4"/>',plus:'<path d="M12 5v14M5 12h14"/>',minus:'<path d="M5 12h14"/>',full:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',joy:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/>',diamond:'<path d="m12 3 8 9-8 9-8-9z"/>',walk:'<circle cx="13" cy="4.5" r="1.8"/><path d="m9 21 2-6 3 3v3M10 12l2-4 4 3 2 1M12 8l-3 1-2 3"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',people:'<circle cx="9" cy="7" r="3"/><path d="M3 21v-2a6 6 0 0 1 12 0v2"/><circle cx="17" cy="8" r="2.4"/><path d="M16 14a5 5 0 0 1 5 5v2"/>',more:'<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>'};
 const I=(k,c)=>'<svg class="ico'+(c?" "+c:"")+'" viewBox="0 0 24 24" aria-hidden="true">'+(P[k]||P.diamond)+'</svg>';
 // --- Hebrew-forgiving search ---
 const norm=s=>String(s||"").replace(/<[^>]+>/g," ").replace(/[֑-ׇ]/g,"").replace(/["'״׳`’]/g,"").toLowerCase();
@@ -17036,7 +17049,12 @@ DR.tours.fill=()=>{const d=DR.tours.d;d.querySelectorAll(".tcard,.tnote").forEac
    aw.querySelector("#ambSeg").addEventListener("click",e=>{const b=e.target.closest("button[data-amb]");if(!b)return;aw.querySelectorAll("#ambSeg button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));try{window.__AMB&&window.__AMB.set(b.dataset.amb==="1")}catch(er){}});
    const vr=aw.querySelector("#ambVol"),vv=aw.querySelector("#ambVolV");vr.addEventListener("input",()=>{vv.textContent=vr.value+"%";try{window.__AMB&&window.__AMB.vol(+vr.value/100)}catch(er){}})}
   const ts=$("timeSeg");if(ts)ts.closest(".ctl").style.display="none";
-  const v=[...document.querySelectorAll(".controls .cgroup")].find(g=>g.querySelector("#floorSeg"));if(v)v.querySelectorAll(".ctl").forEach(c=>{if(!c.querySelector("#timeSeg"))d.appendChild(c)})}
+  const v=[...document.querySelectorAll(".controls .cgroup")].find(g=>g.querySelector("#floorSeg"));if(v)v.querySelectorAll(".ctl").forEach(c=>{if(!c.querySelector("#timeSeg"))d.appendChild(c)})
+  /* 152.6 · חלון שכבות כמו בגוגל מפות: קודם הרקע בתמונות קטנות, אחר כך "פרטים במפה" כאריחים עם סמל, ורק אחריהם הזמן, הקול ושכבות הדרך */
+  {const h2=d.querySelector("h2");if(h2)h2.textContent="שכבות ותצוגה";const fl=$("floorSeg"),op=$("optSeg"),fc=fl&&fl.closest(".ctl"),oc=op&&op.closest(".ctl");
+   if(fc){fc.classList.add("lyr");fl.classList.add("tiles");fl.querySelectorAll("button").forEach(b=>{b.innerHTML='<span class="th th-'+b.dataset.s+'" aria-hidden="true"></span><span>'+esc(b.textContent)+'</span>'})}
+   if(oc){oc.classList.add("lyr");op.classList.add("otiles");const OI={people:"people",transit:"city",labels:"pin",wall:"ruler",kz:"layers",reeds:"diamond",fest:"tour",mini:"pin",ssao:"size"};op.querySelectorAll("button").forEach(b=>{b.innerHTML=I(OI[b.dataset.o]||"diamond")+'<span>'+esc(b.textContent)+'</span>'});const cl=oc.querySelector(".cl");if(cl&&cl.firstChild&&cl.firstChild.nodeType===3)cl.firstChild.textContent="פרטים במפה "}
+   const after=d.querySelector("h2");[oc,fc].forEach(c=>{if(c&&after)after.after(c)})}}
 // help drawer
 {const d=DR.help.d;d.appendChild(mk("div",null,'<h3>איך זזים</h3><ul class="plain"><li>גרירה: הזזת המפה.</li><li>גרירה ימנית, או <kbd>Ctrl</kbd> וגרירה: סיבוב והטיה.</li><li>גלגלת או צביטה: זום אל המקום שמתחת לסמן.</li><li>לחיצה כפולה: טיסה אל הנקודה.</li><li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> או החצים: תנועה. <kbd>Q</kbd>/<kbd>E</kbd>: למטה ולמעלה. <kbd>Shift</kbd>: מהר.</li><li><kbd>/</kbd>: חיפוש. <kbd>Esc</kbd>: סגירה.</li><li>המצפן: לחיצה מפנה צפונה, ולחיצה כפולה מיישרת את המבט.</li></ul><h3>הסימנים</h3><p>📜 מפורש במקור · ⚖️ לפי ההלכה · 💡 הצעה שלנו</p>'));
   /* 125.2 (ביקורת, עומס מסך): השיתוף נשאר בכפתור שבפס הצד ובכרטיס המקום, ולא כאן פעם שלישית */
@@ -18026,12 +18044,12 @@ try{(function(){if(!STORIES||!STORIES.pilgrim||STORIES.quick)return;
    ובמסך מגע «איך זזים» מסביר מגע ולא מקלדת. 💡 שינוי סידור בלבד: אף אפשרות לא נמחקה */
 try{(function(){const $=id=>document.getElementById(id),d=$("dr-view");if(!d||$("advBox"))return;
   const ctl=el=>el&&el.closest(".ctl");
-  const adv=document.createElement("details");adv.id="advBox";adv.className="adv";adv.innerHTML='<summary>הגדרות מתקדמות<small>איכות, רקע, חומת ההר היום ושכבות הדרך</small></summary>';
+  const adv=document.createElement("details");adv.id="advBox";adv.className="adv";adv.innerHTML='<summary>הגדרות מתקדמות<small>איכות, חומת ההר היום ושכבות הדרך</small></summary>';
   /* "חומת ההר היום" נשאר כפתור בתוך שכבות (שם מאזינים לו ושם הקישור קורא אותו). כאן יש כפתור שלוחץ עליו ומראה את מצבו */
   const w=$("oW");let wc=null;if(w){wc=document.createElement("div");wc.className="ctl";wc.innerHTML='<div class="cl">להשוואה עם היום</div><div class="seg chips" role="group" aria-label="להשוואה עם היום"><button type="button" id="oW2"></button></div>';
     const b=wc.querySelector("#oW2");b.textContent=w.textContent;const sync=()=>b.setAttribute("aria-pressed",w.getAttribute("aria-pressed")||"false");sync();
     b.onclick=()=>{w.click();sync()};new MutationObserver(sync).observe(w,{attributes:true,attributeFilter:["aria-pressed"]});w.style.display="none"}
-  [ctl($("qSeg")),ctl($("floorSeg")),wc,ctl($("osmSeg"))].forEach(c=>{if(c)adv.appendChild(c)});
+  [ctl($("qSeg")),($("floorSeg")&&$("floorSeg").classList.contains("tiles"))?null:ctl($("floorSeg")),wc,ctl($("osmSeg"))].forEach(c=>{if(c)adv.appendChild(c)});
   d.appendChild(adv);
   adv.addEventListener("toggle",()=>{if(adv.open)setTimeout(()=>{try{adv.scrollIntoView({block:"nearest",behavior:"smooth"})}catch(e){}},50)});
   /* שיתוף: עד עכשיו רק בתוך «עזרה» ובכרטיס של מקום */
