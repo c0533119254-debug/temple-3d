@@ -1219,9 +1219,21 @@ function build(){
               if(s.ok){const cp=camera.position;if(pm)B.katT.update(cp,true);if(pm||fl)B.outT.update(cp,true);if(pm&&s.shab){B.shA.update(cp,true);B.shB.update(cp,true)}}}
             if(PESC.apply)PESC.apply(s)},
           tick(dt,tt,still){const s=this.state(),k=[s.on,s.ok,s.d,s.shab].join();if(k!==psig){psig=k;this.apply(s)}if(!s.on)return;
-            setP("פסח · "+PDN[s.d]+" · "+(s.ok?(this.tour&&this.tour.exitView?"יוצאים מן העזרה":PHUD[s.d]):(PNIGHT[s.d]?"בחרו «לילה» כדי לראות":"בחרו שעת יום כדי לראות")));
+            /* 150.1: בי״ד אחר הצהריים, בלי סיור, העזרה עוברת את שלוש הכתות אחת אחרי השנייה */const kc=s.ok&&s.d==="14pm"&&B&&!(this.tour&&this.tour.active)?this.katCycle(dt,still,s.shab):null;if(!kc&&this.kc&&this.kc.on){this.kc.on=false;if(B){B.setDoor(1);B.gKat.visible=B.gRows.visible=B.gSl.visible=B.gHang.visible=pm0(s);B.gExit.visible=pm0(s)&&!s.shab}}
+            setP("פסח · "+PDN[s.d]+" · "+(s.ok?(this.tour&&this.tour.exitView?"יוצאים מן העזרה":kc||PHUD[s.d]):(PNIGHT[s.d]?"בחרו «לילה» כדי לראות":"בחרו שעת יום כדי לראות")));
             if(s.ok&&B){const cp=camera.position;if(B.gKat.visible)B.katT.update(cp);if(B.gOut.visible)B.outT.update(cp);if(B.gShab.visible){B.shA.update(cp);B.shB.update(cp)}
               if(!still){if(B.gRows.visible)B.rowsTick(tt);if(B.gFlow.visible)B.flow.tick(dt);if(B.gExit.visible)B.exit.tick(dt)}}}};
+        /* ===== 150.1: שלוש הכתות כרצף (פסחים ה, ה-ז; ה, י). 📜 "נכנסה כת הראשונה, נתמלאת העזרה, נעלו דלתות העזרה. תקעו, הריעו ותקעו" (ה, ה). "יצתה כת ראשונה ונכנסה כת שניה... קראו את ההלל. אם גמרו שנו, ואם שנו שלשו". רבי יהודה: של כת שלישית לא הגיעו ל"אהבתי", מפני שעמה מעטין (ה, ז).
+           💡 משך כל שלב (בשניות) הוא הצעה לתצוגה. בשבת הכתות אינן יוצאות מן ההר: יושבות בהר הבית, בחיל ובמקומן (ה, י), ולכן אין זרם יציאה ===== */
+        const pm0=s=>s.ok&&s.d==="14pm";
+        {const PH=[["enter",7,"נכנסת הכת ומתמלאת העזרה"],["lock",4,"נועלים את דלתות העזרה"],["blast",4,"תקעו, הריעו ותקעו"],["slaught",24,""],["open",4,"פותחים את הדלתות"],["out",9,""]],TOT=PH.reduce((a,p)=>a+p[1],0),KN=["כת ראשונה","כת שנייה","כת שלישית"];
+          PES.kc={on:false,t:0};
+          PES.katCycle=function(dt,still,shab){const c=this.kc,now=performance.now()/1000;if(!c.on){c.on=true;c.t=0;c.l=now}if(!still)c.t+=Math.min(now-c.l,0.5);c.l=now; /* שעון קיר, כדי שגם במכשיר איטי הקצב יהיה נכון */const T=c.t%(TOT*3),k=Math.floor(T/TOT);let r=T-k*TOT,i=0;while(i<PH.length-1&&r>=PH[i][1]){r-=PH[i][1];i++}
+            const ph=PH[i][0],f=r/PH[i][1];let door=ph==="enter"?0:ph==="lock"?f:ph==="open"?1-f:ph==="out"?0:1;if(still)door=1;B.setDoor(door);
+            const inside=ph!=="out";B.gKat.visible=inside;B.gRows.visible=B.gSl.visible=B.gHang.visible=ph!=="out"&&ph!=="enter";B.gExit.visible=!shab&&(ph==="out"||ph==="open");
+            let txt=PH[i][2];if(ph==="slaught"){const h=f<0.55?1:2;txt="ישראל שוחט והכוהן מקבל · הלוויים קוראים את ההלל"+(k===2?(f>0.5?" · לא הגיעו ל\"אהבתי\", מפני שעמה מעטין (רבי יהודה)":""):h===2?" · גמרו, ושונים אותו":"")}
+            if(ph==="out")txt=shab?["הכת יושבת בהר הבית","הכת יושבת בחיל","הכת השלישית עומדת במקומה"][k]+" עד שתחשך":"הכת יוצאת. "+(k<2?"נכנסת "+KN[k+1]:"עכשיו צולים את הפסחים");
+            return KN[k]+" · "+txt}}
         /* ===== גרסה 123 · משימה 4: סיור פסח קולנועי. כלי העזר של התחנות. אין קריינות ואין מוזיקה ===== */
         PES.tour=(()=>{let H=null;const TM={"14am":"tM","14pm":"tE","15":"tM","15n":"tL"},T={n:-1,door:1,exitView:false};
           const hero=()=>{if(H||!B)return H;const g=new THREE.Group();g.name="PESTOUR";g.visible=false;PG.add(g);
