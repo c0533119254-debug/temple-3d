@@ -1029,12 +1029,12 @@ const TOURFIGS=(function(){
   let lastTk=0;
   function tick(dt0){ /* v112: זמן משלו, פעם אחת לפריים — נקרא משתי לולאות, ולפני כן הדמויות קודמו פעמיים (מהירות כפולה וקפיצות) */
     const nowT=performance.now();if(nowT-lastTk<8)return;const dt=lastTk?Math.min(0.1,(nowT-lastTk)/1000):0.016;lastTk=nowT;
-    try{const P=window.__PAISF,tm=!!STORY&&STORY_API.S.def===STORIES.tamid;if(P&&P.length&&P[0].visible===tm)P.forEach(m=>m.visible=!tm)}catch(e){}
+    try{const P=window.__PAISF,tm=(!!STORY&&STORY_API.S.def===STORIES.tamid)||!!window.__DAYTM;if(P&&P.length&&P[0].visible===tm)P.forEach(m=>m.visible=!tm)}catch(e){}
     if(!g.visible)return;
     /* v115: דמות רחוקה — בלי עיניים וגבות (לא נראות ממרחק), ורחוקה מאוד — בלי חישוב שלד */
     {const cp=camera.position;actors.forEach(o=>{const dd=o.root.position.distanceToSquared(cp),far=dd>18*18;if(o.far!==far){o.far=far;if(!o.face){o.face=[];o.root.traverse(q=>{if(q.isSkinnedMesh&&/eye|brow/i.test(q.name||""))o.face.push(q)})}o.face.forEach(q=>q.visible=!far)}o.skip=dd>140*140||!o.root.visible});actors.forEach(o=>{if(!o.skip)o.mixer.update(dt)})}
-    const st=!!STORY,showAmb=!st&&(typeof TIME==="undefined"||TIME!=="night"); /* 117: הקפת המזבח רק בשעות העבודה, לא בלילה */
-    if(ambN){if(st&&!ambSt){try{if(ACTS&&ACTS.amb&&STORY_API.S.def!==STORIES.tamid)ACTS.amb.forEach(m=>m.visible=true)}catch(e){}}
+    const dayTm=!!window.__DAYTM,st=!!STORY||dayTm,showAmb=!st&&(typeof TIME==="undefined"||TIME!=="night"); /* 117: הקפת המזבח רק בשעות העבודה, לא בלילה */
+    if(ambN){if(st&&!ambSt){try{if(ACTS&&ACTS.amb&&STORY_API.S.def!==STORIES.tamid&&!dayTm)ACTS.amb.forEach(m=>m.visible=true)}catch(e){}}
       else if(!st){try{if(ACTS&&ACTS.amb)ACTS.amb.forEach(m=>{if(m.visible)m.visible=false})}catch(e){}}}
     ambSt=st;
     actors.forEach(o=>{if(o.amb){if(!showAmb){o.root.visible=false;return}if(!o.root.visible&&(o.fade===undefined||o.fade>0.01))o.root.visible=true}if(o.spec&&o.spec.path){o.t=(o.t||0)+dt;place(o,dt)}});
