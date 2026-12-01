@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<script>window.__ERRS=[];addEventListener("error",function(e){__ERRS.push((e.message||"")+" @"+(e.lineno||"")+":"+(e.colno||""))});addEventListener("unhandledrejection",function(e){__ERRS.push("P: "+String(e.reason&&e.reason.message||e.reason))});setTimeout(function(){var v=document.createElement("div");v.id="verTag";v.textContent="גרסה 147.0"+(__ERRS.length?" · שגיאה: "+__ERRS.slice(0,2).join(" | "):"");v.style.cssText="position:fixed;left:6px;top:6px;z-index:99999;font:11px/1.3 Arial,sans-serif;color:#F0D58C;background:rgba(9,13,10,.75);padding:2px 7px;border-radius:8px;max-width:90vw;pointer-events:none;direction:rtl";document.body.appendChild(v);0},12000)
+<script>window.__ERRS=[];addEventListener("error",function(e){__ERRS.push((e.message||"")+" @"+(e.lineno||"")+":"+(e.colno||""))});addEventListener("unhandledrejection",function(e){__ERRS.push("P: "+String(e.reason&&e.reason.message||e.reason))});setTimeout(function(){var v=document.createElement("div");v.id="verTag";v.textContent="גרסה 147.2"+(__ERRS.length?" · שגיאה: "+__ERRS.slice(0,2).join(" | "):"");v.style.cssText="position:fixed;left:6px;top:6px;z-index:99999;font:11px/1.3 Arial,sans-serif;color:#F0D58C;background:rgba(9,13,10,.75);padding:2px 7px;border-radius:8px;max-width:90vw;pointer-events:none;direction:rtl";document.body.appendChild(v);0},12000)
 /* גרסה 120: טעינת מרקם עם ניסיון חוזר אחד, כדי שרצפה לא תישאר שחורה אחרי תקלת רשת רגעית */window.LTX=function(u){var t=new THREE.TextureLoader().load(u,undefined,undefined,function(){setTimeout(function(){new THREE.ImageLoader().load(u,function(img){t.image=img;t.needsUpdate=true})},2500)});return t};
 </script>
 <title>והראנו בבניינו · הדמיית בית המקדש השלישי</title>
@@ -10349,7 +10349,7 @@ setTimeout(()=>{if(typeof TREES5==="undefined")return;fetch("trees_outer.bin").t
     for(let i=0;i<P.count;i++){const X=P.getX(i),Y=P.getY(i),Z=P.getZ(i);N.setXYZ(i,X,Y,Z);P.setXYZ(i,X*r,Y<-0.9?(cy>9?cy-ry*1.5:0.3):cy+Y*ry,Z*r);/* באורן הצמרת שטוחה על גזע דק (שמרחוק לא רואים), בשאר העצים הצמרת יורדת עד הקרקע */const s=0.88+0.37*(Y*0.5+0.5);col.push(c.r*s,c.g*s,c.b*s)}
     const pos=Array.from(P.array),nor=Array.from(N.array);
     const b=new THREE.BufferGeometry();b.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));b.setAttribute("normal",new THREE.Float32BufferAttribute(nor,3));b.setAttribute("color",new THREE.Float32BufferAttribute(col,3));b.computeBoundingSphere();return b};
-  const INF={n:"יערות ופארקים מסביב לעיר",r:"Overture Maps (OpenStreetMap), ODbL; Sentinel-2 cloudless 2016, EOX, CC BY 4.0",t:"📜 העצים עומדים בשטחים שמסומנים במפה הפתוחה כיער, חורש, פארק, גינה או מטע, ורק במקומות שבהם בצילום הלוויין רואים צמרות. 💡 סוג העץ משוער: ביער בעיקר אורן ירושלים, במטעים זיתים. 📷 ברחביה ובטלביה יש עצים גם לאורך הרחובות ובחצרות שבין הבתים, כמו שרואים בצילומי הרחוב (Mapillary). 💡 המקום של כל עץ שם משוער."};
+  const INF={n:"יערות ופארקים מסביב לעיר",r:"Overture Maps (OpenStreetMap), ODbL; Sentinel-2 cloudless 2016, EOX, CC BY 4.0",t:"📜 העצים עומדים בשטחים שמסומנים במפה הפתוחה כיער, חורש, פארק, גינה או מטע, ורק במקומות שבהם בצילום הלוויין רואים צמרות. 💡 סוג העץ משוער: ביער בעיקר אורן ירושלים, במטעים זיתים. 📷 ברחביה, בטלביה, במושבה האמריקאית ובשייח׳ ג׳ראח יש עצים גם לאורך הרחובות ובחצרות שבין הבתים (אורנים, ברושים, זיתים ועצי פרי), כמו שרואים בצילומי הרחוב (Mapillary). 💡 המקום של כל עץ שם משוער."};
   KS.forEach(k=>{if(!BY[k].length)return;const m=TREES5.plant(WG,k,BY[k],INF);if(m){m.userData.farGeo=far(k);m.userData.lodR=SMALL?140:200;m.userData.farMax=1400;m.name="outerTrees"}});window.__TR141={trees:n0}}).catch(()=>{})},SMALL?9000:5000);
 /* 143.0: הר הצופים: שמות המקומות הגדולים על ההר, לפי המפה הפתוחה (OpenStreetMap). 📜 גובה המגדל 56 מ׳ לפי המפה */
 __AFTER(()=>{try{const L=[["האוניברסיטה העברית",850,1600,34,{n:"האוניברסיטה העברית, הר הצופים",r:"📜 OpenStreetMap",t:"📜 הקמפוס של האוניברסיטה העברית על הר הצופים: הפקולטות למדעי הרוח, למשפטים ולמדעי החברה, ספריית בלומפילד, המכון לארכאולוגיה ומכון טרומן. 💡 גובה הבניינים משוער, חוץ מהמגדל."}],
@@ -10378,6 +10378,29 @@ __AFTER(()=>{try{const O="📜 OpenStreetMap",L=[["כיכר ציון",-1499,434,
   ["מגרש הרוסים",-1220,387,26,{n:"מגרש הרוסים",r:O,t:"📜 המתחם שבנתה רוסיה במאה התשע־עשרה מחוץ לחומות, היום מתחם של בתי משפט, מוזיאון ובילוי."}],
   ["גן העצמאות",-1586,-55,14,{n:"גן העצמאות",r:O,t:"📜 הגן הגדול של מרכז העיר, בין רחוב הלל לרחוב אגרון."}]];
   L.forEach(([t,x,n,h,inf])=>{const q=G2S(x,n);label(t,q[0],H(x,n)+h,-q[1],null,inf)})}catch(e){console.warn("center labels",e)}});
+/* 147.1–147.2: שמות לשכונות שכבר בנויות במודל ועד עכשיו היו בלי שם. 📜 המקום של כל שם: נקודת השכונה במפה הפתוחה (OpenStreetMap, דרך Overture Maps). רק שמות שכונות ומבני ציבור, לא בתים פרטיים */
+__AFTER(()=>{try{const O="📜 OpenStreetMap",N=(t,x,n,h,d)=>[t,x,n,h,{n:t,r:O,t:d}],L=[
+  N("שייח׳ ג׳ראח",-425,1854,30,"📜 שכונה בצפון ירושלים, לאורך הדרך לשכם. 📷 לפי צילומי הרחוב (Mapillary): חומות אבן לאורך המדרכות, ומעליהן חצרות עם אורנים, ברושים, זיתים ועצי פרי. 💡 המקום של כל עץ ושל כל קטע חומה משוער."),
+  N("קתדרלת סנט ג׳ורג׳",-595,1088,26,"📜 הכנסייה והמתחם ברחוב שכם, ליד המושבה האמריקאית."),
+  N("ואדי ג׳וז",122,1326,30,"📜 שכונה בראש נחל קדרון, מצפון־מזרח לעיר העתיקה."),
+  N("מוסררה",-883,445,24,"📜 השכונה שמול שער שכם והשער החדש (בשמה העברי: מורשה)."),
+  N("מאה שערים",-1381,947,30,"📜 אחת השכונות הראשונות מחוץ לחומות (1874). 📷 לפי צילומי הרחוב (Mapillary): הבתים עומדים על קו הרחוב, בלי עצים. 📜 גגות הרעפים לפי המפה."),
+  N("בית ישראל",-1200,1250,26,"📜 שכונה צפונית למאה שערים."),
+  N("גאולה",-1720,1347,30,"📜 שכונה בצפון מרכז העיר, סביב רחוב מלכי ישראל. 📜 גגות הרעפים לפי המפה."),
+  N("זכרון משה",-1871,970,24,"📜 שכונה קטנה בין גאולה לרחוב הנביאים."),
+  N("שכונת הבוכרים",-1572,1604,30,"📜 השכונה שבנו יהודי בוכרה בסוף המאה התשע־עשרה, עם רחובות רחבים ובתים גדולים."),
+  N("נחלאות",-2177,569,26,"📜 שכונות של חצרות וסמטאות בין מחנה יהודה לרחביה."),
+  N("שערי חסד",-2248,-65,24,"📜 שכונה קטנה ממערב לרחביה."),
+  N("נחלת שבעה",-1416,309,22,"📜 מהשכונות הראשונות מחוץ לחומות, ליד כיכר ציון."),
+  N("המושבה היוונית",-1835,-1749,26,"📜 שכונה קטנה ממערב למושבה הגרמנית."),
+  N("גבעת חנניה",-718,-1420,24,"📜 הגבעה שמדרום לגיא בן הינום."),
+  N("אבו טור",-280,-1491,28,"📜 שכונה על הגבעה שמדרום לגיא בן הינום, מעל דרך חברון."),
+  N("סילוואן",147,-818,28,"📜 הכפר שמזרח לעיר דוד, מעל נחל קדרון."),
+  N("ראס אל־עמוד",806,-859,28,"📜 שכונה על השלוחה הדרומית של הר הזיתים."),
+  N("א־טור",1315,363,30,"📜 הכפר שעל ראש הר הזיתים."),
+  N("ארמון הנציב",128,-2613,30,"📜 הבניין על גבעת ארמון הנציב, מעל טיילת הס ושרובר."),
+  N("תלפיות",-1245,-2769,30,"📜 שכונה בדרום ירושלים, מדרום לבקעה.")];
+  L.forEach(([t,x,n,h,inf])=>{const q=G2S(x,n);label(t,q[0],H(x,n)+h,-q[1],null,inf)})}catch(e){console.warn("147 labels",e)}});
 /* 143.2: הכבישים והשבילים מחוץ לאזור המפורט, בתלת־ממד. עד עכשיו הכבישים המפורטים נגמרו בקצה האזור המפורט באמצע הרחוב, ומשם היו רק פסים כהים בצילום הלוויין (שייח׳ ג׳ראח, המושבה האמריקאית, גבעת התחמושת, הר הצופים, תלפיות, רחביה).
    📜 קווי הכבישים, המדרכות והשבילים: Overture Maps (מתוך OpenStreetMap), עד 2 ק״מ ממרכז העיר. הרוחב לפי סוג הדרך. 💡 הרוחב והמדרכות (1.8 מ׳ לכל צד בכבישים) משוערים.
    הכביש מונח בדיוק על משטח הקרקע (אותם משולשים כמו הקרקע מחוץ לעיר). מצוירים רק החלקים הקרובים למצלמה (עד כ־700 מ׳ במחשב, 450 בטלפון): רחוק יותר ממילא רואים את הכביש בצילום הלוויין. בטלפון רק הכבישים, בלי מדרכות ושבילים */
@@ -10407,7 +10430,7 @@ setTimeout(()=>{fetch("roads_outer.bin").then(r=>r.ok?r.arrayBuffer():null).then
     for(let i=0;i+1<S.length;i++){const t=tile((Q[i][0]+Q[i+1][0])/2,(Q[i][1]+Q[i+1][1])/2),A=S[i],B=S[i+1];
       if(w>4){quad(t,A.l,A.m,B.l,B.m,cc);quad(t,A.m,A.r,B.m,B.r,cc)}else quad(t,A.l,A.r,B.l,B.r,cc);if(s){quad(t,A.L,A.l,B.L,B.l,cS);quad(t,A.r,A.R,B.r,B.R,cS)}}}
   const mat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:0.93,envMapIntensity:0.15,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-4});
-  const INF={n:"הכבישים מסביב לעיר",r:"Overture Maps (OpenStreetMap), ODbL",t:"📜 הכבישים, המדרכות והשבילים מחוץ לאזור המפורט, לפי המפה הפתוחה. 💡 הרוחב משוער לפי סוג הדרך. 📜 במדרחובות (רחוב יפו, בן יהודה ועוד) הריצוף נמשך מבית לבית, לפי הרוחב הפנוי בין הבניינים במפה, והכיכרות המרוצפות (כיכר ציון, כיכר ספרא, כיכר החתולות ועוד) לפי השטח שלהן במפה. 📷 ברחביה, בטלביה ובאזור רחוב הנביאים יש חומות גן מאבן לאורך המדרכות, כמו בצילומי הרחוב (Mapillary). 💡 הגובה (1.5 מ׳) משוער, והחומה עומדת רק במקום שאין בו בית או דרך אחרת."};
+  const INF={n:"הכבישים מסביב לעיר",r:"Overture Maps (OpenStreetMap), ODbL",t:"📜 הכבישים, המדרכות והשבילים מחוץ לאזור המפורט, לפי המפה הפתוחה. 💡 הרוחב משוער לפי סוג הדרך. 📜 במדרחובות (רחוב יפו, בן יהודה ועוד) הריצוף נמשך מבית לבית, לפי הרוחב הפנוי בין הבניינים במפה, והכיכרות המרוצפות (כיכר ציון, כיכר ספרא, כיכר החתולות ועוד) לפי השטח שלהן במפה. 📷 ברחביה, בטלביה ובאזור רחוב הנביאים, וגם במושבה האמריקאית ובשייח׳ ג׳ראח (147.1), יש חומות גן מאבן לאורך המדרכות, כמו בצילומי הרחוב (Mapillary). 💡 הגובה (1.5 מ׳) משוער, והחומה עומדת רק במקום שאין בו בית או דרך אחרת."};
   const M=[];T.forEach(t=>{const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(t.p,3));g.setAttribute("color",new THREE.Float32BufferAttribute(t.c,3));g.computeVertexNormals();g.computeBoundingSphere();
     const m=new THREE.Mesh(g,mat);m.name="outerRoads";m.receiveShadow=true;m.matrixAutoUpdate=false;m.updateMatrix();m.visible=false;m.userData=INF;m.__t=t;WG.add(m);M.push(m)});
   /* רק אריחים קרובים למצלמה */const VR=(SMALL?450:700)+TS*0.71,p=new THREE.Vector3(),inv=new THREE.Matrix4();
