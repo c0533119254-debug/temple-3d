@@ -1,6 +1,7 @@
 // ---- 150.0: המועדים במקדש. יום הכיפורים כיום שלם לפי משנה יומא והרמב״ם (הלכות עבודת יום הכיפורים): שלבים לפי השעה, קהל בלבן שכורע ונופל על פניו כשהשם יוצא מפי הכהן הגדול, קריאת התורה בעזרת הנשים, והליווי הביתה.
 // 📜 מפורש · ⚖️ הלכה · 💡 הצעה לתצוגה. אין כאן קריינות ואין מוזיקה. השחקנים (הכהן הגדול, הפר, השעירים) הם של סיור יום הכיפורים (ACTS.yk), והקהל חדש.
 let YKPICK=false,YKSTAGE="vidui1";
+/* השעון של «יום במקדש» (149) לא מחליף חג: כל שלב של חג בוחר את החג שלו בכפתור החג, כמו משתמש */const festOn=k=>{const b=document.querySelector('#festSeg button[data-fest="'+k+'"]');if(b&&b.getAttribute("aria-pressed")!=="true")b.click()};
 const YKD=(function(){
   const WQ=(u,v,y)=>new THREE.Vector3(COMP.X0+u*A,y*A,-(COMP.N0-v*A));
   const SR="יומא",RM="רמב״ם, הלכות עבודת יום הכיפורים";
@@ -107,7 +108,7 @@ const YKD=(function(){
       if(B.gE.visible){const T=B.T(),o=B.cEs,D=o.D;for(let i=0;i<o.n;i++){const e=B.EP[i],q=B.at(T+e.s);D.position.set(q[0]+Math.sin(q[3])*e.x,q[1],q[2]+Math.cos(q[3])*e.x);D.rotation.set(0,q[3],0);D.updateMatrix();o.fig.setMatrixAt(i,D.matrix);o.M.makeTranslation(0,1.56,0);o.M.premultiply(D.matrix);o.head.setMatrixAt(i,o.M);o.fig.setAmp(i,1)}o.fig.instanceMatrix.needsUpdate=o.head.instanceMatrix.needsUpdate=true}}};
   const tt0=()=>performance.now()/1000;
   /* 149.x «יום במקדש»: השלבים נרשמים גם לשעון המשותף, אם הוא קיים */
-  (window.__DAYQ=window.__DAYQ||[]).push(["kippur",{title:"יום הכיפורים",fest:"yk",stages:ST.map(s=>({k:s.k,h:s.h?(Z=>s.h(Z)):23.5,n:s.n,tag:(s.t.match(/^(📜|⚖️|💡)/)||["📜"])[0],src:s.r,t:s.t,act:null,pose:s.pose?AP(...s.pose):null,apply(){YKPICK=true;api.go(s.k,{noHour:true,noCam:true,noCard:true})}}))}]);
+  (window.__DAYQ=window.__DAYQ||[]).push(["kippur",{title:"יום הכיפורים",fest:"yk",stages:ST.map(s=>({k:s.k,h:s.h?(Z=>s.h(Z)):23.5,n:s.n,tag:(s.t.match(/^(📜|⚖️|💡)/)||["📜"])[0],src:s.r,t:s.t,act:null,pose:s.pose?AP(...s.pose):null,apply(){festOn("yk");YKPICK=true;api.go(s.k,{noHour:true,noCam:true,noCard:true})}}))}]);
   return api})();
 
 // ---- 150.2: סוכות — סדר היום לפי השעון. כל שלב שם שעה ומצלמה ומראה את מה שכבר בנוי בשכבת סוכות (118–120). חדש: ההולכים בשחר אל השער המזרחי, שהופכים פניהם למערב (סוכה ה, ד) ----
@@ -149,6 +150,6 @@ const SUKD=(function(){const Y=YKD;
       /* 40 שניות הליכה מזרחה, ואז הופכים פניהם למערב */
       for(let i=0;i<c.n;i++){const d=G.D[i],f=Math.max(0,Math.min(1,(T-d.d)/40)),u=d.u-80*(1-f),p=Y.WQ(u,d.v,3.5),walk=f<1;Dm.position.copy(p);Dm.rotation.set(0,walk?0:Math.PI,0);Dm.updateMatrix();c.fig.setMatrixAt(i,Dm.matrix);c.M.makeTranslation(0,1.56,0);c.M.premultiply(Dm.matrix);c.head.setMatrixAt(i,c.M);c.fig.setAmp(i,walk?1:0.15)}
       c.fig.instanceMatrix.needsUpdate=c.head.instanceMatrix.needsUpdate=true}};
-  (window.__DAYQ=window.__DAYQ||[]).push(["sukkot",{title:"יום בחג הסוכות",fest:"sukkot",stages:ST.map(s=>({k:s.k,h:s.h?(Z=>s.h(Z)):23.5,n:s.n,tag:(s.t.match(/^(📜|⚖️|💡)/)||["📜"])[0],src:s.r,t:s.t,act:null,pose:Array.isArray(s.pose)?AP(...s.pose):(()=>poseOf(s)),apply(){K=s.k;t0=performance.now()/1000;sig=""}}))}]);
+  (window.__DAYQ=window.__DAYQ||[]).push(["sukkot",{title:"יום בחג הסוכות",fest:"sukkot",stages:ST.map(s=>({k:s.k,h:s.h?(Z=>s.h(Z)):23.5,n:s.n,tag:(s.t.match(/^(📜|⚖️|💡)/)||["📜"])[0],src:s.r,t:s.t,act:null,pose:Array.isArray(s.pose)?AP(...s.pose):(()=>poseOf(s)),apply(){festOn("sukkot");K=s.k;t0=performance.now()/1000;sig="";if(window.__sukUI)window.__sukUI()}}))}]);
   return api})();
 window.__YKD=YKD;window.__SUKD=SUKD; /* לבדיקות */
