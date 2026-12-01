@@ -235,7 +235,7 @@ const MAPR=2000,MAPS=2048,MAPK=MAPS/(2*MAPR),MAPC=(function(){const c=document.c
   {let sx=0,sn=0;GEO.OLD&&GEO.OLD.forEach(q=>{sx+=q[0];sn+=q[1]});if(GEO.OLD)lab("העיר העתיקה",[sx/GEO.OLD.length-250,sn/GEO.OLD.length])}
   lab("הר הזיתים",[900,80]);return c})();
 const MB=SATB.old;const MINIV={cx:0,cy:0,span:0};
-function hudTick(){const fw=new THREE.Vector3();camera.getWorldDirection(fw);const nW=new THREE.Vector3(0,0,-1).applyAxisAngle(new THREE.Vector3(0,1,0),-THETA);const ang=Math.atan2(fw.x*nW.z-fw.z*nW.x,fw.x*nW.x+fw.z*nW.z);document.getElementById("needle").style.transform="rotate("+(ang*180/Math.PI)+"deg)";
+function hudTick(){const fw=new THREE.Vector3();camera.getWorldDirection(fw);const nW=new THREE.Vector3(0,0,-1).applyAxisAngle(new THREE.Vector3(0,1,0),-THETA);const ang=Math.atan2(fw.x*nW.z-fw.z*nW.x,fw.x*nW.x+fw.z*nW.z);document.getElementById("needle").style.transform="rotate("+(ang*180/Math.PI)+"deg)";{const cb=document.getElementById("compass"),n0=Math.abs(ang)<0.05&&!WALK;if(cb.classList.contains("n0")!==n0)cb.classList.toggle("n0",n0)} /* 152.7: בטלפון המצפן מופיע רק כשהמפה לא פונה צפונה */
   const c=document.getElementById("mini");if(c.hidden)return;const x=c.getContext("2d"),l=WG.worldToLocal((PER.on?PER.p:camera.position).clone()),gx=l.x,gn=-l.z,S=c.width,span=1600*MAPK;
   const px0=(gx+MAPR)*MAPK,py0=(MAPR-gn)*MAPK,cx=Math.max(span/2,Math.min(MAPS-span/2,px0)),cy=Math.max(span/2,Math.min(MAPS-span/2,py0));MINIV.cx=cx;MINIV.cy=cy;MINIV.span=span;const M2=q=>[(q[0]-cx)/span*S+S/2,(q[1]-cy)/span*S+S/2];
   x.save();x.beginPath();x.arc(S/2,S/2,S/2,0,7);x.clip();x.drawImage(MAPC,cx-span/2,cy-span/2,span,span,0,0,S,S);
