@@ -313,6 +313,7 @@ renderer.domElement.addEventListener("pointerup",e=>{
   const r=renderer.domElement.getBoundingClientRect();mv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);
   ray.setFromCamera(mv,camera);const shown=o=>{for(let q=o;q;q=q.parent){if(!q.visible&&!q.userData.hid)return false}return true};const hit=ray.intersectObjects(cPick.concat(PICK),false).find(h=>h.object.userData&&h.object.userData.n&&shown(h.object));
   if(hit&&hit.object.userData.train){TRN.ride(hit.instanceId);return}
+  /* 153.0: השכבה "מי רשאי לעמוד כאן" דולקת: כל נגיעה פותחת כרטיס "היכן אני עומד" */if(window.__KZON&&window.__WZ&&!DRONE){const hk=ray.intersectObjects(cPick.concat(PICK),false).find(h=>shown(h.object));if(window.__WZ.tap(hk||null,ray))return}
   if(hit){showInfo(hit.object.userData.inst?hit.object.userData.inst(hit):hit.object.userData);if(DRONE)droneFly(hit.point)}else document.getElementById("infocard").hidden=true;
 });
 

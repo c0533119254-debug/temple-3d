@@ -1918,7 +1918,7 @@ function build(){
       {n:"ההיכל",c:0x9a5fc0,r:"כלים א, ט",t:"⚖️ \"ההיכל מקודש ממנו, שאין נכנס לשם שלא רחוץ ידים ורגלים\" (כלים א, ט). "},
       {n:"קודש הקודשים",c:0x6c4aa8,r:"כלים א, ט; ויקרא טז, ב",t:"⚖️ \"קדש הקדשים מקודש מהם, שאין נכנס לשם אלא כהן גדול ביום הכפורים בשעת העבודה\" (כלים א, ט). "}];
     Z.forEach(z=>{z.info={n:"מי רשאי לעמוד כאן · "+z.n,r:z.r,t:z.t+LAD};z.m=new THREE.MeshBasicMaterial({color:z.c,transparent:true,opacity:0.55,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2,side:THREE.DoubleSide})});
-    window.__KZINFO={n:"מי רשאי לעמוד כאן",r:"כלים א, ו-ט",t:LAD};
+    window.__KZINFO={n:"מי רשאי לעמוד כאן",r:"כלים א, ו-ט",t:"💡 לחצו על כל מקום במודל, ותראו היכן אתם עומדים: באיזו קדושה, מי רשאי להיכנס לשם, ומה ההבדל בין יחזקאל לרמב״ם במקום הזה (153.0). "+LAD};
     const pl=(z,u0,v0,u1,v1,y)=>{const a=W(u0,v0),b=W(u1,v1),m=new THREE.Mesh(new THREE.PlaneGeometry(Math.abs(b[0]-a[0]),Math.abs(b[1]-a[1])),z.m);m.rotation.x=-Math.PI/2;m.position.set((a[0]+b[0])/2,y*A,(a[1]+b[1])/2);m.renderOrder=4;m.userData=z.info;cPick.push(m);KZ.add(m)};
     const [ZM,ZO,ZI,ZB,ZH,ZK]=Z;
     // the outer court (500 × 500) around the raised inner part (0-300 × 200-300)
