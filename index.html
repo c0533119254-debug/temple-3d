@@ -641,7 +641,8 @@ body:has(.infocard.full) #chips{display:none!important}
 .ic-type .kd .ico{width:11px;height:11px;stroke:#fff;stroke-width:2.4}
 .k-help{--pc:#6b6252}
 .ic-type .s1{opacity:.85}
-.ic-btns{justify-content:flex-start!important;gap:8px!important;overflow-x:auto;flex-wrap:nowrap!important;padding:10px 16px 12px!important;scrollbar-width:none}
+/* 152.10: הכפתורים יורדים שורה ולא נחתכים בצד */
+.ic-btns{justify-content:flex-start!important;gap:8px!important;flex-wrap:wrap!important;padding:10px 16px 12px!important}
 .ic-btns::-webkit-scrollbar{display:none}
 .ic-btns button{flex-direction:row!important;gap:6px!important;min-width:0!important;min-height:38px!important;border:1.5px solid var(--ln)!important;border-radius:19px!important;padding:5px 13px!important;white-space:nowrap;flex:none;font:700 13px var(--f-body)!important;color:inherit!important;background:none!important}
 .ic-btns button span.c,.ic-btns button:hover span.c{width:auto!important;height:auto!important;border:0!important;background:none!important;color:inherit!important}
