@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<script>window.__ERRS=[];addEventListener("error",function(e){__ERRS.push((e.message||"")+" @"+(e.lineno||"")+":"+(e.colno||""))});addEventListener("unhandledrejection",function(e){__ERRS.push("P: "+String(e.reason&&e.reason.message||e.reason))});setTimeout(function(){var v=document.createElement("div");v.id="verTag";v.textContent="גרסה 154.0"+(__ERRS.length?" · שגיאה: "+__ERRS.slice(0,2).join(" | "):"");v.style.cssText="position:fixed;left:6px;top:6px;z-index:99999;font:11px/1.3 Arial,sans-serif;color:#F0D58C;background:rgba(9,13,10,.75);padding:2px 7px;border-radius:8px;max-width:90vw;pointer-events:none;direction:rtl";document.body.appendChild(v);0},12000)
+<script>window.__ERRS=[];addEventListener("error",function(e){__ERRS.push((e.message||"")+" @"+(e.lineno||"")+":"+(e.colno||""))});addEventListener("unhandledrejection",function(e){__ERRS.push("P: "+String(e.reason&&e.reason.message||e.reason))});setTimeout(function(){var v=document.createElement("div");v.id="verTag";v.textContent="גרסה 154.0 · 152.0"+(__ERRS.length?" · שגיאה: "+__ERRS.slice(0,2).join(" | "):"");v.style.cssText="position:fixed;left:6px;top:6px;z-index:99999;font:11px/1.3 Arial,sans-serif;color:#F0D58C;background:rgba(9,13,10,.75);padding:2px 7px;border-radius:8px;max-width:90vw;pointer-events:none;direction:rtl";document.body.appendChild(v);0},12000)
 /* גרסה 120: טעינת מרקם עם ניסיון חוזר אחד, כדי שרצפה לא תישאר שחורה אחרי תקלת רשת רגעית */window.LTX=function(u){var t=new THREE.TextureLoader().load(u,undefined,undefined,function(){setTimeout(function(){new THREE.ImageLoader().load(u,function(img){t.image=img;t.needsUpdate=true})},2500)});return t};
 </script>
 <title>והראנו בבניינו · הדמיית בית המקדש השלישי</title>
@@ -169,6 +169,20 @@ body.idle .ui.dim:not(:hover):not(:focus-within){opacity:.45}
 @keyframes lblIn{from{opacity:0}to{opacity:1}}.lbl:not([hidden]){animation:lblIn .22s ease-out}@media (prefers-reduced-motion:reduce){.lbl:not([hidden]){animation:none}}
 .lbl.hl{background:none!important;color:#ffe7a6!important;font-size:14px!important;z-index:3}
 .lbl.hl::after{width:13px;height:13px;background:var(--gold);box-shadow:0 0 0 4px rgba(201,162,75,.35)}
+/* 152.0 · סיכות במפה כמו בגוגל מפות: עיגול בצבע הסוג עם סמל, שם בפס בהיר וקריא גם על אבן בהירה */
+.lbl.pin{flex-direction:row!important;gap:4px!important;text-shadow:none!important;font:700 12.5px var(--f-body)!important;color:#2b2414!important;letter-spacing:0}
+.lbl.pin::after{display:none!important}
+.lbl.pin.rv{flex-direction:row-reverse!important}.lbl.pin.up{flex-direction:column-reverse!important;gap:2px!important}.lbl.pin.dn{flex-direction:column!important;gap:2px!important}
+.lbl.pin .pd{width:26px;height:26px;border-radius:50%;background:var(--pc,#3E7C6B);border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45);display:grid;place-items:center;flex:none;box-sizing:border-box;transition:transform .15s}
+.lbl.pin .pd .ico{width:14px;height:14px;stroke:#fff;stroke-width:2.3}
+.lbl.pin .pt{background:rgba(255,251,240,.94);padding:2px 8px;border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.35);line-height:1.35;white-space:nowrap}
+@media (max-width:720px),(max-height:719px){.lbl.pin .pd{width:24px;height:24px}.lbl.pin .pd .ico{width:13px;height:13px}.lbl.pin{font-size:12px!important}}
+.lbl.pin.hl{font-size:12.5px!important;color:#2b2414!important;z-index:4}.lbl.pin.hl .pd{transform:scale(1.3);box-shadow:0 0 0 4px rgba(201,162,75,.55),0 2px 6px rgba(0,0,0,.5)}.lbl.pin.hl .pt{background:#2b2414;color:#ffe7a6}
+.lbl.pin:hover{filter:none}.lbl.pin:hover .pd{transform:scale(1.12)}.lbl.pin.hl:hover .pd{transform:scale(1.3)}
+.lbl.pin.ic .pt{display:none}.lbl.pin.ic .pd{transform:scale(.7)}.lbl.pin.ic:hover .pd{transform:scale(.85)}
+.clb{position:absolute;top:0;left:0;z-index:3;display:flex;align-items:center;gap:6px;background:rgba(255,251,240,.95);border:0;border-radius:16px;padding:4px 10px 4px 5px;font:700 12.5px var(--f-body);color:#2b2414;box-shadow:0 2px 7px rgba(0,0,0,.45);cursor:pointer;white-space:nowrap;direction:rtl}.clb[hidden]{display:none}.clb .n{background:#2b2414;color:#fff;border-radius:10px;min-width:22px;height:20px;display:grid;place-items:center;font-size:11.5px;padding:0 5px}.clb:hover{background:#fff}
+body.review .clb,body.touring .clb{display:none!important}
+.k-house{--pc:#B8892E}.k-fire{--pc:#B5452B}.k-gate{--pc:#2F5D8A}.k-room{--pc:#8A6A3A}.k-vessel{--pc:#6B4C9A}.k-place{--pc:#3E7C6B}.k-zone{--pc:#5b5466}.k-city,.k-cgate{--pc:#5E6E58}
 /* search: a solid pill, always visible */
 #sbox{position:absolute;top:12px;right:68px;z-index:30;width:min(392px,calc(100% - 92px));direction:rtl}
 #sbox .row1{display:flex;align-items:center;gap:2px;height:48px;padding:0 4px;box-sizing:border-box;border-radius:24px;background:var(--nb2);border:1px solid var(--ln);box-shadow:var(--sh)}

@@ -58,25 +58,32 @@ function frame(){if(window.__SHOWROOM){requestAnimationFrame(frame);return} /* 1
 // a label keeps its place among its neighbours, and shows/hides only after the change holds a moment (no flicker while the camera moves)
 const UIX={f:0,r:[]};
 function uiRects(){if(UIX.f++%20)return UIX.r;const sr=stage.getBoundingClientRect();UIX.r=[];document.querySelectorAll("#sbox,#rail,#hud,.zgrp,#mini,#infocard,.story,#tbar,#stStrip,.exitb,#mplate,#chips,#cta,#backB,#fsB,#shareB").forEach(e=>{if(e.hidden||!e.isConnected)return;const k=e.getBoundingClientRect();if(k.width<2||k.height<2)return;UIX.r.push([k.left-sr.left-6,k.top-sr.top-6,k.right-sr.left+6,k.bottom-sr.top+6])});return UIX.r}
-const ALT=[["translate(-50%,-120%)",(sx,sy,bw)=>[sx-bw/2,sy-34,sx+bw/2,sy-12]],["translate(-50%,20%)",(sx,sy,bw)=>[sx-bw/2,sy+4,sx+bw/2,sy+26]],["translate(8px,-50%)",(sx,sy,bw)=>[sx+8,sy-11,sx+8+bw,sy+11]],["translate(calc(-100% - 8px),-50%)",(sx,sy,bw)=>[sx-8-bw,sy-11,sx-8,sy+11]],["translate(-50%,-230%)",(sx,sy,bw)=>[sx-bw/2,sy-58,sx+bw/2,sy-36]],["translate(-50%,140%)",(sx,sy,bw)=>[sx-bw/2,sy+30,sx+bw/2,sy+52]]];
+/* 152.0 · סיכות כמו בגוגל מפות: הסמל יושב בדיוק על המקום, והשם בפס בהיר לידו (משמאל, מימין, מעל או מתחת). PH = חצי גובה הסמל */
+const PH=SMALL?12:13,ALT=[["translate(calc(-100% + "+PH+"px),-50%)",(sx,sy,bw)=>[sx-bw+PH,sy-PH,sx+PH,sy+PH],""],["translate(-"+PH+"px,-50%)",(sx,sy,bw)=>[sx-PH,sy-PH,sx-PH+bw,sy+PH],"rv"],["translate(-50%,calc(-100% + "+PH+"px))",(sx,sy,bw)=>[sx-bw/2+PH,sy-PH-26,sx+bw/2-PH,sy+PH],"up"],["translate(-50%,-"+PH+"px)",(sx,sy,bw)=>[sx-bw/2+PH,sy-PH,sx+bw/2-PH,sy+PH+26],"dn"]];
 function layoutLabels(w,h,inHouse,LOWC){const now=performance.now(),cp=camera.position,BOX=uiRects().slice(),used=new Set();LBN=0;/* 124.6: במבט מרחוק פחות שמות, כדי שהתמונה לא תתמלא בתוויות קטנות */const LCAP=!STORY&&!WALK&&cp.distanceTo(controls.target)>200?(SMALL?4:6):LMAX;
   const hitB=r=>BOX.some(q=>r[0]<q[2]&&r[2]>q[0]&&r[1]<q[3]&&r[3]>q[1]);
-  labels.forEach(L=>{L._d=cp.distanceTo(L.v)});
+  labels.forEach(L=>{L._d=cp.distanceTo(L.v);if(!L._pd&&window.__pinDeco)window.__pinDeco(L)});
+  /* 152.1 · חשיבות לפי זום, כמו בגוגל מפות: דרגה 1 תמיד עם שם; דרגה 2 עם שם מקרוב ובינוני; דרגה 3 עם שם רק מקרוב, ומרחוק נקודה קטנה בלי שם (נגיעה בה פותחת את הכרטיס). בהליכה ובסיור כמו קודם: כל השמות הקרובים */
+  const FREE=!STORY&&!WALK,TXT=[0,1e9,SMALL?520:650,SMALL?150:185],ICO=[0,1e9,1300,SMALL?420:520],ICAP=SMALL?9:16;let ICN=0;const CLQ=[];
   const set=(L,on,hard)=>{if(hard||L.force){L._on=on;L._sw=0}else if(on!==!!L._on){if(!L._sw)L._sw=now;if(now-L._sw>=(on?160:320)){L._on=on;L._sw=0}}else L._sw=0;L.el.hidden=!L._on};
-  labels.slice().sort((a,b)=>((b.force?1:0)-(a.force?1:0))||((b.pr||0)-(a.pr||0))||((b.c?1:0)-(a.c?1:0))||((b._on?1:0)-(a._on?1:0))||(a._d-b._d)).forEach(L=>{
-    if(!L.force&&(!SHOW_LABELS||(!L.c&&cp.y>420)||(FLOOR==="satm"&&(L.c||cLabels.includes(L)))||(L.wall&&!SHOW_WALL)||(L.kz&&!window.__KZON)||(L.reeds&&!SHOW_REEDS)||(L.tr&&!SHOW_TR)||(L.yk&&!(ACTS&&ACTS.yk&&ACTS.yk.g.visible))||(LOWC&&L.occ)||L.docc||(L.inh?INSIDE!==2:inHouse)||(WALK&&!L.c))){set(L,false,true);return}
+  labels.slice().sort((a,b)=>((b.force?1:0)-(a.force?1:0))||((a.tier||3)-(b.tier||3))||((b.pr||0)-(a.pr||0))||((b.c?1:0)-(a.c?1:0))||((b._on?1:0)-(a._on?1:0))||(a._d-b._d)).forEach(L=>{
+    if(!L.force&&(!SHOW_LABELS||(!L.c&&cp.y>420)||(FLOOR==="satm"&&(L.c||cLabels.includes(L)))||(L.wall&&!SHOW_WALL)||(L.kz&&!window.__KZON)||(L.reeds&&!SHOW_REEDS)||(L.tr&&!SHOW_TR)||(L.yk&&!(ACTS&&ACTS.yk&&ACTS.yk.g.visible))||(LOWC&&L.occ)||(L.docc&&!(L.tier===1&&L._d>400))||(L.inh?INSIDE!==2:inHouse)||(WALK&&!L.c))){set(L,false,true);return}
     const key=L.txt||"";if(key&&used.has(key)&&!L.force){set(L,false,true);return}
     tmp.copy(L.v).project(camera);const dist=L._d;
     if(!(tmp.z<1&&Math.abs(tmp.x)<1&&Math.abs(tmp.y)<1&&dist<(L.m?(WALK?140:230):(WALK?(L.c?300:700):(L.c?1800:4200)))&&(L.force||dist>(L.inh?1:(L.c?6:60))))){set(L,false,true);return}
-    const bw=(L.txt?L.txt.length:8)*7+22,sx=(tmp.x+1)/2*w,sy=(1-tmp.y)/2*h;
+    const bw=(L.sn||L.txt||"--------").length*6.6+18+2*PH+4,sx=(tmp.x+1)/2*w,sy=(1-tmp.y)/2*h,tr=L.tier||3;
+    if(FREE&&!L.force&&!L.el.classList.contains("hl")&&dist>TXT[tr]){ // נקודה קטנה בלי שם
+      const r=[sx-PH+4,sy-PH+4,sx+PH-4,sy+PH-4];const ok=dist<ICO[tr]&&ICN<ICAP&&r[0]>=4&&r[2]<=w-4&&r[1]>=4&&r[3]<=h-4&&!hitB(r);set(L,ok,false);if(!ok)CLQ.push([L,sx,sy]);if(!L._on)return;ICN++;if(key)used.add(key);
+      if(L._ac!=="ic"){if(L._ac)L.el.classList.remove(L._ac);L._ac="ic";L.el.classList.add("ic")}L._alt=-1;BOX.push([r[0]-3,r[1]-3,r[2]+3,r[3]+3]);L.el.style.transform="translate("+Math.round(sx)+"px,"+Math.round(sy)+"px) translate(-50%,-50%)";return}
     // the place the label had last time is tried first, so it does not hop between places
-    const n=L.pr||L.force?ALT.length:1,first=(L._alt||0)<n?(L._alt||0):0;let pick=-1,rect=null;
+    const n=L.pr||L.force||tr<=2?ALT.length:2,first=(L._alt||0)>=0&&(L._alt||0)<n?(L._alt||0):0;let pick=-1,rect=null;
     for(let q=0;q<n;q++){const a=q===0?first:(q<=first?q-1:q);const r=ALT[a][1](sx,sy,bw);if(r[0]<4||r[2]>w-4||r[1]<4||r[3]>h-4)continue;if(!hitB(r)){pick=a;rect=r;break}}
-    let ok=pick>=0&&(L.force||LBN<LCAP);
+    let ok=pick>=0&&(L.force||tr===1||LBN<LCAP);
     set(L,ok,false);
     if(!L._on)return;if(key)used.add(key);LBN++;
-    if(pick<0){pick=Math.min(L._alt||0,ALT.length-1);rect=ALT[pick][1](sx,sy,bw)}
-    L._alt=pick;BOX.push([rect[0]-12,rect[1]-7,rect[2]+12,rect[3]+7]);L.el.style.transform="translate("+Math.round(sx)+"px,"+Math.round(sy)+"px) "+ALT[pick][0]})}
+    if(pick<0){pick=Math.max(0,Math.min(L._alt||0,ALT.length-1));rect=ALT[pick][1](sx,sy,bw)}
+    if(L._alt!==pick||L._ac===undefined||L._ac==="ic"){if(L._ac)L.el.classList.remove(L._ac);L._ac=ALT[pick][2];if(L._ac)L.el.classList.add(L._ac)}L._alt=pick;BOX.push([rect[0]-8,rect[1]-5,rect[2]+8,rect[3]+5]);L.el.style.transform="translate("+Math.round(sx)+"px,"+Math.round(sy)+"px) "+ALT[pick][0]});
+  /* 152.2: מקומות שאין להם מקום על המסך מתקבצים לבועת אזור עם מספר */if(window.__clusterTick)window.__clusterTick(FREE?CLQ:[],BOX,w,h)}
 // camera guard: keep a tour camera out of walls, with a clear line of sight to what it shows
 /* גרסה 117: במאי אוטומטי לתחנות הסיור. אם קיר או עמוד קרוב מסתיר חלק מהפריים (בדיקת 9 קרניים בתוך שדה הראייה מול תיבות ההתנגשות), המצלמה זזה למקום הקרוב ביותר לתנוחה שנכתבה שבו הפריים פנוי והיעד נראה. רק המצלמה זזה */
 function frameClear(p,t,fov){const off0=p.clone().sub(t),d0=off0.length();if(d0<3)return;const R=d0*2.2+10,near=COL.filter(c=>c.x1>t.x-R&&c.x0<t.x+R&&c.z1>t.z-R&&c.z0<t.z+R);if(!near.length)return;

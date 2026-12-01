@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<script>window.__ERRS=[];addEventListener("error",function(e){__ERRS.push((e.message||"")+" @"+(e.lineno||"")+":"+(e.colno||""))});addEventListener("unhandledrejection",function(e){__ERRS.push("P: "+String(e.reason&&e.reason.message||e.reason))});setTimeout(function(){var v=document.createElement("div");v.id="verTag";v.textContent="גרסה 154.0"+(__ERRS.length?" · שגיאה: "+__ERRS.slice(0,2).join(" | "):"");v.style.cssText="position:fixed;left:6px;top:6px;z-index:99999;font:11px/1.3 Arial,sans-serif;color:#F0D58C;background:rgba(9,13,10,.75);padding:2px 7px;border-radius:8px;max-width:90vw;pointer-events:none;direction:rtl";document.body.appendChild(v);0},12000)
+<script>window.__ERRS=[];addEventListener("error",function(e){__ERRS.push((e.message||"")+" @"+(e.lineno||"")+":"+(e.colno||""))});addEventListener("unhandledrejection",function(e){__ERRS.push("P: "+String(e.reason&&e.reason.message||e.reason))});setTimeout(function(){var v=document.createElement("div");v.id="verTag";v.textContent="גרסה 154.0 · 152.0"+(__ERRS.length?" · שגיאה: "+__ERRS.slice(0,2).join(" | "):"");v.style.cssText="position:fixed;left:6px;top:6px;z-index:99999;font:11px/1.3 Arial,sans-serif;color:#F0D58C;background:rgba(9,13,10,.75);padding:2px 7px;border-radius:8px;max-width:90vw;pointer-events:none;direction:rtl";document.body.appendChild(v);0},12000)
 /* גרסה 120: טעינת מרקם עם ניסיון חוזר אחד, כדי שרצפה לא תישאר שחורה אחרי תקלת רשת רגעית */window.LTX=function(u){var t=new THREE.TextureLoader().load(u,undefined,undefined,function(){setTimeout(function(){new THREE.ImageLoader().load(u,function(img){t.image=img;t.needsUpdate=true})},2500)});return t};
 </script>
 <title>והראנו בבניינו · הדמיית בית המקדש השלישי</title>
@@ -169,6 +169,20 @@ body.idle .ui.dim:not(:hover):not(:focus-within){opacity:.45}
 @keyframes lblIn{from{opacity:0}to{opacity:1}}.lbl:not([hidden]){animation:lblIn .22s ease-out}@media (prefers-reduced-motion:reduce){.lbl:not([hidden]){animation:none}}
 .lbl.hl{background:none!important;color:#ffe7a6!important;font-size:14px!important;z-index:3}
 .lbl.hl::after{width:13px;height:13px;background:var(--gold);box-shadow:0 0 0 4px rgba(201,162,75,.35)}
+/* 152.0 · סיכות במפה כמו בגוגל מפות: עיגול בצבע הסוג עם סמל, שם בפס בהיר וקריא גם על אבן בהירה */
+.lbl.pin{flex-direction:row!important;gap:4px!important;text-shadow:none!important;font:700 12.5px var(--f-body)!important;color:#2b2414!important;letter-spacing:0}
+.lbl.pin::after{display:none!important}
+.lbl.pin.rv{flex-direction:row-reverse!important}.lbl.pin.up{flex-direction:column-reverse!important;gap:2px!important}.lbl.pin.dn{flex-direction:column!important;gap:2px!important}
+.lbl.pin .pd{width:26px;height:26px;border-radius:50%;background:var(--pc,#3E7C6B);border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45);display:grid;place-items:center;flex:none;box-sizing:border-box;transition:transform .15s}
+.lbl.pin .pd .ico{width:14px;height:14px;stroke:#fff;stroke-width:2.3}
+.lbl.pin .pt{background:rgba(255,251,240,.94);padding:2px 8px;border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.35);line-height:1.35;white-space:nowrap}
+@media (max-width:720px),(max-height:719px){.lbl.pin .pd{width:24px;height:24px}.lbl.pin .pd .ico{width:13px;height:13px}.lbl.pin{font-size:12px!important}}
+.lbl.pin.hl{font-size:12.5px!important;color:#2b2414!important;z-index:4}.lbl.pin.hl .pd{transform:scale(1.3);box-shadow:0 0 0 4px rgba(201,162,75,.55),0 2px 6px rgba(0,0,0,.5)}.lbl.pin.hl .pt{background:#2b2414;color:#ffe7a6}
+.lbl.pin:hover{filter:none}.lbl.pin:hover .pd{transform:scale(1.12)}.lbl.pin.hl:hover .pd{transform:scale(1.3)}
+.lbl.pin.ic .pt{display:none}.lbl.pin.ic .pd{transform:scale(.7)}.lbl.pin.ic:hover .pd{transform:scale(.85)}
+.clb{position:absolute;top:0;left:0;z-index:3;display:flex;align-items:center;gap:6px;background:rgba(255,251,240,.95);border:0;border-radius:16px;padding:4px 10px 4px 5px;font:700 12.5px var(--f-body);color:#2b2414;box-shadow:0 2px 7px rgba(0,0,0,.45);cursor:pointer;white-space:nowrap;direction:rtl}.clb[hidden]{display:none}.clb .n{background:#2b2414;color:#fff;border-radius:10px;min-width:22px;height:20px;display:grid;place-items:center;font-size:11.5px;padding:0 5px}.clb:hover{background:#fff}
+body.review .clb,body.touring .clb{display:none!important}
+.k-house{--pc:#B8892E}.k-fire{--pc:#B5452B}.k-gate{--pc:#2F5D8A}.k-room{--pc:#8A6A3A}.k-vessel{--pc:#6B4C9A}.k-place{--pc:#3E7C6B}.k-zone{--pc:#5b5466}.k-city,.k-cgate{--pc:#5E6E58}
 /* search: a solid pill, always visible */
 #sbox{position:absolute;top:12px;right:68px;z-index:30;width:min(392px,calc(100% - 92px));direction:rtl}
 #sbox .row1{display:flex;align-items:center;gap:2px;height:48px;padding:0 4px;box-sizing:border-box;border-radius:24px;background:var(--nb2);border:1px solid var(--ln);box-shadow:var(--sh)}
@@ -15412,25 +15426,32 @@ function frame(){if(window.__SHOWROOM){requestAnimationFrame(frame);return} /* 1
 // a label keeps its place among its neighbours, and shows/hides only after the change holds a moment (no flicker while the camera moves)
 const UIX={f:0,r:[]};
 function uiRects(){if(UIX.f++%20)return UIX.r;const sr=stage.getBoundingClientRect();UIX.r=[];document.querySelectorAll("#sbox,#rail,#hud,.zgrp,#mini,#infocard,.story,#tbar,#stStrip,.exitb,#mplate,#chips,#cta,#backB,#fsB,#shareB").forEach(e=>{if(e.hidden||!e.isConnected)return;const k=e.getBoundingClientRect();if(k.width<2||k.height<2)return;UIX.r.push([k.left-sr.left-6,k.top-sr.top-6,k.right-sr.left+6,k.bottom-sr.top+6])});return UIX.r}
-const ALT=[["translate(-50%,-120%)",(sx,sy,bw)=>[sx-bw/2,sy-34,sx+bw/2,sy-12]],["translate(-50%,20%)",(sx,sy,bw)=>[sx-bw/2,sy+4,sx+bw/2,sy+26]],["translate(8px,-50%)",(sx,sy,bw)=>[sx+8,sy-11,sx+8+bw,sy+11]],["translate(calc(-100% - 8px),-50%)",(sx,sy,bw)=>[sx-8-bw,sy-11,sx-8,sy+11]],["translate(-50%,-230%)",(sx,sy,bw)=>[sx-bw/2,sy-58,sx+bw/2,sy-36]],["translate(-50%,140%)",(sx,sy,bw)=>[sx-bw/2,sy+30,sx+bw/2,sy+52]]];
+/* 152.0 · סיכות כמו בגוגל מפות: הסמל יושב בדיוק על המקום, והשם בפס בהיר לידו (משמאל, מימין, מעל או מתחת). PH = חצי גובה הסמל */
+const PH=SMALL?12:13,ALT=[["translate(calc(-100% + "+PH+"px),-50%)",(sx,sy,bw)=>[sx-bw+PH,sy-PH,sx+PH,sy+PH],""],["translate(-"+PH+"px,-50%)",(sx,sy,bw)=>[sx-PH,sy-PH,sx-PH+bw,sy+PH],"rv"],["translate(-50%,calc(-100% + "+PH+"px))",(sx,sy,bw)=>[sx-bw/2+PH,sy-PH-26,sx+bw/2-PH,sy+PH],"up"],["translate(-50%,-"+PH+"px)",(sx,sy,bw)=>[sx-bw/2+PH,sy-PH,sx+bw/2-PH,sy+PH+26],"dn"]];
 function layoutLabels(w,h,inHouse,LOWC){const now=performance.now(),cp=camera.position,BOX=uiRects().slice(),used=new Set();LBN=0;/* 124.6: במבט מרחוק פחות שמות, כדי שהתמונה לא תתמלא בתוויות קטנות */const LCAP=!STORY&&!WALK&&cp.distanceTo(controls.target)>200?(SMALL?4:6):LMAX;
   const hitB=r=>BOX.some(q=>r[0]<q[2]&&r[2]>q[0]&&r[1]<q[3]&&r[3]>q[1]);
-  labels.forEach(L=>{L._d=cp.distanceTo(L.v)});
+  labels.forEach(L=>{L._d=cp.distanceTo(L.v);if(!L._pd&&window.__pinDeco)window.__pinDeco(L)});
+  /* 152.1 · חשיבות לפי זום, כמו בגוגל מפות: דרגה 1 תמיד עם שם; דרגה 2 עם שם מקרוב ובינוני; דרגה 3 עם שם רק מקרוב, ומרחוק נקודה קטנה בלי שם (נגיעה בה פותחת את הכרטיס). בהליכה ובסיור כמו קודם: כל השמות הקרובים */
+  const FREE=!STORY&&!WALK,TXT=[0,1e9,SMALL?520:650,SMALL?150:185],ICO=[0,1e9,1300,SMALL?420:520],ICAP=SMALL?9:16;let ICN=0;const CLQ=[];
   const set=(L,on,hard)=>{if(hard||L.force){L._on=on;L._sw=0}else if(on!==!!L._on){if(!L._sw)L._sw=now;if(now-L._sw>=(on?160:320)){L._on=on;L._sw=0}}else L._sw=0;L.el.hidden=!L._on};
-  labels.slice().sort((a,b)=>((b.force?1:0)-(a.force?1:0))||((b.pr||0)-(a.pr||0))||((b.c?1:0)-(a.c?1:0))||((b._on?1:0)-(a._on?1:0))||(a._d-b._d)).forEach(L=>{
-    if(!L.force&&(!SHOW_LABELS||(!L.c&&cp.y>420)||(FLOOR==="satm"&&(L.c||cLabels.includes(L)))||(L.wall&&!SHOW_WALL)||(L.kz&&!window.__KZON)||(L.reeds&&!SHOW_REEDS)||(L.tr&&!SHOW_TR)||(L.yk&&!(ACTS&&ACTS.yk&&ACTS.yk.g.visible))||(LOWC&&L.occ)||L.docc||(L.inh?INSIDE!==2:inHouse)||(WALK&&!L.c))){set(L,false,true);return}
+  labels.slice().sort((a,b)=>((b.force?1:0)-(a.force?1:0))||((a.tier||3)-(b.tier||3))||((b.pr||0)-(a.pr||0))||((b.c?1:0)-(a.c?1:0))||((b._on?1:0)-(a._on?1:0))||(a._d-b._d)).forEach(L=>{
+    if(!L.force&&(!SHOW_LABELS||(!L.c&&cp.y>420)||(FLOOR==="satm"&&(L.c||cLabels.includes(L)))||(L.wall&&!SHOW_WALL)||(L.kz&&!window.__KZON)||(L.reeds&&!SHOW_REEDS)||(L.tr&&!SHOW_TR)||(L.yk&&!(ACTS&&ACTS.yk&&ACTS.yk.g.visible))||(LOWC&&L.occ)||(L.docc&&!(L.tier===1&&L._d>400))||(L.inh?INSIDE!==2:inHouse)||(WALK&&!L.c))){set(L,false,true);return}
     const key=L.txt||"";if(key&&used.has(key)&&!L.force){set(L,false,true);return}
     tmp.copy(L.v).project(camera);const dist=L._d;
     if(!(tmp.z<1&&Math.abs(tmp.x)<1&&Math.abs(tmp.y)<1&&dist<(L.m?(WALK?140:230):(WALK?(L.c?300:700):(L.c?1800:4200)))&&(L.force||dist>(L.inh?1:(L.c?6:60))))){set(L,false,true);return}
-    const bw=(L.txt?L.txt.length:8)*7+22,sx=(tmp.x+1)/2*w,sy=(1-tmp.y)/2*h;
+    const bw=(L.sn||L.txt||"--------").length*6.6+18+2*PH+4,sx=(tmp.x+1)/2*w,sy=(1-tmp.y)/2*h,tr=L.tier||3;
+    if(FREE&&!L.force&&!L.el.classList.contains("hl")&&dist>TXT[tr]){ // נקודה קטנה בלי שם
+      const r=[sx-PH+4,sy-PH+4,sx+PH-4,sy+PH-4];const ok=dist<ICO[tr]&&ICN<ICAP&&r[0]>=4&&r[2]<=w-4&&r[1]>=4&&r[3]<=h-4&&!hitB(r);set(L,ok,false);if(!ok)CLQ.push([L,sx,sy]);if(!L._on)return;ICN++;if(key)used.add(key);
+      if(L._ac!=="ic"){if(L._ac)L.el.classList.remove(L._ac);L._ac="ic";L.el.classList.add("ic")}L._alt=-1;BOX.push([r[0]-3,r[1]-3,r[2]+3,r[3]+3]);L.el.style.transform="translate("+Math.round(sx)+"px,"+Math.round(sy)+"px) translate(-50%,-50%)";return}
     // the place the label had last time is tried first, so it does not hop between places
-    const n=L.pr||L.force?ALT.length:1,first=(L._alt||0)<n?(L._alt||0):0;let pick=-1,rect=null;
+    const n=L.pr||L.force||tr<=2?ALT.length:2,first=(L._alt||0)>=0&&(L._alt||0)<n?(L._alt||0):0;let pick=-1,rect=null;
     for(let q=0;q<n;q++){const a=q===0?first:(q<=first?q-1:q);const r=ALT[a][1](sx,sy,bw);if(r[0]<4||r[2]>w-4||r[1]<4||r[3]>h-4)continue;if(!hitB(r)){pick=a;rect=r;break}}
-    let ok=pick>=0&&(L.force||LBN<LCAP);
+    let ok=pick>=0&&(L.force||tr===1||LBN<LCAP);
     set(L,ok,false);
     if(!L._on)return;if(key)used.add(key);LBN++;
-    if(pick<0){pick=Math.min(L._alt||0,ALT.length-1);rect=ALT[pick][1](sx,sy,bw)}
-    L._alt=pick;BOX.push([rect[0]-12,rect[1]-7,rect[2]+12,rect[3]+7]);L.el.style.transform="translate("+Math.round(sx)+"px,"+Math.round(sy)+"px) "+ALT[pick][0]})}
+    if(pick<0){pick=Math.max(0,Math.min(L._alt||0,ALT.length-1));rect=ALT[pick][1](sx,sy,bw)}
+    if(L._alt!==pick||L._ac===undefined||L._ac==="ic"){if(L._ac)L.el.classList.remove(L._ac);L._ac=ALT[pick][2];if(L._ac)L.el.classList.add(L._ac)}L._alt=pick;BOX.push([rect[0]-8,rect[1]-5,rect[2]+8,rect[3]+5]);L.el.style.transform="translate("+Math.round(sx)+"px,"+Math.round(sy)+"px) "+ALT[pick][0]});
+  /* 152.2: מקומות שאין להם מקום על המסך מתקבצים לבועת אזור עם מספר */if(window.__clusterTick)window.__clusterTick(FREE?CLQ:[],BOX,w,h)}
 // camera guard: keep a tour camera out of walls, with a clear line of sight to what it shows
 /* גרסה 117: במאי אוטומטי לתחנות הסיור. אם קיר או עמוד קרוב מסתיר חלק מהפריים (בדיקת 9 קרניים בתוך שדה הראייה מול תיבות ההתנגשות), המצלמה זזה למקום הקרוב ביותר לתנוחה שנכתבה שבו הפריים פנוי והיעד נראה. רק המצלמה זזה */
 function frameClear(p,t,fov){const off0=p.clone().sub(t),d0=off0.length();if(d0<3)return;const R=d0*2.2+10,near=COL.filter(c=>c.x1>t.x-R&&c.x0<t.x+R&&c.z1>t.z-R&&c.z0<t.z+R);if(!near.length)return;
@@ -16777,13 +16798,31 @@ const words=s=>norm(s).split(/[^א-תa-z0-9]+/).filter(Boolean).map(w=>w.length>
 const fz=w=>w.replace(/[ךםןףץ]/g,c=>({"ך":"כ","ם":"מ","ן":"נ","ף":"פ","ץ":"צ"})[c]).replace(/[וי]/g,"").replace(/ט/g,"ת").replace(/ח/g,"כ").replace(/ס/g,"ש").replace(/ק/g,"כ").replace(/א$/,"ה");
 const lev1=(a,b)=>{if(Math.abs(a.length-b.length)>1)return false;let i=0;while(i<a.length&&i<b.length&&a[i]===b[i])i++;return a.slice(i+1)===b.slice(i+1)||a.slice(i)===b.slice(i+1)||a.slice(i+1)===b.slice(i)};
 const CATS=[["שערים","gate",/שער|פתח/],["לשכות","room",/לשכ|תאים|בית המוקד|בית החליפות|בית הטבילה|בית אבטינס/],["מזבח","fire",/מזבח|כבש|סובב|יסוד|קרנ|מערכה|שיתין/],["כלים","vessel",/מנור|שולחן|כיור|ארון|מכונ|כלי|חצוצר|מחת|ציץ|לחם הפנים|קטורת|פרוכת|אבן השתי|דוכן/],["הבית","house",/היכל|אולם|קודש|הבית|צלע|עליי/]];
-const catOf=(n,city)=>{if(city)return["מקומות בעיר","city"];for(const c of CATS)if(c[2].test(n))return[c[0],c[1]];return["חלקי המקדש","diamond"]};
+/* 152.0 · סוג אחד לכל מקום, לפי השם שלו: אותו סוג קובע את צבע הסיכה, את הסמל, את קבוצת החיפוש ואת כפתורי הסינון */
+const kindOf=(n,city)=>{n=String(n||"").trim();if(city)return /^(שער|השער)/.test(n)?"cgate":"city";
+  if(/^(שער|פשפש|פתח|פתחי|השער|תאי השער|אולם השער|אילי השער|מקום הנשיא)/.test(n))return"gate";
+  if(/^בית דין|כבש הפרה/.test(n))return"place";
+  if(/מזבח הזהב|מנור|שולחן|כיור|ארון|מכונ|כלי|חצוצר|לחם הפנים|קטורת|פרוכת|אבן השתי|דוכן|שופרות/.test(n)&&!/^לשכ/.test(n))return"vessel";
+  if(/מזבח|^כבש|סובב|קרנות|מערכה|שיתין|^תפוח|בין האולם ולמזבח/.test(n))return"fire";
+  if(/^(הבית|ההיכל|היכל|קודש הקודשים|האולם|אולם הבית|הצלעות|הר הבית)/.test(n))return"house";
+  if(/לשכ|^בית (הטבילה|אבטינס|המוקד|החליפות|המטבחיים)|מבשלות|^תאי|^תאים/.test(n))return"room";
+  return"place"};
+const KCAT={house:"הבית",fire:"מזבח",gate:"שערים",room:"לשכות",vessel:"כלים",place:"חלקי המקדש",zone:"חלקי המקדש",city:"מקומות בעיר",cgate:"מקומות בעיר"},KIC={house:"house",fire:"fire",gate:"gate",room:"room",vessel:"vessel",place:"diamond",zone:"layers",city:"city",cgate:"gate"};
+const catOf=(n,city)=>{const k=kindOf(n,city);return[KCAT[k],KIC[k]]};
 const isCity=L=>!L.c&&!cLabels.includes(L);
+/* 152.0 · סיכה לכל תווית: עיגול צבעוני עם סמל במקום עצמו, והשם בפס בהיר. שם ארוך מתקצר (החלק שאחרי " · " נשאר בכרטיס) */
+const shortName=t=>{t=String(t||"");let s=t.split(" · ")[0];if(s.length>22)s=s.replace(/\s*\([^)]*\)\s*$/,"");return s};
+/* 152.1 · דרגת חשיבות: 1 = תמיד עם שם, 2 = עם שם מקרוב ובינוני, 3 = עם שם רק מקרוב */
+const T1=/^(הבית|המזבח|שער צפון|שער דרום|שער המזרח|הכותל המערבי|רחבת הכותל|הר הזיתים|עיר דוד)$/,T2=/^(לשכת הגזית|מגדל דוד|כנסיית הקבר|נחל קדרון|הקרדו|בית הכנסת החורבה|שער קיפונוס|שער חולדה)/;
+const tierOf=(L,k)=>{const n=L.sn||L.txt||"";if(L.kz||L.reeds||L.wall)return 2;if(T1.test(n))return 1;if(T2.test(n)||L.pr||k==="gate"||k==="cgate"||k==="house")return 2;return 3};
+window.__pinDeco=L=>{if(!L||!L.el||L._pd)return;L._pd=1;const k=L.kz?"zone":L.wall?"city":kindOf(L.txt,isCity(L));L.kind=k;L.sn=shortName(L.txt);L.tier=tierOf(L,k);
+  const el=L.el;el.classList.add("pin","k-"+k);el.innerHTML='<span class="pd">'+I(KIC[k])+'</span><span class="pt">'+esc(L.sn)+'</span>';if(L.sn!==L.txt)el.title=L.txt;el.setAttribute("aria-label",L.txt)};
+labels.forEach(L=>window.__pinDeco(L));
 // area of a place, for the Places drawer (compound units: u east, v south; house 100-200, inner court 200-300)
 function areaOf(L){if(isCity(L))return"העיר";const n=L.txt||"";if(/שער/.test(n))return"שערים";if(!COMP)return"עזרה חיצונה";const u=(L.v.x-COMP.X0)/A,v=(COMP.N0+L.v.z)/A;
   if(/היכל|אולם|קודש|הבית|תאים|צלע|כרוב|פרוכת|מנורה|שולחן|מזבח הזהב|אבן השתי/.test(n)&&u<206)return"הבית";if(u>=95&&u<=306&&v>=165&&v<=335)return"עזרה פנימית";return"עזרה חיצונה"}
 function buildIndex(){const out=[],seen=new Set();
-  labels.forEach(L=>{if(!L.txt||!L.el||!L.el.isConnected)return;const k=norm(L.txt);if(seen.has(k))return;seen.add(k);const c=catOf(L.txt+" "+(L.info&&L.info.n||""),isCity(L));out.push({n:L.txt,sub:L.info&&L.info.r||"",cat:c[0],ic:c[1],L,w:words(L.txt+" "+(L.info?L.info.n:"")),w2:words(L.info?L.info.t:""),go:()=>pickLabel(L)})});
+  labels.forEach(L=>{if(!L.txt||!L.el||!L.el.isConnected)return;const k=norm(L.txt);if(seen.has(k))return;seen.add(k);const c=catOf(L.txt,isCity(L));out.push({n:L.txt,sub:L.info&&L.info.r||"",cat:c[0],ic:c[1],L,w:words(L.txt+" "+(L.info?L.info.n:"")),w2:words(L.info?L.info.t:""),go:()=>pickLabel(L)})});
   const shown=o=>{for(let q=o;q;q=q.parent){if(!q.visible&&!q.userData.hid)return false}return true};
   cPick.concat(PICK).forEach(o=>{const d=o.userData;if(!d||!d.n||d.train||o.isInstancedMesh||o.__lodFar||!shown(o))return;const k=norm(d.n);if(seen.has(k))return;seen.add(k);const c=catOf(d.n,PICK.includes(o));out.push({n:d.n,sub:d.r||"",cat:c[0],ic:c[1],w:words(d.n),w2:words(d.t),go:()=>pickObj(o)})});
   Object.keys(STORIES).forEach(key=>{const S=STORIES[key];out.push({n:"סיור: "+S.title,sub:S.steps.length+" תחנות",cat:"סיורים",ic:"tour",w:words(S.title+" סיור"),w2:words(S.steps.map(s=>s.title).join(" ")),go:()=>startTour(key)})});
@@ -16817,9 +16856,23 @@ $("sx").onclick=()=>{sq.value="";chip(null);sres.hidden=true;sq.focus()};
 document.addEventListener("pointerdown",e=>{if(!sbox.contains(e.target))sres.hidden=true},true);
 window.addEventListener("keydown",e=>{if(e.key==="/"&&document.activeElement!==sq&&!/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName)){e.preventDefault();sq.focus()}});
 // --- going to things ---
-function hl(el){document.querySelectorAll(".lbl.hl").forEach(x=>{if(!labels.find(L=>L.el===x&&L.force))x.classList.remove("hl")});if(!el)return;el.classList.add("hl");clearTimeout(hl._t);hl._t=setTimeout(()=>{if(!labels.find(L=>L.el===el&&L.force))el.classList.remove("hl")},8000)}
+function hl(el){document.querySelectorAll(".lbl.hl").forEach(x=>{if(!labels.find(L=>L.el===x&&L.force))x.classList.remove("hl")});if(!el)return;el.classList.add("hl");clearTimeout(hl._t);/* 152.0: הסיכה שנבחרה נשארת מודגשת כל עוד הכרטיס שלה פתוח */hl._t=setTimeout(function f(){const c=document.getElementById("infocard");if(c&&!c.hidden&&el.isConnected){hl._t=setTimeout(f,1500);return}if(!labels.find(L=>L.el===el&&L.force))el.classList.remove("hl")},8000)}
 function pickLabel(L){goLabel(L);hl(L.el);L.pin=performance.now()}
 const _goLabel=goLabel;goLabel=function(L){UIPT=L.v.clone();UIPT._L=L;_goLabel(L);UIPT=null};
+/* 152.2 · בועות אזור, כמו קבוצות בגוגל מפות: מרחוק, המקומות הקטנים של אזור אחד (שאין להם מקום על המסך) נאספים לבועה אחת עם שם האזור ומספר. נגיעה בבועה טסה אל האזור, והמקומות נפתחים */
+const CLB={el:{},anc:null};
+function bubArea(L){if(L._ba!==undefined)return L._ba;let a=null;
+  if(isCity(L)){if(!CLB.anc)CLB.anc=["רחבת הכותל","עיר דוד","הר הזיתים"].map(n=>labels.find(x=>x.txt===n)).filter(Boolean);let best=140;CLB.anc.forEach(A=>{const d=Math.hypot(A.v.x-L.v.x,A.v.z-L.v.z);if(d<best){best=d;a=A.txt}})}
+  else if(COMP){const r=areaOf(L);a=r==="הבית"||r==="עזרה פנימית"?"העזרה הפנימית":r==="עזרה חיצונה"?"העזרה החיצונה":null}
+  if(COMP)L._ba=a;return a}
+window.__clusterTick=(Q,BOX,w,h)=>{const g={};Q.forEach(q=>{if(!q[0].el.isConnected)return;const a=bubArea(q[0]);if(!a)return;(g[a]=g[a]||[]).push(q)});
+  const seen=new Set();Object.keys(g).forEach(a=>{const m=g[a];if(m.length<3)return;let x=0,y=0;m.forEach(q=>{x+=q[1];y+=q[2]});x/=m.length;y/=m.length;
+    const bw=a.length*7.4+48,hitB=r=>BOX.some(b=>r[0]<b[2]&&r[2]>b[0]&&r[1]<b[3]&&r[3]>b[1]);let r=null;
+    for(const dy of [0,-30,30,-60,60]){const t=[x-bw/2,y+dy-15,x+bw/2,y+dy+15];if(t[0]>=4&&t[2]<=w-4&&t[1]>=4&&t[3]<=h-4&&!hitB(t)){r=t;break}}if(!r)return;
+    let el=CLB.el[a];if(!el){el=CLB.el[a]=mk("button","clb");el.type="button";stage.appendChild(el);el.addEventListener("pointerdown",e=>{e.stopPropagation()});el.onclick=e=>{e.stopPropagation();const M=el._m||[];if(!M.length)return;const c=new THREE.Vector3();M.forEach(L=>c.add(L.v));c.multiplyScalar(1/M.length);let rr=20;M.forEach(L=>{rr=Math.max(rr,Math.hypot(L.v.x-c.x,L.v.z-c.z))});closeInfo();flyToPoint(c,rr*1.05)}}
+    el._m=m.map(q=>q[0]);const n=m.length;if(el._n!==n){el._n=n;el.innerHTML='<span class="n"><bdi>'+n+'</bdi></span><span>'+esc(a)+'</span>';el.setAttribute("aria-label",a+": "+n+" מקומות. נגיעה מקרבת אל האזור")}
+    el.hidden=false;el.style.transform="translate("+Math.round((r[0]+r[2])/2)+"px,"+Math.round((r[1]+r[3])/2)+"px) translate(-50%,-50%)";BOX.push(r);seen.add(a)});
+  Object.keys(CLB.el).forEach(a=>{if(!seen.has(a))CLB.el[a].hidden=true})};
 function flyToPoint(c,r){if(STORY)STORY.stop();if(WALK)stopWalk();if(DRONE){droneFly(c.clone());return}
   const [p,t]=frameView(c,Math.min(r,220),16);
   document.querySelectorAll("#viewSeg button[data-v]").forEach(x=>x.setAttribute("aria-pressed","false"));

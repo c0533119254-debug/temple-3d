@@ -21,13 +21,31 @@ const words=s=>norm(s).split(/[^א-תa-z0-9]+/).filter(Boolean).map(w=>w.length>
 const fz=w=>w.replace(/[ךםןףץ]/g,c=>({"ך":"כ","ם":"מ","ן":"נ","ף":"פ","ץ":"צ"})[c]).replace(/[וי]/g,"").replace(/ט/g,"ת").replace(/ח/g,"כ").replace(/ס/g,"ש").replace(/ק/g,"כ").replace(/א$/,"ה");
 const lev1=(a,b)=>{if(Math.abs(a.length-b.length)>1)return false;let i=0;while(i<a.length&&i<b.length&&a[i]===b[i])i++;return a.slice(i+1)===b.slice(i+1)||a.slice(i)===b.slice(i+1)||a.slice(i+1)===b.slice(i)};
 const CATS=[["שערים","gate",/שער|פתח/],["לשכות","room",/לשכ|תאים|בית המוקד|בית החליפות|בית הטבילה|בית אבטינס/],["מזבח","fire",/מזבח|כבש|סובב|יסוד|קרנ|מערכה|שיתין/],["כלים","vessel",/מנור|שולחן|כיור|ארון|מכונ|כלי|חצוצר|מחת|ציץ|לחם הפנים|קטורת|פרוכת|אבן השתי|דוכן/],["הבית","house",/היכל|אולם|קודש|הבית|צלע|עליי/]];
-const catOf=(n,city)=>{if(city)return["מקומות בעיר","city"];for(const c of CATS)if(c[2].test(n))return[c[0],c[1]];return["חלקי המקדש","diamond"]};
+/* 152.0 · סוג אחד לכל מקום, לפי השם שלו: אותו סוג קובע את צבע הסיכה, את הסמל, את קבוצת החיפוש ואת כפתורי הסינון */
+const kindOf=(n,city)=>{n=String(n||"").trim();if(city)return /^(שער|השער)/.test(n)?"cgate":"city";
+  if(/^(שער|פשפש|פתח|פתחי|השער|תאי השער|אולם השער|אילי השער|מקום הנשיא)/.test(n))return"gate";
+  if(/^בית דין|כבש הפרה/.test(n))return"place";
+  if(/מזבח הזהב|מנור|שולחן|כיור|ארון|מכונ|כלי|חצוצר|לחם הפנים|קטורת|פרוכת|אבן השתי|דוכן|שופרות/.test(n)&&!/^לשכ/.test(n))return"vessel";
+  if(/מזבח|^כבש|סובב|קרנות|מערכה|שיתין|^תפוח|בין האולם ולמזבח/.test(n))return"fire";
+  if(/^(הבית|ההיכל|היכל|קודש הקודשים|האולם|אולם הבית|הצלעות|הר הבית)/.test(n))return"house";
+  if(/לשכ|^בית (הטבילה|אבטינס|המוקד|החליפות|המטבחיים)|מבשלות|^תאי|^תאים/.test(n))return"room";
+  return"place"};
+const KCAT={house:"הבית",fire:"מזבח",gate:"שערים",room:"לשכות",vessel:"כלים",place:"חלקי המקדש",zone:"חלקי המקדש",city:"מקומות בעיר",cgate:"מקומות בעיר"},KIC={house:"house",fire:"fire",gate:"gate",room:"room",vessel:"vessel",place:"diamond",zone:"layers",city:"city",cgate:"gate"};
+const catOf=(n,city)=>{const k=kindOf(n,city);return[KCAT[k],KIC[k]]};
 const isCity=L=>!L.c&&!cLabels.includes(L);
+/* 152.0 · סיכה לכל תווית: עיגול צבעוני עם סמל במקום עצמו, והשם בפס בהיר. שם ארוך מתקצר (החלק שאחרי " · " נשאר בכרטיס) */
+const shortName=t=>{t=String(t||"");let s=t.split(" · ")[0];if(s.length>22)s=s.replace(/\s*\([^)]*\)\s*$/,"");return s};
+/* 152.1 · דרגת חשיבות: 1 = תמיד עם שם, 2 = עם שם מקרוב ובינוני, 3 = עם שם רק מקרוב */
+const T1=/^(הבית|המזבח|שער צפון|שער דרום|שער המזרח|הכותל המערבי|רחבת הכותל|הר הזיתים|עיר דוד)$/,T2=/^(לשכת הגזית|מגדל דוד|כנסיית הקבר|נחל קדרון|הקרדו|בית הכנסת החורבה|שער קיפונוס|שער חולדה)/;
+const tierOf=(L,k)=>{const n=L.sn||L.txt||"";if(L.kz||L.reeds||L.wall)return 2;if(T1.test(n))return 1;if(T2.test(n)||L.pr||k==="gate"||k==="cgate"||k==="house")return 2;return 3};
+window.__pinDeco=L=>{if(!L||!L.el||L._pd)return;L._pd=1;const k=L.kz?"zone":L.wall?"city":kindOf(L.txt,isCity(L));L.kind=k;L.sn=shortName(L.txt);L.tier=tierOf(L,k);
+  const el=L.el;el.classList.add("pin","k-"+k);el.innerHTML='<span class="pd">'+I(KIC[k])+'</span><span class="pt">'+esc(L.sn)+'</span>';if(L.sn!==L.txt)el.title=L.txt;el.setAttribute("aria-label",L.txt)};
+labels.forEach(L=>window.__pinDeco(L));
 // area of a place, for the Places drawer (compound units: u east, v south; house 100-200, inner court 200-300)
 function areaOf(L){if(isCity(L))return"העיר";const n=L.txt||"";if(/שער/.test(n))return"שערים";if(!COMP)return"עזרה חיצונה";const u=(L.v.x-COMP.X0)/A,v=(COMP.N0+L.v.z)/A;
   if(/היכל|אולם|קודש|הבית|תאים|צלע|כרוב|פרוכת|מנורה|שולחן|מזבח הזהב|אבן השתי/.test(n)&&u<206)return"הבית";if(u>=95&&u<=306&&v>=165&&v<=335)return"עזרה פנימית";return"עזרה חיצונה"}
 function buildIndex(){const out=[],seen=new Set();
-  labels.forEach(L=>{if(!L.txt||!L.el||!L.el.isConnected)return;const k=norm(L.txt);if(seen.has(k))return;seen.add(k);const c=catOf(L.txt+" "+(L.info&&L.info.n||""),isCity(L));out.push({n:L.txt,sub:L.info&&L.info.r||"",cat:c[0],ic:c[1],L,w:words(L.txt+" "+(L.info?L.info.n:"")),w2:words(L.info?L.info.t:""),go:()=>pickLabel(L)})});
+  labels.forEach(L=>{if(!L.txt||!L.el||!L.el.isConnected)return;const k=norm(L.txt);if(seen.has(k))return;seen.add(k);const c=catOf(L.txt,isCity(L));out.push({n:L.txt,sub:L.info&&L.info.r||"",cat:c[0],ic:c[1],L,w:words(L.txt+" "+(L.info?L.info.n:"")),w2:words(L.info?L.info.t:""),go:()=>pickLabel(L)})});
   const shown=o=>{for(let q=o;q;q=q.parent){if(!q.visible&&!q.userData.hid)return false}return true};
   cPick.concat(PICK).forEach(o=>{const d=o.userData;if(!d||!d.n||d.train||o.isInstancedMesh||o.__lodFar||!shown(o))return;const k=norm(d.n);if(seen.has(k))return;seen.add(k);const c=catOf(d.n,PICK.includes(o));out.push({n:d.n,sub:d.r||"",cat:c[0],ic:c[1],w:words(d.n),w2:words(d.t),go:()=>pickObj(o)})});
   Object.keys(STORIES).forEach(key=>{const S=STORIES[key];out.push({n:"סיור: "+S.title,sub:S.steps.length+" תחנות",cat:"סיורים",ic:"tour",w:words(S.title+" סיור"),w2:words(S.steps.map(s=>s.title).join(" ")),go:()=>startTour(key)})});
@@ -61,9 +79,23 @@ $("sx").onclick=()=>{sq.value="";chip(null);sres.hidden=true;sq.focus()};
 document.addEventListener("pointerdown",e=>{if(!sbox.contains(e.target))sres.hidden=true},true);
 window.addEventListener("keydown",e=>{if(e.key==="/"&&document.activeElement!==sq&&!/INPUT|TEXTAREA/.test((document.activeElement||{}).tagName)){e.preventDefault();sq.focus()}});
 // --- going to things ---
-function hl(el){document.querySelectorAll(".lbl.hl").forEach(x=>{if(!labels.find(L=>L.el===x&&L.force))x.classList.remove("hl")});if(!el)return;el.classList.add("hl");clearTimeout(hl._t);hl._t=setTimeout(()=>{if(!labels.find(L=>L.el===el&&L.force))el.classList.remove("hl")},8000)}
+function hl(el){document.querySelectorAll(".lbl.hl").forEach(x=>{if(!labels.find(L=>L.el===x&&L.force))x.classList.remove("hl")});if(!el)return;el.classList.add("hl");clearTimeout(hl._t);/* 152.0: הסיכה שנבחרה נשארת מודגשת כל עוד הכרטיס שלה פתוח */hl._t=setTimeout(function f(){const c=document.getElementById("infocard");if(c&&!c.hidden&&el.isConnected){hl._t=setTimeout(f,1500);return}if(!labels.find(L=>L.el===el&&L.force))el.classList.remove("hl")},8000)}
 function pickLabel(L){goLabel(L);hl(L.el);L.pin=performance.now()}
 const _goLabel=goLabel;goLabel=function(L){UIPT=L.v.clone();UIPT._L=L;_goLabel(L);UIPT=null};
+/* 152.2 · בועות אזור, כמו קבוצות בגוגל מפות: מרחוק, המקומות הקטנים של אזור אחד (שאין להם מקום על המסך) נאספים לבועה אחת עם שם האזור ומספר. נגיעה בבועה טסה אל האזור, והמקומות נפתחים */
+const CLB={el:{},anc:null};
+function bubArea(L){if(L._ba!==undefined)return L._ba;let a=null;
+  if(isCity(L)){if(!CLB.anc)CLB.anc=["רחבת הכותל","עיר דוד","הר הזיתים"].map(n=>labels.find(x=>x.txt===n)).filter(Boolean);let best=140;CLB.anc.forEach(A=>{const d=Math.hypot(A.v.x-L.v.x,A.v.z-L.v.z);if(d<best){best=d;a=A.txt}})}
+  else if(COMP){const r=areaOf(L);a=r==="הבית"||r==="עזרה פנימית"?"העזרה הפנימית":r==="עזרה חיצונה"?"העזרה החיצונה":null}
+  if(COMP)L._ba=a;return a}
+window.__clusterTick=(Q,BOX,w,h)=>{const g={};Q.forEach(q=>{if(!q[0].el.isConnected)return;const a=bubArea(q[0]);if(!a)return;(g[a]=g[a]||[]).push(q)});
+  const seen=new Set();Object.keys(g).forEach(a=>{const m=g[a];if(m.length<3)return;let x=0,y=0;m.forEach(q=>{x+=q[1];y+=q[2]});x/=m.length;y/=m.length;
+    const bw=a.length*7.4+48,hitB=r=>BOX.some(b=>r[0]<b[2]&&r[2]>b[0]&&r[1]<b[3]&&r[3]>b[1]);let r=null;
+    for(const dy of [0,-30,30,-60,60]){const t=[x-bw/2,y+dy-15,x+bw/2,y+dy+15];if(t[0]>=4&&t[2]<=w-4&&t[1]>=4&&t[3]<=h-4&&!hitB(t)){r=t;break}}if(!r)return;
+    let el=CLB.el[a];if(!el){el=CLB.el[a]=mk("button","clb");el.type="button";stage.appendChild(el);el.addEventListener("pointerdown",e=>{e.stopPropagation()});el.onclick=e=>{e.stopPropagation();const M=el._m||[];if(!M.length)return;const c=new THREE.Vector3();M.forEach(L=>c.add(L.v));c.multiplyScalar(1/M.length);let rr=20;M.forEach(L=>{rr=Math.max(rr,Math.hypot(L.v.x-c.x,L.v.z-c.z))});closeInfo();flyToPoint(c,rr*1.05)}}
+    el._m=m.map(q=>q[0]);const n=m.length;if(el._n!==n){el._n=n;el.innerHTML='<span class="n"><bdi>'+n+'</bdi></span><span>'+esc(a)+'</span>';el.setAttribute("aria-label",a+": "+n+" מקומות. נגיעה מקרבת אל האזור")}
+    el.hidden=false;el.style.transform="translate("+Math.round((r[0]+r[2])/2)+"px,"+Math.round((r[1]+r[3])/2)+"px) translate(-50%,-50%)";BOX.push(r);seen.add(a)});
+  Object.keys(CLB.el).forEach(a=>{if(!seen.has(a))CLB.el[a].hidden=true})};
 function flyToPoint(c,r){if(STORY)STORY.stop();if(WALK)stopWalk();if(DRONE){droneFly(c.clone());return}
   const [p,t]=frameView(c,Math.min(r,220),16);
   document.querySelectorAll("#viewSeg button[data-v]").forEach(x=>x.setAttribute("aria-pressed","false"));
