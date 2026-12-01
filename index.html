@@ -11274,7 +11274,7 @@ const FIG=(function(){const U={uT:{value:0}};
     SCARF=[0x2a3040,0x5c3f5e,0x8a6a8a,0x3d5c56,0x1d2028,0x7a8fa6,0x9a5f5a,0x4a6a8a,0x6a2a3a],
     KID=[0xd84a4a,0x4a7ad8,0x5aa05a,0xe8b84a,0xe87aa0,0x7a5ad8,0x48b0b0,0xf2efe6,0x2b4a6e];
   /* 146.3 · תיקים בעיר (💡 אחוזים). לא בשבת (אין הוצאה) ולא בהר הבית (⚖ ברכות ט, ה) */
-  const BARE={mount:1,ezrat:1,azara:1,fest:1,hakhel:1};
+  const BARE={mount:1,ezrat:1,azara:1,fest:1,hakhel:1,kippur:1}; /* 150.0: יום הכיפורים בעזרות */
   const BAGC=[0x3a2a20,0x1d1f24,0x6b4a2e,0x8a6a4a,0x2a3446,0x5c3f3a,0xb08a5a,0x4a5a3a];
   function LOOK(r,ctx,force){const L=LOOK0(r,ctx,force);if((ctx==="city"||ctx==="old"||ctx==="night")&&L.who!=="c"||(ctx==="city"&&L.hs>0.8)){const u=r();if(u<(L.who==="w"?0.3:0.12)){L.f|=1<<B.BG;if(!(L.f&((1<<B.JK)|(1<<B.TI))))L.acc=BAGC[Math.floor(r()*BAGC.length)]}else if(u<(L.who==="w"?0.38:0.24)){L.f|=1<<B.BP;if(!(L.f&((1<<B.JK)|(1<<B.TI))))L.acc=BAGC[Math.floor(r()*BAGC.length)]}}return L}
   /* 146.3 · בני כל העמים (📜 ישעיהו נו, ז; זכריה ח, כג): פנים וגוון עור מכל העולם, ובגדי היום של כל ארץ, בצניעות ובלי סמלים של עבודה זרה. 💡 הסגנונות והצבעים. LOOK(r,ctx,"n") */
@@ -11301,13 +11301,14 @@ const FIG=(function(){const U={uT:{value:0}};
       if(sty===0){on("SK","LS","ST");L.top=white?0xf2efe6:pk(BLOUSE.slice(0,6));L.bot=pk(SKIRT);if(r()<0.65){on("TI");L.acc=pk(SCARF)}else{on("HL");L.hair=pk(HAIR.slice(0,4))}}
       else if(sty===1){on("SK");if(r()<0.6)on("LS");L.top=white&&r()<0.5?0xf2efe6:pk(BLOUSE);L.bot=pk(SKIRT);if(r()<0.5){on("TI");L.acc=pk(SCARF)}else on("HL");if(r()<0.25)on("ST")}
       else{L.top=pk(BLOUSE);if(r()<0.4&&ctx!=="mount"&&ctx!=="ezrat"&&ctx!=="azara"&&ctx!=="hakhel"){on("TR");L.bot=pk(TROU)}else{on("SK");L.bot=pk(SKIRT.concat(BLOUSE))}if(r()<0.7)on("HL");if(r()<0.3)on("LS")}
+      /* 150.0: "בנות ירושלים יוצאות בכלי לבן" ביום הכיפורים (תענית ד, ח). 💡 */if(ctx==="kippur"){L.top=0xf2efe6;if(r()<0.6)L.bot=0xe6e1d6;if(L.f&(1<<B.TI))L.acc=0xf2efe6}
       if(r()<0.12){L.hair=r()<0.5?0x8a8a86:0xb8b6b0;L.f&=~(1<<B.HL)}return L}
     /* גבר */
     L.hs=0.97+r()*0.12;L.w=1;L.shoe=r()<0.75?0:1;on("TR","HS");const old=r()<0.15;L.old=old;if(old)L.hair=r()<0.5?0x8a8a86:0xc8c6c0;
     if(sty===0){on("JK","SV","LS","HT");L.top=0xf4f2ec;L.bot=0x111214;L.acc=0x0c0c0e;L.hair=old?L.hair:pk(HAIR.slice(0,4));if(r()<0.65)on("BL","BD");else if(r()<0.6)on("BD")}
     else if(sty===1){L.top=white||r()<0.55?0xf2f0ea:pk(SHIRT);L.bot=pk(TROU.slice(0,6));on("KP");L.kip=r()<0.45?0:r()<0.4?3:r()<0.5?2:1;if(r()<0.4)on("LS");if(r()<0.3)on("BD");if(r()<0.15){on("JK","SV","LS");L.acc=r()<0.5?0x2a2e36:0x3a3f4a}}
     else{L.top=white?0xf2f0ea:pk(SHIRT);L.bot=pk(TROU);if(r()<0.3)on("LS");if(r()<0.2)on("BD");if(r()<0.35){on("KP");L.kip=r()<0.5?3:1}L.shoe=r()<0.4?2:L.shoe}
-    if(ctx==="kippur"){L.top=0xf4f2ec;L.shoe=2}return L}
+    /* 150.0: ביום הכיפורים בלבן, בלי מעיל (💡 לפי "בכלי לבן", תענית ד, ח) */if(ctx==="kippur"){L.f&=~((1<<B.JK)|(1<<B.SV));on("RB","LS");L.top=0xf4f2ec;L.bot=0xe9e5da;if(r()<0.6)L.f&=~(1<<B.HT);if(!(L.f&(1<<B.HT)))L.acc=0xf4f2ec;L.shoe=2}return L}
   /* כהן (⚖ עובד יחף; 📜 כתונת ואבנט). לוי: 📜 "מלבשים בוץ" (דברי הימים ב ה, יב) */
   function KOH(r,role){const L={f:(1<<B.RB)|(1<<B.LS)|(1<<B.HS)|(1<<B.AV),hs:0.98+r()*0.08,w:1,top:0xfbfaf4,bot:0xfbfaf4,hair:HAIR[Math.floor(r()*6)],skin:SKIN[Math.floor(r()*SKIN.length)],acc:role==="levi"?0xe8e2cf:0x7a3b6a,shoe:3,kip:0};
     if(role!=="levi")L.f|=1<<B.MG;if(role==="hp")L.acc=0xf4f1e8;if(role==="young"){L.hs=0.84+r()*0.08;L.f&=~((1<<B.BD)|(1<<B.BL))}if(r()<0.6)L.f|=1<<B.BD;if(r()<0.2)L.f|=1<<B.BL;if(role==="levi"){L.f&=~(1<<B.AV);L.top=0xf1ece0}return L}
@@ -12800,12 +12801,14 @@ function buildYK(W){const g=new THREE.Group();g.visible=false;group.add(g);const
   const st={pos:P(170,200,7.5),from:null,to:null,t0:0,dur:1,face:0,act:0,garb:"gold",cloud:null,goat:null};
   const placeA=(o,u,v,y,face)=>{o.position.copy(P(u,v,y));o.rotation.y=face};
   placeA(bull,214,248,7.5,Math.PI/2);placeA(gA,272,228,7.5,Math.PI);placeA(gB,272,236,7.5,Math.PI);placeA(kalpi,276,232,7.5+0.6/A*0+0.0,0);kalpi.position.y+=0.28;
-  const STEPS={parh:[276.5,157.2,3.5,-Math.PI/2,0],park:[228,224,7.5,0,0],mikve:[200,214,7.5,0,0],laver:[224.5,266,7.5,Math.PI/2,0.3],altar:[250,262,16.5,Math.PI/2,0.4],bull1:[220,248,7.5,Math.PI,0.2],lots:[278,232,7.5,Math.PI,0.6],bull2:[220,248,7.5,Math.PI,0.2],kodesh:[127,250,13.56,Math.PI,0.15],sprinkle:[127,250,13.56,Math.PI,0.9],parochet:[140,250,13.56,Math.PI,0.9],goldalt:[152,252,13.56,Math.PI,0.7],azazel:[276,232,7.5,Math.PI,0.3],end:[226,264,7.5,Math.PI/2,0.1]};
+  const STEPS={parh:[276.5,157.2,3.5,-Math.PI/2,0],park:[228,224,7.5,0,0],mikve:[200,214,7.5,0,0],laver:[224.5,266,7.5,Math.PI/2,0.3],altar:[250,262,16.5,Math.PI/2,0.4],bull1:[220,248,7.5,Math.PI,0.2],lots:[278,232,7.5,Math.PI,0.6],bull2:[220,248,7.5,Math.PI,0.2],kodesh:[127,250,13.56,Math.PI,0.15],sprinkle:[127,250,13.56,Math.PI,0.9],parochet:[140,250,13.56,Math.PI,0.9],goldalt:[152,252,13.56,Math.PI,0.7],azazel:[276,232,7.5,Math.PI,0.3],end:[226,264,7.5,Math.PI/2,0.1],
+    /* 150.0: יום הכיפורים כיום שלם. קריאת התורה בעזרת הנשים (רמב״ם, הלכות עבודת יום הכיפורים ג, ח-י; לפי המלבי״ם החצר החיצונה היא עזרת הנשים), והליווי הביתה (יומא ז, ד). 💡 המקומות */read:[366,246,3.5,0,0.35],home:[250,372,3.5,-Math.PI/2,0.1]};
   const api={g,hp,head,mit,tz,ephod,show(v){g.visible=v;if(!v){cloud.visible=false;st.goat=null;placeA(gB,272,236,7.5,Math.PI)}},
-    set(key,garb){const s=STEPS[key];if(!s)return;st.from=st.pos.clone();st.to=P(s[0],s[1],s[2]);if(key==="parh"){st.pos.copy(st.to);st.from=st.pos.clone()}else{const dd=st.from.distanceTo(st.to);if(dd>12)st.from.lerpVectors(st.to,st.from,12/dd)} /* 117: הליכה רגילה, אבל רק 12 המטרים האחרונים, כדי שיגיע בזמן שהקריין מדבר */st.t0=performance.now();st.dur=Math.max(1200,st.from.distanceTo(st.to)/1.3*1000);st.face=s[3];st.act=s[4];st.garb=garb;hpMat.color.setHex(garb==="gold"?0xd8b04a:0xfbfaf3);tz.visible=ephod.visible=garb==="gold";tool.visible=key==="kodesh"||key==="sprinkle"||key==="parochet"||key==="goldalt";
+    set(key,garb){const s=STEPS[key];if(!s)return;st.from=st.pos.clone();st.to=P(s[0],s[1],s[2]);if(key==="parh"){st.pos.copy(st.to);st.from=st.pos.clone()}else{const dd=st.from.distanceTo(st.to);if(dd>12)st.from.lerpVectors(st.to,st.from,12/dd)} /* 117: הליכה רגילה, אבל רק 12 המטרים האחרונים, כדי שיגיע בזמן שהקריין מדבר */st.t0=performance.now();st.dur=Math.max(1200,st.from.distanceTo(st.to)/1.3*1000);st.face=s[3];st.act=s[4];st.garb=garb;hpMat.color.setHex(garb==="gold"?0xd8b04a:garb==="own"?0xd9d2c3:0xfbfaf3); /* 150.0: "בגדי עצמו" (יומא ז, ד). 💡 הצבע */tz.visible=ephod.visible=garb==="gold";tool.visible=key==="kodesh"||key==="sprinkle"||key==="parochet"||key==="goldalt";
       cloud.visible=key==="kodesh";if(key==="azazel")st.goat={t0:performance.now(),path:[P(272,236,7.5),P(292,296,7.5),P(250,312,7.5),P(250,345,3.5),P(250,470,3.5),P(250,520,3.5)]};if(key==="lots"){placeA(gB,272,236,7.5,Math.PI);st.goat=null}},
     pose(key,cam){const s=STEPS[key],p=P(s[0],s[1],s[2]);return p},
     tick(dt,tt){if(!g.visible)return;const now=performance.now();let walking=false;if(st.to){const k=Math.min(1,(now-st.t0)/st.dur);st.pos.lerpVectors(st.from,st.to,k);walking=k<1;if(k>=1){st.from=null;st.to=null}}
+      /* 150.0: מי שמזיז את הכהן הגדול בעצמו (הליווי הביתה): ov(now) מחזיר מקום, כיוון והאם הוא הולך */if(api.ov){const o=api.ov(now);if(o){st.from=st.to=null;st.pos.copy(o.p);st.face=o.a;walking=false;st.act=o.w?1:0.1}}
       const p=st.pos,ang=walking&&st.from?Math.atan2(-(st.to.z-st.from.z),st.to.x-st.from.x):st.face;const D=new THREE.Object3D();D.position.copy(p);D.rotation.set(0,ang,0);D.updateMatrix();hp.setMatrixAt(0,D.matrix);hp.instanceMatrix.needsUpdate=true;hp.setAmp(0,walking?1:st.act*(0.6+0.4*Math.sin(tt*2)));
       tag.v.set(p.x,p.y+2.5,p.z);ring.position.set(p.x,p.y+0.04,p.z);ring.material.opacity=0.5+0.3*Math.sin(tt*3);
       head.position.set(p.x,p.y+1.56,p.z);mit.position.set(p.x,p.y+1.7,p.z);const fx=Math.cos(ang),fz=-Math.sin(ang);tz.position.set(p.x+fx*0.13,p.y+1.66,p.z+fz*0.13);tz.rotation.y=ang;ephod.position.set(p.x+fx*0.2,p.y+1.12,p.z+fz*0.2);ephod.rotation.y=ang;tool.position.set(p.x+fx*0.35,p.y+1.0,p.z+fz*0.35);
@@ -14209,9 +14212,21 @@ function build(){
               if(s.ok){const cp=camera.position;if(pm)B.katT.update(cp,true);if(pm||fl)B.outT.update(cp,true);if(pm&&s.shab){B.shA.update(cp,true);B.shB.update(cp,true)}}}
             if(PESC.apply)PESC.apply(s)},
           tick(dt,tt,still){const s=this.state(),k=[s.on,s.ok,s.d,s.shab].join();if(k!==psig){psig=k;this.apply(s)}if(!s.on)return;
-            setP("פסח · "+PDN[s.d]+" · "+(s.ok?(this.tour&&this.tour.exitView?"יוצאים מן העזרה":PHUD[s.d]):(PNIGHT[s.d]?"בחרו «לילה» כדי לראות":"בחרו שעת יום כדי לראות")));
+            /* 150.1: בי״ד אחר הצהריים, בלי סיור, העזרה עוברת את שלוש הכתות אחת אחרי השנייה */const kc=s.ok&&s.d==="14pm"&&B&&!(this.tour&&this.tour.active)?this.katCycle(dt,still,s.shab):null;if(!kc&&this.kc&&this.kc.on){this.kc.on=false;if(B){B.setDoor(1);B.gKat.visible=B.gRows.visible=B.gSl.visible=B.gHang.visible=pm0(s);B.gExit.visible=pm0(s)&&!s.shab}}
+            setP("פסח · "+PDN[s.d]+" · "+(s.ok?(this.tour&&this.tour.exitView?"יוצאים מן העזרה":kc||PHUD[s.d]):(PNIGHT[s.d]?"בחרו «לילה» כדי לראות":"בחרו שעת יום כדי לראות")));
             if(s.ok&&B){const cp=camera.position;if(B.gKat.visible)B.katT.update(cp);if(B.gOut.visible)B.outT.update(cp);if(B.gShab.visible){B.shA.update(cp);B.shB.update(cp)}
               if(!still){if(B.gRows.visible)B.rowsTick(tt);if(B.gFlow.visible)B.flow.tick(dt);if(B.gExit.visible)B.exit.tick(dt)}}}};
+        /* ===== 150.1: שלוש הכתות כרצף (פסחים ה, ה-ז; ה, י). 📜 "נכנסה כת הראשונה, נתמלאת העזרה, נעלו דלתות העזרה. תקעו, הריעו ותקעו" (ה, ה). "יצתה כת ראשונה ונכנסה כת שניה... קראו את ההלל. אם גמרו שנו, ואם שנו שלשו". רבי יהודה: של כת שלישית לא הגיעו ל"אהבתי", מפני שעמה מעטין (ה, ז).
+           💡 משך כל שלב (בשניות) הוא הצעה לתצוגה. בשבת הכתות אינן יוצאות מן ההר: יושבות בהר הבית, בחיל ובמקומן (ה, י), ולכן אין זרם יציאה ===== */
+        const pm0=s=>s.ok&&s.d==="14pm";
+        {const PH=[["enter",7,"נכנסת הכת ומתמלאת העזרה"],["lock",4,"נועלים את דלתות העזרה"],["blast",4,"תקעו, הריעו ותקעו"],["slaught",24,""],["open",4,"פותחים את הדלתות"],["out",9,""]],TOT=PH.reduce((a,p)=>a+p[1],0),KN=["כת ראשונה","כת שנייה","כת שלישית"];
+          PES.kc={on:false,t:0};
+          PES.katCycle=function(dt,still,shab){const c=this.kc,now=performance.now()/1000;if(!c.on){c.on=true;c.t=0;c.l=now}if(!still)c.t+=Math.min(now-c.l,0.5);c.l=now; /* שעון קיר, כדי שגם במכשיר איטי הקצב יהיה נכון */const T=c.t%(TOT*3),k=Math.floor(T/TOT);let r=T-k*TOT,i=0;while(i<PH.length-1&&r>=PH[i][1]){r-=PH[i][1];i++}
+            const ph=PH[i][0],f=r/PH[i][1];let door=ph==="enter"?0:ph==="lock"?f:ph==="open"?1-f:ph==="out"?0:1;if(still)door=1;B.setDoor(door);
+            const inside=ph!=="out";B.gKat.visible=inside;B.gRows.visible=B.gSl.visible=B.gHang.visible=ph!=="out"&&ph!=="enter";B.gExit.visible=!shab&&(ph==="out"||ph==="open");
+            let txt=PH[i][2];if(ph==="slaught"){const h=f<0.55?1:2;txt="ישראל שוחט והכוהן מקבל · הלוויים קוראים את ההלל"+(k===2?(f>0.5?" · לא הגיעו ל\"אהבתי\", מפני שעמה מעטין (רבי יהודה)":""):h===2?" · גמרו, ושונים אותו":"")}
+            if(ph==="out")txt=shab?["הכת יושבת בהר הבית","הכת יושבת בחיל","הכת השלישית עומדת במקומה"][k]+" עד שתחשך":"הכת יוצאת. "+(k<2?"נכנסת "+KN[k+1]:"עכשיו צולים את הפסחים");
+            return KN[k]+" · "+txt}}
         /* ===== גרסה 123 · משימה 4: סיור פסח קולנועי. כלי העזר של התחנות. אין קריינות ואין מוזיקה ===== */
         PES.tour=(()=>{let H=null;const TM={"14am":"tM","14pm":"tE","15":"tM","15n":"tL"},T={n:-1,door:1,exitView:false};
           const hero=()=>{if(H||!B)return H;const g=new THREE.Group();g.name="PESTOUR";g.visible=false;PG.add(g);
@@ -14922,6 +14937,161 @@ function fitTable(){const nm={e:"מזרח",w:"מערב",s:"דרום",n:"צפון
   return h+"</table><p class='hint'>השורה של האמה שבחרת מודגשת. הקו האדום והמילוי מופיעים בשכבה \"חומת ההר היום\".</p>"}
 function fixInst(){scene.traverse(o=>{if(o.isInstancedMesh)o.frustumCulled=false})}
 function fixModern(){const S=["מרכז מבקרים לכל העמים","מרכז טהרה","בן אחיה — מרפאה","מרכז בדיקת קרבנות"];cLabels.concat(labels).forEach(L=>{const i=L.info;if(!i||!S.includes(L.txt)||i._mod)return;i._mod=1;if(!/^💡/.test(i.t||""))i.t="💡 הצעה של התוכנית. "+(i.t||"");if(!/הצעה/.test(i.r||""))i.r=(i.r?i.r+"; ":"")+"הצעה של התוכנית"})}
+// ---- 150.0: המועדים במקדש. יום הכיפורים כיום שלם לפי משנה יומא והרמב״ם (הלכות עבודת יום הכיפורים): שלבים לפי השעה, קהל בלבן שכורע ונופל על פניו כשהשם יוצא מפי הכהן הגדול, קריאת התורה בעזרת הנשים, והליווי הביתה.
+// 📜 מפורש · ⚖️ הלכה · 💡 הצעה לתצוגה. אין כאן קריינות ואין מוזיקה. השחקנים (הכהן הגדול, הפר, השעירים) הם של סיור יום הכיפורים (ACTS.yk), והקהל חדש.
+let YKPICK=false,YKSTAGE="vidui1";
+/* השעון של «יום במקדש» (149) לא מחליף חג: כל שלב של חג בוחר את החג שלו בכפתור החג, כמו משתמש */const festOn=k=>{const b=document.querySelector('#festSeg button[data-fest="'+k+'"]');if(b&&b.getAttribute("aria-pressed")!=="true")b.click()};
+const YKD=(function(){
+  const WQ=(u,v,y)=>new THREE.Vector3(COMP.X0+u*A,y*A,-(COMP.N0-v*A));
+  const SR="יומא",RM="רמב״ם, הלכות עבודת יום הכיפורים";
+  /* השלבים. h: שעה (פונקציה של הזריחה ne, השקיעה sh ואורך שעה זמנית zh), או null = לילה. act/garb: הכהן הגדול. bow: הקהל כורע ונופל על פניו. */
+  const SH={"chatzot": "חצות", "barkai": "ברקאי", "tamid": "התמיד", "vidui1": "וידוי א׳", "lots": "הגורלות", "vidui2": "וידוי ב׳", "ketoret": "הקטורת", "hazaot": "ההזאות", "azazel": "השעיר", "read": "קריאת התורה", "eil": "האילים", "kaf": "הכף והמחתה", "erev": "בין הערביים", "home": "הליווי הביתה"},S=(k,n,h,act,garb,bow,r,t,pose)=>({k,n,b:SH[k],h,act,garb,bow,r,t,pose});
+  const ST=[
+    S("chatzot","חצות הלילה",null,"parh","own",0,SR+" א, ח; "+SR+" א, ו-ז; "+RM+" ד, א",
+      "⚖️ ביום הכיפורים תורמים את הדשן מחצות הלילה, ולא בקריאת הגבר כמו בכל יום. 📜 \"ולא היתה קריאת הגבר מגעת עד שהיתה עזרה מלאה מישראל\" (יומא א, ח). 📜 הכהן הגדול אינו ישן כל הלילה: אם היה חכם, דורש, ואם לאו, תלמידי חכמים דורשים לפניו, ופרחי כהונה מקישים לפניו באצבע (יומא א, ו-ז). 💡 מספר האנשים בעזרה ומקומם הם הצעה לתצוגה.",[300,330,46,250,252,8]),
+    S("barkai","ברקאי — הטבילה הראשונה",Z=>Z.ne-0.6,"mikve","gold",0,SR+" ג, א-ד",
+      "📜 הממונה אומר: צאו וראו אם הגיע זמן השחיטה. הרואה אומר: ברקאי (יומא ג, א). 📜 פורסים סדין של בוץ בינו לבין העם, והוא פושט, יורד וטובל, עולה ומסתפג, לובש בגדי זהב ומקדש ידיו ורגליו (יומא ג, ד). 📜 חמש טבילות ועשרה קידושין טובל ומקדש בו ביום (יומא ג, ג).",[216,236,14,200,214,9]),
+    S("tamid","התמיד ומוסף היום",Z=>Z.ne+0.25,"altar","gold",0,SR+" ג, ד; "+RM+" ד, א",
+      "📜 הכהן הגדול שוחט את התמיד בעצמו, נכנס להקטיר קטורת של שחר ולהטיב את הנרות (יומא ג, ד). ⚖️ הרמב״ם: אחרי התמיד מקריב את הפר ושבעת הכבשים של מוסף היום, ואחר כך פושט בגדי זהב, טובל ולובש בגדי לבן (רמב״ם ד, א).",[280,288,24,250,262,16]),
+    S("vidui1","וידוי ראשון על הפר",Z=>Z.ne+1.3,"bull1","white",1,SR+" ג, ח; "+SR+" ו, ב; "+RM+" ב, ז",
+      "📜 הפר עומד בין האולם ולמזבח, והכהן הגדול סומך שתי ידיו עליו ומתוודה: \"אנא השם, עויתי פשעתי חטאתי לפניך אני וביתי\" (יומא ג, ח). 📜 \"והכהנים והעם העומדים בעזרה, כשהיו שומעים שם המפורש שהוא יוצא מפי כהן גדול, היו כורעים ומשתחוים ונופלים על פניהם, ואומרים: ברוך שם כבוד מלכותו לעולם ועד\" (יומא ו, ב). 💡 הקהל בתצוגה כורע שוב ושוב, כל כמה שניות.",[292,212,30,236,248,9]),
+    S("lots","הגורלות",Z=>Z.ne+1.7,"lots","white",1,SR+" ד, א-ב",
+      "📜 טרף בקלפי והעלה שני גורלות, אחד כתוב עליו לשם ואחד כתוב עליו לעזאזל. הסגן בימינו וראש בית אב משמאלו (יומא ד, א). 📜 נותנם על שני השעירים ואומר: לה׳ חטאת, \"והן עונין אחריו: ברוך שם כבוד מלכותו לעולם ועד\" (יומא ד, א). 📜 קושר לשון של זהורית בראש השעיר המשתלח (יומא ד, ב).",[300,262,30,272,232,8]),
+    S("vidui2","וידוי שני ושחיטת הפר",Z=>Z.ne+2.1,"bull2","white",1,SR+" ד, ב-ג",
+      "📜 בא לו אצל פרו שנייה, סומך ומתוודה: \"אני וביתי ובני אהרן עם קדושיך\", והם עונים אחריו: ברוך שם כבוד מלכותו לעולם ועד (יומא ד, ב). 📜 שוחט את הפר, ונותן את הדם למי שממרס בו, שלא יקרוש (יומא ד, ג).",[292,212,30,236,248,9]),
+    S("ketoret","הקטורת לפני ולפנים",Z=>Z.ne+2.6,"kodesh","white",0,SR+" ה, א; "+RM+" ד, ב",
+      "📜 נוטל מחתה בימינו וכף בשמאלו, נכנס לבדו עד הארון, צובר את הקטורת על הגחלים, \"ונתמלא כל הבית כלו עשן\". ביציאה מתפלל תפילה קצרה בהיכל, \"שלא להבעית את ישראל\" (יומא ה, א). ⚖️ בשעת הקטורת כל העם פורשים מן ההיכל בלבד (רמב״ם ד, ב).",[262,250,30,150,250,14]),
+    S("hazaot","ההזאות ומזבח הזהב",Z=>Z.ne+3.0,"goldalt","white",0,SR+" ה, ג-ו",
+      "📜 מזה מדם הפר ומדם השעיר, אחת למעלה ושבע למטה, וסופר: אחת, אחת ואחת (יומא ה, ג). 📜 מערב את הדמים ומזה על קרנות מזבח הזהב, ועל טהרו שבע פעמים (יומא ה, ה). כל זה בתוך ההיכל, ומבחוץ לא רואים.",[262,250,30,150,250,14]),
+    S("azazel","השעיר המשתלח",Z=>Z.ne+3.6,"azazel","white",1,SR+" ו, ב-ח; ויקרא טז, כא-כב",
+      "📜 סומך שתי ידיו על השעיר המשתלח ומתוודה על עוונות כל ישראל, והעם בעזרה כורעים ונופלים על פניהם: ברוך שם (יומא ו, ב). 📜 מוסרו למי שהוכן לכך, ומיקירי ירושלים מלווים אותו עד הסוכה הראשונה (יומא ו, ג-ד). 📜 כשהגיע למדבר מניפים בסודרין ויודעים. רבי ישמעאל אומר: לשון של זהורית היה קשור על פתחו של היכל, וכשהגיע השעיר למדבר הלשון מלבין (יומא ו, ח).",[306,208,32,262,242,8]),
+    S("read","קריאת התורה בעזרת הנשים",Z=>Z.ne+4.6,"read","white",0,SR+" ז, א-ב; "+RM+" ג, ח-י; "+SR+" סט ע״ב; מלבי״ם, יחזקאל מ, יז",
+      "⚖️ \"כיון שהגיע שעיר למדבר, יצא כהן גדול לעזרת הנשים לקרות בתורה\" (רמב״ם ג, ח). 📜 חזן הכנסת נותן את ספר התורה לראש הכנסת, ראש הכנסת לסגן, והסגן לכהן הגדול. הוא קורא \"אחרי מות\" ו\"אך בעשור\", גולל, ואומר: \"יותר ממה שקראתי לפניכם כתוב כאן\", ו\"ובעשור\" שבחומש הפקודים קורא על פה (יומא ז, א). ⚖️ כל העם עומדים לפניו (רמב״ם ג, י). 📜 באותה שעה שורפים את הפר והשעיר, ולכן הרואה את הקריאה אינו רואה את השריפה (יומא ז, ב). 💡 במודל, לפי המלבי״ם, החצר החיצונה היא עזרת הנשים. מקום הקריאה בה הוא הצעה לתצוגה.",[408,226,16,366,246,6]),
+    S("eil","אילו ואיל העם",Z=>Z.ne+5.4,"altar","gold",0,SR+" ז, ג",
+      "📜 טובל, לובש בגדי זהב, \"ויצא ועשה את אילו ואת איל העם, ואת שבעת כבשים תמימים בני שנה, דברי רבי אליעזר. רבי עקיבא אומר: עם תמיד של שחר היו קרבין\" (יומא ז, ג).",[280,288,24,250,262,16]),
+    S("kaf","הוצאת הכף והמחתה",Z=>Z.ne+8.1*Z.zh,"kodesh","white",0,SR+" ז, ד",
+      "📜 טובל, לובש בגדי לבן, ומקדש ידיו ורגליו. \"נכנס להוציא את הכף ואת המחתה\" מקודש הקודשים (יומא ז, ד). זו הפעם הרביעית היום שהוא נכנס לפני ולפנים.",[262,250,30,150,250,14]),
+    S("erev","תמיד של בין הערביים",Z=>Z.ne+9.5*Z.zh,"goldalt","gold",0,SR+" ז, ד; פסחים ה, א",
+      "📜 טובל בפעם החמישית, לובש בגדי זהב, \"ונכנס להקטיר קטרת של בין הערבים ולהטיב את הנרות\" (יומא ז, ד). ⚖️ תמיד של בין הערביים נשחט בשמונה ומחצה וקרב בתשעה ומחצה (פסחים ה, א).",[280,288,24,250,262,16]),
+    S("home","מלווים אותו עד ביתו",Z=>Z.sh+0.45,"home","own",0,SR+" ז, ד; תענית ד, ח",
+      "📜 \"הביאו לו בגדי עצמו, ולבש, ומלוין אותו עד ביתו. ויום טוב היה עושה לאוהביו בשעה שיצא בשלום מן הקדש\" (יומא ז, ד). 📜 \"לא היו ימים טובים לישראל כחמשה עשר באב וכיום הכפורים\" (תענית ד, ח). 💡 הדרך: בשער הדרומי, כי השער המזרחי סגור (יחזקאל מד, ב). מספר המלווים הוא הצעה לתצוגה.",[214,420,26,250,372,4])];
+  const BY={};ST.forEach(s=>BY[s.k]=s);
+  const zz=()=>{const d=DOY,ne=hourAtEl(-0.833,true,d),sh=hourAtEl(-0.833,false,d);return{ne,sh,zh:(sh-ne)/12}};
+  const hourOf=s=>s.h?Math.round(s.h(zz())*20)/20:null;
+  /* ---- הקהל ---- */
+  let B=null,par=null;const rs=rng(15010);
+  const freeAt=(u,v,y,r)=>{const p=WQ(u,v,y),R=r*A;for(const c of COL){if(c.y1<p.y+0.25||c.y0>p.y+1.9)continue;if(p.x>c.x0-R&&p.x<c.x1+R&&p.z>c.z0-R&&p.z<c.z1+R)return false}return true};
+  const scat=(n,u0,v0,u1,v1,y,keep,r)=>{const out=[],hs=new Map(),key=(a,b)=>a*4096+b,cell=q=>Math.floor(q/r);
+    const a0=WQ(u0,v0,y),a1=WQ(u1,v1,y),cl=COL.filter(c=>!(c.y1<a0.y+0.25||c.y0>a0.y+1.9||c.x1<a0.x-1||c.x0>a1.x+1||c.z1<Math.min(a0.z,a1.z)-1||c.z0>Math.max(a0.z,a1.z)+1)),R=0.5*A;
+    let tr=0;while(out.length<n&&tr++<n*40){const u=u0+rs()*(u1-u0),v=v0+rs()*(v1-v0);if(keep.some(k=>u>k[0]&&u<k[2]&&v>k[1]&&v<k[3]))continue;const cu=cell(u),cv=cell(v);let near=false;
+      for(let i=-1;i<=1&&!near;i++)for(let j=-1;j<=1&&!near;j++){const L=hs.get(key(cu+i,cv+j));if(L)for(const q of L)if(Math.abs(q[0]-u)<r&&Math.abs(q[1]-v)<r){near=true;break}}if(near)continue;
+      const p=WQ(u,v,y);let hit=false;for(const c of cl)if(p.x>c.x0-R&&p.x<c.x1+R&&p.z>c.z0-R&&p.z<c.z1+R){hit=true;break}if(hit)continue;const q=[u,v];out.push(q);const kk=key(cu,cv);(hs.get(kk)||hs.set(kk,[]).get(kk)).push(q)}return out};
+  const skin=new THREE.MeshStandardMaterial({color:0xc99a74,roughness:0.8});
+  /* קבוצת אנשים: גוף + ראש, בלבוש לבן של יום הכיפורים (ctx "kippur"). המקומות במטריצות, והמערכת של המרחק (FIG.LOD) מציירת רחוק בפחות פרטים */
+  function crowd(gr,pts,y,who,face,info){const n=pts.length,fig=FIG.mesh(n,FIG.mat(0xffffff),{kit:"all",ctx:"kippur",who}),head=new THREE.InstancedMesh(FIG.head(),skin,n);
+    fig.frustumCulled=head.frustumCulled=false;fig.castShadow=false;fig.userData=head.userData=info;gr.add(fig,head);PICK.push(fig);
+    const P=pts.map((q,i)=>{const p=WQ(q[0],q[1],y),a=face(q[0],q[1]);fig.dress(i,"kippur",who,i*131+7);fig.setAmp(i,0);return{p,a,ph:rs()*0.6,k:-1}});
+    const o={fig,head,P,n,t:0,set(i,bow){const q=P[i];if(Math.abs(q.k-bow)<0.004)return false;q.k=bow;const th=bow*1.45,D=o.D;D.position.copy(q.p);D.position.y+=0.1*bow;D.rotation.set(0,q.a,-th);D.scale.setScalar(1);D.updateMatrix();fig.setMatrixAt(i,D.matrix);o.M.makeTranslation(0,1.56,0);o.M.premultiply(D.matrix);head.setMatrixAt(i,o.M);return true},
+      D:new THREE.Object3D(),M:new THREE.Matrix4(),
+      pose(bowF){let ch=false;for(let i=0;i<n;i++)if(o.set(i,bowF(P[i])))ch=true;if(ch){fig.instanceMatrix.needsUpdate=head.instanceMatrix.needsUpdate=true}}};
+    o.pose(()=>0);FIG.LOD.add([fig,head]);return o}
+  const INFO={n:"הקהל ביום הכיפורים",r:SR+" א, ח; "+SR+" ו, ב; "+RM+" ב, ז; תענית ד, ח",t:"📜 \"ולא היתה קריאת הגבר מגעת עד שהיתה עזרה מלאה מישראל\" (יומא א, ח). ⚖️ כששומעים את השם המפורש יוצא מפי הכהן הגדול, \"היו כורעים ומשתחוים ונופלים על פניהם, ואומרים: ברוך שם כבוד מלכותו לעולם ועד\" (יומא ו, ב; רמב״ם ב, ז). ⚖️ ביום הכיפורים אסורים בנעילת הסנדל (יומא ח, א), ולכן כולם יחפים. 💡 הלבוש הלבן הוא הצעה לתצוגה, לפי בנות ירושלים שיוצאות \"בכלי לבן\" ביום הכיפורים (תענית ד, ח). מספר האנשים ומקומם הם הצעה לתצוגה."};
+  const RINFO={n:"העם עומד לפני הכהן הגדול",r:RM+" ג, י; "+SR+" ז, א",t:"⚖️ \"יושב בעזרת הנשים וכל העם עומדין לפניו\" (רמב״ם ג, י). 📜 הכהן הגדול עומד ומקבל את ספר התורה, וקורא עומד (יומא ז, א). 💡 מספר העומדים ומקומם הם הצעה לתצוגה."};
+  const EINFO={n:"מלווים את הכהן הגדול עד ביתו",r:SR+" ז, ד",t:"📜 \"ומלוין אותו עד ביתו. ויום טוב היה עושה לאוהביו בשעה שיצא בשלום מן הקדש\" (יומא ז, ד). 💡 הדרך, דרך השער הדרומי, ומספר המלווים הם הצעה לתצוגה."};
+  function build(){const g=new THREE.Group();g.name="YKG";g.visible=false;par=ACTS.yk.g.parent;par.add(g);
+    /* העזרה: גברים. לא בין האולם למזבח, לא על המזבח והכבש, ולא במקום הפר, השעירים, הכיור ובית הטבילה */
+    /* הנחל שיוצא מתחת למפתן עובר ב־268 (יחזקאל מז, א) */const KI=[[200,265.6,302,270.4],[226,226,274,301],[198,234,231,266],[264,220,286,244],[216,256,230,272],[194,206,208,222],[222,218,236,230]];
+    const pin=scat(SMALL?150:560,203,202,298,298,7.5,KI,1.15);
+    const cIn=crowd(g,pin,7.5,"m",(u,v)=>Math.atan2(-(250-v),226-u),INFO);
+    /* החצר החיצונה (עזרת הנשים לפי המלבי״ם): גברים ונשים. בלי השערים, בלי המבנים, ולא בבית המבשלים */
+    const KO=[[300,265.6,500,270.4],[0,150,358,350],[225,-10,275,160],[225,340,275,510],[340,225,510,275],[240,104,392,146],[240,354,392,396],[360,104,392,396],[0,0,46,46],[454,0,500,46],[0,454,46,500],[454,454,500,500],[356,228,428,272]];
+    const pout=scat(SMALL?300:1300,10,10,490,490,3.5,KO,1.5);
+    const cOut=crowd(g,pout,3.5,null,(u,v)=>Math.atan2(-(250-v),250-u),INFO);
+    /* קריאת התורה: העם עומד לפני הכהן הגדול, ממזרח לו */
+    const gR=new THREE.Group();gR.visible=false;g.add(gR);
+    const prd=[];for(let r=0;prd.length<(SMALL?70:220)&&r<14;r++){const rad=4.5+r*1.25,m=Math.floor(rad*2.6);for(let k=0;k<m&&prd.length<(SMALL?70:220);k++){const th=-1.15+2.3*k/Math.max(1,m-1),u=366+Math.cos(th)*rad,v=246+Math.sin(th)*rad*1.15;if(v<265&&freeAt(u,v,3.5,0.5))prd.push([u,v])}}
+    const cRd=crowd(gR,prd,3.5,null,(u,v)=>Math.atan2(-(246-v),366-u),RINFO);
+    /* הליווי: תהלוכה מן העזרה דרך השער הפנימי הדרומי והשער החיצון הדרומי. 💡 הדרך */
+    const gE=new THREE.Group();gE.visible=false;g.add(gE);
+    const path=[[250,290],[250,330],[250,352],[250,400],[250,452],[250,505]].map(q=>{const w=WQ(q[0],q[1],0);return w});
+    path.forEach(p=>{p.y=groundAt(p.x,p.z)});const L=[0];for(let i=1;i<path.length;i++)L.push(L[i-1]+path[i].distanceTo(path[i-1]));const TOT=L[L.length-1];
+    const at=s=>{s=Math.max(0,Math.min(TOT,s));let i=1;while(i<L.length-1&&L[i]<s)i++;const f=(s-L[i-1])/(L[i]-L[i-1]||1),a=path[i-1],b=path[i];return[a.x+(b.x-a.x)*f,a.y+(b.y-a.y)*f,a.z+(b.z-a.z)*f,Math.atan2(-(b.z-a.z),b.x-a.x)]};
+    /* כשליש הולכים לפניו, והשאר אחריו. s: מרחק מן הכהן הגדול לאורך הדרך, x: הצידה */const NE=SMALL?36:110,EP=[];for(let i=0;i<NE;i++){const ah=i<NE*0.33;EP.push({s:ah?(2.2+rs()*9):-(2.2+rs()*18),x:(rs()-0.5)*6*A})}
+    const cEs=crowd(gE,EP.map(()=>[250,330]),3.5,null,()=>0,EINFO);
+    /* מקום הכהן הגדול בדרך: מתחיל שוב בכל פעם שמגיע לשער החיצון. 💡 קצב הליכה 1.1 מ׳ לשנייה */B={g,cIn,cOut,gR,cRd,gE,cEs,at,TOT,EP,s0:0,T:()=>((tt0()-B.s0)*1.1)%(TOT+8)};return B}
+  /* ---- מצב ---- */
+  let sig="",bowT=0,bt0=0;
+  const hud=(()=>{let e=document.getElementById("ykHud");if(!e){e=document.createElement("div");e.id="ykHud";e.hidden=true;e.setAttribute("dir","rtl");e.style.cssText="position:absolute;top:calc(env(safe-area-inset-top,0px) + 112px);left:50%;transform:translateX(-50%);z-index:6;max-width:92vw;padding:6px 14px;border-radius:999px;background:rgba(28,24,18,.82);color:#f3e7c9;font:600 13px/1.35 system-ui,sans-serif;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis";stage.appendChild(e)}return e})();
+  const story=()=>STORY&&typeof STORY_API!=="undefined"?STORY_API.S.key:null;
+  const api={ST,BY,hourOf,zz,crowd,scat,WQ,rs,
+    get on(){const k=story();return DOY===FEST.yk.doy&&(k?k==="yk":YKPICK)},
+    get B(){return B},
+    /* בוחרים שלב: השעה, הכהן הגדול, והמצלמה (אם לא בהליכה) */
+    go(k,o){o=o||{};const s=BY[k];if(!s)return;YKSTAGE=k;sig="";
+      if(!o.noHour){const h=hourOf(s);if(h==null){const b=document.getElementById("tL");if(b)b.click()}else{const sl=document.getElementById("hslider");if(sl){sl.value=String(Math.max(+sl.min||4.5,Math.min(+sl.max||23.5,h)));sl.dispatchEvent(new Event("change"))}else setHour(h)}}
+      if(!o.noCam&&s.pose&&!WALK&&!story()){try{const [p,t]=AP(...s.pose)();tween={p0:camera.position.clone(),t0:controls.target.clone(),p1:p,t1:t,start:performance.now(),dur:reduce?1:2200,arc:true}}catch(e){}}
+      if(!o.noCard)showInfo({n:"יום הכיפורים · "+s.n,r:s.r,t:s.t});if(window.__ykUI)window.__ykUI()},
+    tick(dt,tt,still){const on=this.on,tk=story(),k=[on,tk,YKSTAGE,!!ACTS&&ACTS.yk&&ACTS.yk.g.uuid].join();
+      if(k!==sig){sig=k;hud.hidden=!on||!!tk;
+        if(!on){if(B)B.g.visible=false;if(ACTS&&ACTS.yk){ACTS.yk.ov=null;if(!tk)ACTS.yk.show(false)}return}
+        if(!ACTS||!ACTS.yk)return;if(!B||B.g.parent!==ACTS.yk.g.parent){if(B&&B.g.parent)B.g.parent.remove(B.g);B=null;build()}
+        B.g.visible=true;const s=BY[YKSTAGE];
+        if(!tk){ACTS.yk.show(true);ACTS.yk.ov=null;ACTS.yk.set(s.act,s.garb);B.gR.visible=s.k==="read";B.gE.visible=s.k==="home";
+          if(s.k==="home"){B.s0=tt0();ACTS.yk.ov=()=>{const q=B.at(B.T());return{p:new THREE.Vector3(q[0],q[1],q[2]),a:q[3],w:true}}}}
+        else{B.gR.visible=B.gE.visible=false}
+        hud.textContent="יום הכיפורים · "+s.n;bowT=1;bt0=tt0()}
+      if(!on||!B)return;const s=BY[YKSTAGE];
+      /* השתחוויה: יורדים בשנייה וחצי, שוכבים שלוש שניות, וקמים. חוזר כל 14 שניות. 💡 הקצב */
+      if(still)return;const bow=!tk&&s.bow;if(bow||bowT){const c=(tt0()-bt0)%14,lv=!bow?0:api.fz!=null?api.fz:(c<1.5?c/1.5:c<4.5?1:c<6?1-(c-4.5)/1.5:0); /* fz: לבדיקות בלבד */bowT=bow?1:0;
+        const sm=x=>x*x*(3-2*x),f=q=>sm(Math.max(0,Math.min(1,lv*1.25-q.ph*0.4)));B.cIn.pose(f);B.cOut.pose(f)}
+      if(B.gE.visible){const T=B.T(),o=B.cEs,D=o.D;for(let i=0;i<o.n;i++){const e=B.EP[i],q=B.at(T+e.s);D.position.set(q[0]+Math.sin(q[3])*e.x,q[1],q[2]+Math.cos(q[3])*e.x);D.rotation.set(0,q[3],0);D.updateMatrix();o.fig.setMatrixAt(i,D.matrix);o.M.makeTranslation(0,1.56,0);o.M.premultiply(D.matrix);o.head.setMatrixAt(i,o.M);o.fig.setAmp(i,1)}o.fig.instanceMatrix.needsUpdate=o.head.instanceMatrix.needsUpdate=true}}};
+  const tt0=()=>performance.now()/1000;
+  /* 149.x «יום במקדש»: השלבים נרשמים גם לשעון המשותף, אם הוא קיים */
+  (window.__DAYQ=window.__DAYQ||[]).push(["kippur",{title:"יום הכיפורים",fest:"yk",stages:ST.map(s=>({k:s.k,h:s.h?(Z=>s.h(Z)):23.5,n:s.n,tag:(s.t.match(/^(📜|⚖️|💡)/)||["📜"])[0],src:s.r,t:s.t,act:null,pose:s.pose?AP(...s.pose):null,apply(){festOn("yk");YKPICK=true;api.go(s.k,{noHour:true,noCam:true,noCard:true})}}))}]);
+  return api})();
+
+// ---- 150.2: סוכות — סדר היום לפי השעון. כל שלב שם שעה ומצלמה ומראה את מה שכבר בנוי בשכבת סוכות (118–120). חדש: ההולכים בשחר אל השער המזרחי, שהופכים פניהם למערב (סוכה ה, ד) ----
+const SUKD=(function(){const Y=YKD;
+  const S=(k,b,n,h,pose,r,t)=>({k,b,n,h,pose,r,t});
+  /* pose: מספרים (AP), או שם של תחנה בסיור סוכות שהמבט שלה טוב */
+  const ST=[
+    S("gever","קריאת הגבר","קריאת הגבר: תקיעות בשער העליון",Z=>Z.ne-1.25,"הלוויים במעלות","סוכה ה, ד; סוכה ה, ה",
+      "📜 \"ועמדו שני כהנים בשער העליון שיורד מעזרת ישראל לעזרת נשים, ושתי חצוצרות בידיהן. קרא הגבר, תקעו והריעו ותקעו. הגיעו למעלה עשירית, תקעו והריעו ותקעו. הגיעו לעזרה, תקעו והריעו ותקעו\" (סוכה ה, ד). כך נגמרת שמחת בית השואבה, עם שחר. 💡 ביחזקאל אין חמש עשרה מעלות, ולכן החצוצרות עומדות בראש שמונה המעלות של השער הפנימי המזרחי."),
+    S("east","אנו ליה עינינו","בשער המזרחי: \"ואנו ליה עינינו\"",Z=>Z.ne-0.9,[408,206,30,440,246,5],"סוכה ה, ד; יחזקאל מד, ב",
+      "📜 \"היו תוקעין והולכין, עד שמגיעין לשער היוצא מזרח. הגיעו לשער היוצא ממזרח, הפכו פניהן למערב, ואמרו: אבותינו שהיו במקום הזה אחוריהם אל היכל ה׳ ופניהם קדמה, והמה משתחוים קדמה לשמש, ואנו ליה עינינו\" (סוכה ה, ד). 📜 השער החיצון המזרחי סגור (יחזקאל מד, ב), ולכן במודל ההולכים נעצרים לפניו והופכים פניהם למערב, אל הבית. 💡 מספר ההולכים ומקומם הם הצעה לתצוגה."),
+    S("water","תהלוכת המים","תהלוכת המים מן השילוח",Z=>Z.ne+0.35,"המים מן השילוח","סוכה ד, ט; סוכה ה, ה",
+      "📜 \"צלוחית של זהב מחזקת שלשת לוגים היה ממלא מן השילוח. הגיעו לשער המים, תקעו והריעו ותקעו\" (סוכה ד, ט). 📜 בכל יום בחג תוקעים גם \"שלש למלוי המים\" (סוכה ה, ה)."),
+    S("nisuch","ניסוך המים","ניסוך המים על המזבח",Z=>Z.ne+0.8,"ניסוך המים","סוכה ד, ט",
+      "📜 \"עלה בכבש ופנה לשמאלו, שני ספלים של כסף היו שם... מערבי של מים, מזרחי של יין\". 📜 \"ולמנסך אומרים לו: הגבה ידך, שפעם אחת נסך אחד על גבי רגליו, ורגמוהו כל העם באתרוגיהן\" (סוכה ד, ט)."),
+    S("arava","ערבה והקפה","ערבה והקפת המזבח",Z=>Z.ne+3.3,"הקפת המזבח","סוכה ד, ה",
+      "📜 מלקטים ערבות במוצא, \"ובאין וזוקפין אותן בצדי המזבח, וראשיהן כפופין על גבי המזבח. תקעו והריעו ותקעו. בכל יום מקיפין את המזבח פעם אחת, ואומרים: אנא ה׳ הושיעה נא, אנא ה׳ הצליחה נא... ואותו היום מקיפין את המזבח שבע פעמים\" (סוכה ד, ה)."),
+    S("musaf","מוספי החג","מוספי החג: הפרים הפוחתים",Z=>Z.ne+3.8,[284,300,32,250,252,17.5],"סוכה ה, ו; במדבר כט, יב-לד",
+      "📜 \"יום טוב הראשון של חג היו שם שלשה עשר פרים, ואילים שנים, ושעיר אחד\", ונשארו ארבעה עשר כבשים לשמונה משמרות (סוכה ה, ו). 📜 בכל יום פוחתים פר אחד, עד שבעה ביום השביעי (במדבר כט). בחג כל עשרים וארבעה המשמרות עובדות יחד."),
+    S("erev","בין הערביים","תמיד של בין הערביים",Z=>Z.ne+9.5*Z.zh,[284,300,32,250,252,17.5],"סוכה ה, ה; פסחים ה, א",
+      "📜 בכל יום \"תשע לתמיד של בין הערבים\" תקיעות (סוכה ה, ה). ⚖️ תמיד של בין הערביים נשחט בשמונה ומחצה וקרב בתשעה ומחצה (פסחים ה, א)."),
+    S("shoeva","השואבה","שמחת בית השואבה",null,"שמחת בית השואבה","סוכה ה, א-ד",
+      "📜 \"כל מי שלא ראה שמחת בית השואבה, לא ראה שמחה מימיו\" (סוכה ה, א). 📜 מנורות של זהב, \"חסידים ואנשי מעשה היו מרקדים לפניהם באבוקות של אור\", והלוויים בכלי שיר על המעלות (סוכה ה, ב-ד). ⚖️ בלילות ט״ז עד כ״א, חוץ משבת.")];
+  const BY={};ST.forEach(s=>BY[s.k]=s);let K=null,G=null,t0=0,sig="";
+  const poseOf=s=>{if(Array.isArray(s.pose))return AP(...s.pose)();const st=STORIES.sukkot&&STORIES.sukkot.steps.find(q=>q.title===s.pose);if(st&&st.pose)try{return st.pose()}catch(e){}return AP(284,300,32,250,252,17.5)()};
+  /* ההולכים בשחר: מן השער הפנימי המזרחי אל השער החיצון המזרחי. 💡 */
+  function build(){const g=new THREE.Group();g.name="SUKEAST";g.visible=false;ACTS.yk.g.parent.add(g);const N=SMALL?24:64,pts=[],D=[];
+    for(let i=0;i<N;i++){const v=236+Y.rs()*26,u=430+Y.rs()*14;pts.push([u,v]);D.push({u,v,d:Y.rs()*6})}
+    const c=Y.crowd(g,pts,3.5,"m",()=>Math.PI,{n:"\"ואנו ליה עינינו\"",r:"סוכה ה, ד",t:BY.east.t});c.fig.dress&&pts.forEach((q,i)=>c.fig.dress(i,"fest","m",i*97+3));c.fig.instanceColor&&(c.fig.instanceColor.needsUpdate=true);G={g,c,D};return G}
+  const api={ST,BY,get k(){return K},
+    go(k){const s=BY[k];if(!s)return;K=k;t0=performance.now()/1000;sig="";const h=s.h?Math.round(s.h(Y.zz())*20)/20:null;
+      if(h==null){const b=document.getElementById("tL");if(b)b.click()}else{const sl=document.getElementById("hslider");if(sl){sl.value=String(Math.max(+sl.min||4.5,Math.min(+sl.max||23.5,h)));sl.dispatchEvent(new Event("change"))}}
+      if(!WALK&&!(STORY)){try{const [p,t]=poseOf(s);tween={p0:camera.position.clone(),t0:controls.target.clone(),p1:p,t1:t,start:performance.now(),dur:reduce?1:2200,arc:true}}catch(e){}}
+      showInfo({n:"סוכות · "+s.n,r:s.r,t:s.t});if(window.__sukUI)window.__sukUI()},
+    tick(dt){const on=DOY===FEST.sukkot.doy&&!STORY&&K==="east"&&!!ACTS&&!!ACTS.yk,k=[on,ACTS&&ACTS.yk&&ACTS.yk.g.uuid].join();
+      if(DOY!==FEST.sukkot.doy&&K){K=null;if(window.__sukUI)window.__sukUI()}
+      if(k!==sig){sig=k;if(G&&(!on||G.g.parent!==ACTS.yk.g.parent)){G.g.visible=false;if(!on){}else{G.g.parent&&G.g.parent.remove(G.g);G=null}}if(on){if(!G)build();G.g.visible=true}}
+      if(!on||!G)return;const T=performance.now()/1000-t0,c=G.c,Dm=c.D;
+      /* 40 שניות הליכה מזרחה, ואז הופכים פניהם למערב */
+      for(let i=0;i<c.n;i++){const d=G.D[i],f=Math.max(0,Math.min(1,(T-d.d)/40)),u=d.u-80*(1-f),p=Y.WQ(u,d.v,3.5),walk=f<1;Dm.position.copy(p);Dm.rotation.set(0,walk?0:Math.PI,0);Dm.updateMatrix();c.fig.setMatrixAt(i,Dm.matrix);c.M.makeTranslation(0,1.56,0);c.M.premultiply(Dm.matrix);c.head.setMatrixAt(i,c.M);c.fig.setAmp(i,walk?1:0.15)}
+      c.fig.instanceMatrix.needsUpdate=c.head.instanceMatrix.needsUpdate=true}};
+  (window.__DAYQ=window.__DAYQ||[]).push(["sukkot",{title:"יום בחג הסוכות",fest:"sukkot",stages:ST.map(s=>({k:s.k,h:s.h?(Z=>s.h(Z)):23.5,n:s.n,tag:(s.t.match(/^(📜|⚖️|💡)/)||["📜"])[0],src:s.r,t:s.t,act:null,pose:Array.isArray(s.pose)?AP(...s.pose):(()=>poseOf(s)),apply(){festOn("sukkot");K=s.k;t0=performance.now()/1000;sig="";if(window.__sukUI)window.__sukUI()}}))}]);
+  return api})();
+window.__YKD=YKD;window.__SUKD=SUKD; /* לבדיקות */
 /* v115 · מהירות: קבוצות סטטיות של הרבה רשתות קטנות (מסוף האוטובוסים, מפרצי ההורדה, אבני הנחל) מתאחדות לפי חומר ולפי כרטיס המידע. המקוריות נשארות מוסתרות, כמו ב-mergeStatic */
 function mergeGroupStatic(g){if(!g||!THREE.BufferGeometryUtils||g.userData.mgs)return 0;g.userData.mgs=1;g.updateMatrixWorld(true);const by=new Map(),inv=new THREE.Matrix4().copy(g.matrixWorld).invert(),rel=new THREE.Matrix4();let cut=0;
   g.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||o.isSkinnedMesh||o.userData.merged||Array.isArray(o.material)||o.material.transparent||!o.visible||!o.geometry.attributes.position||!o.geometry.attributes.normal||o.children.length)return;for(let q=o.parent;q&&q!==g;q=q.parent)if(!q.visible)return;
@@ -14977,7 +15147,7 @@ function zmanim(doy){const ne=hourAtEl(-0.833,true,doy),sh=hourAtEl(-0.833,false
 function zmanAt(h,doy){let b=null;zmanim(doy).forEach(z=>{const d=Math.abs(z.h-h);if(d<=1/3&&(!b||d<Math.abs(b.h-h)))b=z});return b}
 // topic 6 stage 4: the festivals in the sky. 📜 Pesach 15 Nisan (Lev 23:5-6), Shavuot 50 days after the Omer (Lev 23:15-16), Sukkot 15 Tishrei (Lev 23:34).
 // 💡 the solar date moves every year; these are average days of the year: 15 April, 4 June, 8 October. On the 15th the moon is full (stage 1).
-const FEST={chol:{doy:80,n:"יום רגיל"},pesach:{doy:105,n:"פסח"},shavuot:{doy:155,n:"שבועות"},sukkot:{doy:281,n:"סוכות"}};
+const FEST={chol:{doy:80,n:"יום רגיל"},pesach:{doy:105,n:"פסח"},shavuot:{doy:155,n:"שבועות"},sukkot:{doy:281,n:"סוכות"},yk:{doy:276,n:"יום הכיפורים"}}; /* 150.0: 📜 העשור לחודש השביעי (ויקרא כג, כז), חמישה ימים לפני סוכות. 💡 3 באוקטובר בממוצע */
 function setFest(k){const f=FEST[k];if(!f)return;DOY=f.doy;applyTime();return f}
 function setHour(h){HOUR=((h%24)+24)%24;const sp=sunAt(HOUR);TIME=sp.el<=-7?"night":HOUR<10.5?"morning":HOUR>14.5?"evening":"noon";applyTime();return sp}
 // the four buttons are fixed hours: morning 6:30 (sun ~16° up in the east), noon 11:39 = midday (חצות היום, the sun due south), evening 17:15 (~10° up in the west), night 23:30
@@ -15395,6 +15565,7 @@ function frame(){if(window.__SHOWROOM){requestAnimationFrame(frame);return} /* 1
   if(!reduce&&LIFE)LIFE.tick(dt,tt);
   if(TRN&&SHOW_TR&&(!reduce||TRN.riding))TRN.tick(rawdt||dt,tt);
   FIG.U.uT.value=tt;if(typeof BEAST!=="undefined")BEAST.tick(rawdt||dt);if(window.__driftTick)window.__driftTick(dt);if(PES){try{PES.tick(dt,tt,reduce);if(PES.tour)PES.tour.tick(dt,tt,reduce)}catch(e){if(!PES.err){PES.err=1;console.error(e);(window.__ERRS||[]).push("PES "+e.message)}}}if(SHV){try{SHV.tick(dt,tt,reduce);if(SHV.tour)SHV.tour.tick(dt,tt,reduce)}catch(e){if(!SHV.err){SHV.err=1;console.error(e);(window.__ERRS||[]).push("SHV "+e.message)}}}if(SUK){try{SUK.tick(dt,tt,reduce)}catch(e){if(!SUK.err){SUK.err=1;console.error(e);(window.__ERRS||[]).push("SUK "+e.message)}}}if(!reduce){if(ACTS)ACTS.tick(dt,tt);if(CROWDT)CROWDT(dt,tt)}
+  /* 150.0: המועדים במקדש (42-festival-days) */try{YKD.tick(dt,tt,reduce)}catch(e){if(!YKD.err){YKD.err=1;console.error(e);(window.__ERRS||[]).push("YKD "+e.message)}}try{SUKD.tick(reduce?0:dt)}catch(e){if(!SUKD.err){SUKD.err=1;console.error(e);(window.__ERRS||[]).push("SUKD "+e.message)}}
   if(STORY)STORY.tick(now);if(ART)ART.tick(dt,tt);
   if(NIGHT.moon&&NIGHT.moon.visible){NIGHT.moon.position.copy(NIGHT.dir).multiplyScalar(14000).add(camera.position);NIGHT.moon.lookAt(camera.position)} // the moon stays at its place in the sky when the camera moves (note from Grok on #20)
   {const cp=camera.position,hh=cp.y-floorAt(cp.x,cp.z),dd=cp.distanceTo(controls.target),nn=WALK?0.35:(DRONE||INSIDE||SSAO||REVIEW)?1:Math.max(1,Math.min(40,hh*0.15,dd*0.02));if(Math.abs(nn-camera.near)>camera.near*0.03){camera.near=nn;camera.updateProjectionMatrix()}} // ריצודים במבט מרחוק: מישור הקרוב (near) מתרחק כשהמצלמה גבוהה, כדי שיהיה דיוק עומק לכבישים, לרחבות ולקרקע. ליד הקרקע ובפנים נשאר מטר אחד כמו קודם. v100 · משימה 08: בהליכה 0.35 מ׳ — פחות מרדיוס הגוף 0.6, כדי שקיר שהגוף נעצר לפניו לא ייחתך ויעלם
@@ -16981,15 +17152,16 @@ DR.tours.fill=()=>{const d=DR.tours.d;d.querySelectorAll(".tcard,.tnote").forEac
   const fests=[["chol","יום רגיל"],["pesach","פסח"],["shavuot","שבועות"],["sukkot","סוכות"],["yk","יום הכיפורים"]]; /* 125.0 (ביקורת 39): יום הכיפורים פותח את הסיור שלו */
   const curF=Object.keys(FEST).find(k=>FEST[k].doy===DOY)||"";
   const fw=mk("div","ctl",'<div class="cl">חג</div><div class="seg tap" id="festSeg" role="group" aria-label="חג">'+fests.map(([k,n])=>'<button type="button" data-fest="'+k+'" aria-pressed="'+(curF===k?"true":"false")+'">'+n+'</button>').join("")+'</div>');d.appendChild(fw);
-  fw.querySelector("#festSeg").addEventListener("click",e=>{const b=e.target.closest("button[data-fest]");if(!b)return;if(b.dataset.fest==="yk"){closeDr();startTour("yk");return}fw.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));setFest(b.dataset.fest);zKey=null;marks();readout(+hsl.value)});
+  fw.querySelector("#festSeg").addEventListener("click",e=>{const b=e.target.closest("button[data-fest]");if(!b)return;/* 150.0: יום הכיפורים פותח את היום עצמו (בורר השלבים למטה). הסיור המודרך בכפתור שבבורר */fw.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));setFest(b.dataset.fest);zKey=null;marks();readout(+hsl.value)});
 
   /* גרסה 118: בורר ימי סוכות (ט״ו עד כ״ב) ומתג יום ולילה. מופיע רק כשנבחר «חג ← סוכות» */
   {const sdays=[[15,"ט״ו"],[16,"ט״ז"],[17,"י״ז"],[18,"י״ח"],[19,"י״ט"],[20,"כ׳"],[21,"כ״א"],[22,"כ״ב"]];
-    const sw=mk("div","ctl",'<div class="cl">ימי סוכות (תשרי)</div><div class="seg tap" id="sukSeg" role="group" aria-label="יום בחג הסוכות" style="flex-wrap:wrap">'+sdays.map(([k,n])=>'<button type="button" data-sd="'+k+'" aria-pressed="'+(SUKDAY===k?"true":"false")+'">'+n+'</button>').join("")+'</div><div class="seg tap" id="sukDN" role="group" aria-label="יום או לילה" style="margin-top:6px"><button type="button" data-dn="d">יום</button><button type="button" data-dn="n">לילה</button></div><div class="cl" id="sukNote" style="opacity:.85;margin-top:4px"></div>');d.appendChild(sw);
+    const sw=mk("div","ctl",'<div class="cl">ימי סוכות (תשרי)</div><div class="seg tap" id="sukSeg" role="group" aria-label="יום בחג הסוכות" style="flex-wrap:wrap">'+sdays.map(([k,n])=>'<button type="button" data-sd="'+k+'" aria-pressed="'+(SUKDAY===k?"true":"false")+'">'+n+'</button>').join("")+'</div><div class="seg tap" id="sukDN" role="group" aria-label="יום או לילה" style="margin-top:6px"><button type="button" data-dn="d">יום</button><button type="button" data-dn="n">לילה</button></div><div class="cl" id="sukNote" style="opacity:.85;margin-top:4px"></div><div class="cl" style="margin-top:8px">סדר היום בחג</div><div class="seg tap" id="sukOrd" role="group" aria-label="סדר היום בחג הסוכות" style="flex-wrap:wrap">'+SUKD.ST.map(s=>'<button type="button" data-so="'+s.k+'" aria-pressed="false" title="'+s.n.replace(/"/g,"")+'">'+s.b+'</button>').join("")+'</div>');d.appendChild(sw);
+    /* 150.2: סדר היום בסוכות */sw.querySelector("#sukOrd").addEventListener("click",e=>{const b=e.target.closest("button[data-so]");if(!b)return;SUKD.go(b.dataset.so)});
     const dayCard=k=>{const b={15:13,16:12,17:11,18:10,19:9,20:8,21:7}[k],nm=SUK?SUK.DN[k]:"";
       const t=k===22?"⚖️ שמיני עצרת הוא רגל בפני עצמו. מוסף: פר, איל, שבעה כבשים ושעיר. אין ערבה, אין ניסוך המים ואין שמחת בית השואבה.":"⚖️ מוסף היום: "+b+" פרים, שני אילים, ארבעה עשר כבשים ושעיר. 📜 ערבות זקופות בצדי המזבח, "+(k===21?"ושבע הקפות סביב המזבח בלולבים":"והקפה אחת סביב המזבח בלולבים")+". 📜 בבוקר: ניסוך המים מן השילוח"+(DAY==="shabbat"?" (⚖️ בשבת לא יורדים לשילוח: ממלאים מערב שבת חבית של זהב ומניחים אותה בלשכה, סוכה ד, י)":"")+". 📜 לולב ניטל במקדש כל שבעה"+(DAY==="shabbat"?(k===15?" (📜 יום טוב הראשון שחל בשבת: כל העם מוליכים את לולביהם להר הבית, סוכה ד, ד)":" (⚖️ בשבת שאינה היום הראשון אין נוטלים לולב, סוכה ד, ב. בהדמיה אין לולבים, אין ערבה ואין הקפה, חוץ מהיום השביעי, שבו הערבה דוחה שבת, סוכה ד, ג)"):"")+". 📜 החליל של שמחת בית השואבה אינו דוחה שבת ויום טוב (סוכה ה, א). ניסוך המים נעשה גם בשבת (סוכה ד, ט–י). "+(k===15?"שמחת בית השואבה מתחילה בליל ט״ז.":"בלילה: שמחת בית השואבה, חוץ משבת.")+" 💡 צפיפות הקהל, מספר הסוכות והלפידים ומקום הדיר הם הצעות לתצוגה.";
       showInfo({n:"סוכות · "+nm,r:"סוכה ד, א; ד, ה; ד, ט; ה, א-ו; רמב״ם, הלכות תמידין ומוספין י, ג-ה",t})};
-    const sukUI=()=>{const on=DOY===FEST.sukkot.doy;sw.style.display=on?"":"none";sw.querySelectorAll("#sukSeg button").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.sd===SUKDAY?"true":"false"));const ng=TIME==="night";sw.querySelectorAll("#sukDN button").forEach(x=>x.setAttribute("aria-pressed",(x.dataset.dn==="n")===ng?"true":"false"));
+    const sukUI=()=>{const on=DOY===FEST.sukkot.doy;sw.style.display=on?"":"none";sw.querySelectorAll("#sukSeg button").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.sd===SUKDAY?"true":"false"));sw.querySelectorAll("#sukOrd button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.so===SUKD.k?"true":"false"));const ng=TIME==="night";sw.querySelectorAll("#sukDN button").forEach(x=>x.setAttribute("aria-pressed",(x.dataset.dn==="n")===ng?"true":"false"));
       sw.querySelector("#sukNote").textContent=!ng?"":(DAY==="shabbat"?"בשבת אין שמחת בית השואבה.":(SUKDAY===15||SUKDAY===22)?"בלילה הזה אין שמחת בית השואבה. היא בלילות ט״ז עד כ״א.":"שמחת בית השואבה: ליל "+sdays.find(q=>q[0]===SUKDAY)[1]+" בתשרי.")};
     sw.querySelector("#sukSeg").addEventListener("click",e=>{const b=e.target.closest("button[data-sd]");if(!b)return;SUKDAY=+b.dataset.sd;sukUI();dayCard(SUKDAY)});
     sw.querySelector("#sukDN").addEventListener("click",e=>{const b=e.target.closest("button[data-dn]");if(!b)return;$(b.dataset.dn==="n"?"tL":"tM").click();setTimeout(sukUI,0)});
@@ -17001,6 +17173,12 @@ DR.tours.fill=()=>{const d=DR.tours.d;d.querySelectorAll(".tcard,.tnote").forEac
     pw.querySelector("#pesSeg").addEventListener("click",e=>{const b=e.target.closest("button[data-pd]");if(!b)return;PESDAY=b.dataset.pd;$(PT[PESDAY]).click();pesUI();if(PES&&PES.dayCard)PES.dayCard(PESDAY)});
     fw.querySelector("#festSeg").addEventListener("click",e=>{const b=e.target.closest("button[data-fest]");if(!b)return;PESPICK=b.dataset.fest==="pesach";pesUI()});pesUI();window.__pesUI=pesUI}
 
+  /* 150.0: יום הכיפורים כיום שלם. בורר השלבים לפי השעה (42-festival-days), וכפתור לסיור המודרך. מופיע רק אחרי «חג ← יום הכיפורים» */
+  {const yw=mk("div","ctl",'<div class="cl">יום הכיפורים — סדר היום</div><div class="seg tap" id="ykSeg" role="group" aria-label="שלב ביום הכיפורים" style="flex-wrap:wrap">'+YKD.ST.map(s=>'<button type="button" data-yk="'+s.k+'" aria-pressed="false" title="'+s.n+'">'+s.b+'</button>').join("")+'</div><div class="seg tap" style="margin-top:6px"><button type="button" id="ykTour">▶ הסיור המודרך: סדר העבודה</button></div>');d.appendChild(yw);
+    const ykUI=()=>{const on=YKPICK&&DOY===FEST.yk.doy;yw.style.display=on?"":"none";yw.querySelectorAll("#ykSeg button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.yk===YKSTAGE?"true":"false"))};
+    yw.querySelector("#ykSeg").addEventListener("click",e=>{const b=e.target.closest("button[data-yk]");if(!b)return;YKD.go(b.dataset.yk)});
+    yw.querySelector("#ykTour").addEventListener("click",()=>{closeDr();startTour("yk")});
+    fw.querySelector("#festSeg").addEventListener("click",e=>{const b=e.target.closest("button[data-fest]");if(!b)return;YKPICK=b.dataset.fest==="yk";if(YKPICK&&e.isTrusted)YKD.go(YKSTAGE);ykUI()});ykUI();window.__ykUI=ykUI}
   /* גרסה 122 · משימה 3: בורר ימי שבועות. מופיע רק אחרי שבוחרים «חג ← שבועות» */
   {const sdays=[["eve","ערב שבועות"],["6","ו׳ בסיוון"],["tash","תשלומין, ז׳-י״ב"]],ST={eve:"tN","6":"tM",t:"tM"},tsub=[["t7","ז׳"],["t8","ח׳"],["t9","ט׳"],["t10","י׳"],["t11","י״א"],["t12","י״ב"]];
     const sw2=mk("div","ctl",'<div class="cl">ימי שבועות (סיוון)</div><div class="seg tap" id="shvSeg" role="group" aria-label="יום בחג שבועות" style="flex-wrap:wrap">'+sdays.map(([k,n])=>'<button type="button" data-sd2="'+k+'" aria-pressed="false">'+n+'</button>').join("")+'</div><div class="seg tap" id="shvSub" role="group" aria-label="יום בתשלומין" style="flex-wrap:wrap;margin-top:6px">'+tsub.map(([k,n])=>'<button type="button" data-st="'+k+'" aria-pressed="false">'+n+'</button>').join("")+'</div>');d.appendChild(sw2);
@@ -17148,7 +17326,7 @@ function cardTick(){requestAnimationFrame(cardTick);
   svg.style.display="";const ln=svg.firstChild,ci=svg.lastChild;ln.setAttribute("x1",cx);ln.setAttribute("y1",cy);ln.setAttribute("x2",x);ln.setAttribute("y2",y);ci.setAttribute("cx",x);ci.setAttribute("cy",y)}
 requestAnimationFrame(cardTick);
 // --- share link ---
-function shareURL(){const p=camera.position,t=controls.target,f=v=>v.toFixed(1);const q=["v="+[p.x,p.y,p.z,t.x,t.y,t.z].map(f).join(","),"a="+A,"f="+FMODE,"l="+LOC,"g="+GATE,"t="+TIME,"d="+DAY,"s="+FLOOR,"y="+DOY];if(PESPICK)q.push("pp="+PESDAY);if(SHVPICK)q.push("sp="+SHVDAY);if(DOY===FEST.sukkot.doy)q.push("kd="+SUKDAY);if(HOUR!=null)q.push("h="+HOUR.toFixed(2));if(CUR.d&&!card.hidden)q.push("o="+encodeURIComponent(CUR.d.n));q.push("ly="+["oP","oT","oL","oW","oF","oM","oS"].map(id=>{const b=$(id);return b&&b.getAttribute("aria-pressed")==="true"?"1":"0"}).join(""));return location.href.split("#")[0]+"#"+q.join("&")}
+function shareURL(){const p=camera.position,t=controls.target,f=v=>v.toFixed(1);const q=["v="+[p.x,p.y,p.z,t.x,t.y,t.z].map(f).join(","),"a="+A,"f="+FMODE,"l="+LOC,"g="+GATE,"t="+TIME,"d="+DAY,"s="+FLOOR,"y="+DOY];if(PESPICK)q.push("pp="+PESDAY);if(SHVPICK)q.push("sp="+SHVDAY);if(YKPICK&&DOY===FEST.yk.doy)q.push("yk="+YKSTAGE);if(DOY===FEST.sukkot.doy)q.push("kd="+SUKDAY);if(HOUR!=null)q.push("h="+HOUR.toFixed(2));if(CUR.d&&!card.hidden)q.push("o="+encodeURIComponent(CUR.d.n));q.push("ly="+["oP","oT","oL","oW","oF","oM","oS"].map(id=>{const b=$(id);return b&&b.getAttribute("aria-pressed")==="true"?"1":"0"}).join(""));return location.href.split("#")[0]+"#"+q.join("&")}
 function share(){const u=shareURL();try{history.replaceState(null,"",u)}catch(e){}const done=()=>toast("הקישור הועתק. מי שיפתח אותו יראה בדיוק את המבט הזה.");if(navigator.share&&window.innerWidth<=700){navigator.share({title:"הדמיית המקדש",url:u}).catch(()=>{})}else if(navigator.clipboard)navigator.clipboard.writeText(u).then(done,()=>toast(u));else toast(u)}
 function restore(){const h=location.hash.slice(1);if(!h||!/v=/.test(h))return false;const Q={};h.split("&").forEach(kv=>{const i=kv.indexOf("=");if(i>0)Q[kv.slice(0,i)]=decodeURIComponent(kv.slice(i+1))});
   const click=id=>{const b=$(id);if(b&&b.getAttribute("aria-pressed")!=="true")b.click()};
@@ -17156,6 +17334,7 @@ function restore(){const h=location.hash.slice(1);if(!h||!/v=/.test(h))return fa
   // מכונות מצב: הקישור שומר גם שיטה, שעה, סוג יום, חג ורצפה
   if(Q.y){const f=Object.keys(FEST).find(k=>String(FEST[k].doy)===Q.y);if(f){const b=document.querySelector('#festSeg button[data-fest="'+f+'"]');if(b)b.click()}}
   /* 121: קישור שיתוף מפעיל את שכבת הפסח רק אם היא הייתה פעילה */PESPICK=!!(Q.pp&&/^(14am|14pm|15n|15|16n|16|chm|21)$/.test(Q.pp)&&DOY===FEST.pesach.doy);if(PESPICK)PESDAY=Q.pp;if(window.__pesUI)window.__pesUI();SHVPICK=!!(Q.sp&&/^(eve|6|t7|t8|t9|t10|t11|t12)$/.test(Q.sp)&&DOY===FEST.shavuot.doy);if(SHVPICK)SHVDAY=Q.sp;if(window.__shvUI)window.__shvUI();/* 125.0 (ביקורת 27): גם היום בסוכות נשמר בקישור */if(Q.kd&&/^(1[5-9]|2[0-2])$/.test(Q.kd)&&DOY===FEST.sukkot.doy){SUKDAY=+Q.kd;if(window.__sukUI)window.__sukUI()}
+  /* 150.0: יום הכיפורים: השלב נשמר בקישור */YKPICK=DOY===FEST.yk.doy;if(YKPICK&&Q.yk&&YKD.BY[Q.yk])YKSTAGE=Q.yk;if(YKPICK)YKD.go(YKSTAGE,{noHour:true,noCam:true,noCard:true});else if(window.__ykUI)window.__ykUI();
   if(Q.h&&isFinite(+Q.h)){const s=$("hslider");if(s){s.value=Q.h;s.dispatchEvent(new Event("change"))}}else if(Q.t){const id={morning:"tM",noon:"tN",evening:"tE",night:"tL"}[Q.t];if(id)click(id)}
   if(Q.d){const b=document.querySelector('#daySeg button[data-day="'+Q.d+'"]');if(b)b.click()}
   if(Q.s){const id={sat:"sS",satm:"sM",model:"sD"}[Q.s];if(id)click(id)}if(Q.ly){const ids=["oP","oT","oL","oW","oF","oM","oS"];[...Q.ly].forEach((ch,i)=>{const b=$(ids[i]);if(!b)return;const want=ch==="1";const cur=b.getAttribute("aria-pressed")==="true";if(cur!==want)b.click()})}closeInfo();

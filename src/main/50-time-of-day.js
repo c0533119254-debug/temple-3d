@@ -53,7 +53,7 @@ function zmanim(doy){const ne=hourAtEl(-0.833,true,doy),sh=hourAtEl(-0.833,false
 function zmanAt(h,doy){let b=null;zmanim(doy).forEach(z=>{const d=Math.abs(z.h-h);if(d<=1/3&&(!b||d<Math.abs(b.h-h)))b=z});return b}
 // topic 6 stage 4: the festivals in the sky. 📜 Pesach 15 Nisan (Lev 23:5-6), Shavuot 50 days after the Omer (Lev 23:15-16), Sukkot 15 Tishrei (Lev 23:34).
 // 💡 the solar date moves every year; these are average days of the year: 15 April, 4 June, 8 October. On the 15th the moon is full (stage 1).
-const FEST={chol:{doy:80,n:"יום רגיל"},pesach:{doy:105,n:"פסח"},shavuot:{doy:155,n:"שבועות"},sukkot:{doy:281,n:"סוכות"}};
+const FEST={chol:{doy:80,n:"יום רגיל"},pesach:{doy:105,n:"פסח"},shavuot:{doy:155,n:"שבועות"},sukkot:{doy:281,n:"סוכות"},yk:{doy:276,n:"יום הכיפורים"}}; /* 150.0: 📜 העשור לחודש השביעי (ויקרא כג, כז), חמישה ימים לפני סוכות. 💡 3 באוקטובר בממוצע */
 function setFest(k){const f=FEST[k];if(!f)return;DOY=f.doy;applyTime();return f}
 function setHour(h){HOUR=((h%24)+24)%24;const sp=sunAt(HOUR);TIME=sp.el<=-7?"night":HOUR<10.5?"morning":HOUR>14.5?"evening":"noon";applyTime();return sp}
 // the four buttons are fixed hours: morning 6:30 (sun ~16° up in the east), noon 11:39 = midday (חצות היום, the sun due south), evening 17:15 (~10° up in the west), night 23:30
