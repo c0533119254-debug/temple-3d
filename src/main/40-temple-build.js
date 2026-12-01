@@ -127,7 +127,7 @@ function build(){
     const L=50,Wd=25,pass=10,side=(Wd-pass)/2,hBody=GATE==="high"?40:20,hPylon=GATE==="high"?60:20;
     const along=(a0,a1,w0,w1,y0,y1,mat,inf,o)=>axis==="e"?box(cu+a0,cv+w0,cu+a1,cv+w1,y0,y1,mat,inf,o):box(cu+w0,cv+a0,cu+w1,cv+a1,y0,y1,mat,inf,o);
     const sa=s0=>outward*(L/2-s0),piece=(s0,s1,w0,w1,y0,y1,mat,inf,o)=>{const a0=sa(s0),a1=sa(s1);along(Math.min(a0,a1),Math.max(a0,a1),w0,w1,y0,y1,mat,inf,o)};
-    const ri=I("תאי השער","יחזקאל מ׳, ז-יב","📜 \"והתא קנה אחד ארך וקנה אחד רחב, ובין התאים חמש אמות\" — שלושה תאים מכל צד של המעבר, 6 × 6 אמה, ולפניהם \"גבול אמה אחת\". 💡 כאן עמדו השומרים.");
+    const ri=I("תאי השער","יחזקאל מ׳, ז-יב","📜 \"והתא קנה אחד ארך וקנה אחד רחב, ובין התאים חמש אמות\" — שלושה תאים מכל צד של המעבר, 6 × 6 אמה, \"פתח נגד פתח\" (מ׳, יג). 📜 \"וגבול לפני התאות אמה אחת\" (מ׳, יב): כאן מדרגה נמוכה ברוחב אמה לפני כל תא. ⚖️ רש״י: הגבול הוא מקום פנוי של אמה, שהתאים משוכים אמה יותר מהאולם. ⚖️ המלבי״ם: עובי נוסף של אמה בקיר התא, עד גובה הפתח. 💡 צורת הגבול כמדרגה, וגובהה (אמה), בהערכה. 💡 כאן עמדו השומרים.");
     // stage 4: the ulam of the gate, 8 amot deep with eilim of 2 (40:9). Outer gates: the ulam faces the House ("והאולם מהבית");
     // inner gates: "ואלמו אל החצר החיצונה" (40:31,34,37), so the whole plan is mirrored
     const MI=floor>4,mr=(a,b)=>MI?[50-b,50-a]:[a,b],eU=MI?outward:-outward;
@@ -139,7 +139,7 @@ function build(){
         const wb=w(pass/2,Wd/2-1.5);piece(s0+0.2,s1-0.2,wb[0],wb[1],floor,floor+0.12,M.stoneL,ul,{noCol:true,cast:false})}
       [[6,12],[17,23],[28,34]].map(q=>mr(q[0],q[1])).forEach(([s0,s1])=>{const wo=w(pass/2+6,Wd/2);piece(s0,s1,wo[0],wo[1],3.5,floor+hBody,M.stone,info);const wf=w(pass/2,pass/2+6);
         if(floor>4)piece(s0,s1,wf[0],wf[1],3.5,floor,M.pave,null,{noCol:true,cast:false,tile:9});piece(s0,s1,wf[0],wf[1],floor+hBody-3,floor+hBody,M.stone,null,{noCol:true});
-        const wb=w(pass/2,pass/2+0.5);piece(s0+0.3,s1-0.3,wb[0],wb[1],floor,floor+1,M.stoneL,ri,{noCol:true})})});
+        const wb=w(pass/2,pass/2+1);piece(s0+0.3,s1-0.3,wb[0],wb[1],floor,floor+1,M.stoneL,ri,{noCol:true})})});
     along(-L/2,L/2,-pass/2,pass/2,floor+hBody-5,floor+hBody,M.stone,info);
     along(-L/2-0.3,L/2+0.3,-Wd/2-0.3,Wd/2+0.3,floor+hBody,floor+hBody+1,M.stoneL,null);
     const pyl=I("אילי השער","יחזקאל מ׳, יד; מ׳, טז",(GATE==="high"?"⚖️ לפי רש״י (מ׳, יד) והרמח״ל: האילים הם מזוזות הפתח, עמודים עגולים \"כמין אילנות\" מאבני גזית, גבוהים 60 אמה. 📜 \"ואל אילו תמרים\" (מ׳, טז) — ובראשם צורת דקל. 💡 העובי (2 אמות) והכותרת בהערכה. המלבי״ם מפרש אחרת: 60 אמה היא מידה לאורך הקיר, ולא גובה.":"לפי המלבי״ם, האילים הם עמודים צמודים לקיר, ו\"ששים אמה\" היא מידה לאורך הקיר ולא גובה. ⚖️ \"ואל איל תמרים\" (מ׳, טז) — לפי המלבי״ם האילים \"היו על גביהם כצורת דקל תמר לנוי\". גובה השער לא כתוב ביחזקאל, וכאן הוא כ־20 אמה, בהערכה. (לפי רש״י האילים גבוהים 60 אמה — אפשר לראות בכפתור.)"));
@@ -179,24 +179,27 @@ function build(){
   {const di=I("דלתות השער הפנימי המזרחי","יחזקאל מ״ו, א-ב","📜 \"שער החצר הפנימית הפנה קדים יהיה סגור ששת ימי המעשה, וביום השבת יפתח, וביום החדש יפתח\", \"והשער לא יסגר עד הערב\". 💡 מקום הדלתות בקצה המעבר, וגובהן וחומרן לא מפורשים.");
     EGATE=[box(300,245,300.4,250,7.5,7.5+(GATE==="high"?37:17),M.bronze,di,{noCol:true}),box(300,250,300.4,255,7.5,7.5+(GATE==="high"?37:17),M.bronze,di,{noCol:true})];EGATE.forEach(m=>m.visible=false)}
   // 30 chambers
-  const pi=I("לשכה בחצר החיצונה","יחזקאל מ׳, יז; מ״ו, כד","⚖️ אחת מ־30 הלשכות שעל הרצפה — 10 בצפון, 10 בדרום ו־10 במזרח (מלבי״ם). עומק 4 אמות. 💡 כאן העם אוכל את בשר השלמים. 💡 הגובה בהערכה. 💡 דגם חלקי: בהדמיה רק לשכה אחת פתוחה לדוגמה (בצפון). שאר הלשכות מוצגות כחזיתות סגורות, בלי פנים.");
-  const rp=I("הרצפה","יחזקאל מ׳, יז-יח; מלבי״ם שם","📜 \"והנה לשכות ורצפה עשוי לחצר סביב\" — ⚖️ לפי המלבי״ם הרצפה רחבה 6 אמות לאורך החומה, הלשכות עומדות עליה ועומקן 4 אמות, ונשארות 2 אמות פנויות לפניהן. \"הרצפה התחתונה\" — נמוכה מהחצר הפנימית. 💡 גובה הרצפה והלשכות לא מפורש, וכאן הוא בהערכה. 💡 צורת האבנים בריצוף, מידותיהן וצבען הן בחירה חזותית בלבד.");
-  const segs=[[46,232],[268,454]],L5=(186-16)/5;
+  const pi=I("לשכה בחצר החיצונה","יחזקאל מ׳, טו-יח; מלבי״ם שם; מלבי״ם מ״ב, ו","⚖️ אחת מ־30 הלשכות שעל הרצפה: 10 בצפון, 10 בדרום ו־10 במזרח, חמש מכל צד של השער (מלבי״ם מ׳, יז). ⚖️ הרצפה והלשכות שעליה ארוכות 34 אמה מכל צד של השער, \"לעמת ארך השערים\" (מ׳, יח ומלבי״ם מ׳, טו). עומק הלשכה 4 אמות. ⚖️ המלבי״ם: הלשכות \"משולשות\", תחתונות, תיכונות ועליונות (מ׳, יז; מ״ב, ו), ולכן יש שלוש קומות. 💡 כאן העם אוכל את בשר השלמים. 💡 אורך כל לשכה (6 אמות), הגובה, והעלייה לקומות העליונות אינם מפורשים, והם בהערכה. 💡 דגם חלקי: רק לשכה אחת פתוחה לדוגמה (בצפון). שאר הלשכות מוצגות כחזיתות סגורות, בלי פנים.");
+  const rp=I("הרצפה","יחזקאל מ׳, יז-יח; מלבי״ם שם","📜 \"והנה לשכות ורצפה עשוי לחצר סביב\" — ⚖️ לפי המלבי״ם הרצפה רחבה 6 אמות, כרוחב כתף השער, וארוכה 34 אמה מכל צד של השער: \"והרצפה אל כתף השערים לעמת ארך השערים\" (מ׳, יח). הלשכות עומדות עליה ועומקן 4 אמות, ונשארות 2 אמות פנויות לפניהן. שאר החצר לאורך החומה פנוי. \"הרצפה התחתונה\" — נמוכה מהחצר הפנימית. 💡 גובה הרצפה והלשכות לא מפורש, וכאן הוא בהערכה. 💡 צורת האבנים בריצוף, מידותיהן וצבען הן בחירה חזותית בלבד.");
+  const segs=[[46,232],[268,454]],L5=(186-16)/5;/* 148.0: במצב הרגיל (המלבי״ם) הרצפה ארוכה 34 אמה מכל צד של השער (מ׳, טו-יח ומלבי״ם), ולא לאורך כל החומה. 5 לשכות של 6 אמות ורווח של אמה ביניהן. במצב "גבוה" (רש״י והרמח״ל) נשארת המרפסת לאורך כל החומה */const segsM=[[203.5,237.5],[262.5,296.5]],LM=6,GM=1;
   // stage 4: a stone lintel and jambs around each door, and the ends of the wooden roof beams under the cornice (💡 style, not explicit)
   const dec=(c0,c1,f,o,ax)=>{const B=(a0,a1,d0,d1,y0,y1,m)=>{const p0=Math.min(f+o*d0,f+o*d1),p1=Math.max(f+o*d0,f+o*d1);if(ax==="v")box(a0,p0,a1,p1,y0,y1,m,null,{noCol:true,cast:false});else box(p0,a0,p1,a1,y0,y1,m,null,{noCol:true,cast:false})};
     const m=(c0+c1)/2;B(m-1.8,m+1.8,-0.05,0.28,8,8.75,M.stoneL);B(m-1.8,m-1.2,-0.05,0.18,4,8,M.stoneL);B(m+1.2,m+1.8,-0.05,0.18,4,8,M.stoneL);
     for(let a=c0+1.5;a<c1-1;a+=3)B(a-0.25,a+0.25,0,0.5,9.2,9.75,M.wood)};
-  segs.forEach(([a0,a1])=>{box(a0,6,a1,12,3.5,4,M.pave,rp,{noCol:true,tile:9});box(a0,488,a1,494,3.5,4,M.pave,rp,{noCol:true,tile:9});box(488,a0,494,a1,3.5,4,M.pave,rp,{noCol:true,tile:9});
-    if(GATE!=="high"){for(let k=0;k<5;k++){const c0=a0+k*(L5+4),c1=c0+L5;
+  /* 148.0: הקומה השנייה והשלישית של הלשכות שעל הרצפה. ⚖️ "משולשות" (מלבי״ם מ׳, יז; מ״ב, ו). 💡 גובה הקומה 5 אמות, והפתח בכל קומה */
+  const tiers=(c0,c1,f,o,ax)=>{const R=(a0,a1,d0,d1,y0,y1,m,inf,op)=>{const p0=Math.min(f+o*d0,f+o*d1),p1=Math.max(f+o*d0,f+o*d1);if(ax==="v")box(a0,p0,a1,p1,y0,y1,m,inf,op);else box(p0,a0,p1,a1,y0,y1,m,inf,op)},cm=(c0+c1)/2;
+    for(let t=0;t<2;t++){const y0=10.6+t*5.5,y1=y0+5;R(c0,c1,0,4,y0,y1,M.stoneL,pi,{noCol:true});R(c0-0.3,c1+0.3,-0.3,4.3,y1,y1+0.5,M.stone2,null,{noCol:true});R(cm-0.8,cm+0.8,4,4.08,y0+0.6,y0+3.6,M.dark,null,{cast:false,noCol:true})}};
+  (GATE==="high"?segs:segsM).forEach(([a0,a1])=>{box(a0,6,a1,12,3.5,4,M.pave,rp,{noCol:true,tile:9});box(a0,488,a1,494,3.5,4,M.pave,rp,{noCol:true,tile:9});box(488,a0,494,a1,3.5,4,M.pave,rp,{noCol:true,tile:9});
+    if(GATE!=="high"){for(let k=0;k<5;k++){const c0=a0+k*(LM+GM),c1=c0+LM;
       /* 125.0 (ביקורת 9): לשכה אחת בצפון (האמצעית במקטע המערבי) פתוחה: קירות, גג ופתח של 3 אמות, כדי לראות מבפנים ולהיכנס בהליכה */
-      if(a0===46&&k===2){const cm=(c0+c1)/2,po=I("לשכה פתוחה לדוגמה","יחזקאל מ׳, יז; מ״ו, כד","⚖️ אחת מ־30 הלשכות שעל הרצפה. עומק 4 אמות (מלבי״ם). 💡 הלשכה הזאת פתוחה בהדמיה כדי לראות איך נראית לשכה מבפנים. שאר הלשכות סגורות, ואפשר להיכנס רק לזו. 💡 הגובה, רוחב הפתח והספסלים בהערכה.");
+      if(a0===203.5&&k===2){const cm=(c0+c1)/2,po=I("לשכה פתוחה לדוגמה","יחזקאל מ׳, יז; מ״ו, כד","⚖️ אחת מ־30 הלשכות שעל הרצפה. עומק 4 אמות (מלבי״ם). 💡 הלשכה הזאת פתוחה בהדמיה כדי לראות איך נראית לשכה מבפנים. שאר הלשכות סגורות, ואפשר להיכנס רק לזו. 💡 הגובה, רוחב הפתח והספסלים בהערכה.");
         box(c0,6,c1,6.5,4,10,M.stoneL,po);box(c0,6.5,c0+0.5,10,4,10,M.stoneL,po);box(c1-0.5,6.5,c1,10,4,10,M.stoneL,po);box(c0+0.5,9.5,cm-1.5,10,4,10,M.stoneL,po);box(cm+1.5,9.5,c1-0.5,10,4,10,M.stoneL,po);box(cm-1.5,9.5,cm+1.5,10,8,10,M.stoneL,po,{noCol:true});box(c0,6,c1,10,9.5,10,M.stoneL,po,{noCol:true});
         box(c0+0.5,6.5,c1-0.5,7.4,4,4.9,M.stone2,po,{noCol:true});box(c0-0.3,5.7,c1+0.3,10.3,10,10.6,M.stone2,null);{const Wc=W;po.cam=()=>{const a=Wc(cm+3,24),b=Wc(cm,9);return[new THREE.Vector3(a[0],13*A,a[1]),new THREE.Vector3(b[0],6.5*A,b[1])]}}CL("לשכה פתוחה",cm,8,13,po);
         if(!M.inDim){M.inDim=M.stone2.clone();M.inDim.color=new THREE.Color(0x6f675a)}box(c0+0.5,6.5,c1-0.5,6.56,4.9,9.5,M.inDim,null,{noCol:true,cast:false});box(c0+0.5,6.5,c1-0.5,9.5,9.44,9.5,M.inDim,null,{noCol:true,cast:false});box(c0+0.5,6.5,c0+0.56,9.5,4,9.5,M.inDim,null,{noCol:true,cast:false});box(c1-0.56,6.5,c1-0.5,9.5,4,9.5,M.inDim,null,{noCol:true,cast:false});dframe("v",10,1,cm,3,4,4)}
       else{box(c0,6,c1,10,4,10,M.stoneL,pi);box(c0-0.3,5.7,c1+0.3,10.3,10,10.6,M.stone2,null);box((c0+c1)/2-1.2,10,(c0+c1)/2+1.2,10.08,4,8,M.dark,null,{cast:false,noCol:true});dframe("v",10,1,(c0+c1)/2,2.4,4,4)}
       box(c0,490,c1,494,4,10,M.stoneL,pi);box(c0-0.3,489.7,c1+0.3,494.3,10,10.6,M.stone2,null);box((c0+c1)/2-1.2,489.92,(c0+c1)/2+1.2,490,4,8,M.dark,null,{cast:false,noCol:true});dframe("v",490,-1,(c0+c1)/2,2.4,4,4);
       box(490,c0,494,c1,4,10,M.stoneL,pi);box(489.7,c0-0.3,494.3,c1+0.3,10,10.6,M.stone2,null);box(489.92,(c0+c1)/2-1.2,490,(c0+c1)/2+1.2,4,8,M.dark,null,{cast:false,noCol:true});dframe("u",490,-1,(c0+c1)/2,2.4,4,4);
-      dec(c0,c1,10,1,"v");dec(c0,c1,490,-1,"v");dec(c0,c1,490,-1,"u")}}});
+      dec(c0,c1,10,1,"v");dec(c0,c1,490,-1,"v");dec(c0,c1,490,-1,"u");tiers(c0,c1,6,1,"v");tiers(c0,c1,494,-1,"v");tiers(c0,c1,494,-1,"u")}}});
   if(GATE==="high"){const Y0=53.5,PP=[],gi=I("המרפסת על העמודים","יחזקאל מ׳, יז-יח; רש״י שם; רד״ק שם; מידות ב, ה","⚖️ לפי רש״י, הרד״ק והרמח״ל: \"לשכות ורצפה\" — הרצפה היא מרפסת (גזוזטרא) על עמודים לאורך חומת החצר, כמו הגזוזטרא בעזרת הנשים בבית שני (מידות ב, ה). 💡 עובי העמודים, המרחק ביניהם והעלייה למרפסת בהערכה."),pi2=I("לשכה בחצר החיצונה","יחזקאל מ׳, יז-יח; רש״י שם; משכני עליון לרמח״ל","📜 \"שלשים לשכות אל הרצפה\" (מ׳, יז). ⚖️ לפי רש״י והרמח״ל תחתית הלשכות בגובה 50 אמה, כנגד גובה השער, והן עומדות על המרפסת שעל העמודים: 10 בצפון, 10 בדרום ו־10 במזרח, חמש מכל צד של השער. בפינות, בחצרות המבשלות, אין מרפסת ואין לשכות. 💡 מידות הלשכה בהערכה. 💡 דגם חלקי: בהדמיה רק לשכה אחת פתוחה לדוגמה (בצפון). שאר הלשכות מוצגות כחזיתות סגורות, בלי פנים.");
     const side=(a0,a1,f,o,ax)=>{const R=(b0,b1,d0,d1,y0,y1,m,inf,op)=>{const p0=Math.min(f+o*d0,f+o*d1),p1=Math.max(f+o*d0,f+o*d1);if(ax==="v")box(b0,p0,b1,p1,y0,y1,m,inf,op);else box(p0,b0,p1,b1,y0,y1,m,inf,op)};R(a0,a1,0,6,Y0-0.7,Y0,M.pave,gi,{noCol:true,tile:9});R(a0,a1,5.7,6,Y0,Y0+1.2,M.stoneL,null,{noCol:true,cast:false});for(let k=0;k<5;k++){const c0=a0+k*(L5+4),c1=c0+L5,m=(c0+c1)/2;R(c0,c1,0,4,Y0,Y0+6,M.stoneL,pi2,{noCol:true});R(c0-0.3,c1+0.3,-0.3,4.3,Y0+6,Y0+6.6,M.stone2,null,{noCol:true});R(m-1.2,m+1.2,4,4.08,Y0,Y0+4,M.dark,null,{noCol:true,cast:false});R(m-1.7,m-1.2,4,4.4,Y0,Y0+4,M.stoneL,null,{noCol:true,cast:false});R(m+1.2,m+1.7,4,4.4,Y0,Y0+4,M.stoneL,null,{noCol:true,cast:false});R(m-2,m+2,4,4.55,Y0+4,Y0+4.6,M.stone2,null,{noCol:true,cast:false})}const n=20;for(let q=0;q<=n;q++){const a=a0+0.8+q*(a1-a0-1.6)/n;[0.8,5.2].forEach(d=>{const p=f+o*d;PP.push(ax==="v"?[a,p]:[p,a])})}};
     segs.forEach(([a0,a1])=>{side(a0,a1,6,1,"v");side(a0,a1,494,-1,"v");side(a0,a1,494,-1,"u")});
@@ -225,6 +228,9 @@ function build(){
   {const mb=I("המבוא מהקדים","יחזקאל מ״ב, ט","📜 \"ומתחתה הלשכות האלה המבוא מהקדים בבאו להנה מהחצר החצנה\" — הכניסה לקומה התחתונה של לשכות הכהנים היא ממזרח, מהחצר החיצונה. 💡 גודל הפתח בהערכה.");
     [[200,-1],[300,1]].forEach(([vIn,dir])=>[10,40].forEach(o=>{const vm=vIn+dir*o;box(199.9,vm-2.1,200.35,vm+2.1,9,9.7,M.stoneL,null,{noCol:true,cast:false});
       [-1,1].forEach(sd=>box(199.9,vm+sd*1.8-0.3,200.25,vm+sd*1.8+0.3,3.5,9,M.stoneL,null,{noCol:true,cast:false}))}))}
+  /* 148.2: "וגדר אשר לחוץ... ארכו חמשים אמה" (מב, ז), ⚖️ לפי רש״י ממזרח ללשכות, מן הצפון לדרום. פתח מול המהלך: "פתח בראש דרך" (מב, יב). 💡 גובה, עובי ומרחק */
+  if(FMODE==="ez"){const gd=I("הגדר שלפני הלשכות","יחזקאל מ״ב, ז-ח; מ״ב, י-יב; רש״י שם","📜 \"וגדר אשר לחוץ לעמת הלשכות דרך החצר החצנה אל פני הלשכות, ארכו חמשים אמה\" (מ״ב, ז). ⚖️ רש״י: הגדר מפסיקה בין הלשכות ובין החצר החיצונה שבצד מזרח, וארכה 50 אמה מן הצפון לדרום. 📜 \"פתח בראש דרך, דרך בפני הגדרת הגינה\" (מ״ב, יב): כאן הפתח מול המהלך של 10 אמות. 📜 כך בצפון וכך בדרום (מ״ב, י-יא). ⚖️ המלבי״ם מפרש את מקום הגדר אחרת: גבול בין המקום שנתקדש בקדושת העזרה ובין מה שלא נתקדש. 💡 גובה הגדר (4 אמות), עוביה ומרחקה מהלשכות (4 אמות) בהערכה.");
+    [[150,170],[180,200],[300,320],[330,350]].forEach(([v0,v1])=>{box(204,v0,205,v1,3.5,7.5,M.stone2,gd);box(203.8,v0,205.2,v1,7.5,7.8,M.stoneL,null,{noCol:true})});CL("הגדר",204.5,175,10,gd,true);CL("הגדר",204.5,325,10,gd,true)}
   // stage 4: the chambers named in Middot 5:3-4 and Middot 1:6, placed in Ezekiel's priest chambers (⚖️ names; 💡 placement)
   {const nm=(t,src,tx)=>I(t,src,tx+" ⚖️ יחזקאל לא מפרט את שמות הלשכות. 💡 התפקיד של הלשכה נלמד מהמשנה, אבל המקום שלה בבית השלישי הוא בחירה של ההדמיה: לשכות בית שני (מידות ה, ג-ד) מוצבות כאן בצדי העזרה, כדי ללמוד מה עשו בהן.");
     const S=[["לשכת המלח","מידות ה, ג","⚖️ בדרום העזרה. שם נותנים מלח לקרבן — \"על כל קרבנך תקריב מלח\"."],["לשכת הפרוה","מידות ה, ג; יומא ל ע״א","⚖️ בדרום. שם מולחים את עורות הקדשים, ועל גגה בית הטבילה של הכהן הגדול ביום הכיפורים."],
@@ -1219,9 +1225,21 @@ function build(){
               if(s.ok){const cp=camera.position;if(pm)B.katT.update(cp,true);if(pm||fl)B.outT.update(cp,true);if(pm&&s.shab){B.shA.update(cp,true);B.shB.update(cp,true)}}}
             if(PESC.apply)PESC.apply(s)},
           tick(dt,tt,still){const s=this.state(),k=[s.on,s.ok,s.d,s.shab].join();if(k!==psig){psig=k;this.apply(s)}if(!s.on)return;
-            setP("פסח · "+PDN[s.d]+" · "+(s.ok?(this.tour&&this.tour.exitView?"יוצאים מן העזרה":PHUD[s.d]):(PNIGHT[s.d]?"בחרו «לילה» כדי לראות":"בחרו שעת יום כדי לראות")));
+            /* 150.1: בי״ד אחר הצהריים, בלי סיור, העזרה עוברת את שלוש הכתות אחת אחרי השנייה */const kc=s.ok&&s.d==="14pm"&&B&&!(this.tour&&this.tour.active)?this.katCycle(dt,still,s.shab):null;if(!kc&&this.kc&&this.kc.on){this.kc.on=false;if(B){B.setDoor(1);B.gKat.visible=B.gRows.visible=B.gSl.visible=B.gHang.visible=pm0(s);B.gExit.visible=pm0(s)&&!s.shab}}
+            setP("פסח · "+PDN[s.d]+" · "+(s.ok?(this.tour&&this.tour.exitView?"יוצאים מן העזרה":kc||PHUD[s.d]):(PNIGHT[s.d]?"בחרו «לילה» כדי לראות":"בחרו שעת יום כדי לראות")));
             if(s.ok&&B){const cp=camera.position;if(B.gKat.visible)B.katT.update(cp);if(B.gOut.visible)B.outT.update(cp);if(B.gShab.visible){B.shA.update(cp);B.shB.update(cp)}
               if(!still){if(B.gRows.visible)B.rowsTick(tt);if(B.gFlow.visible)B.flow.tick(dt);if(B.gExit.visible)B.exit.tick(dt)}}}};
+        /* ===== 150.1: שלוש הכתות כרצף (פסחים ה, ה-ז; ה, י). 📜 "נכנסה כת הראשונה, נתמלאת העזרה, נעלו דלתות העזרה. תקעו, הריעו ותקעו" (ה, ה). "יצתה כת ראשונה ונכנסה כת שניה... קראו את ההלל. אם גמרו שנו, ואם שנו שלשו". רבי יהודה: של כת שלישית לא הגיעו ל"אהבתי", מפני שעמה מעטין (ה, ז).
+           💡 משך כל שלב (בשניות) הוא הצעה לתצוגה. בשבת הכתות אינן יוצאות מן ההר: יושבות בהר הבית, בחיל ובמקומן (ה, י), ולכן אין זרם יציאה ===== */
+        const pm0=s=>s.ok&&s.d==="14pm";
+        {const PH=[["enter",7,"נכנסת הכת ומתמלאת העזרה"],["lock",4,"נועלים את דלתות העזרה"],["blast",4,"תקעו, הריעו ותקעו"],["slaught",24,""],["open",4,"פותחים את הדלתות"],["out",9,""]],TOT=PH.reduce((a,p)=>a+p[1],0),KN=["כת ראשונה","כת שנייה","כת שלישית"];
+          PES.kc={on:false,t:0};
+          PES.katCycle=function(dt,still,shab){const c=this.kc,now=performance.now()/1000;if(!c.on){c.on=true;c.t=0;c.l=now}if(!still)c.t+=Math.min(now-c.l,0.5);c.l=now; /* שעון קיר, כדי שגם במכשיר איטי הקצב יהיה נכון */const T=c.t%(TOT*3),k=Math.floor(T/TOT);let r=T-k*TOT,i=0;while(i<PH.length-1&&r>=PH[i][1]){r-=PH[i][1];i++}
+            const ph=PH[i][0],f=r/PH[i][1];let door=ph==="enter"?0:ph==="lock"?f:ph==="open"?1-f:ph==="out"?0:1;if(still)door=1;B.setDoor(door);
+            const inside=ph!=="out";B.gKat.visible=inside;B.gRows.visible=B.gSl.visible=B.gHang.visible=ph!=="out"&&ph!=="enter";B.gExit.visible=!shab&&(ph==="out"||ph==="open");
+            let txt=PH[i][2];if(ph==="slaught"){const h=f<0.55?1:2;txt="ישראל שוחט והכוהן מקבל · הלוויים קוראים את ההלל"+(k===2?(f>0.5?" · לא הגיעו ל\"אהבתי\", מפני שעמה מעטין (רבי יהודה)":""):h===2?" · גמרו, ושונים אותו":"")}
+            if(ph==="out")txt=shab?["הכת יושבת בהר הבית","הכת יושבת בחיל","הכת השלישית עומדת במקומה"][k]+" עד שתחשך":"הכת יוצאת. "+(k<2?"נכנסת "+KN[k+1]:"עכשיו צולים את הפסחים");
+            return KN[k]+" · "+txt}}
         /* ===== גרסה 123 · משימה 4: סיור פסח קולנועי. כלי העזר של התחנות. אין קריינות ואין מוזיקה ===== */
         PES.tour=(()=>{let H=null;const TM={"14am":"tM","14pm":"tE","15":"tM","15n":"tL"},T={n:-1,door:1,exitView:false};
           const hero=()=>{if(H||!B)return H;const g=new THREE.Group();g.name="PESTOUR";g.visible=false;PG.add(g);
@@ -1491,6 +1509,9 @@ function build(){
   {
   // red line around the altar (Middot 3:1)
   {const ch=I("חוט הסיקרא","מידות ג, א","⚖️ \"וחוט של סיקרא חוגרו באמצעו, להבדיל בין דמים העליונים לדמים התחתונים\".");box(234.95,234.95,265.05,265.05,12.4,12.6,new THREE.MeshStandardMaterial({color:0x9c2a1c,roughness:0.8}),ch,{cast:false,noCol:true})}
+  /* 148.1: "וגבולה אל שפתה סביב זרת האחד" (מג, יג), "והגבול סביב אותה חצי האמה" (מג, יז). ⚖️ המלבי״ם: בליטה של זרת (חצי אמה) בעובי טפח, בין הדמים העליונים לתחתונים, "אמה למטה מן התחלת הסובב". בצד הדרומי נעצרת ליד הכבש */
+  {const gb=I("הגבול — זרת סביב המזבח","יחזקאל מ״ג, יג; מ״ג, יז; מלבי״ם ורש״י שם; זבחים סב ע״ב","📜 \"וגבולה אל שפתה סביב זרת האחד\" (מ״ג, יג), \"והגבול סביב אותה חצי האמה\" (מ״ג, יז). ⚖️ לפי המלבי״ם: בליטה של זרת, שהיא חצי אמה, ועוביה טפח בלבד, \"להיות גבול בין דמים העליונים לתחתונים\", והיא \"אמה למטה מן התחלת הסובב\". לכן היא כאן ממש מתחת לחוט הסיקרא. ⚖️ רש״י, וכן רבותינו (זבחים סב ע״ב), מפרשים את \"הגבול\" על הקרנות, אמה על אמה. 💡 בצד הדרומי הבליטה נעצרת ליד הכבש.");
+    [[234.5,234.5,265.5,234.95],[234.5,234.95,234.95,265.05],[265.05,234.95,265.5,265.05],[234.5,265.05,241.8,265.5],[258.2,265.05,265.5,265.5]].forEach(r=>box(r[0],r[1],r[2],r[3],12.23,12.4,M.altarS,gb,{cast:false,noCol:true,tile:3.2}))}
   // court lamps
   {const li=I("עמוד תאורה","💡 הצעה","💡 עמודי תאורה בחצר החיצונה, כדי שיהיה אור בלילה. הם עשויים כמו מנורת שמן גדולה מנחושת על בסיס אבן. ⚖️ בלילה האירו במקדש בנרות ובמדורה (תמיד א, א), אבל לא כתוב שהיו עמודי תאורה בחצר.");
     [[60,60],[440,60],[60,440],[440,440],[220,120],[280,120],[220,380],[280,380],[400,200],[400,300]].forEach(c=>{cyl(c[0],c[1],3.5,4.6,0.85,1,M.stoneL,li,10);cyl(c[0],c[1],4.6,12.4,0.2,0.28,M.bronze,li,10);cyl(c[0],c[1],12.4,13,0.95,0.35,M.bronze,li,12);box(c[0]-0.5,c[1]-0.5,c[0]+0.5,c[1]+0.5,13,14.1,M.lamp,li,{cast:false,noCol:true});cyl(c[0],c[1],14.1,14.6,0.85,0.2,M.bronze,li,12);cyl(c[0],c[1],14.6,15,0.08,0.08,M.bronze,null,6)})}
@@ -1897,7 +1918,7 @@ function build(){
       {n:"ההיכל",c:0x9a5fc0,r:"כלים א, ט",t:"⚖️ \"ההיכל מקודש ממנו, שאין נכנס לשם שלא רחוץ ידים ורגלים\" (כלים א, ט). "},
       {n:"קודש הקודשים",c:0x6c4aa8,r:"כלים א, ט; ויקרא טז, ב",t:"⚖️ \"קדש הקדשים מקודש מהם, שאין נכנס לשם אלא כהן גדול ביום הכפורים בשעת העבודה\" (כלים א, ט). "}];
     Z.forEach(z=>{z.info={n:"מי רשאי לעמוד כאן · "+z.n,r:z.r,t:z.t+LAD};z.m=new THREE.MeshBasicMaterial({color:z.c,transparent:true,opacity:0.55,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2,side:THREE.DoubleSide})});
-    window.__KZINFO={n:"מי רשאי לעמוד כאן",r:"כלים א, ו-ט",t:LAD};
+    window.__KZINFO={n:"מי רשאי לעמוד כאן",r:"כלים א, ו-ט",t:"💡 לחצו על כל מקום במודל, ותראו היכן אתם עומדים: באיזו קדושה, מי רשאי להיכנס לשם, ומה ההבדל בין יחזקאל לרמב״ם במקום הזה (153.0). "+LAD};
     const pl=(z,u0,v0,u1,v1,y)=>{const a=W(u0,v0),b=W(u1,v1),m=new THREE.Mesh(new THREE.PlaneGeometry(Math.abs(b[0]-a[0]),Math.abs(b[1]-a[1])),z.m);m.rotation.x=-Math.PI/2;m.position.set((a[0]+b[0])/2,y*A,(a[1]+b[1])/2);m.renderOrder=4;m.userData=z.info;cPick.push(m);KZ.add(m)};
     const [ZM,ZO,ZI,ZB,ZH,ZK]=Z;
     // the outer court (500 × 500) around the raised inner part (0-300 × 200-300)

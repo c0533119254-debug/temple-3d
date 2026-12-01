@@ -15,11 +15,13 @@ main/28-station-quarter.js	// ---- 145.0: the First Station quarter (רובע ה
 main/30-temple-life.js	// ---- Yom Kippur actors: the High Priest, the bull, the two goats, the lottery box, incense ----
 main/32-story-tours.js	// ---- narrated story tours (pilgrim; Yom Kippur) ----
 main/40-temple-build.js	/* גרסה 116: בתחנות 1, 3 ו־5 של סיור יום הכיפורים המצלמה קרובה יותר לכהן הגדול (כ־16 אמה, מאותו כיוון). רק המצלמה זזה */
+main/42-festival-days.js	// ---- 150.0: המועדים במקדש. יום הכיפורים כיום שלם לפי משנה יומא והרמב״ם (הלכות עבודת יום הכיפורים): שלבים לפי השעה, קה
 main/50-time-of-day.js	/* v115 · מהירות: קבוצות סטטיות של הרבה רשתות קטנות (מסוף האוטובוסים, מפרצי ההורדה, אבני הנחל) מתאחדות לפי חומר ולפי כרט
 main/52-views-hud.js	// ---- views & tour ----\nfunction mizY(u,v){const R=AMZR;if(!R)return null;
 main/54-loop-labels.js	// ---- loop ----\nlet lastW=0,lastH=0;function resize(){const w=stage.clientWidth,h=stage.clientHeight;if(Math.abs(w-las
 main/60-navigation.js	// ==== v59 phase B: Earth-style navigation — drag pans, right/Ctrl drag turns, zoom to cursor, keys, double-click fly =
 main/62-tours-ui.js	// ==== v59 phase C: Voyager-style tours — station strip, slow orbit at each stop, three new festival tours ====
+main/63-aliya-walk.js	// ---- 151.0: עליה לרגל בגובה אדם — אב ובנו הולכים מבית ברובע היהודי, דרך המקווה ושערי חולדה, עד העזרה (תוכנית: pilgrim
 main/64-shell-ui.js	// ==== v61: Google Maps / Earth style shell — search pill, icon rail, place panel, chips that light up the model, share
 main/66-ambient-sound.js	// ==== 130.0: קולות רקע — המולה שעולה כשמתקרבים לרחובות, לשוק, לכותל ולהר הבית (תוכנית: ambient-sound/תוכנית-קולות-רקע.
 main/68-temple-day.js	// ==== 149.0: "יום במקדש" — the whole day of the Temple service on one clock (plan: project files temple-day/תוכנית-יום

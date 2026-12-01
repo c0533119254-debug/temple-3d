@@ -92,7 +92,7 @@ const FIG=(function(){const U={uT:{value:0}};
     SCARF=[0x2a3040,0x5c3f5e,0x8a6a8a,0x3d5c56,0x1d2028,0x7a8fa6,0x9a5f5a,0x4a6a8a,0x6a2a3a],
     KID=[0xd84a4a,0x4a7ad8,0x5aa05a,0xe8b84a,0xe87aa0,0x7a5ad8,0x48b0b0,0xf2efe6,0x2b4a6e];
   /* 146.3 · תיקים בעיר (💡 אחוזים). לא בשבת (אין הוצאה) ולא בהר הבית (⚖ ברכות ט, ה) */
-  const BARE={mount:1,ezrat:1,azara:1,fest:1,hakhel:1};
+  const BARE={mount:1,ezrat:1,azara:1,fest:1,hakhel:1,kippur:1}; /* 150.0: יום הכיפורים בעזרות */
   const BAGC=[0x3a2a20,0x1d1f24,0x6b4a2e,0x8a6a4a,0x2a3446,0x5c3f3a,0xb08a5a,0x4a5a3a];
   function LOOK(r,ctx,force){const L=LOOK0(r,ctx,force);if((ctx==="city"||ctx==="old"||ctx==="night")&&L.who!=="c"||(ctx==="city"&&L.hs>0.8)){const u=r();if(u<(L.who==="w"?0.3:0.12)){L.f|=1<<B.BG;if(!(L.f&((1<<B.JK)|(1<<B.TI))))L.acc=BAGC[Math.floor(r()*BAGC.length)]}else if(u<(L.who==="w"?0.38:0.24)){L.f|=1<<B.BP;if(!(L.f&((1<<B.JK)|(1<<B.TI))))L.acc=BAGC[Math.floor(r()*BAGC.length)]}}return L}
   /* 146.3 · בני כל העמים (📜 ישעיהו נו, ז; זכריה ח, כג): פנים וגוון עור מכל העולם, ובגדי היום של כל ארץ, בצניעות ובלי סמלים של עבודה זרה. 💡 הסגנונות והצבעים. LOOK(r,ctx,"n") */
@@ -119,13 +119,14 @@ const FIG=(function(){const U={uT:{value:0}};
       if(sty===0){on("SK","LS","ST");L.top=white?0xf2efe6:pk(BLOUSE.slice(0,6));L.bot=pk(SKIRT);if(r()<0.65){on("TI");L.acc=pk(SCARF)}else{on("HL");L.hair=pk(HAIR.slice(0,4))}}
       else if(sty===1){on("SK");if(r()<0.6)on("LS");L.top=white&&r()<0.5?0xf2efe6:pk(BLOUSE);L.bot=pk(SKIRT);if(r()<0.5){on("TI");L.acc=pk(SCARF)}else on("HL");if(r()<0.25)on("ST")}
       else{L.top=pk(BLOUSE);if(r()<0.4&&ctx!=="mount"&&ctx!=="ezrat"&&ctx!=="azara"&&ctx!=="hakhel"){on("TR");L.bot=pk(TROU)}else{on("SK");L.bot=pk(SKIRT.concat(BLOUSE))}if(r()<0.7)on("HL");if(r()<0.3)on("LS")}
+      /* 150.0: "בנות ירושלים יוצאות בכלי לבן" ביום הכיפורים (תענית ד, ח). 💡 */if(ctx==="kippur"){L.top=0xf2efe6;if(r()<0.6)L.bot=0xe6e1d6;if(L.f&(1<<B.TI))L.acc=0xf2efe6}
       if(r()<0.12){L.hair=r()<0.5?0x8a8a86:0xb8b6b0;L.f&=~(1<<B.HL)}return L}
     /* גבר */
     L.hs=0.97+r()*0.12;L.w=1;L.shoe=r()<0.75?0:1;on("TR","HS");const old=r()<0.15;L.old=old;if(old)L.hair=r()<0.5?0x8a8a86:0xc8c6c0;
     if(sty===0){on("JK","SV","LS","HT");L.top=0xf4f2ec;L.bot=0x111214;L.acc=0x0c0c0e;L.hair=old?L.hair:pk(HAIR.slice(0,4));if(r()<0.65)on("BL","BD");else if(r()<0.6)on("BD")}
     else if(sty===1){L.top=white||r()<0.55?0xf2f0ea:pk(SHIRT);L.bot=pk(TROU.slice(0,6));on("KP");L.kip=r()<0.45?0:r()<0.4?3:r()<0.5?2:1;if(r()<0.4)on("LS");if(r()<0.3)on("BD");if(r()<0.15){on("JK","SV","LS");L.acc=r()<0.5?0x2a2e36:0x3a3f4a}}
     else{L.top=white?0xf2f0ea:pk(SHIRT);L.bot=pk(TROU);if(r()<0.3)on("LS");if(r()<0.2)on("BD");if(r()<0.35){on("KP");L.kip=r()<0.5?3:1}L.shoe=r()<0.4?2:L.shoe}
-    if(ctx==="kippur"){L.top=0xf4f2ec;L.shoe=2}return L}
+    /* 150.0: ביום הכיפורים בלבן, בלי מעיל (💡 לפי "בכלי לבן", תענית ד, ח) */if(ctx==="kippur"){L.f&=~((1<<B.JK)|(1<<B.SV));on("RB","LS");L.top=0xf4f2ec;L.bot=0xe9e5da;if(r()<0.6)L.f&=~(1<<B.HT);if(!(L.f&(1<<B.HT)))L.acc=0xf4f2ec;L.shoe=2}return L}
   /* כהן (⚖ עובד יחף; 📜 כתונת ואבנט). לוי: 📜 "מלבשים בוץ" (דברי הימים ב ה, יב) */
   function KOH(r,role){const L={f:(1<<B.RB)|(1<<B.LS)|(1<<B.HS)|(1<<B.AV),hs:0.98+r()*0.08,w:1,top:0xfbfaf4,bot:0xfbfaf4,hair:HAIR[Math.floor(r()*6)],skin:SKIN[Math.floor(r()*SKIN.length)],acc:role==="levi"?0xe8e2cf:0x7a3b6a,shoe:3,kip:0};
     if(role!=="levi")L.f|=1<<B.MG;if(role==="hp")L.acc=0xf4f1e8;if(role==="young"){L.hs=0.84+r()*0.08;L.f&=~((1<<B.BD)|(1<<B.BL))}if(r()<0.6)L.f|=1<<B.BD;if(r()<0.2)L.f|=1<<B.BL;if(role==="levi"){L.f&=~(1<<B.AV);L.top=0xf1ece0}return L}
