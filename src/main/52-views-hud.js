@@ -135,7 +135,7 @@ function perTick(dt,rawdt){const fwI=Math.max(-1,Math.min(1,(keys.w||keys.arrowu
   let dd=DW;for(let s=0.35;s<=DW+0.01;s+=0.25){q.copy(head).addScaledVector(dir,s);if(perCamHit(q)){dd=Math.max(0.35,s-0.3);break}}
   /* גם קרן אמיתית אל המבנים המצוירים (חומות, מגדלים, בתים קטנים), כי לא לכל מבנה יש תיבת חסימה. כל פריים שני, רק עצמים קטנים ותיבות מרובות (לא הרשתות הגדולות המאוחדות) */
   if((PER.f=(PER.f||0)+1)%2===0||PER.rh==null){PER.rc.set(head,dir);PER.rc.far=DW+0.4;const hs=PER.rc.intersectObjects(perCols(),false);PER.rh=hs.length?hs[0].distance:1e9}if(PER.rh<1e8)dd=Math.min(dd,Math.max(0.35,PER.rh-0.4));
-  PER.cd=dd<PER.cd?dd:PER.cd+(dd-PER.cd)*Math.min(1,dt*2.5);camera.position.copy(head).addScaledVector(dir,PER.cd);camera.lookAt(head.x,head.y+0.6,head.z);
+  PER.cd=dd<PER.cd?dd:PER.cd+(dd-PER.cd)*Math.min(1,dt*2.5);camera.position.copy(head).addScaledVector(dir,PER.cd);camera.lookAt(head.x,head.y+(PER.ly!=null?PER.ly:0.6),head.z);/* 151.0: בסיור עליה לרגל מסתכלים נמוך יותר (PER.ly), כדי שגם הבן ייראה */
   PER.g.visible=PER.cd>0.6}
 function perGoalClear(){if(PER.goal){PER.goal=null;if(PER.gm)PER.gm.visible=false}}
 function perGoal(g){if(!PER.gm){const m=new THREE.Mesh(new THREE.RingGeometry(0.45,0.7,32),new THREE.MeshBasicMaterial({color:0xC9A24B,transparent:true,opacity:0.85,depthWrite:false,side:THREE.DoubleSide}));m.rotation.x=-Math.PI/2;m.renderOrder=6;scene.add(m);PER.gm=m}

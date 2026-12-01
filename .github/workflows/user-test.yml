@@ -139,6 +139,35 @@ jobs:
           path: shoeva-out
           retention-days: 14
 
+  aliya:
+    name: סיור עליה לרגל (הדרך עבירה, מגיעים לכל תחנה)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: התקנת דפדפן לבדיקה
+        run: |
+          npm i --no-save playwright@1.49.1
+          npx playwright install --with-deps chromium
+      - name: הליכה לאורך כל הסיור
+        run: |
+          python3 -m http.server 8765 >/dev/null 2>&1 &
+          sleep 2
+          node tools/test/aliya-walk.js http://localhost:8765/ aliya-out
+      - name: דוח
+        if: always()
+        run: cat aliya-out/report.md >> "$GITHUB_STEP_SUMMARY" || true
+      - name: צילומי מסך
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: aliya-screens
+          path: aliya-out
+          retention-days: 14
+
   perf:
     name: תקציב ציור (משולשים וקריאות)
     runs-on: ubuntu-latest
