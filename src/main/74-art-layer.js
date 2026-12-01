@@ -178,12 +178,12 @@ try{(function(){if(!STORIES||!STORIES.pilgrim||STORIES.quick)return;
    ובמסך מגע «איך זזים» מסביר מגע ולא מקלדת. 💡 שינוי סידור בלבד: אף אפשרות לא נמחקה */
 try{(function(){const $=id=>document.getElementById(id),d=$("dr-view");if(!d||$("advBox"))return;
   const ctl=el=>el&&el.closest(".ctl");
-  const adv=document.createElement("details");adv.id="advBox";adv.className="adv";adv.innerHTML='<summary>הגדרות מתקדמות<small>איכות, רקע, חומת ההר היום ושכבות הדרך</small></summary>';
+  const adv=document.createElement("details");adv.id="advBox";adv.className="adv";adv.innerHTML='<summary>הגדרות מתקדמות<small>איכות, חומת ההר היום ושכבות הדרך</small></summary>';
   /* "חומת ההר היום" נשאר כפתור בתוך שכבות (שם מאזינים לו ושם הקישור קורא אותו). כאן יש כפתור שלוחץ עליו ומראה את מצבו */
   const w=$("oW");let wc=null;if(w){wc=document.createElement("div");wc.className="ctl";wc.innerHTML='<div class="cl">להשוואה עם היום</div><div class="seg chips" role="group" aria-label="להשוואה עם היום"><button type="button" id="oW2"></button></div>';
     const b=wc.querySelector("#oW2");b.textContent=w.textContent;const sync=()=>b.setAttribute("aria-pressed",w.getAttribute("aria-pressed")||"false");sync();
     b.onclick=()=>{w.click();sync()};new MutationObserver(sync).observe(w,{attributes:true,attributeFilter:["aria-pressed"]});w.style.display="none"}
-  [ctl($("qSeg")),ctl($("floorSeg")),wc,ctl($("osmSeg"))].forEach(c=>{if(c)adv.appendChild(c)});
+  [ctl($("qSeg")),($("floorSeg")&&$("floorSeg").classList.contains("tiles"))?null:ctl($("floorSeg")),wc,ctl($("osmSeg"))].forEach(c=>{if(c)adv.appendChild(c)});
   d.appendChild(adv);
   adv.addEventListener("toggle",()=>{if(adv.open)setTimeout(()=>{try{adv.scrollIntoView({block:"nearest",behavior:"smooth"})}catch(e){}},50)});
   /* שיתוף: עד עכשיו רק בתוך «עזרה» ובכרטיס של מקום */

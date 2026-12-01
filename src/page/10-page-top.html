@@ -169,6 +169,20 @@ body.idle .ui.dim:not(:hover):not(:focus-within){opacity:.45}
 @keyframes lblIn{from{opacity:0}to{opacity:1}}.lbl:not([hidden]){animation:lblIn .22s ease-out}@media (prefers-reduced-motion:reduce){.lbl:not([hidden]){animation:none}}
 .lbl.hl{background:none!important;color:#ffe7a6!important;font-size:14px!important;z-index:3}
 .lbl.hl::after{width:13px;height:13px;background:var(--gold);box-shadow:0 0 0 4px rgba(201,162,75,.35)}
+/* 152.0 · סיכות במפה כמו בגוגל מפות: עיגול בצבע הסוג עם סמל, שם בפס בהיר וקריא גם על אבן בהירה */
+.lbl.pin{flex-direction:row!important;gap:4px!important;text-shadow:none!important;font:700 12.5px var(--f-body)!important;color:#2b2414!important;letter-spacing:0}
+.lbl.pin::after{display:none!important}
+.lbl.pin.rv{flex-direction:row-reverse!important}.lbl.pin.up{flex-direction:column-reverse!important;gap:2px!important}.lbl.pin.dn{flex-direction:column!important;gap:2px!important}
+.lbl.pin .pd{width:26px;height:26px;border-radius:50%;background:var(--pc,#3E7C6B);border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45);display:grid;place-items:center;flex:none;box-sizing:border-box;transition:transform .15s}
+.lbl.pin .pd .ico{width:14px;height:14px;stroke:#fff;stroke-width:2.3}
+.lbl.pin .pt{background:rgba(255,251,240,.94);padding:2px 8px;border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.35);line-height:1.35;white-space:nowrap}
+@media (max-width:720px),(max-height:719px){.lbl.pin .pd{width:24px;height:24px}.lbl.pin .pd .ico{width:13px;height:13px}.lbl.pin{font-size:12px!important}}
+.lbl.pin.hl{font-size:12.5px!important;color:#2b2414!important;z-index:4}.lbl.pin.hl .pd{transform:scale(1.3);box-shadow:0 0 0 4px rgba(201,162,75,.55),0 2px 6px rgba(0,0,0,.5)}.lbl.pin.hl .pt{background:#2b2414;color:#ffe7a6}
+.lbl.pin:hover{filter:none}.lbl.pin:hover .pd{transform:scale(1.12)}.lbl.pin.hl:hover .pd{transform:scale(1.3)}
+.lbl.pin.ic .pt{display:none}.lbl.pin.ic .pd{transform:scale(.7)}.lbl.pin.ic:hover .pd{transform:scale(.85)}
+.clb{position:absolute;top:0;left:0;z-index:3;display:flex;align-items:center;gap:6px;background:rgba(255,251,240,.95);border:0;border-radius:16px;padding:4px 10px 4px 5px;font:700 12.5px var(--f-body);color:#2b2414;box-shadow:0 2px 7px rgba(0,0,0,.45);cursor:pointer;white-space:nowrap;direction:rtl}.clb[hidden]{display:none}.clb .n{background:#2b2414;color:#fff;border-radius:10px;min-width:22px;height:20px;display:grid;place-items:center;font-size:11.5px;padding:0 5px}.clb:hover{background:#fff}
+body.review .clb,body.touring .clb{display:none!important}
+.k-house{--pc:#B8892E}.k-fire{--pc:#B5452B}.k-gate{--pc:#2F5D8A}.k-room{--pc:#8A6A3A}.k-vessel{--pc:#6B4C9A}.k-place{--pc:#3E7C6B}.k-zone{--pc:#5b5466}.k-city,.k-cgate{--pc:#5E6E58}
 /* search: a solid pill, always visible */
 #sbox{position:absolute;top:12px;right:68px;z-index:30;width:min(392px,calc(100% - 92px));direction:rtl}
 #sbox .row1{display:flex;align-items:center;gap:2px;height:48px;padding:0 4px;box-sizing:border-box;border-radius:24px;background:var(--nb2);border:1px solid var(--ln);box-shadow:var(--sh)}
@@ -616,6 +630,51 @@ body:has(.infocard.full) #chips{display:none!important}
   #stText{font-size:13.5px!important;max-height:22vh!important}
   #stSrcL{font-size:10.5px!important}
 }
+/* 152.3 · כרטיס המקום בפורמט אחד, כמו בגוגל מפות: ✕ קטן בתוך הכרטיס, בלי פס תמונה ריק, סוג ואזור עם סמל בצבע, כפתורים בשורה (הראשון מודגש), מידות בתג, תגיות בתוך הטקסט */
+.ic-hero{display:none!important}
+#infoX{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;top:6px!important;left:6px!important;font-size:0!important;background:radial-gradient(circle,rgba(150,120,60,.2) 0 15px,transparent 16px)!important;color:inherit!important;box-shadow:none!important}
+#infoX .ico{width:17px;height:17px}
+.ic-head{padding:14px 18px 2px 52px!important}
+.ic-head h2{margin:0 0 2px!important}
+.ic-type{gap:6px!important;font-size:13.5px!important;line-height:1.4}
+.ic-type .kd{width:20px;height:20px;border-radius:50%;background:var(--pc,#3E7C6B);display:grid;place-items:center;flex:none;border:1.5px solid #fff;box-sizing:border-box}
+.ic-type .kd .ico{width:11px;height:11px;stroke:#fff;stroke-width:2.4}
+.k-help{--pc:#6b6252}
+.ic-type .s1{opacity:.85}
+.ic-btns{justify-content:flex-start!important;gap:8px!important;overflow-x:auto;flex-wrap:nowrap!important;padding:10px 16px 12px!important;scrollbar-width:none}
+.ic-btns::-webkit-scrollbar{display:none}
+.ic-btns button{flex-direction:row!important;gap:6px!important;min-width:0!important;min-height:38px!important;border:1.5px solid var(--ln)!important;border-radius:19px!important;padding:5px 13px!important;white-space:nowrap;flex:none;font:700 13px var(--f-body)!important;color:inherit!important;background:none!important}
+.ic-btns button span.c,.ic-btns button:hover span.c{width:auto!important;height:auto!important;border:0!important;background:none!important;color:inherit!important}
+.ic-btns button:first-child{background:#2F5D8A!important;border-color:#2F5D8A!important;color:#fff!important}
+.ic-btns button:hover{filter:brightness(1.08)}
+.ic-btns button .ico{width:16px!important;height:16px!important}
+.ic-dim{display:flex;width:max-content;max-width:calc(100% - 36px);gap:6px;align-items:center;margin:10px 18px 0 auto;background:rgba(201,162,75,.16);border-radius:10px;padding:5px 10px;font-weight:700;font-size:13.5px}
+.ic-dim .ico{width:16px;height:16px;flex:none}
+.ic-txt .tg{display:inline-block;border-radius:7px;padding:0 3px;margin:0 1px;line-height:1.25;font-style:normal}
+.tg.e{background:rgba(201,162,75,.28)}.tg.h{background:rgba(120,100,180,.22)}.tg.s{background:rgba(62,124,107,.24)}
+#sres .smore{display:block;width:100%;text-align:right;background:none;border:0;color:#2F5D8A;font:700 13px var(--f-body);padding:4px 14px 8px;cursor:pointer;min-height:32px}
+#moreB{display:none}
+@media (max-width:700px){#moreB{display:grid}body:not(.hudmore) #fsB,body:not(.hudmore) #shareB,body:not(.hudmore) #joyB,body:not(.hudmore) #temple-music-mute,body:not(.hudmore) #hud .zgrp,#compass.n0{display:none!important}body.hudmore #moreB{background:var(--fill)!important;color:var(--fillc)!important}}
+/* 152.6 · מגירות: שמות הזמנים בשורות ולא בגלילה שנחתכת; ברשימת המקומות סמל בצבע הסוג, כמו במפה */
+.hlist{flex-wrap:wrap!important;overflow:visible!important}
+#plist button .kd{width:22px;height:22px;border-radius:50%;background:var(--pc,#3E7C6B);display:inline-grid;place-items:center;flex:none;border:1.5px solid #fff;box-sizing:border-box;margin-inline-end:6px;vertical-align:middle}
+#plist button .kd .ico{width:12px!important;height:12px!important;stroke:#fff!important;stroke-width:2.4}
+@media (max-width:700px){#mplate{display:none!important}}
+#sres .ri[class*="k-"]{background:var(--pc)!important;color:#fff!important}#sres .ri[class*="k-"] .ico{stroke:#fff}
+/* 152.6 · חלון השכבות */
+#floorSeg.tiles{display:grid!important;grid-template-columns:repeat(3,1fr);gap:8px;background:none!important;border:0!important;padding:0!important}
+#floorSeg.tiles button{display:flex!important;flex-direction:column;align-items:center;gap:4px;background:none!important;border:0!important;padding:0!important;min-height:0!important;font:600 12.5px var(--f-body)!important;color:inherit!important;box-shadow:none!important}
+#floorSeg.tiles .th{width:100%;aspect-ratio:4/3;border-radius:10px;border:2px solid transparent;background:#d9cbaa center/cover no-repeat;box-sizing:border-box;position:relative;overflow:hidden}
+#floorSeg.tiles button[aria-pressed="true"] .th{border-color:#2F5D8A;box-shadow:0 0 0 2px rgba(47,93,138,.35)}
+#floorSeg.tiles button[aria-pressed="true"]{color:#2F5D8A!important;font-weight:800!important}
+.th-sat{background-image:url(sat_mount.jpg)!important}.th-satm{background-image:url(sat_mount.jpg)!important;background-position:40% 60%!important;filter:saturate(.8)}
+.th-sat::after,.th-model::after{content:"";position:absolute;left:38%;top:30%;width:24%;height:40%;background:linear-gradient(#f4ead2,#d8c79e);border:1px solid #9a7b3c;border-radius:2px;box-shadow:0 2px 4px rgba(0,0,0,.4)}
+.th-model{background:linear-gradient(135deg,#e7dcc2,#cdbd98)!important}
+#optSeg.otiles{display:grid!important;grid-template-columns:repeat(3,1fr);gap:6px;background:none!important;border:0!important;padding:0!important}
+#optSeg.otiles button{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:10px!important;padding:8px 4px!important;min-height:58px!important;font:600 12px var(--f-body)!important;text-align:center;line-height:1.2}
+#optSeg.otiles button .ico{width:20px;height:20px}
+#optSeg.otiles button[aria-pressed="false"]{background:rgba(255,255,255,.55)!important;border:1px solid rgba(138,106,58,.28)!important;box-shadow:none!important}
+.ic-h{margin:14px 18px 0;font:700 13px var(--f-body);opacity:.75}
 </style>
 </head>
 <body>
