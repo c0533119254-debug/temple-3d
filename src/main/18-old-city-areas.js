@@ -813,3 +813,33 @@ function cardoY(x,n){const C=cardoGeom.C;if(!C)return null;const dx=x-C.cx,dn=n-
     const mk=new THREE.Mesh(g,new THREE.MeshBasicMaterial({colorWrite:false,side:THREE.DoubleSide}));mk.renderOrder=-1;mk.name="broadWallMask";mk.frustumCulled=false;WG.add(mk)}
   window.__BW={floor:fl,top:mx};
 }catch(e){console.warn("broad wall",e)}})();
+
+// ---- 160.2 (סרטון הליכה 1, הפרקים של שער שכם, שער הפרחים ושער האריות): צמחים בחומה ומעקה עם ערוגה סביב הרחבה של שער שכם ----
+// 📜 בסרטון: בין אבני החומה, בעיקר בחלק התחתון ובצד החיצוני, צומחים שיחים ירוקים קטנים (כמו צלף), ומעל הרחבה המדורגת של שער שכם יש מעקה מתכת ולאורכו ערוגת פרחים.
+// 💡 המקום של כל שיח הוא השלמה לפי הצפיפות שבסרטון.
+(function(){try{
+  const r=rng(1620),TU=[],d=new THREE.Object3D(),W=WALL_LINE,gaps=[[GATES.dung,8]].concat(WGAPS.map(q=>[q[0],q[1]+6]));
+  for(let i=0;i<W.length-1;i++){const a=W[i],b=W[i+1],dx=b[0]-a[0],dn=b[1]-a[1],L=Math.hypot(dx,dn);if(L<0.5)continue;const ux=dx/L,un=dn/L,lx=-un,ln=ux;
+    for(let s=1;s<L;s+=2.2){const x=a[0]+ux*s,n=a[1]+un*s;if(nearEdge(x,n,MOUNT)[0]<8||gaps.some(([g,h])=>Math.hypot(g[0]-x,g[1]-n)<h))continue;
+      const out=((x+380)*lx+n*ln)>0?1:-1,lo=Math.min(H(x,n),H(x+lx*4,n+ln*4),H(x-lx*4,n-ln*4)),top=H(x,n)+11;
+      [[out,0.42],[-out,0.12]].forEach(([sd,p])=>{if(r()>p)return;const k=1+(r()<0.4?1:0);for(let j=0;j<k;j++){const g=Math.max(lo,H(x+lx*sd*3,n+ln*sd*3)),y=g+0.6+Math.pow(r(),1.6)*Math.max(1,top-g-1.5),sz=0.25+r()*0.35;
+        TU.push([x+lx*sd*(1.82+sz*0.3)+ux*(r()-0.5)*1.6,y,n+ln*sd*(1.82+sz*0.3)+un*(r()-0.5)*1.6,sz])}})}}
+  if(TU.length){const g=new THREE.IcosahedronGeometry(1,0),m=new THREE.InstancedMesh(g,new THREE.MeshStandardMaterial({color:0x5a7636,roughness:0.95,flatShading:true}),TU.length),c=new THREE.Color();
+    TU.forEach((q,i)=>{d.position.set(q[0],q[1],-q[2]);d.rotation.set(r()*0.5,r()*6.28,0);d.scale.set(q[3]*1.3,q[3]*0.8,q[3]*1.2);d.updateMatrix();m.setMatrixAt(i,d.matrix);m.setColorAt(i,c.setHex([0x5a7636,0x6b8a40,0x4d6a30,0x7a8f4a][i%4]))});
+    m.instanceMatrix.needsUpdate=true;m.instanceColor.needsUpdate=true;m.frustumCulled=false;m.castShadow=false;m.receiveShadow=true;
+    m.userData={n:"צמחים בין אבני החומה",r:"סרטון הליכה בעיר העתיקה (2025)",t:"📜 בין אבני החומה צומחים שיחים קטנים, כמו בכל החומות הישנות בירושלים. 💡 המקום של כל שיח הוא השלמה."};WG.add(m);PICK.push(m)}
+  /* מעקה וערוגה בשפת הרחבה המדורגת של שער שכם: אותו חישוב מקום כמו gateTower */
+  {let best=[1e9,0,0,0];for(let i=1;i<W.length;i++){const a=W[i-1],b=W[i],dx=b[0]-a[0],dn=b[1]-a[1],l2=dx*dx+dn*dn||1,t=Math.max(0,Math.min(1,((-467-a[0])*dx+(418-a[1])*dn)/l2)),dd=Math.hypot(a[0]+dx*t+467,a[1]+dn*t-418);if(dd<best[0])best=[dd,Math.atan2(dn,dx),a[0]+dx*t,a[1]+dn*t]}
+    const rot=best[1],gx=best[2],gn=best[3],lx=-Math.sin(rot),ln=Math.cos(rot),out=((gx+380)*lx+gn*ln)>0?1:-1,off=(x,n,a,b)=>[x+Math.cos(rot)*a-Math.sin(rot)*b,n+Math.sin(rot)*a+Math.cos(rot)*b];
+    let hi=-1e9;[[-1,-1],[1,-1],[1,1],[-1,1],[0,0]].forEach(q=>{const p=off(gx,gn,q[0]*7.5,q[1]*5.5);hi=Math.max(hi,H(p[0],p[1]),TY(p[0],p[1]))});
+    const c=off(gx,gn,0,out*6.5),nOut=rot+out*Math.PI/2,R=7+7*2.4+0.35,yTop=hi-1.2+7*0.42+1.2,P=[],BED=[],FL=[];
+    for(let k=0;k<=40;k++){const ph=nOut-Math.PI/2+Math.PI*k/40;if(Math.abs(ph-nOut)<0.2)continue;const x=c[0]+Math.cos(ph)*R,n=c[1]+Math.sin(ph)*R,y=Math.max(yTop,surfY(x,n));P.push([x,y,n,ph]);
+      const xb=c[0]+Math.cos(ph)*(R+0.8),nb=c[1]+Math.sin(ph)*(R+0.8);BED.push([xb,Math.max(yTop,surfY(xb,nb)),nb,ph]);if(k%1===0)FL.push([xb+(r()-0.5)*0.5,Math.max(yTop,surfY(xb,nb))+0.45,nb+(r()-0.5)*0.5])}
+    const GS={iron:[],bed:[],soil:[]},put=(k,geo,x,y,n,a)=>{geo=geo.index?geo.toNonIndexed():geo;if(geo.attributes.uv2)geo.deleteAttribute("uv2");const m=new THREE.Matrix4().makeRotationY(a||0);m.setPosition(x,y,-n);geo.applyMatrix4(m);GS[k].push(geo)},seg=2*Math.PI*R/80+0.05;
+    P.forEach(([x,y,n,ph])=>{const a=ph+Math.PI/2;put("iron",wbox(0.06,1.0,0.06,1),x,n?y+0.5:y,n,a);put("iron",wbox(0.05,0.05,seg,1),x,y+1.0,n,ph);put("iron",wbox(0.03,0.03,seg,1),x,y+0.5,n,ph)});
+    BED.forEach(([x,y,n,ph])=>{put("bed",wbox(0.9,0.35,seg,2),x,y+0.17,n,ph);put("soil",wbox(0.7,0.06,seg,1),x,y+0.36,n,ph)});
+    const MT={iron:new THREE.MeshStandardMaterial({color:0x5b6066,metalness:0.6,roughness:0.45}),bed:M.stoneL,soil:new THREE.MeshStandardMaterial({color:0x5c4a36,roughness:1})},inf={n:"שער שכם — המעקה והערוגה",r:"סרטון הליכה בעיר העתיקה (2025)",t:"📜 מעל הרחבה המדורגת שלפני שער שכם יש מעקה מתכת, ולאורכו ערוגת פרחים, כמו היום. 💡 המקום של הפתחים במעקה הוא השלמה."};
+    Object.keys(GS).forEach(k=>{if(!GS[k].length)return;const mg=THREE.BufferGeometryUtils.mergeBufferGeometries(GS[k],false);if(!mg)return;const m=new THREE.Mesh(mg,MT[k]);m.receiveShadow=true;m.userData=inf;WG.add(m);PICK.push(m)});
+    if(FL.length){const fm=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.28,0),new THREE.MeshStandardMaterial({roughness:0.9,flatShading:true}),FL.length),cc=new THREE.Color();FL.forEach((q,i)=>{d.position.set(q[0],q[1],-q[2]);d.rotation.set(0,r()*6,0);d.scale.set(1,0.8,1);d.updateMatrix();fm.setMatrixAt(i,d.matrix);fm.setColorAt(i,cc.setHex([0xd9b23a,0xe0d64f,0x5e8a3a,0xc9483a][i%4]))});fm.instanceMatrix.needsUpdate=true;fm.instanceColor.needsUpdate=true;fm.frustumCulled=false;fm.userData=inf;WG.add(fm);PICK.push(fm)}}
+  window.__WALLPL=TU.length;
+}catch(e){console.warn("walls 160.2",e)}})();
