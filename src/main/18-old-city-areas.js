@@ -891,17 +891,32 @@ function cardoY(x,n){const C=cardoGeom.C;if(!C)return null;const dx=x-C.cx,dn=n-
 // ---- 161.0 · מדרגות ברחובות המדרון של העיר העתיקה (לפי סרטוני ההליכה ו־Mapillary) ----
 // 📜 בסמטאות התלולות (רחוב השלשלת, רחוב הנוצרים, סמטאות הרובע היהודי ועוד) הרחוב יורד במדרגות רחבות ונמוכות. 💡 המקום של כל מדרגה מחושב מהשיפוע.
 (function(){try{
-  const d=new THREE.Object3D(),ST=[],nearD=(x,n)=>{for(let i=0;i<DAVID_ST.length;i++){const q=DAVID_ST[i];if(Math.abs(q[0]-x)<6&&Math.abs(q[1]-n)<6)return true}return false};
-  ROADS.forEach(rd=>{if(rd.c!==4||rd.w>6)return;const W=Math.max(2,Math.min(rd.w,4.5));let lastY=null,prev=[];
+  let RUN=0;const d=new THREE.Object3D(),ST=[],nearD=(x,n)=>{for(let i=0;i<DAVID_ST.length;i++){const q=DAVID_ST[i];if(Math.abs(q[0]-x)<6&&Math.abs(q[1]-n)<6)return true}return false};
+  ROADS.forEach(rd=>{if(rd.c!==4||rd.w>6)return;const W=Math.max(2,Math.min(rd.w,4.5));let lastY=null,prev=[];RUN++;
     for(let i=0;i<rd.p.length-1;i++){const a=rd.p[i],b=rd.p[i+1],dx=b[0]-a[0],dn=b[1]-a[1],len=Math.hypot(dx,dn);if(len<1e-3)continue;const ux=dx/len,un=dn/len,ang=Math.atan2(dn,dx);
-      for(let s=0;s<len;s+=0.5){const x=a[0]+ux*s,n=a[1]+un*s;if(!inPoly(x,n,OLD)||inPoly(x,n,MOUNT)||nearD(x,n)){lastY=null;prev=[];continue}
+      for(let s=0;s<len;s+=0.5){const x=a[0]+ux*s,n=a[1]+un*s;if(!inPoly(x,n,OLD)||inPoly(x,n,MOUNT)||nearD(x,n)){lastY=null;prev=[];RUN++;continue}
         const g=surfY(x,n);prev.push(g);if(prev.length>8)prev.shift();
         /* רק במקום שהרחוב באמת תלול: יותר מ־7% על פני 4 מ׳ */const steep=prev.length===8&&Math.abs(prev[0]-prev[7])/3.5>0.07;
-        if(lastY===null||!steep){lastY=g;continue}
-        const dh=lastY-g;if(Math.abs(dh)>=0.15){ST.push([x,(lastY+g)/2,n,ang,0.34,Math.abs(dh),W]);lastY=g}}}});
+        if(lastY===null||!steep){if(lastY!==null&&!steep)RUN++;lastY=g;continue}
+        const dh=lastY-g;if(Math.abs(dh)>=0.15){ST.push([x,(lastY+g)/2,n,ang,0.34,Math.abs(dh),W,RUN,Math.max(lastY,g)]);lastY=g}}}});
   if(ST.length){const m=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),M.pave||M.stoneL,ST.length);ST.forEach((q,i)=>{d.position.set(q[0],q[1],-q[2]);d.rotation.set(0,q[3],0);d.scale.set(q[4],q[5],q[6]);d.updateMatrix();m.setMatrixAt(i,d.matrix)});
     m.instanceMatrix.needsUpdate=true;m.receiveShadow=true;m.frustumCulled=false;m.userData={n:"מדרגות בסמטה",r:"סרטוני הליכה בעיר העתיקה; תמונות Mapillary",t:"📜 בסמטאות התלולות של העיר העתיקה הרחוב יורד במדרגות רחבות ונמוכות, כמו ברחוב דוד. 💡 המקום של כל מדרגה מחושב מהשיפוע של הרחוב במודל."};WG.add(m);PICK.push(m)}
   window.__STEPS=ST.length;window.__STEPS_P=ST.filter((_,i)=>i%250===0).map(q=>[Math.round(q[0]),Math.round(q[2]),+q[3].toFixed(2)]);
+
+  /* 162.6 (סרטון 2, הדרך מהקרדו הקטן אל המדרגות הדרומיות; סרטון 1): 📜 לאורך גרמי המדרגות בסמטאות הרובע היהודי יש מאחז מתכת ליד הקיר.
+     💡 צד המאחז והמקום של כל עמוד הם השלמה */
+  {const RU=new Map();ST.forEach(q=>{if(!RU.has(q[7]))RU.set(q[7],[]);RU.get(q[7]).push(q)});const PO=[],RL=[],up=new THREE.Vector3(0,1,0);
+    const JQ=(x,n)=>x>-480&&x<-130&&n<-150&&n>-480;/* רק ברובע היהודי, כמו בסרטון */
+    RU.forEach(L=>{if(L.length<4||!JQ(L[0][0],L[0][2]))return;const W=L[0][6],side=W/2-0.22;
+      const P=L.map(q=>{const c=Math.cos(q[3]),sn=Math.sin(q[3]);return[q[0]-sn*side,q[8]+0.9,q[2]+c*side]});
+      /* קצה עליון ותחתון: עמוד בכל קצה ובכל 3 מדרגות */
+      P.forEach((p,i)=>{if(i%3===0||i===P.length-1)PO.push([p[0],p[1],p[2]]);if(i>0){const a=P[i-1];RL.push([a,p])}})});
+    if(PO.length){const pm=new THREE.InstancedMesh(new THREE.CylinderGeometry(0.03,0.03,0.9,6),new THREE.MeshStandardMaterial({color:0x3e4246,metalness:0.6,roughness:0.45}),PO.length);
+      PO.forEach((p,i)=>{d.position.set(p[0],p[1]-0.45,-p[2]);d.rotation.set(0,0,0);d.scale.set(1,1,1);d.updateMatrix();pm.setMatrixAt(i,d.matrix)});
+      const rg=new THREE.CylinderGeometry(0.025,0.025,1,6);rg.translate(0,0.5,0);rg.rotateX(Math.PI/2);const rm=new THREE.InstancedMesh(rg,pm.material,RL.length),A=new THREE.Vector3(),B=new THREE.Vector3();
+      RL.forEach(([a,b],i)=>{A.set(a[0],a[1],-a[2]);B.set(b[0],b[1],-b[2]);d.position.copy(A);d.scale.set(1,1,1);d.up.copy(up);d.lookAt(B);d.scale.set(1,1,A.distanceTo(B));d.updateMatrix();rm.setMatrixAt(i,d.matrix)});
+      const inf={n:"מאחז במדרגות",r:"סרטוני הליכה בעיר העתיקה (2025)",t:"📜 לאורך גרמי המדרגות בסמטאות הרובע היהודי יש מאחז מתכת ליד הקיר, כמו בסרטון. 💡 הצד של המאחז והמקום של כל עמוד הם השלמה."};
+      [pm,rm].forEach(m=>{m.instanceMatrix.needsUpdate=true;m.frustumCulled=false;m.castShadow=false;m.userData=inf;WG.add(m);PICK.push(m)});window.__RAILS={posts:PO.length,rails:RL.length}}}
 }catch(e){console.warn("alley steps 161.0",e)}})();
 // ---- 161.2 · כיפות קטנות על הגגות של העיר העתיקה (כמו שרואים מטיילת הגגות בסרטון 2 ובתמונות) ----
 (function(){try{
