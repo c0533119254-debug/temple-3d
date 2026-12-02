@@ -843,3 +843,25 @@ function cardoY(x,n){const C=cardoGeom.C;if(!C)return null;const dx=x-C.cx,dn=n-
     if(FL.length){const fm=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.28,0),new THREE.MeshStandardMaterial({roughness:0.9,flatShading:true}),FL.length),cc=new THREE.Color();FL.forEach((q,i)=>{d.position.set(q[0],q[1],-q[2]);d.rotation.set(0,r()*6,0);d.scale.set(1,0.8,1);d.updateMatrix();fm.setMatrixAt(i,d.matrix);fm.setColorAt(i,cc.setHex([0xd9b23a,0xe0d64f,0x5e8a3a,0xc9483a][i%4]))});fm.instanceMatrix.needsUpdate=true;fm.instanceColor.needsUpdate=true;fm.frustumCulled=false;fm.userData=inf;WG.add(fm);PICK.push(fm)}}
   window.__WALLPL=TU.length;
 }catch(e){console.warn("walls 160.2",e)}})();
+// ---- 160.3 · הכותל הקטן: קטע של הכותל המערבי של הר הבית בסוף רחוב שער הברזל ----
+(function(){try{
+  const d=new THREE.Object3D(),r=rng(16003),X0=-127,N0=44;
+  let best=[1e9];for(let i=0;i<MOUNT.length;i++){const a=MOUNT[i],b=MOUNT[(i+1)%MOUNT.length],dx=b[0]-a[0],dn=b[1]-a[1],l2=dx*dx+dn*dn||1,t=Math.max(0,Math.min(1,((X0-a[0])*dx+(N0-a[1])*dn)/l2)),px=a[0]+dx*t,pn=a[1]+dn*t,e=Math.hypot(px-X0,pn-N0);if(e<best[0])best=[e,px,pn,Math.atan2(dn,dx)]}
+  const wa=best[3],fx=Math.cos(wa),fn=Math.sin(wa);let ox=-fn,on=fx;if(inPoly(best[1]+ox*3,best[2]+on*3,MOUNT)){ox=-ox;on=-on}
+  const P=(al,nn)=>[best[1]+fx*al+ox*nn,best[2]+fn*al+on*nn],LEN=9,DEEP=4.2;
+  // the floor of the small court: flat, at the highest ground under it, with a stone pad down to the lowest
+  let hi=-1e9,lo=1e9;for(let a=-LEN/2;a<=LEN/2;a+=1.5)for(let b=0.3;b<=DEEP;b+=1){const p=P(a,b),y=surfY(p[0],p[1]);hi=Math.max(hi,y);lo=Math.min(lo,y)}
+  const y0=hi+0.06,top=Math.max(y0+5.2,1.2),GS={ash:[],boss:[],pave:[]},col=[];
+  const put=(k,w,h,dp,al,nn,y)=>{const g=wbox(w,h,dp,1);const geo=g.index?g.toNonIndexed():g;if(geo.attributes.uv2)geo.deleteAttribute("uv2");const p=P(al,nn),m=new THREE.Matrix4().makeRotationY(wa);m.setPosition(p[0],y,-p[1]);geo.applyMatrix4(m);GS[k].push(geo)};
+  // Herodian ashlars: long courses about a metre high, each stone with a flat drafted margin round a slightly raised boss
+  let y=y0-0.4,row=0;while(y<top-0.3){const ch=Math.min(0.95+r()*0.3,top-y);let a=-LEN/2-(row%2?r()*1.5:0);
+    while(a<LEN/2){const L=Math.min(2.2+r()*3.2,LEN/2-a+0.01),c0=Math.max(a,-LEN/2),c1=Math.min(a+L,LEN/2),w=c1-c0;if(w>0.4){const mid=(c0+c1)/2;put("ash",w-0.03,ch-0.03,0.5,mid,0.2,y+ch/2);if(w>0.9&&ch>0.6)put("boss",w-0.32,ch-0.3,0.08,mid,0.47,y+ch/2)}a+=L}
+    y+=ch;row++}
+  put("pave",LEN+1.2,y0-lo+0.6,DEEP,0,DEEP/2+0.45,(y0+lo-0.6)/2);
+  // low stone side walls of the court, open towards the street
+  [-1,1].forEach(s=>put("ash",0.5,1.1,DEEP,s*(LEN/2+0.35),DEEP/2+0.45,y0+0.55));
+  const MT={ash:new THREE.MeshStandardMaterial({color:0xe6cf9c,roughness:0.95,emissive:0x2a2010}),boss:new THREE.MeshStandardMaterial({color:0xf0dcae,roughness:0.9,emissive:0x2a2010}),pave:M.stoneL||M.stone},
+    inf={n:"הכותל הקטן",r:"נחמיה ג; מידות א, ג; תמונות Mapillary (2023)",t:"📜 קטע קצר של הכותל המערבי של הר הבית, בסוף רחוב שער הברזל, ליד השער. 📜 רואים בו אבנים גדולות מימי בית שני, עם שוליים מסותתים סביב בליטה במרכז, כמו בכותל ליד הרחבה הגדולה. 📜 היום מתפללים כאן בחצר קטנה בין הבתים. 💡 אורך הקטע (כ־9 מ׳), מספר השורות והגובה של החצר הם השלמה לפי תמונות."};
+  Object.keys(GS).forEach(k=>{if(!GS[k].length)return;const mg=THREE.BufferGeometryUtils.mergeBufferGeometries(GS[k],false);if(!mg)return;const m=new THREE.Mesh(mg,MT[k]);m.castShadow=k!=="pave";m.receiveShadow=true;m.userData=inf;WG.add(m);PICK.push(m)});
+  window.__KK={x:best[1],n:best[2],y0,top,stones:GS.ash.length};
+}catch(e){console.warn("kotel katan 160.3",e)}})();
