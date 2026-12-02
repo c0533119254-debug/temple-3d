@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<script>window.__ERRS=[];addEventListener("error",function(e){__ERRS.push((e.message||"")+" @"+(e.lineno||"")+":"+(e.colno||""))});addEventListener("unhandledrejection",function(e){__ERRS.push("P: "+String(e.reason&&e.reason.message||e.reason))});setTimeout(function(){var v=document.createElement("div");v.id="verTag";v.textContent="גרסה 155.0"+(__ERRS.length?" · שגיאה: "+__ERRS.slice(0,2).join(" | "):"");v.style.cssText="position:fixed;left:6px;top:6px;z-index:99999;font:11px/1.3 Arial,sans-serif;color:#F0D58C;background:rgba(9,13,10,.75);padding:2px 7px;border-radius:8px;max-width:90vw;pointer-events:none;direction:rtl";document.body.appendChild(v);0},12000)
+<script>window.__ERRS=[];addEventListener("error",function(e){__ERRS.push((e.message||"")+" @"+(e.lineno||"")+":"+(e.colno||""))});addEventListener("unhandledrejection",function(e){__ERRS.push("P: "+String(e.reason&&e.reason.message||e.reason))});setTimeout(function(){var v=document.createElement("div");v.id="verTag";v.textContent="גרסה 160.3"+(__ERRS.length?" · שגיאה: "+__ERRS.slice(0,2).join(" | "):"");v.style.cssText="position:fixed;left:6px;top:6px;z-index:99999;font:11px/1.3 Arial,sans-serif;color:#F0D58C;background:rgba(9,13,10,.75);padding:2px 7px;border-radius:8px;max-width:90vw;pointer-events:none;direction:rtl";document.body.appendChild(v);0},12000)
 /* גרסה 120: טעינת מרקם עם ניסיון חוזר אחד, כדי שרצפה לא תישאר שחורה אחרי תקלת רשת רגעית */window.LTX=function(u){var t=new THREE.TextureLoader().load(u,undefined,undefined,function(){setTimeout(function(){new THREE.ImageLoader().load(u,function(img){t.image=img;t.needsUpdate=true})},2500)});return t};
 </script>
 <title>והראנו בבניינו · הדמיית בית המקדש השלישי</title>
@@ -10144,7 +10144,7 @@ await __Y(64);(function(){const asph=tex(cv(256,256,(x,w,h)=>{x.fillStyle="#5d5f
    const onCar=(x,n)=>{const k=RGk(x,n);return k>=0&&RG.c[k]>=1&&RG.d[k]<=0.001};
    ROADS.forEach(rd=>{if(rd.c!==4)return;const r=rd.w/2+0.4;for(let i=0;i<rd.p.length-1;i++){const a=rd.p[i],b=rd.p[i+1];if(onCar(a[0],a[1])&&onCar(b[0],b[1]))continue;const L=Math.hypot(b[0]-a[0],b[1]-a[1])||1;for(let s=0;s<=L;s+=0.75){const x=a[0]+(b[0]-a[0])*s/L,n=a[1]+(b[1]-a[1])*s/L;for(let dx=-r;dx<=r;dx+=0.75)for(let dn=-r;dn<=r;dn+=0.75){if(dx*dx+dn*dn>r*r)continue;const k=WALKG.k(x+dx,n+dn);if(k>=0)WALKG.fw[k]=1}}}})}
   const SKIP=rd=>{const rk=rd.c===4?0:rd.c+1,f=(x,n)=>{const k=RGk(x,n);return k>=0&&RG.d[k]<=0.001&&(rk===0?RG.c[k]>=1:RG.c[k]>rk)};return(ax,an,bx,bn)=>f(ax,an)&&f(bx,bn)};
-  const OWN=[];ROADS.forEach(rd=>{OWN.push([geo.a.p.length,geo.p.p.length,geo.s.p.length]);const half=rd.w/2,ped=rd.c===4||(rd.c<=1&&inPoly(rd.p[0][0],rd.p[0][1],OLD)&&inPoly(rd.p[rd.p.length-1][0],rd.p[rd.p.length-1][1],OLD));const lift=ped?0.12:0.15+0.04*rd.c;strip(ped?geo.p:geo.a,rd,-half,half,lift,ped?4:6,SKIP(rd));
+  const OWN=[];ROADS.forEach(rd=>{OWN.push([geo.a.p.length,geo.p.p.length,geo.s.p.length]);const half=rd.w/2,ped=rd.c===4||(rd.c<=1&&inPoly(rd.p[0][0],rd.p[0][1],OLD)&&inPoly(rd.p[rd.p.length-1][0],rd.p[rd.p.length-1][1],OLD));const lift=ped?0.12:0.15+0.04*rd.c;const u0=geo.p.u.length;strip(ped?geo.p:geo.a,rd,-half,half,lift,ped?4:6,SKIP(rd));/* 160.0: בעיר העתיקה ה־u של המדרחוב במטרים (יחידות של 4 מ׳), כדי שהאבנים יהיו בגודל אמיתי לרוחב הרחוב */if(ped&&inPoly(rd.p[0][0],rd.p[0][1],OLD))for(let i=u0;i<geo.p.u.length;i+=2)geo.p.u[i]*=rd.w/4;
     edge(geo.c,rd,-half-(rd.c>=1&&!ped?0.6:0),lift+(rd.c>=1&&!ped?0.15:0),2.6,true);edge(geo.c,rd,half+(rd.c>=1&&!ped?0.6:0),lift+(rd.c>=1&&!ped?0.15:0),2.6,true);
     if(rd.c>=1&&!ped){[[-half-0.6,-half],[half,half+0.6]].forEach(([o0,o1])=>{const tmp={p:[],u:[]};strip(tmp,rd,o0,o1,lift+0.15,2);for(let q=0;q<tmp.p.length;q+=18){const mx=(tmp.p[q]+tmp.p[q+3]+tmp.p[q+6])/3,mz=(tmp.p[q+2]+tmp.p[q+5]+tmp.p[q+8])/3,o=(o0+o1)/2,ox=Math.sign(o)*0.6;
         const ii=Math.floor(q/18),a=rd.p[ii],b=rd.p[ii+1]||a,L=Math.hypot(b[0]-a[0],b[1]-a[1])||1,nx=-(b[1]-a[1])/L,nn=(b[0]-a[0])/L;if(covered(mx+nx*ox,-mz+nn*ox)&&!slotRescue(mx+nx*ox,-mz+nn*ox))continue;for(let r=0;r<18;r++)geo.c.p.push(tmp.p[q+r]);for(let r=0;r<12;r++)geo.c.u.push(tmp.u[ii*12+r]||0)}})}
@@ -10211,7 +10211,20 @@ function clip(P,U,M,own,outP,outU,t,R){
     __v6=Object.assign(__v6||{},{roadRenderClip:{before:geo.a.p.length/9,after:P.length/9,ms:Math.round(performance.now()-started),cells:M.size}});geo.a.p=P;geo.a.u=U;roadRenderInput.p=null;roadRenderInput.u=null;
   }
   const mk=(G,m,name)=>{if(!G.p.length)return;const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(G.p,3));g.setAttribute("uv",new THREE.Float32BufferAttribute(G.u,2));g.computeVertexNormals();const me=new THREE.Mesh(g,m);me.name=G.nm||"road";me.receiveShadow=true;me.renderOrder=1;if(name)me.userData={n:name,r:"OpenStreetMap",t:"📜 הכבישים והמדרכות של היום, לפי OpenStreetMap. בכבישים הראשיים — פסי הפרדה, אבני שפה ותאורה."};WG.add(me);if(name)PICK.push(me)};
-  const mkC=(G,m,name,R)=>{const C={};for(let t=0;t<G.p.length;t+=9){const cx=(G.p[t]+G.p[t+3]+G.p[t+6])/3,cz=(G.p[t+2]+G.p[t+5]+G.p[t+8])/3,k=Math.floor(cx/400)+"_"+Math.floor(cz/400);const c=C[k]||(C[k]={p:[],u:[]});for(let j=0;j<9;j++)c.p.push(G.p[t+j]);const tu=t/3*2;for(let j=0;j<6;j++)c.u.push(G.u[tu+j]||0)}Object.values(C).forEach(c=>{c.nm=G.nm;const n0=WG.children.length;mk(c,m,name);const me=WG.children[n0];if(me){me.geometry.computeBoundingSphere();LODS.push({m:me,c:me.geometry.boundingSphere.center.clone(),d:R*(QL==="low"||SMALL?0.7:1)+me.geometry.boundingSphere.radius})}})};geo.a.nm="road_a";geo.p.nm="road_p";geo.s.nm="road_s";mkC(geo.a,mA,"כבישים",1100);mkC(geo.p,mP,"מדרחובות",900);{const swT=tex(cv(256,256,(x,w,h)=>{x.fillStyle="#bdb6a8";x.fillRect(0,0,w,h);noiseFill(x,w,h,14,73);x.strokeStyle="rgba(70,64,54,.38)";x.lineWidth=2;for(let i=0;i<=8;i++){x.beginPath();x.moveTo(0,i*32);x.lineTo(w,i*32);x.stroke();x.beginPath();x.moveTo(i*32,0);x.lineTo(i*32,h);x.stroke()}}),true);
+  const mkC=(G,m,name,R)=>{const C={};for(let t=0;t<G.p.length;t+=9){const cx=(G.p[t]+G.p[t+3]+G.p[t+6])/3,cz=(G.p[t+2]+G.p[t+5]+G.p[t+8])/3,k=Math.floor(cx/400)+"_"+Math.floor(cz/400);const c=C[k]||(C[k]={p:[],u:[]});for(let j=0;j<9;j++)c.p.push(G.p[t+j]);const tu=t/3*2;for(let j=0;j<6;j++)c.u.push(G.u[tu+j]||0)}Object.values(C).forEach(c=>{c.nm=G.nm;const n0=WG.children.length;mk(c,m,name);const me=WG.children[n0];if(me){me.geometry.computeBoundingSphere();LODS.push({m:me,c:me.geometry.boundingSphere.center.clone(),d:R*(QL==="low"||SMALL?0.7:1)+me.geometry.boundingSphere.radius})}})};geo.a.nm="road_a";geo.p.nm="road_p";geo.s.nm="road_s";mkC(geo.a,mA,"כבישים",1100);{/* 160.0 (סרטוני הליכה בעיר העתיקה, 2025, ותמונות Mapillary): 📜 ברובע המוסלמי ובנוצרי הרחובות מרוצפים באבנים קטנות יחסית, אפורות־בהירות ושחוקות, בשורות לרוחב הרחוב; ברובע היהודי ובארמני אבנים גדולות ובהירות. לפני כן אותה רצפה בכל העיר, באבנים של כ־12 ס״מ שלא נראו מגובה העיניים */
+    const OQ={A:{p:[],u:[],nm:"road_p"},B:{p:[],u:[],nm:"road_p"}},REST={p:[],u:[],nm:"road_p"},P=geo.p.p,U=geo.p.u;
+    for(let t=0;t+8<P.length;t+=9){const cx=(P[t]+P[t+3]+P[t+6])/3,cn=-(P[t+2]+P[t+5]+P[t+8])/3,G=inPoly(cx,cn,OLD)?(cn>-128?OQ.A:OQ.B):REST;for(let j=0;j<9;j++)G.p.push(P[t+j]);const tu=t/3*2;for(let j=0;j<6;j++)G.u.push(U[tu+j]||0)}
+    const stones=(pal,rh0,rh1,sw0,sw1,joint,jw,noise,seed)=>tex(cv(512,512,(x,w,h)=>{const r=rng(seed);x.fillStyle=joint;x.fillRect(0,0,w,h);let y=0;const rows=[];while(y<h){let rh=Math.round(rh0+r()*(rh1-rh0));if(h-y-rh<rh0)rh=h-y;rows.push([y,rh]);y+=rh}
+      rows.forEach(([y,rh],ri)=>{const s0=Math.round(r()*sw0);let xx=s0;const xs=[];while(xx+sw0<w+s0){xs.push(xx);xx+=Math.round(sw0+r()*(sw1-sw0))}xs.push(w+s0);
+        for(let i=0;i<xs.length-1;i++){const x0=xs[i],x1=xs[i+1],c=pal[Math.floor(r()*pal.length)];[0,-w].forEach(o=>{x.fillStyle=c;x.beginPath();const a=x0+o+jw/2,b=x1+o-jw/2,t=y+jw/2,bt=y+rh-jw/2,cr=Math.min(6,jw*2);x.moveTo(a+cr,t);x.lineTo(b-cr,t);x.quadraticCurveTo(b,t,b,t+cr);x.lineTo(b,bt-cr);x.quadraticCurveTo(b,bt,b-cr,bt);x.lineTo(a+cr,bt);x.quadraticCurveTo(a,bt,a,bt-cr);x.lineTo(a,t+cr);x.quadraticCurveTo(a,t,a+cr,t);x.fill();
+          x.fillStyle="rgba(255,255,255,.10)";x.fillRect(a+2,t+2,b-a-4,Math.max(2,(bt-t)*0.25))})}});noiseFill(x,w,h,noise,seed)}),true);
+    const mat=t=>new THREE.MeshStandardMaterial({map:t,roughness:0.82,envMapIntensity:0.2,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-3});
+    const tA=stones(["#b3ada2","#bdb6a8","#a8a297","#c3bcad","#aea698","#9f9a90","#b5ab99"],34,48,42,78,"#7d7668",2,20,1601),tB=stones(["#ddd4c1","#d5cbb6","#e3dac8","#cdc3ae","#d9cfbb","#e0d5bd"],56,78,80,122,"#a99f8b",2,14,1602);
+    mkC(REST,mP,"מדרחובות",900);
+    const IA={n:"רצפת הרחוב ברובע המוסלמי ובנוצרי",r:"סרטוני הליכה בעיר העתיקה (2025); תמונות רחוב Mapillary",t:"📜 אבנים אפורות־בהירות ושחוקות, בשורות לרוחב הרחוב, כמו היום ברחובות הרובע המוסלמי והנוצרי. 💡 הסידור המדויק של האבנים הוא השלמה."},
+      IB={n:"רצפת הרחוב ברובע היהודי ובארמני",r:"סרטוני הליכה בעיר העתיקה (2025); תמונות רחוב Mapillary",t:"📜 אבנים גדולות ובהירות, כמו היום בסמטאות הרובע היהודי והארמני. 💡 הסידור המדויק של האבנים הוא השלמה."};
+    const n0=WG.children.length;mkC(OQ.A,mat(tA),"x",900);const n1=WG.children.length;mkC(OQ.B,mat(tB),"x",900);WG.children.slice(n0).forEach((me,i)=>{me.userData=(n0+i<n1)?IA:IB});
+    window.__OQ={a:OQ.A.p.length/9,b:OQ.B.p.length/9}}{const swT=tex(cv(256,256,(x,w,h)=>{x.fillStyle="#bdb6a8";x.fillRect(0,0,w,h);noiseFill(x,w,h,14,73);x.strokeStyle="rgba(70,64,54,.38)";x.lineWidth=2;for(let i=0;i<=8;i++){x.beginPath();x.moveTo(0,i*32);x.lineTo(w,i*32);x.stroke();x.beginPath();x.moveTo(i*32,0);x.lineTo(i*32,h);x.stroke()}}),true);
     mkC(geo.s,new THREE.MeshStandardMaterial({map:swT,roughness:0.92,envMapIntensity:0.15}),null,450)}
   {const P=geo.c.p,U=geo.c.u,C={};for(let t=0;t<P.length;t+=9){const cx=(P[t]+P[t+3]+P[t+6])/3,cz=(P[t+2]+P[t+5]+P[t+8])/3,k=Math.floor(cx/300)+"_"+Math.floor(cz/300);const c=C[k]||(C[k]={p:[],u:[]});for(let j=0;j<9;j++)c.p.push(P[t+j]);const tu=t/3*2;for(let j=0;j<6;j++)c.u.push(U[tu+j]||0)}
     Object.values(C).forEach(c=>{c.nm="curb";const n0=WG.children.length;mk(c,mC,null);const me=WG.children[n0];if(me){me.geometry.computeBoundingSphere();LODS.push({m:me,c:me.geometry.boundingSphere.center.clone(),d:SMALL?80:300/* 125.6 מהירות: אבן שפה בגובה 15 ס״מ לא נראית מעבר ל־300 מ׳, והיא היתה 38% מכל המשולשים. 131.3: בטלפון 80 מ׳ — מעבר לזה היא מתחת לפיקסל */})}})}
@@ -11252,6 +11265,129 @@ function cardoY(x,n){const C=cardoGeom.C;if(!C)return null;const dx=x-C.cx,dn=n-
   for(let i=0;i+3<B.length&&n0<cap;i+=4){let x=B.charCodeAt(i)|(B.charCodeAt(i+1)<<8),n=B.charCodeAt(i+2)|(B.charCodeAt(i+3)<<8);if(x>32767)x-=65536;if(n>32767)n-=65536;
     const tx=x+(r()-0.5)*2.5,tn=n+(r()-0.5)*2.5;if(inPoly(tx,tn,OLD)||inPoly(tx,tn,MOUNT_BIG)||MAM10.zone(tx,tn)||!clearAt(tx,tn,2.2))continue;const v=r(),k=v<0.45?"pine":v<0.7?"olive":v<0.85?"cypress":"carob";BY[k].push([tx,TY(tx,tn),-tn,0.8+r()*0.4,r()*6.28]);n0++}
   Object.keys(BY).forEach(k=>{if(BY[k].length)TREES5.plant(WG,k,BY[k],INF)});window.__SAT14={trees:n0}}catch(e){console.warn("north trees",e)}})();
+
+// ---- 160.0 (סרטוני הליכה בעיר העתיקה, 2025, ותמונות Mapillary): הסמטאות שבין רחובות השוק ----
+// 📜 בסרטונים: בסמטאות יש דלתות קטנות בקיר האבן (ברובע המוסלמי צבועות טורקיז, ירוק וכחול; ברובע היהודי והארמני עץ חום ומתכת כהה), פנסים על זרועות ברזל בקירות,
+// ובסמטאות הצרות קשתות אבן מעל הרחוב (חלקן נושאות חדר מעל). בדגם היו שם קירות חלקים בלבד. 💡 המקום של כל דלת, פנס וקשת הוא השלמה לפי צפיפות שנראית בסרטונים.
+(function(){try{
+  const inB=(x,n)=>{const L=CB.b.get(cbK(Math.floor(x/CB.st),Math.floor(n/CB.st)));if(!L)return false;for(const o of L){if(x<o.xa||x>o.xb||n<o.na||n>o.nb)continue;if(inPoly(x,n,o.p))return true}return false};
+  const MK=window.__MKTP||[],GR=new Map();MK.forEach(p=>{const k=Math.floor(p[0]/6)+"_"+Math.floor(p[1]/6);(GR.get(k)||GR.set(k,[]).get(k)).push(p)});
+  const nearShop=(x,n)=>{const gx=Math.floor(x/6),gn=Math.floor(n/6);for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)for(const p of GR.get((gx+i)+"_"+(gn+j))||[])if(Math.hypot(p[0]-x,p[1]-n)<4)return true;return false};
+  const souq=(x,n)=>x>-442&&x<-384&&n>-140&&n<22;
+  const r=rng(1600),D=[],DF=[],LB=[],LL=[],AR=[],AW=[],seen=new Set(),PALM=[0x2f7a74,0x285e4c,0x2f6188,0x4a7a68,0x2e5f74],PALC=[0x284f3c,0x5a3e27,0x335d78,0x463728],PALJ=[0x5a3e28,0x4a4a48,0x6b4a2f,0x2f4f6b,0x6e5236];
+  const cap=SMALL?0.55:1;
+  ROADS.forEach(rd=>{if(rd.c!==4||rd.w>6)return;let acc=0,nd=[4+r()*6,4+r()*6],nl=6+r()*8,na=12+r()*20;
+    for(let i=0;i<rd.p.length-1;i++){const a=rd.p[i],b=rd.p[i+1],dx=b[0]-a[0],dn=b[1]-a[1],L=Math.hypot(dx,dn);if(L<0.01)continue;const ux=dx/L,un=dn/L,px=-un,pn=ux;
+      for(let s=0;s<L;s+=1.5){acc+=1.5;const x=a[0]+ux*s,n=a[1]+un*s;if(!inPoly(x,n,OLD)||inPoly(x,n,MOUNT)||souq(x,n))continue;
+        const dist=sd=>{for(let q=0.4;q<=rd.w/2+2.5;q+=0.25)if(inB(x+px*q*sd,n+pn*q*sd))return q;return -1};
+        const dl=dist(1),dr=dist(-1),g=surfY(x,n),Q=n>-128?(x>-420?PALM:PALC):PALJ;
+        [[1,dl],[-1,dr]].forEach(([sd,d],si)=>{if(d<0||acc<nd[si])return;nd[si]=acc+8+r()*7;if(r()>0.72*cap)return;
+          const fx=x+px*sd*d,fn=n+pn*sd*d,k=Math.round(fx/3)+"_"+Math.round(fn/3);if(seen.has(k)||nearShop(fx,fn))return;
+          /* הקיר צריך להיות ישר כאן: גם 0.8 מ׳ לכל צד עדיין בית */if(!inB(fx+px*sd*0.25+ux*0.8,fn+pn*sd*0.25+un*0.8)||!inB(fx+px*sd*0.25-ux*0.8,fn+pn*sd*0.25-un*0.8))return;seen.add(k);
+          const ang=Math.atan2(pn*sd,px*sd),gw=surfY(fx-px*sd*0.3,fn-pn*sd*0.3);DF.push([fx-px*sd*0.03,gw+1.27,fn-pn*sd*0.03,ang,0.1,2.55,1.5]);D.push([fx-px*sd*0.07,gw+1.1,fn-pn*sd*0.07,ang,0.1,2.2,1.05,Q[Math.floor(r()*Q.length)]])});
+        if(acc>=nl){nl=acc+12+r()*8;const sd=(LB.length%2)?1:-1,d=sd>0?dl:dr;if(d>0&&r()<0.8*cap){const fx=x+px*sd*d,fn=n+pn*sd*d,ang=Math.atan2(pn*sd,px*sd);
+          LB.push([fx-px*sd*0.25,g+3.55,fn-pn*sd*0.25,ang,0.5,0.05,0.05]);LL.push([fx-px*sd*0.48,g+3.3,fn-pn*sd*0.48,ang,0.2,0.32,0.2])}}
+        if(acc>=na&&dl>0&&dr>0&&dl+dr<=4.6&&rd.w<=4.5){na=acc+28+r()*30;if(r()<0.55*cap){const sp=dl+dr,o=(dl-dr)/2,cx=x+px*o,cn=n+pn*o,R=sp/2,ang=Math.atan2(pn,px),hs=g+2.5+r()*0.5;/* בסרטונים הקשת מתחילה בערך בגובה הדלתות ושיאה כ־4–5 מ׳ */
+          AR.push([cx,hs,cn,ang,R]);if(r()<0.45)AW.push([cx,hs+R+0.9,cn,ang,sp+0.2,1.9,0.7]);else AW.push([cx,hs+R+0.25,cn,ang,sp+0.1,0.5,0.7])}}}}});
+  const d=new THREE.Object3D(),col=new THREE.Color(),INFO={n:"סמטה בעיר העתיקה",r:"סרטוני הליכה בעיר העתיקה (2025); תמונות רחוב Mapillary",t:"📜 דלתות קטנות בקיר האבן, פנסים על זרועות ברזל וקשתות מעל הסמטאות הצרות, כמו היום. ברובע המוסלמי הדלתות צבועות טורקיז, ירוק וכחול; ברובע היהודי והארמני עץ ומתכת כהה. 💡 המקום של כל דלת, פנס וקשת הוא השלמה."};
+  const put=(list,mat,geo,colr)=>{if(!list.length)return;const m=new THREE.InstancedMesh(geo||new THREE.BoxGeometry(1,1,1),mat,list.length);m.castShadow=false;m.receiveShadow=true;
+    list.forEach((q,i)=>{d.position.set(q[0],q[1],-q[2]);d.rotation.set(0,q[3],0);d.scale.set(q[4],q[5],q[6]);d.updateMatrix();m.setMatrixAt(i,d.matrix);if(colr)m.setColorAt(i,col.setHex(q[7]))});
+    m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true;m.frustumCulled=false;m.userData=INFO;WG.add(m);PICK.push(m);return m};
+  put(DF,M.stoneL||new THREE.MeshStandardMaterial({color:0xd8ccb2,roughness:0.9}));
+  put(D,new THREE.MeshStandardMaterial({roughness:0.7,metalness:0.15}),null,true);
+  const iron=new THREE.MeshStandardMaterial({color:0x26282a,metalness:0.6,roughness:0.5});put(LB,iron);
+  put(LL,new THREE.MeshStandardMaterial({color:0x2c2a26,emissive:0x6a4a1a,emissiveIntensity:0.6,roughness:0.5}));
+  /* קשת: חצי טבעת עבה בין שני הקירות, ומעליה קיר (לפעמים חדר) */
+  /* M.wall לא עובד עם InstancedMesh (בדקתי: הקשתות לא נראו), לכן חומר אבן משלו */const ARM=M.stone||M.stoneL||new THREE.MeshStandardMaterial({color:0xa99779,roughness:0.95});if(AR.length){const g=new THREE.TorusGeometry(1,0.16,6,14,Math.PI),m=new THREE.InstancedMesh(g,ARM,AR.length);AR.forEach((q,i)=>{d.position.set(q[0],q[1],-q[2]);d.rotation.set(0,q[3],0);d.scale.set(q[4],q[4],0.7/0.32);d.updateMatrix();m.setMatrixAt(i,d.matrix)});
+    m.instanceMatrix.needsUpdate=true;m.castShadow=true;m.receiveShadow=true;m.frustumCulled=false;m.userData=INFO;WG.add(m);PICK.push(m)}
+  put(AW,ARM);
+  window.__ALLEY={doors:D.length,lamps:LL.length,arches:AR.length};
+}catch(e){console.warn("alleys 160",e)}})();
+
+// ---- 160.1: החומה הרחבה ברובע היהודי (סרטון הליכה 2, הפרק "Hezekiah's Broad Wall"; תמונת Mapillary 2014; ויקיפדיה לפי חפירות אביגד) ----
+// 📜 בסרטון ובתמונת הרחוב: בור חפירה מתחת לרחוב, עם קירות תמך מאבן, מעקה מעמודי מתכת כחולים־אפורים, כבלי פלדה ומאחז נירוסטה, ובתוכו שרידי החומה: אבני שדה גסות
+// ומילוי, שהחלק העליון שלהן כ־2 מ׳ מתחת לרחוב. 📜 רוחב החומה כ־7 מ׳, ונשתמרה עד גובה כ־3.3 מ׳. המקום: הצומת שמצפון־מערב לרחוב פלוגת הכותל (ויקיפדיה; תמונת Mapillary מ־‎-353,-241 שמביטה צפונה אל הבור).
+// 💡 גודל הבור (12 על 12 מ׳) והכיוון המדויק של החומה בתוכו הם השלמה; בסרטון החומה חוצה את הבור באלכסון. העבודה כמו בקרדו: הבור מצויר קודם, ומסכת עומק מסתירה את פני הרחוב שמעליו.
+(function(){try{
+  const cx=-353,cn=-237,H=5.6,GS={soil:[],core:[],rub:[],wall:[],light:[],iron:[],steel:[]};let mn=1e9,mx=-1e9;for(let u=-H;u<=H;u+=1)for(let v=-H;v<=H;v+=1){const y=surfY(cx+u,cn+v);mn=Math.min(mn,y);mx=Math.max(mx,y)}
+  const fl=Math.round((mn-3.8)*10)/10,top=(x,n)=>surfY(x,n),r=rng(1610);
+  const put=(k,geo,x,n,y,a)=>{geo=geo.index?geo.toNonIndexed():geo;if(geo.attributes.uv2)geo.deleteAttribute("uv2");const m=new THREE.Matrix4().makeRotationY(a||0);m.setPosition(x,y,-n);geo.applyMatrix4(m);GS[k].push(geo)};
+  put("soil",wbox(2*H,0.3,2*H,3),cx,cn,fl-0.15);
+  /* החומה: רצועה של 7 מ׳ באלכסון (💡 כ־40° מהמזרח לצפון), בנויה מאבני שדה בגבהים לא אחידים */
+  const A=40*Math.PI/180,ax=Math.cos(A),an=Math.sin(A);
+  /* 160.1: לא קוביות — גוף החומה נמוך ומעליו ובצדדיו אבני שדה לא סדורות (כמו בסרטון ובתמונה) */
+  const inPit=(x,n)=>Math.abs(x-cx)<H-0.3&&Math.abs(n-cn)<H-0.3,hAt=d=>2.7-Math.max(0,Math.abs(d)-2.6)*1.2,stone=(x,n,y,sz)=>{const g=new THREE.IcosahedronGeometry(1,0);g.scale(sz*(0.9+r()*0.5),sz*(0.55+r()*0.3),sz*(0.8+r()*0.4));g.rotateY(r()*3.14);put("rub",g,x,n,y,0)};
+  for(let u=-H;u<H;u+=0.5)for(let v=-H;v<H;v+=0.5){const x=cx+u+0.25,n=cn+v+0.25,d=-(x-cx)*an+(n-cn)*ax;if(Math.abs(d)>3.4||!inPit(x,n))continue;const h=hAt(d)-0.35;put("core",wbox(0.52,h,0.52,1),x,n,fl+h/2,0)}
+  for(let u=-H;u<H;u+=0.6)for(let v=-H;v<H;v+=0.6){const x=cx+u+(r()-0.5)*0.4,n=cn+v+(r()-0.5)*0.4,d=-(x-cx)*an+(n-cn)*ax;if(Math.abs(d)>3.5||!inPit(x,n))continue;stone(x,n,fl+hAt(d)-0.2+r()*0.25,0.3+r()*0.2)}
+  /* הפנים של החומה: שורות של אבנים לאורך שני הצדדים */
+  [-1,1].forEach(sd=>{for(let t=-H*1.5;t<=H*1.5;t+=0.7)for(let y=0.3;y<2.4;y+=0.55){const x=cx+ax*t-an*sd*3.45,n=cn+an*t+ax*sd*3.45;if(!inPit(x,n))continue;stone(x+(r()-0.5)*0.15,n+(r()-0.5)*0.15,fl+y,0.32+r()*0.12)}});
+  /* קירות תמך עד הרחוב, נדבך עליון ומעקה: עמודים כל 1.5 מ׳, שלושה כבלים ומאחז */
+  const side=(x0,n0,x1,n1)=>{const L=Math.hypot(x1-x0,n1-n0),k=Math.ceil(L/1.5),a=Math.atan2(n1-n0,x1-x0);for(let i=0;i<k;i++){const t=(i+0.5)/k,x=x0+(x1-x0)*t,n=n0+(n1-n0)*t,tp=top(x,n),len=L/k+0.02;
+      put("wall",wbox(len,tp-fl+0.3,0.6,3),x,n,(tp+fl)/2+0.15,a);put("light",wbox(len,0.25,0.8,3),x,n,tp+0.42,a);
+      put("iron",wbox(0.08,1.0,0.08,1),x,n,tp+1.05,a);put("steel",wbox(len,0.05,0.07,1),x,n,tp+1.56,a);[0.85,1.1,1.35].forEach(h=>put("steel",wbox(len,0.012,0.012,1),x,n,tp+h,a));
+      cwAdd(x,n,a,len,0.6,tp-4,tp+1.6)}};
+  const c=[[cx-H,cn-H],[cx+H,cn-H],[cx+H,cn+H],[cx-H,cn+H]];for(let i=0;i<4;i++)side(c[i][0],c[i][1],c[(i+1)%4][0],c[(i+1)%4][1]);
+  const MAT={soil:new THREE.MeshStandardMaterial({color:0x9a8466,roughness:1}),core:new THREE.MeshStandardMaterial({color:0x8f8470,roughness:1}),rub:new THREE.MeshStandardMaterial({color:0xa09276,roughness:1,flatShading:true}),wall:M.stone||M.stoneL,light:M.stoneL,iron:new THREE.MeshStandardMaterial({color:0x34465a,metalness:0.5,roughness:0.5}),steel:new THREE.MeshStandardMaterial({color:0xd6d9dc,metalness:0.85,roughness:0.25})};
+  const inf={n:"החומה הרחבה",r:"נחמיה ג, ח; חפירות נחמן אביגד ברובע היהודי (ויקיפדיה); סרטון הליכה בעיר העתיקה (2025); תמונת רחוב Mapillary",t:"📜 \"ויעזבו ירושלם עד החומה הרחבה\" (נחמיה ג, ח). 📜 חומת עיר מימי בית ראשון שנחשפה ברובע היהודי: רוחבה כ־7 מ׳, ונשתמרה עד גובה כ־3.3 מ׳. 📜 היום רואים אותה בבור חפירה מתחת לרחוב, עם מעקה מסביב. 💡 גודל הבור והכיוון המדויק של החומה בתוכו הם השלמה."};
+  Object.keys(GS).forEach(k=>{if(!GS[k].length)return;const mg=THREE.BufferGeometryUtils.mergeBufferGeometries(GS[k],false);if(!mg)return;const m=new THREE.Mesh(mg,MAT[k]);m.renderOrder=-2;m.castShadow=k!=="soil";m.receiveShadow=true;m.userData=inf;WG.add(m);PICK.push(m)});
+  {const nu=8,pos=[],idx=[];for(let j=0;j<=nu;j++)for(let i=0;i<=nu;i++){const x=cx-H+0.3+(2*H-0.6)*i/nu,n=cn-H+0.3+(2*H-0.6)*j/nu;pos.push(x,top(x,n)+0.32,-n)}
+    for(let j=0;j<nu;j++)for(let i=0;i<nu;i++){const a=j*(nu+1)+i,b=a+1,c2=a+nu+1,d=c2+1;idx.push(a,c2,b,b,c2,d)}
+    const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);
+    const mk=new THREE.Mesh(g,new THREE.MeshBasicMaterial({colorWrite:false,side:THREE.DoubleSide}));mk.renderOrder=-1;mk.name="broadWallMask";mk.frustumCulled=false;WG.add(mk)}
+  window.__BW={floor:fl,top:mx};
+}catch(e){console.warn("broad wall",e)}})();
+
+// ---- 160.2 (סרטון הליכה 1, הפרקים של שער שכם, שער הפרחים ושער האריות): צמחים בחומה ומעקה עם ערוגה סביב הרחבה של שער שכם ----
+// 📜 בסרטון: בין אבני החומה, בעיקר בחלק התחתון ובצד החיצוני, צומחים שיחים ירוקים קטנים (כמו צלף), ומעל הרחבה המדורגת של שער שכם יש מעקה מתכת ולאורכו ערוגת פרחים.
+// 💡 המקום של כל שיח הוא השלמה לפי הצפיפות שבסרטון.
+(function(){try{
+  const r=rng(1620),TU=[],d=new THREE.Object3D(),W=WALL_LINE,gaps=[[GATES.dung,8]].concat(WGAPS.map(q=>[q[0],q[1]+6]));
+  for(let i=0;i<W.length-1;i++){const a=W[i],b=W[i+1],dx=b[0]-a[0],dn=b[1]-a[1],L=Math.hypot(dx,dn);if(L<0.5)continue;const ux=dx/L,un=dn/L,lx=-un,ln=ux;
+    for(let s=1;s<L;s+=2.2){const x=a[0]+ux*s,n=a[1]+un*s;if(nearEdge(x,n,MOUNT)[0]<8||gaps.some(([g,h])=>Math.hypot(g[0]-x,g[1]-n)<h))continue;
+      const out=((x+380)*lx+n*ln)>0?1:-1,lo=Math.min(H(x,n),H(x+lx*4,n+ln*4),H(x-lx*4,n-ln*4)),top=H(x,n)+11;
+      [[out,0.42],[-out,0.12]].forEach(([sd,p])=>{if(r()>p)return;const k=1+(r()<0.4?1:0);for(let j=0;j<k;j++){const g=Math.max(lo,H(x+lx*sd*3,n+ln*sd*3)),y=g+0.6+Math.pow(r(),1.6)*Math.max(1,top-g-1.5),sz=0.25+r()*0.35;
+        TU.push([x+lx*sd*(1.82+sz*0.3)+ux*(r()-0.5)*1.6,y,n+ln*sd*(1.82+sz*0.3)+un*(r()-0.5)*1.6,sz])}})}}
+  if(TU.length){const g=new THREE.IcosahedronGeometry(1,0),m=new THREE.InstancedMesh(g,new THREE.MeshStandardMaterial({color:0x5a7636,roughness:0.95,flatShading:true}),TU.length),c=new THREE.Color();
+    TU.forEach((q,i)=>{d.position.set(q[0],q[1],-q[2]);d.rotation.set(r()*0.5,r()*6.28,0);d.scale.set(q[3]*1.3,q[3]*0.8,q[3]*1.2);d.updateMatrix();m.setMatrixAt(i,d.matrix);m.setColorAt(i,c.setHex([0x5a7636,0x6b8a40,0x4d6a30,0x7a8f4a][i%4]))});
+    m.instanceMatrix.needsUpdate=true;m.instanceColor.needsUpdate=true;m.frustumCulled=false;m.castShadow=false;m.receiveShadow=true;
+    m.userData={n:"צמחים בין אבני החומה",r:"סרטון הליכה בעיר העתיקה (2025)",t:"📜 בין אבני החומה צומחים שיחים קטנים, כמו בכל החומות הישנות בירושלים. 💡 המקום של כל שיח הוא השלמה."};WG.add(m);PICK.push(m)}
+  /* מעקה וערוגה בשפת הרחבה המדורגת של שער שכם: אותו חישוב מקום כמו gateTower */
+  {let best=[1e9,0,0,0];for(let i=1;i<W.length;i++){const a=W[i-1],b=W[i],dx=b[0]-a[0],dn=b[1]-a[1],l2=dx*dx+dn*dn||1,t=Math.max(0,Math.min(1,((-467-a[0])*dx+(418-a[1])*dn)/l2)),dd=Math.hypot(a[0]+dx*t+467,a[1]+dn*t-418);if(dd<best[0])best=[dd,Math.atan2(dn,dx),a[0]+dx*t,a[1]+dn*t]}
+    const rot=best[1],gx=best[2],gn=best[3],lx=-Math.sin(rot),ln=Math.cos(rot),out=((gx+380)*lx+gn*ln)>0?1:-1,off=(x,n,a,b)=>[x+Math.cos(rot)*a-Math.sin(rot)*b,n+Math.sin(rot)*a+Math.cos(rot)*b];
+    let hi=-1e9;[[-1,-1],[1,-1],[1,1],[-1,1],[0,0]].forEach(q=>{const p=off(gx,gn,q[0]*7.5,q[1]*5.5);hi=Math.max(hi,H(p[0],p[1]),TY(p[0],p[1]))});
+    const c=off(gx,gn,0,out*6.5),nOut=rot+out*Math.PI/2,R=7+7*2.4+0.35,yTop=hi-1.2+7*0.42+1.2,P=[],BED=[],FL=[];
+    for(let k=0;k<=40;k++){const ph=nOut-Math.PI/2+Math.PI*k/40;if(Math.abs(ph-nOut)<0.2)continue;const x=c[0]+Math.cos(ph)*R,n=c[1]+Math.sin(ph)*R,y=Math.max(yTop,surfY(x,n));P.push([x,y,n,ph]);
+      const xb=c[0]+Math.cos(ph)*(R+0.8),nb=c[1]+Math.sin(ph)*(R+0.8);BED.push([xb,Math.max(yTop,surfY(xb,nb)),nb,ph]);if(k%1===0)FL.push([xb+(r()-0.5)*0.5,Math.max(yTop,surfY(xb,nb))+0.45,nb+(r()-0.5)*0.5])}
+    const GS={iron:[],bed:[],soil:[]},put=(k,geo,x,y,n,a)=>{geo=geo.index?geo.toNonIndexed():geo;if(geo.attributes.uv2)geo.deleteAttribute("uv2");const m=new THREE.Matrix4().makeRotationY(a||0);m.setPosition(x,y,-n);geo.applyMatrix4(m);GS[k].push(geo)},seg=2*Math.PI*R/80+0.05;
+    P.forEach(([x,y,n,ph])=>{const a=ph+Math.PI/2;put("iron",wbox(0.06,1.0,0.06,1),x,n?y+0.5:y,n,a);put("iron",wbox(0.05,0.05,seg,1),x,y+1.0,n,ph);put("iron",wbox(0.03,0.03,seg,1),x,y+0.5,n,ph)});
+    BED.forEach(([x,y,n,ph])=>{put("bed",wbox(0.9,0.35,seg,2),x,y+0.17,n,ph);put("soil",wbox(0.7,0.06,seg,1),x,y+0.36,n,ph)});
+    const MT={iron:new THREE.MeshStandardMaterial({color:0x5b6066,metalness:0.6,roughness:0.45}),bed:M.stoneL,soil:new THREE.MeshStandardMaterial({color:0x5c4a36,roughness:1})},inf={n:"שער שכם — המעקה והערוגה",r:"סרטון הליכה בעיר העתיקה (2025)",t:"📜 מעל הרחבה המדורגת שלפני שער שכם יש מעקה מתכת, ולאורכו ערוגת פרחים, כמו היום. 💡 המקום של הפתחים במעקה הוא השלמה."};
+    Object.keys(GS).forEach(k=>{if(!GS[k].length)return;const mg=THREE.BufferGeometryUtils.mergeBufferGeometries(GS[k],false);if(!mg)return;const m=new THREE.Mesh(mg,MT[k]);m.receiveShadow=true;m.userData=inf;WG.add(m);PICK.push(m)});
+    if(FL.length){const fm=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.28,0),new THREE.MeshStandardMaterial({roughness:0.9,flatShading:true}),FL.length),cc=new THREE.Color();FL.forEach((q,i)=>{d.position.set(q[0],q[1],-q[2]);d.rotation.set(0,r()*6,0);d.scale.set(1,0.8,1);d.updateMatrix();fm.setMatrixAt(i,d.matrix);fm.setColorAt(i,cc.setHex([0xd9b23a,0xe0d64f,0x5e8a3a,0xc9483a][i%4]))});fm.instanceMatrix.needsUpdate=true;fm.instanceColor.needsUpdate=true;fm.frustumCulled=false;fm.userData=inf;WG.add(fm);PICK.push(fm)}}
+  window.__WALLPL=TU.length;
+}catch(e){console.warn("walls 160.2",e)}})();
+// ---- 160.3 · הכותל הקטן: קטע של הכותל המערבי של הר הבית בסוף רחוב שער הברזל ----
+(function(){try{
+  const d=new THREE.Object3D(),r=rng(16003),X0=-127,N0=44;
+  let best=[1e9];for(let i=0;i<MOUNT.length;i++){const a=MOUNT[i],b=MOUNT[(i+1)%MOUNT.length],dx=b[0]-a[0],dn=b[1]-a[1],l2=dx*dx+dn*dn||1,t=Math.max(0,Math.min(1,((X0-a[0])*dx+(N0-a[1])*dn)/l2)),px=a[0]+dx*t,pn=a[1]+dn*t,e=Math.hypot(px-X0,pn-N0);if(e<best[0])best=[e,px,pn,Math.atan2(dn,dx)]}
+  const wa=best[3],fx=Math.cos(wa),fn=Math.sin(wa);let ox=-fn,on=fx;if(inPoly(best[1]+ox*3,best[2]+on*3,MOUNT)){ox=-ox;on=-on}
+  const P=(al,nn)=>[best[1]+fx*al+ox*nn,best[2]+fn*al+on*nn],LEN=9,DEEP=4.2;
+  // the floor of the small court: flat, at the highest ground under it, with a stone pad down to the lowest
+  let hi=-1e9,lo=1e9;for(let a=-LEN/2;a<=LEN/2;a+=1.5)for(let b=0.3;b<=DEEP;b+=1){const p=P(a,b),y=surfY(p[0],p[1]);hi=Math.max(hi,y);lo=Math.min(lo,y)}
+  const y0=hi+0.06,top=Math.max(y0+1.6,1.0),GS={ash:[],boss:[],pave:[]},col=[];
+  const put=(k,w,h,dp,al,nn,y)=>{const g=wbox(w,h,dp,1);const geo=g.index?g.toNonIndexed():g;if(geo.attributes.uv2)geo.deleteAttribute("uv2");const p=P(al,nn),m=new THREE.Matrix4().makeRotationY(wa);m.setPosition(p[0],y,-p[1]);geo.applyMatrix4(m);GS[k].push(geo)};
+  // Herodian ashlars: long courses about a metre high, each stone with a flat drafted margin round a slightly raised boss
+  let y=y0-0.4,row=0;while(y<top-0.3){const ch=Math.min(0.95+r()*0.3,top-y);let a=-LEN/2-(row%2?r()*1.5:0);
+    while(a<LEN/2){const L=Math.min(2.2+r()*3.2,LEN/2-a+0.01),c0=Math.max(a,-LEN/2),c1=Math.min(a+L,LEN/2),w=c1-c0;if(w>0.4){const mid=(c0+c1)/2;put("ash",w-0.03,ch-0.03,0.5,mid,0.2,y+ch/2);if(w>0.9&&ch>0.6)put("boss",w-0.32,ch-0.3,0.08,mid,0.47,y+ch/2)}a+=L}
+    y+=ch;row++}
+  put("pave",LEN+1.2,y0-lo+0.6,DEEP,0,DEEP/2+0.45,(y0+lo-0.6)/2);
+  // low stone side walls of the court, open towards the street
+  [-1,1].forEach(s=>put("ash",0.5,1.1,DEEP,s*(LEN/2+0.35),DEEP/2+0.45,y0+0.55));
+  const MT={ash:new THREE.MeshStandardMaterial({color:0xe6cf9c,roughness:0.95,emissive:0x2a2010}),boss:new THREE.MeshStandardMaterial({color:0xf0dcae,roughness:0.9,emissive:0x2a2010}),pave:M.stoneL||M.stone},
+    inf={n:"הכותל הקטן",r:"נחמיה ג; מידות א, ג; תמונות Mapillary (2023)",t:"📜 קטע קצר של הכותל המערבי של הר הבית, בסוף רחוב שער הברזל, ליד השער. 📜 רואים בו אבנים גדולות מימי בית שני, עם שוליים מסותתים סביב בליטה במרכז, כמו בכותל ליד הרחבה הגדולה. 📜 היום מתפללים כאן בחצר קטנה בין הבתים. 💡 אורך הקטע (כ־9 מ׳), מספר השורות והגובה של החצר הם השלמה לפי תמונות."};
+  Object.keys(GS).forEach(k=>{if(!GS[k].length)return;const mg=THREE.BufferGeometryUtils.mergeBufferGeometries(GS[k],false);if(!mg)return;const m=new THREE.Mesh(mg,MT[k]);m.castShadow=k!=="pave";m.receiveShadow=true;m.userData=inf;WG.add(m);PICK.push(m)});
+  window.__KK={x:best[1],n:best[2],y0,top,stones:GS.ash.length};
+}catch(e){console.warn("kotel katan 160.3",e)}})();
 // ---- living city: pedestrians on the alleys and streets, cars on the roads ----
 // ---- simple people with walking legs and swinging arms (one instanced mesh, animated in the shader) ----
 /* v114: פנייה הדרגתית במקום סיבוב חד */const HD=(o,a,dt)=>{if(o.hd===undefined||!(dt>0)){o.hd=a;return a}let d=a-o.hd;d=((d+Math.PI)%6.283185+6.283185)%6.283185-Math.PI;o.hd+=d*Math.min(1,dt*4.5);return o.hd};
