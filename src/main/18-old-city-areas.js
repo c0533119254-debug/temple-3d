@@ -742,3 +742,41 @@ function cardoY(x,n){const C=cardoGeom.C;if(!C)return null;const dx=x-C.cx,dn=n-
   for(let i=0;i+3<B.length&&n0<cap;i+=4){let x=B.charCodeAt(i)|(B.charCodeAt(i+1)<<8),n=B.charCodeAt(i+2)|(B.charCodeAt(i+3)<<8);if(x>32767)x-=65536;if(n>32767)n-=65536;
     const tx=x+(r()-0.5)*2.5,tn=n+(r()-0.5)*2.5;if(inPoly(tx,tn,OLD)||inPoly(tx,tn,MOUNT_BIG)||MAM10.zone(tx,tn)||!clearAt(tx,tn,2.2))continue;const v=r(),k=v<0.45?"pine":v<0.7?"olive":v<0.85?"cypress":"carob";BY[k].push([tx,TY(tx,tn),-tn,0.8+r()*0.4,r()*6.28]);n0++}
   Object.keys(BY).forEach(k=>{if(BY[k].length)TREES5.plant(WG,k,BY[k],INF)});window.__SAT14={trees:n0}}catch(e){console.warn("north trees",e)}})();
+
+// ---- 160.0 (סרטוני הליכה בעיר העתיקה, 2025, ותמונות Mapillary): הסמטאות שבין רחובות השוק ----
+// 📜 בסרטונים: בסמטאות יש דלתות קטנות בקיר האבן (ברובע המוסלמי צבועות טורקיז, ירוק וכחול; ברובע היהודי והארמני עץ חום ומתכת כהה), פנסים על זרועות ברזל בקירות,
+// ובסמטאות הצרות קשתות אבן מעל הרחוב (חלקן נושאות חדר מעל). בדגם היו שם קירות חלקים בלבד. 💡 המקום של כל דלת, פנס וקשת הוא השלמה לפי צפיפות שנראית בסרטונים.
+(function(){try{
+  const inB=(x,n)=>{const L=CB.b.get(cbK(Math.floor(x/CB.st),Math.floor(n/CB.st)));if(!L)return false;for(const o of L){if(x<o.xa||x>o.xb||n<o.na||n>o.nb)continue;if(inPoly(x,n,o.p))return true}return false};
+  const MK=window.__MKTP||[],GR=new Map();MK.forEach(p=>{const k=Math.floor(p[0]/6)+"_"+Math.floor(p[1]/6);(GR.get(k)||GR.set(k,[]).get(k)).push(p)});
+  const nearShop=(x,n)=>{const gx=Math.floor(x/6),gn=Math.floor(n/6);for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)for(const p of GR.get((gx+i)+"_"+(gn+j))||[])if(Math.hypot(p[0]-x,p[1]-n)<4)return true;return false};
+  const souq=(x,n)=>x>-442&&x<-384&&n>-140&&n<22;
+  const r=rng(1600),D=[],DF=[],LB=[],LL=[],AR=[],AW=[],seen=new Set(),PALM=[0x2f7a74,0x285e4c,0x2f6188,0x4a7a68,0x2e5f74],PALC=[0x284f3c,0x5a3e27,0x335d78,0x463728],PALJ=[0x5a3e28,0x4a4a48,0x6b4a2f,0x2f4f6b,0x6e5236];
+  const cap=SMALL?0.55:1;
+  ROADS.forEach(rd=>{if(rd.c!==4||rd.w>6)return;let acc=0,nd=[4+r()*6,4+r()*6],nl=6+r()*8,na=12+r()*20;
+    for(let i=0;i<rd.p.length-1;i++){const a=rd.p[i],b=rd.p[i+1],dx=b[0]-a[0],dn=b[1]-a[1],L=Math.hypot(dx,dn);if(L<0.01)continue;const ux=dx/L,un=dn/L,px=-un,pn=ux;
+      for(let s=0;s<L;s+=1.5){acc+=1.5;const x=a[0]+ux*s,n=a[1]+un*s;if(!inPoly(x,n,OLD)||inPoly(x,n,MOUNT)||souq(x,n))continue;
+        const dist=sd=>{for(let q=0.4;q<=rd.w/2+2.5;q+=0.25)if(inB(x+px*q*sd,n+pn*q*sd))return q;return -1};
+        const dl=dist(1),dr=dist(-1),g=surfY(x,n),Q=n>-128?(x>-420?PALM:PALC):PALJ;
+        [[1,dl],[-1,dr]].forEach(([sd,d],si)=>{if(d<0||acc<nd[si])return;nd[si]=acc+8+r()*7;if(r()>0.72*cap)return;
+          const fx=x+px*sd*d,fn=n+pn*sd*d,k=Math.round(fx/3)+"_"+Math.round(fn/3);if(seen.has(k)||nearShop(fx,fn))return;
+          /* הקיר צריך להיות ישר כאן: גם 0.8 מ׳ לכל צד עדיין בית */if(!inB(fx+px*sd*0.25+ux*0.8,fn+pn*sd*0.25+un*0.8)||!inB(fx+px*sd*0.25-ux*0.8,fn+pn*sd*0.25-un*0.8))return;seen.add(k);
+          const ang=Math.atan2(pn*sd,px*sd),gw=surfY(fx-px*sd*0.3,fn-pn*sd*0.3);DF.push([fx-px*sd*0.03,gw+1.27,fn-pn*sd*0.03,ang,0.1,2.55,1.5]);D.push([fx-px*sd*0.07,gw+1.1,fn-pn*sd*0.07,ang,0.1,2.2,1.05,Q[Math.floor(r()*Q.length)]])});
+        if(acc>=nl){nl=acc+12+r()*8;const sd=(LB.length%2)?1:-1,d=sd>0?dl:dr;if(d>0&&r()<0.8*cap){const fx=x+px*sd*d,fn=n+pn*sd*d,ang=Math.atan2(pn*sd,px*sd);
+          LB.push([fx-px*sd*0.25,g+3.55,fn-pn*sd*0.25,ang,0.5,0.05,0.05]);LL.push([fx-px*sd*0.48,g+3.3,fn-pn*sd*0.48,ang,0.2,0.32,0.2])}}
+        if(acc>=na&&dl>0&&dr>0&&dl+dr<=4.6&&rd.w<=4.5){na=acc+28+r()*30;if(r()<0.55*cap){const sp=dl+dr,o=(dl-dr)/2,cx=x+px*o,cn=n+pn*o,R=sp/2,ang=Math.atan2(pn,px),hs=g+2.5+r()*0.5;/* בסרטונים הקשת מתחילה בערך בגובה הדלתות ושיאה כ־4–5 מ׳ */
+          AR.push([cx,hs,cn,ang,R]);if(r()<0.45)AW.push([cx,hs+R+0.9,cn,ang,sp+0.2,1.9,0.7]);else AW.push([cx,hs+R+0.25,cn,ang,sp+0.1,0.5,0.7])}}}}});
+  const d=new THREE.Object3D(),col=new THREE.Color(),INFO={n:"סמטה בעיר העתיקה",r:"סרטוני הליכה בעיר העתיקה (2025); תמונות רחוב Mapillary",t:"📜 דלתות קטנות בקיר האבן, פנסים על זרועות ברזל וקשתות מעל הסמטאות הצרות, כמו היום. ברובע המוסלמי הדלתות צבועות טורקיז, ירוק וכחול; ברובע היהודי והארמני עץ ומתכת כהה. 💡 המקום של כל דלת, פנס וקשת הוא השלמה."};
+  const put=(list,mat,geo,colr)=>{if(!list.length)return;const m=new THREE.InstancedMesh(geo||new THREE.BoxGeometry(1,1,1),mat,list.length);m.castShadow=false;m.receiveShadow=true;
+    list.forEach((q,i)=>{d.position.set(q[0],q[1],-q[2]);d.rotation.set(0,q[3],0);d.scale.set(q[4],q[5],q[6]);d.updateMatrix();m.setMatrixAt(i,d.matrix);if(colr)m.setColorAt(i,col.setHex(q[7]))});
+    m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true;m.frustumCulled=false;m.userData=INFO;WG.add(m);PICK.push(m);return m};
+  put(DF,M.stoneL||new THREE.MeshStandardMaterial({color:0xd8ccb2,roughness:0.9}));
+  put(D,new THREE.MeshStandardMaterial({roughness:0.7,metalness:0.15}),null,true);
+  const iron=new THREE.MeshStandardMaterial({color:0x26282a,metalness:0.6,roughness:0.5});put(LB,iron);
+  put(LL,new THREE.MeshStandardMaterial({color:0x2c2a26,emissive:0x6a4a1a,emissiveIntensity:0.6,roughness:0.5}));
+  /* קשת: חצי טבעת עבה בין שני הקירות, ומעליה קיר (לפעמים חדר) */
+  /* M.wall לא עובד עם InstancedMesh (בדקתי: הקשתות לא נראו), לכן חומר אבן משלו */const ARM=M.stone||M.stoneL||new THREE.MeshStandardMaterial({color:0xa99779,roughness:0.95});if(AR.length){const g=new THREE.TorusGeometry(1,0.16,6,14,Math.PI),m=new THREE.InstancedMesh(g,ARM,AR.length);AR.forEach((q,i)=>{d.position.set(q[0],q[1],-q[2]);d.rotation.set(0,q[3],0);d.scale.set(q[4],q[4],0.7/0.32);d.updateMatrix();m.setMatrixAt(i,d.matrix)});
+    m.instanceMatrix.needsUpdate=true;m.castShadow=true;m.receiveShadow=true;m.frustumCulled=false;m.userData=INFO;WG.add(m);PICK.push(m)}
+  put(AW,ARM);
+  window.__ALLEY={doors:D.length,lamps:LL.length,arches:AR.length};
+}catch(e){console.warn("alleys 160",e)}})();
