@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<script>window.__ERRS=[];addEventListener("error",function(e){__ERRS.push((e.message||"")+" @"+(e.lineno||"")+":"+(e.colno||""))});addEventListener("unhandledrejection",function(e){__ERRS.push("P: "+String(e.reason&&e.reason.message||e.reason))});setTimeout(function(){var v=document.createElement("div");v.id="verTag";v.textContent="גרסה 160.3"+(__ERRS.length?" · שגיאה: "+__ERRS.slice(0,2).join(" | "):"");v.style.cssText="position:fixed;left:6px;top:6px;z-index:99999;font:11px/1.3 Arial,sans-serif;color:#F0D58C;background:rgba(9,13,10,.75);padding:2px 7px;border-radius:8px;max-width:90vw;pointer-events:none;direction:rtl";document.body.appendChild(v);0},12000)
+<script>window.__ERRS=[];addEventListener("error",function(e){__ERRS.push((e.message||"")+" @"+(e.lineno||"")+":"+(e.colno||""))});addEventListener("unhandledrejection",function(e){__ERRS.push("P: "+String(e.reason&&e.reason.message||e.reason))});setTimeout(function(){var v=document.createElement("div");v.id="verTag";v.textContent="גרסה 161.2"+(__ERRS.length?" · שגיאה: "+__ERRS.slice(0,2).join(" | "):"");v.style.cssText="position:fixed;left:6px;top:6px;z-index:99999;font:11px/1.3 Arial,sans-serif;color:#F0D58C;background:rgba(9,13,10,.75);padding:2px 7px;border-radius:8px;max-width:90vw;pointer-events:none;direction:rtl";document.body.appendChild(v);0},12000)
 /* גרסה 120: טעינת מרקם עם ניסיון חוזר אחד, כדי שרצפה לא תישאר שחורה אחרי תקלת רשת רגעית */window.LTX=function(u){var t=new THREE.TextureLoader().load(u,undefined,undefined,function(){setTimeout(function(){new THREE.ImageLoader().load(u,function(img){t.image=img;t.needsUpdate=true})},2500)});return t};
 </script>
 <title>והראנו בבניינו · הדמיית בית המקדש השלישי</title>
@@ -10991,6 +10991,8 @@ Object.keys(GS).forEach(k=>{if(!GS[k].length)return;const mg=THREE.BufferGeometr
   const shut=mk(new THREE.BoxGeometry(1,1,1),new THREE.MeshStandardMaterial({color:0x5f6366,metalness:0.3,roughness:0.7}),N);
   const goods=mk(new THREE.BoxGeometry(1,1,1),new THREE.MeshStandardMaterial({roughness:0.85}),N*3);
   const awn=mk(new THREE.BoxGeometry(1,1,1),new THREE.MeshStandardMaterial({roughness:0.9,side:THREE.DoubleSide}),N);
+  /* 161.1 (סרטון ההליכה ברובע המוסלמי והנוצרי): סחורה תלויה על הקיר משני צדי הפתח — בגדים, צעיפים, שטיחים ותיקים, על מוט ברזל */
+  const hang=mk(new THREE.BoxGeometry(1,1,1),new THREE.MeshStandardMaterial({roughness:0.95,side:THREE.DoubleSide}),N*4),rod=mk(new THREE.BoxGeometry(1,1,1),new THREE.MeshStandardMaterial({color:0x3a3530,metalness:0.5,roughness:0.6}),N*2);let hi=0,ri=0;
   const PAL=[0xb2412f,0x2f6d8c,0xd9a441,0x6b8f3a,0x8c3f6b,0xe0d3b8,0x4a3a2a,0xc96f2d];
   let gi=0,ai=0;
   F.forEach((f,i)=>{const c=Math.cos(f.a),s=Math.sin(f.a),P=(al,out)=>[f.x+c*out-s*al,f.n+s*out+c*al];/* out: מהקיר אל הרחוב (הכיוון ההפוך לנורמל), al: לאורך הקיר */
@@ -10998,8 +11000,10 @@ Object.keys(GS).forEach(k=>{if(!GS[k].length)return;const mg=THREE.BufferGeometr
     {const p=P(0,-0.04);d.position.set(p[0],f.g+Hh/2,-p[1]);d.rotation.set(0,f.a,0);d.scale.set(0.12,Hh,W);d.updateMatrix();dark.setMatrixAt(i,d.matrix)}
     {const p=P(0,-0.08);d.position.set(p[0],f.g+Hh+0.2,-p[1]);d.rotation.set(0,f.a,0);d.scale.set(0.14,0.4,W+0.1);d.updateMatrix();shut.setMatrixAt(i,d.matrix)}
     for(let k=0;k<3;k++){const al=(k-1)*W/3,h=0.3+((f.o2*7+k*3)%1)*0.45,p=P(al,-0.25);d.position.set(p[0],f.g+h/2,-p[1]);d.rotation.set(0,f.a,0);d.scale.set(0.4,h,W/3-0.15);d.updateMatrix();goods.setMatrixAt(gi,d.matrix);goods.setColorAt(gi,col.setHex(PAL[Math.floor(((f.o3*13+k*5)%1)*PAL.length)]));gi++}
+    if(f.o2<0.7)[-1,1].forEach(sd=>{const al0=sd*(W/2+0.55),n2=1+Math.floor(((f.o*11+sd)%1+1)%1*2);{const p=P(al0,-0.18);d.position.set(p[0],f.g+2.75,-p[1]);d.rotation.set(0,f.a,0);d.scale.set(0.04,0.04,0.95);d.updateMatrix();rod.setMatrixAt(ri++,d.matrix)}
+      for(let k=0;k<n2;k++){const w=0.8/n2,h=0.9+((f.o3*17+k*0.37+sd)%1+1)%1*0.7,p=P(al0+(k-(n2-1)/2)*w,-0.2-k*0.03);d.position.set(p[0],f.g+2.72-h/2,-p[1]);d.rotation.set(0,f.a,0);d.scale.set(0.03,h,w-0.04);d.updateMatrix();hang.setMatrixAt(hi,d.matrix);hang.setColorAt(hi,col.setHex(PAL[Math.floor(((f.o2*23+k*0.41+sd*0.3)%1+1)%1*PAL.length)]));hi++}});
     if(f.o3<(f.w>=4?0.45:0.3)&&f.w>=2.6){const p=P(0,-0.42);d.position.set(p[0],f.g+Hh+0.05,-p[1]);d.rotation.set(0,f.a,0.3);d.scale.set(0.85,0.04,W+0.2);d.updateMatrix();awn.setMatrixAt(ai,d.matrix);awn.setColorAt(ai,col.setHex(f.o<0.5?0x9c3b2c:0x2e5f7a));ai++}});
-  awn.count=ai;[dark,shut,goods,awn].forEach(m=>{m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true;m.userData={n:"חנויות ברחובות השוק",r:"תמונות רחוב (Mapillary, 2018–2023)",t:"📜 ברחובות השוק של העיר העתיקה (רחוב דוד, השלשלת, חאן א־זית, ויה דולורוזה, המוריסטן, רחוב הנוצרים) קומת הרחוב היא שורה של חנויות פתוחות, עם סחורה לפני הפתח, תריס מתכת מעל, ולפעמים סוכך. 💡 צבעי הסחורה ומקום כל חנות בדיוק הם השלמה."};WG.add(m);PICK.push(m)});
+  awn.count=ai;hang.count=hi;rod.count=ri;window.__HANG=hi;[dark,shut,goods,awn,hang,rod].forEach(m=>{m.frustumCulled=false;m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true;m.userData={n:"חנויות ברחובות השוק",r:"תמונות רחוב (Mapillary, 2018–2023)",t:"📜 ברחובות השוק של העיר העתיקה (רחוב דוד, השלשלת, חאן א־זית, ויה דולורוזה, המוריסטן, רחוב הנוצרים) קומת הרחוב היא שורה של חנויות פתוחות, עם סחורה לפני הפתח, תריס מתכת מעל, ולפעמים סוכך. 📜 ליד הפתח תלויה סחורה על מוטות: בגדים, צעיפים, שטיחים ותיקים. 💡 צבעי הסחורה ומקום כל חנות בדיוק הם השלמה."};WG.add(m);PICK.push(m)});
 
 }catch(e){console.warn("shops",e)}})();
 
@@ -11388,6 +11392,37 @@ function cardoY(x,n){const C=cardoGeom.C;if(!C)return null;const dx=x-C.cx,dn=n-
   Object.keys(GS).forEach(k=>{if(!GS[k].length)return;const mg=THREE.BufferGeometryUtils.mergeBufferGeometries(GS[k],false);if(!mg)return;const m=new THREE.Mesh(mg,MT[k]);m.castShadow=k!=="pave";m.receiveShadow=true;m.userData=inf;WG.add(m);PICK.push(m)});
   window.__KK={x:best[1],n:best[2],y0,top,stones:GS.ash.length};
 }catch(e){console.warn("kotel katan 160.3",e)}})();
+// ---- 161.0 · מדרגות ברחובות המדרון של העיר העתיקה (לפי סרטוני ההליכה ו־Mapillary) ----
+// 📜 בסמטאות התלולות (רחוב השלשלת, רחוב הנוצרים, סמטאות הרובע היהודי ועוד) הרחוב יורד במדרגות רחבות ונמוכות. 💡 המקום של כל מדרגה מחושב מהשיפוע.
+(function(){try{
+  const d=new THREE.Object3D(),ST=[],nearD=(x,n)=>{for(let i=0;i<DAVID_ST.length;i++){const q=DAVID_ST[i];if(Math.abs(q[0]-x)<6&&Math.abs(q[1]-n)<6)return true}return false};
+  ROADS.forEach(rd=>{if(rd.c!==4||rd.w>6)return;const W=Math.max(2,Math.min(rd.w,4.5));let lastY=null,prev=[];
+    for(let i=0;i<rd.p.length-1;i++){const a=rd.p[i],b=rd.p[i+1],dx=b[0]-a[0],dn=b[1]-a[1],len=Math.hypot(dx,dn);if(len<1e-3)continue;const ux=dx/len,un=dn/len,ang=Math.atan2(dn,dx);
+      for(let s=0;s<len;s+=0.5){const x=a[0]+ux*s,n=a[1]+un*s;if(!inPoly(x,n,OLD)||inPoly(x,n,MOUNT)||nearD(x,n)){lastY=null;prev=[];continue}
+        const g=surfY(x,n);prev.push(g);if(prev.length>8)prev.shift();
+        /* רק במקום שהרחוב באמת תלול: יותר מ־7% על פני 4 מ׳ */const steep=prev.length===8&&Math.abs(prev[0]-prev[7])/3.5>0.07;
+        if(lastY===null||!steep){lastY=g;continue}
+        const dh=lastY-g;if(Math.abs(dh)>=0.15){ST.push([x,(lastY+g)/2,n,ang,0.34,Math.abs(dh),W]);lastY=g}}}});
+  if(ST.length){const m=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),M.pave||M.stoneL,ST.length);ST.forEach((q,i)=>{d.position.set(q[0],q[1],-q[2]);d.rotation.set(0,q[3],0);d.scale.set(q[4],q[5],q[6]);d.updateMatrix();m.setMatrixAt(i,d.matrix)});
+    m.instanceMatrix.needsUpdate=true;m.receiveShadow=true;m.frustumCulled=false;m.userData={n:"מדרגות בסמטה",r:"סרטוני הליכה בעיר העתיקה; תמונות Mapillary",t:"📜 בסמטאות התלולות של העיר העתיקה הרחוב יורד במדרגות רחבות ונמוכות, כמו ברחוב דוד. 💡 המקום של כל מדרגה מחושב מהשיפוע של הרחוב במודל."};WG.add(m);PICK.push(m)}
+  window.__STEPS=ST.length;window.__STEPS_P=ST.filter((_,i)=>i%250===0).map(q=>[Math.round(q[0]),Math.round(q[2]),+q[3].toFixed(2)]);
+}catch(e){console.warn("alley steps 161.0",e)}})();
+// ---- 161.2 · כיפות קטנות על הגגות של העיר העתיקה (כמו שרואים מטיילת הגגות בסרטון 2 ובתמונות) ----
+(function(){try{
+  const r=rng(16102),seen=new Set(),D=[],d=new THREE.Object3D();
+  const edge=(x,n,p)=>{let m=1e9;for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length],dx=b[0]-a[0],dn=b[1]-a[1],l2=dx*dx+dn*dn||1,t=Math.max(0,Math.min(1,((x-a[0])*dx+(n-a[1])*dn)/l2));m=Math.min(m,Math.hypot(a[0]+dx*t-x,a[1]+dn*t-n))}return m};
+  CB.b.forEach(L=>L.forEach(o=>{if(seen.has(o))return;seen.add(o);const p=o.p;if(!p||p.length<3)return;
+    let cx=0,cn=0;p.forEach(q=>{cx+=q[0];cn+=q[1]});cx/=p.length;cn/=p.length;if(!inPoly(cx,cn,OLD)||inPoly(cx,cn,MOUNT))return;
+    const area=(o.xb-o.xa)*(o.nb-o.na);if(area<45||r()>0.55)return;
+    const tries=area>220?3:area>110?2:1;for(let k=0;k<tries;k++){const x=k?o.xa+r()*(o.xb-o.xa):cx,n=k?o.na+r()*(o.nb-o.na):cn;if(!inPoly(x,n,p))continue;
+      const e=edge(x,n,p),R=Math.min(2.0,e-0.6);if(R<1.1)continue;if(D.some(q=>Math.hypot(q[0]-x,q[2]-n)<q[3]+R+0.8))continue;D.push([x,o.y1,n,R])}}));
+  if(D.length){const cap=new THREE.SphereGeometry(1,14,7,0,Math.PI*2,0,Math.PI/2),drum=new THREE.CylinderGeometry(1,1,1,14),
+      mat=new THREE.MeshStandardMaterial({color:0xd8d1c1,roughness:0.95}),info={n:"כיפות על הגגות",r:"סרטון סיור בעיר העתיקה; תמונות",t:"📜 רוב הבתים הישנים בעיר העתיקה מקורים בקמרונות אבן, ועל הגג רואים כיפות קטנות ולבנות. 💡 המקום והגודל של כל כיפה הם השלמה."};
+    const mc=new THREE.InstancedMesh(cap,mat,D.length),md=new THREE.InstancedMesh(drum,mat,D.length);
+    D.forEach((q,i)=>{d.rotation.set(0,0,0);d.position.set(q[0],q[1]+0.35,-q[2]);d.scale.set(q[3],q[3]*0.62,q[3]);d.updateMatrix();mc.setMatrixAt(i,d.matrix);d.position.set(q[0],q[1]+0.175,-q[2]);d.scale.set(q[3]+0.08,0.35,q[3]+0.08);d.updateMatrix();md.setMatrixAt(i,d.matrix)});
+    [mc,md].forEach(m=>{m.instanceMatrix.needsUpdate=true;m.castShadow=true;m.receiveShadow=true;m.frustumCulled=false;m.userData=info;WG.add(m);PICK.push(m)})}
+  window.__DOMES=D.length;
+}catch(e){console.warn("roof domes 161.2",e)}})();
 // ---- living city: pedestrians on the alleys and streets, cars on the roads ----
 // ---- simple people with walking legs and swinging arms (one instanced mesh, animated in the shader) ----
 /* v114: פנייה הדרגתית במקום סיבוב חד */const HD=(o,a,dt)=>{if(o.hd===undefined||!(dt>0)){o.hd=a;return a}let d=a-o.hd;d=((d+Math.PI)%6.283185+6.283185)%6.283185-Math.PI;o.hd+=d*Math.min(1,dt*4.5);return o.hd};
