@@ -933,3 +933,53 @@ function cardoY(x,n){const C=cardoGeom.C;if(!C)return null;const dx=x-C.cx,dn=n-
   put(FL,new THREE.MeshStandardMaterial({roughness:0.9,flatShading:true}),ico,(q,i)=>[0xb0306e,0xc23a85,0x9a2f7a,0xd0508f][i%4],true);
   window.__BALC={b:BX.length,v:VN.length,vp:VN.filter((_,i)=>i%400===5).map(q=>[Math.round(q[0]),Math.round(q[2])])};
 }catch(e){console.warn("balconies 162.2",e)}})();
+// ---- 162.4 (סרטון הליכה 1, מהדקה 4 עד 15, ותמונות רחוב של Mapillary 2018–2024): מדרכת אבן רחבה לאורך החומה הצפונית מבחוץ ----
+// 📜 בסרטון ובתמונות: בין החומה לכביש יש מדרכה רחבה מאבן בהירה, משער שכם ועד הפינה הצפונית־מזרחית ומשם דרומה אל שער האריות.
+// 📜 במקומות מסוימים יוצא סלע טבעי ליד יסוד החומה, ולאורך המדרכה עומדים עצים צעירים. בדגם היה שם רק אדמה אפורה.
+// 💡 הרוחב נקבע לפי המרחק לכביש שבמפה, והמקום המדויק של כל עץ ושל כל סלע הוא השלמה.
+(function(){try{
+  const r=rng(16240),W=WALL_LINE,d=new THREE.Object3D();
+  const inArea=(x,n)=>(n>380&&x>-470&&x<140)||(x>100&&n>330&&n<640);
+  const gaps=[[GATES.damascus,24],[GATES.herod,9],[GATES.lions,12]];
+  const CR=[];ROADS.forEach(rd=>{if(!rd.p)return;for(let i=0;i<rd.p.length-1;i++){const a=rd.p[i],b=rd.p[i+1];if(Math.max(a[1],b[1])<300||Math.min(a[0],b[0])>260||Math.max(a[0],b[0])<-560)continue;CR.push([a,b,rd.w/2])}});
+  const dSeg=(x,n,a,b)=>{const dx=b[0]-a[0],dn=b[1]-a[1],l2=dx*dx+dn*dn||1,t=Math.max(0,Math.min(1,((x-a[0])*dx+(n-a[1])*dn)/l2));return Math.hypot(a[0]+dx*t-x,a[1]+dn*t-n)};
+  const onRoad=(x,n)=>{if(CR.some(([a,b,h])=>dSeg(x,n,a,b)<h+0.5))return true;const gx=Math.floor((x-RG.x0)/RG.st),gn=Math.floor((n-RG.n0)/RG.st);if(gx<0||gn<0||gx>=RG.nx||gn>=RG.nn)return false;const k=gn*RG.nx+gx;return RG.d[k]<=0.001&&RG.c[k]>=1};/* גם מדרכה או שביל שכבר מצוירים בדגם */
+  const inB=(x,n)=>{const L=CB.b.get(cbK(Math.floor(x/CB.st),Math.floor(n/CB.st)));if(!L)return false;for(const o of L){if(x<o.xa||x>o.xb||n<o.na||n>o.nb)continue;if(inPoly(x,n,o.p))return true}return false};
+  const ROCKX=x=>(x>-335&&x<-175)||(x>15&&x<115);/* 📜 סלע ליד יסוד החומה בתמונות (-255,543) ו־(56,633); 💡 אורך הקטעים בקירוב */
+  const gy=(x,n)=>{const t=(typeof TMESH!=="undefined"&&TMESH&&TMESH.ready)?TMESH.y(x,n):NaN;return Math.max(isNaN(t)?TY(x,n):t,H(x,n))};
+  const POS=[],UV=[],IDX=[],TR=[],RK=[],CS=1,CELL=new Map(),VI=new Map();let area=0,trAcc=0,rkAcc=0;
+  const key=(i,j)=>i*100003+j;
+  for(let i=0;i<W.length-1;i++){const a=W[i],b=W[i+1],dx=b[0]-a[0],dn=b[1]-a[1],L=Math.hypot(dx,dn);if(L<0.5)continue;const ux=dx/L,un=dn/L;let lx=-un,ln=ux;
+    const mx=(a[0]+b[0])/2,mn=(a[1]+b[1])/2;if(!inArea(mx,mn))continue;if(inPoly(mx+lx*4,mn+ln*4,OLD)){lx=-lx;ln=-ln}
+    /* קטעים לאורך הקו: עצים, וסלע ליד היסוד */
+    for(let s=0;s<=L;s+=1.5){const x=a[0]+ux*s,n=a[1]+un*s;if(!inArea(x,n)||gaps.some(([g,h])=>Math.hypot(g[0]-x,g[1]-n)<h))continue;const rock=ROCKX(x);
+      trAcc+=1.5;if(trAcc>20+r()*14){const tx=x+lx*(rock?5.2:3.0),tn=n+ln*(rock?5.2:3.0);if(!onRoad(tx,tn)&&!onRoad(x+lx*7,n+ln*7)&&!inB(tx,tn)){trAcc=0;TR.push([tx,gy(tx,tn),tn,0.8+r()*0.5])}}
+      rkAcc+=1.5;if(rock&&rkAcc>2.8){rkAcc=0;const ro=2.1+r()*1.6,rx=x+lx*ro+ux*(r()-0.5)*1.2,rn=n+ln*ro+un*(r()-0.5)*1.2;if(!onRoad(rx,rn)){const hh=Math.max(0.25,(4.3-ro)*0.3+r()*0.25);RK.push([rx,gy(rx,rn),rn,0.8+r()*0.6,hh])}}}
+    /* תאים של מטר על מטר בין יסוד החומה (או הסלע) לכביש */
+    const x0=Math.floor((Math.min(a[0],b[0])-10)/CS),x1=Math.ceil((Math.max(a[0],b[0])+10)/CS),n0=Math.floor((Math.min(a[1],b[1])-10)/CS),n1=Math.ceil((Math.max(a[1],b[1])+10)/CS);
+    for(let gi=x0;gi<=x1;gi++)for(let gj=n0;gj<=n1;gj++){const k=key(gi,gj);if(CELL.has(k))continue;const cx=gi*CS,cn=gj*CS;
+      const t=((cx-a[0])*ux+(cn-a[1])*un);if(t<-1||t>L+1)continue;const off=(cx-a[0])*lx+(cn-a[1])*ln;const o0=ROCKX(cx)?4.0:1.9;if(off<o0||off>o0+14)continue;
+      if(!inArea(cx,cn)||inPoly(cx,cn,OLD)||gaps.some(([g,h])=>Math.hypot(g[0]-cx,g[1]-cn)<h))continue;CELL.set(k,[gi,gj])}}
+  const vid=(gi,gj)=>{const k=key(gi,gj);let v=VI.get(k);if(v===undefined){v=POS.length/3;const x=gi*CS,n=gj*CS;POS.push(x,gy(x,n)+0.07,-n);UV.push(x/2,n/2);VI.set(k,v)}return v};
+  const Q=new Set();CELL.forEach(([gi,gj],k)=>{const x=gi*CS,n=gj*CS;if(!onRoad(x,n)&&!inB(x,n))Q.add(k)});
+  const done=new Set();Q.forEach(k=>{const v=CELL.get(k);for(const[di,dj]of[[0,0],[-1,0],[0,-1],[-1,-1]]){const gi=v[0]+di,gj=v[1]+dj,ck=key(gi,gj);if(done.has(ck))continue;done.add(ck);
+    const c=[[gi,gj],[gi+1,gj],[gi+1,gj+1],[gi,gj+1]],f=c.map(q=>Q.has(key(q[0],q[1]))),cnt=f.filter(Boolean).length;if(cnt<3)continue;
+    if(cnt===4){const[a0,a1,a2,a3]=c.map(q=>vid(q[0],q[1]));IDX.push(a0,a1,a2,a0,a2,a3);area+=CS*CS}
+    else{const m=f.indexOf(false),tri=[c[(m+1)%4],c[(m+2)%4],c[(m+3)%4]].map(q=>vid(q[0],q[1]));IDX.push(tri[0],tri[1],tri[2]);area+=CS*CS/2}}});
+  if(IDX.length){const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(POS,3));g.setAttribute("uv",new THREE.Float32BufferAttribute(UV,2));g.setIndex(IDX);g.computeVertexNormals();
+    const pt=cv(256,256,(c)=>{c.fillStyle="#d9cfb9";c.fillRect(0,0,256,256);const rr=rng(1624);for(let y=0;y<256;y+=32){let x=-(y/32%2)*40;while(x<256){const w=48+rr()*40;c.fillStyle=`hsl(${38+rr()*8},${18+rr()*10}%,${74+rr()*9}%)`;c.fillRect(x+2,y+2,w-4,28);x+=w}}
+      c.strokeStyle="rgba(120,105,85,0.55)";c.lineWidth=2;for(let y=0;y<=256;y+=32){c.beginPath();c.moveTo(0,y);c.lineTo(256,y);c.stroke()}});
+    const tx=new THREE.CanvasTexture(pt);tx.wrapS=tx.wrapT=THREE.RepeatWrapping;tx.anisotropy=4;
+    const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({map:tx,roughness:0.92,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));m.receiveShadow=true;
+    m.userData={n:"המדרכה שלאורך החומה הצפונית",r:"סרטון הליכה בעיר העתיקה (2025); תמונות רחוב Mapillary (2018–2024)",t:"📜 מחוץ לחומה הצפונית, משער שכם עד הפינה ומשם אל שער האריות, יש מדרכה רחבה מאבן בהירה בין החומה לכביש. 📜 במקומות מסוימים יוצא הסלע הטבעי ליד יסוד החומה, ולאורך המדרכה עומדים עצים. 💡 הרוחב לפי המרחק לכביש במפה; המקום של כל עץ וסלע הוא השלמה."};WG.add(m);PICK.push(m);
+    const inf=m.userData;
+    if(TR.length){const tg=new THREE.CylinderGeometry(0.09,0.14,1,6);tg.translate(0,0.5,0);const tm=new THREE.InstancedMesh(tg,new THREE.MeshStandardMaterial({color:0x6b5a45,roughness:1}),TR.length);
+      const cg=new THREE.IcosahedronGeometry(1,1),cm=new THREE.InstancedMesh(cg,new THREE.MeshStandardMaterial({color:0x4f6b35,roughness:0.95,flatShading:true}),TR.length*2),cc=new THREE.Color();
+      TR.forEach((q,i)=>{const s=q[3];d.position.set(q[0],q[1],-q[2]);d.rotation.set(0,r()*6.28,0);d.scale.set(s,2.6*s,s);d.updateMatrix();tm.setMatrixAt(i,d.matrix);
+        for(let j=0;j<2;j++){d.position.set(q[0]+(r()-0.5)*0.8*s,q[1]+(2.6+0.9*j)*s,-q[2]+(r()-0.5)*0.8*s);d.scale.set((1.5-0.35*j)*s,(1.1-0.2*j)*s,(1.4-0.3*j)*s);d.updateMatrix();cm.setMatrixAt(i*2+j,d.matrix);cm.setColorAt(i*2+j,cc.setHex([0x4f6b35,0x5d7a3c,0x46602f][(i+j)%3]))}});
+      [tm,cm].forEach(x=>{x.instanceMatrix.needsUpdate=true;if(x.instanceColor)x.instanceColor.needsUpdate=true;x.frustumCulled=false;x.castShadow=false;x.userData=inf;WG.add(x);PICK.push(x)})}
+    if(RK.length){const rg=new THREE.DodecahedronGeometry(1,0),rm=new THREE.InstancedMesh(rg,new THREE.MeshStandardMaterial({roughness:1,flatShading:true,emissive:0x2e2416}),RK.length),cc=new THREE.Color();
+      RK.forEach((q,i)=>{d.position.set(q[0],q[1]+q[4]*0.2,-q[2]);d.rotation.set(r()*0.3,r()*6.28,r()*0.3);d.scale.set(q[3]*1.4,q[4],q[3]*1.1);d.updateMatrix();rm.setMatrixAt(i,d.matrix);rm.setColorAt(i,cc.setHex([0xe3d6b6,0xd8c9a6,0xe8dcc0,0xcfbf9c][i%4]))});
+      rm.instanceMatrix.needsUpdate=true;rm.instanceColor.needsUpdate=true;rm.frustumCulled=false;rm.receiveShadow=true;rm.userData=inf;WG.add(rm);PICK.push(rm)}}
+  window.__NWALK={area:Math.round(area),trees:TR.length,rocks:RK.length};
+}catch(e){console.warn("north wall walk 162.4",e)}})();
