@@ -851,7 +851,7 @@ function cardoY(x,n){const C=cardoGeom.C;if(!C)return null;const dx=x-C.cx,dn=n-
   const P=(al,nn)=>[best[1]+fx*al+ox*nn,best[2]+fn*al+on*nn],LEN=9,DEEP=4.2;
   // the floor of the small court: flat, at the highest ground under it, with a stone pad down to the lowest
   let hi=-1e9,lo=1e9;for(let a=-LEN/2;a<=LEN/2;a+=1.5)for(let b=0.3;b<=DEEP;b+=1){const p=P(a,b),y=surfY(p[0],p[1]);hi=Math.max(hi,y);lo=Math.min(lo,y)}
-  const y0=hi+0.06,top=Math.max(y0+5.2,1.2),GS={ash:[],boss:[],pave:[]},col=[];
+  const y0=hi+0.06,top=Math.max(y0+1.6,1.0),GS={ash:[],boss:[],pave:[]},col=[];
   const put=(k,w,h,dp,al,nn,y)=>{const g=wbox(w,h,dp,1);const geo=g.index?g.toNonIndexed():g;if(geo.attributes.uv2)geo.deleteAttribute("uv2");const p=P(al,nn),m=new THREE.Matrix4().makeRotationY(wa);m.setPosition(p[0],y,-p[1]);geo.applyMatrix4(m);GS[k].push(geo)};
   // Herodian ashlars: long courses about a metre high, each stone with a flat drafted margin round a slightly raised boss
   let y=y0-0.4,row=0;while(y<top-0.3){const ch=Math.min(0.95+r()*0.3,top-y);let a=-LEN/2-(row%2?r()*1.5:0);
