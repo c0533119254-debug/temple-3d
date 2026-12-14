@@ -90,7 +90,7 @@ const YKD=(function(){
     /* בוחרים שלב: השעה, הכהן הגדול, והמצלמה (אם לא בהליכה) */
     go(k,o){o=o||{};const s=BY[k];if(!s)return;YKSTAGE=k;sig="";
       if(!o.noHour){const h=hourOf(s);if(h==null){const b=document.getElementById("tL");if(b)b.click()}else{const sl=document.getElementById("hslider");if(sl){sl.value=String(Math.max(+sl.min||4.5,Math.min(+sl.max||23.5,h)));sl.dispatchEvent(new Event("change"))}else setHour(h)}}
-      if(!o.noCam&&s.pose&&!WALK&&!story()){try{const [p,t]=AP(...s.pose)();tween={p0:camera.position.clone(),t0:controls.target.clone(),p1:p,t1:t,start:performance.now(),dur:reduce?1:2200,arc:true}}catch(e){}}
+      if(!o.noCam&&s.pose&&!WALK&&!DRONE&&!(TRN&&TRN.riding)&&!story()){try{const [p,t]=AP(...s.pose)();tween={p0:camera.position.clone(),t0:controls.target.clone(),p1:p,t1:t,start:performance.now(),dur:reduce?1:2200,arc:true}}catch(e){}}
       if(!o.noCard)showInfo({n:"יום הכיפורים · "+s.n,r:s.r,t:s.t});if(window.__ykUI)window.__ykUI()},
     tick(dt,tt,still){const on=this.on,tk=story(),k=[on,tk,YKSTAGE,!!ACTS&&ACTS.yk&&ACTS.yk.g.uuid].join();
       if(k!==sig){sig=k;hud.hidden=!on||!!tk;
@@ -141,7 +141,7 @@ const SUKD=(function(){const Y=YKD;
   const api={ST,BY,get k(){return K},
     go(k){const s=BY[k];if(!s)return;K=k;t0=performance.now()/1000;sig="";const h=s.h?Math.round(s.h(Y.zz())*20)/20:null;
       if(h==null){const b=document.getElementById("tL");if(b)b.click()}else{const sl=document.getElementById("hslider");if(sl){sl.value=String(Math.max(+sl.min||4.5,Math.min(+sl.max||23.5,h)));sl.dispatchEvent(new Event("change"))}}
-      if(!WALK&&!(STORY)){try{const [p,t]=poseOf(s);tween={p0:camera.position.clone(),t0:controls.target.clone(),p1:p,t1:t,start:performance.now(),dur:reduce?1:2200,arc:true}}catch(e){}}
+      if(!WALK&&!DRONE&&!(TRN&&TRN.riding)&&!(STORY)){try{const [p,t]=poseOf(s);tween={p0:camera.position.clone(),t0:controls.target.clone(),p1:p,t1:t,start:performance.now(),dur:reduce?1:2200,arc:true}}catch(e){}}
       showInfo({n:"סוכות · "+s.n,r:s.r,t:s.t});if(window.__sukUI)window.__sukUI()},
     tick(dt){const on=DOY===FEST.sukkot.doy&&!STORY&&K==="east"&&!!ACTS&&!!ACTS.yk,k=[on,ACTS&&ACTS.yk&&ACTS.yk.g.uuid].join();
       if(DOY!==FEST.sukkot.doy&&K){K=null;if(window.__sukUI)window.__sukUI()}

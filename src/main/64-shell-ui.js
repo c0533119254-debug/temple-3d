@@ -122,7 +122,7 @@ const DR={};
   const d=mk("section","dr gl ui",'<div class="grab"></div><button type="button" class="x" aria-label="סגירה">'+I("x")+'</button><h2>'+a[2]+'</h2>');d.id="dr-"+a[0];d.setAttribute("aria-label",a[2]);d.querySelector(".x").onclick=closeDr;stage.appendChild(d);DR[a[0]]={b,d}});
 /* 154.0: חדר הכלים — כפתור "כלים" לפני "עזרה". הקובץ showroom/showroom.js נטען רק בלחיצה הראשונה */
 {const b=mk("button",null,I("vessel"));b.type="button";b.id="showroomB";b.dataset.tip="כלים";b.setAttribute("aria-pressed","false");b.setAttribute("aria-label","כלים");
-  const go=()=>{try{window.TempleShowroom.open({altar:(typeof GATE!=="undefined"&&GATE==="high")?"torah":"ezekiel"})}catch(e){}};
+  const go=()=>{/* 163.0: מאחורי חדר הכלים שום דבר לא ממשיך לרוץ: הסיור (קריינות ומוזיקה) והשעון נעצרים, ו"המשך" מחזיר */try{if(STORY&&STORY_API.pause)STORY_API.pause()}catch(e){}try{if(window.__DAYLINE&&window.__DAYLINE.active)window.__DAYLINE.pause()}catch(e){}try{window.TempleShowroom.open({altar:(typeof GATE!=="undefined"&&GATE==="high")?"torah":"ezekiel"})}catch(e){}};
   b.onclick=()=>{closeDr();try{closeInfo()}catch(e){}if(window.TempleShowroom)return go();if(b.dataset.ld)return;b.dataset.ld="1";const s=document.createElement("script");s.src="showroom/showroom.js?v=154.0";s.onload=()=>{delete b.dataset.ld;go()};s.onerror=()=>{delete b.dataset.ld};document.head.appendChild(s)};
   rail.insertBefore(b,DR.help.b)}
 function drMore(d){d.classList.toggle("more",d.classList.contains("open")&&d.scrollHeight-d.scrollTop-d.clientHeight>12)}
@@ -137,6 +137,7 @@ window.addEventListener("keydown",e=>{if(e.key!=="Escape"||e.defaultPrevented)re
   if(closeDr(true))return;
   const ic=document.getElementById("infocard");if(ic&&!ic.hidden){closeInfo();return}
   if(STORY){STORY_API.stop();return}
+  /* 163.0: "יום במקדש" באותו תור, אחרי הסיור */if(window.__DAYLINE&&window.__DAYLINE.active){window.__DAYLINE.close();return}
   if(PER.on){perExit();return}if(WALK||DRONE||(TRN&&TRN.riding)){const h=document.getElementById("homeB");if(h)h.click()}});
 const grabSwipe=(g,el,close)=>{let y0=null;g.addEventListener("pointerdown",e=>{y0=e.clientY;g.setPointerCapture(e.pointerId)});g.addEventListener("pointerup",e=>{if(y0==null)return;const dy=e.clientY-y0;y0=null;if(dy>40){if(el.classList.contains("full"))el.classList.remove("full");else close()}else if(dy<-40)el.classList.add("full");else el.classList.toggle("full")})};
 Object.values(DR).forEach(x=>grabSwipe(x.d.querySelector(".grab"),x.d,closeDr));
@@ -462,7 +463,7 @@ function cardTick(){requestAnimationFrame(cardTick);
   svg.style.display="";const ln=svg.firstChild,ci=svg.lastChild;ln.setAttribute("x1",cx);ln.setAttribute("y1",cy);ln.setAttribute("x2",x);ln.setAttribute("y2",y);ci.setAttribute("cx",x);ci.setAttribute("cy",y)}
 requestAnimationFrame(cardTick);
 // --- share link ---
-function shareURL(){const p=camera.position,t=controls.target,f=v=>v.toFixed(1);const q=["v="+[p.x,p.y,p.z,t.x,t.y,t.z].map(f).join(","),"a="+A,"f="+FMODE,"l="+LOC,"g="+GATE,"t="+TIME,"d="+DAY,"s="+FLOOR,"y="+DOY];if(PESPICK)q.push("pp="+PESDAY);if(SHVPICK)q.push("sp="+SHVDAY);if(YKPICK&&DOY===FEST.yk.doy)q.push("yk="+YKSTAGE);if(DOY===FEST.sukkot.doy)q.push("kd="+SUKDAY);if(HOUR!=null)q.push("h="+HOUR.toFixed(2));if(CUR.d&&!card.hidden)q.push("o="+encodeURIComponent(CUR.d.n));q.push("ly="+["oP","oT","oL","oW","oF","oM","oS"].map(id=>{const b=$(id);return b&&b.getAttribute("aria-pressed")==="true"?"1":"0"}).join(""));return location.href.split("#")[0]+"#"+q.join("&")}
+function shareURL(){const p=camera.position,t=controls.target,f=v=>v.toFixed(1);const q=["v="+[p.x,p.y,p.z,t.x,t.y,t.z].map(f).join(","),"a="+A,"f="+FMODE,"l="+LOC,"g="+GATE,"t="+TIME,"d="+DAY,"s="+FLOOR,"y="+DOY];if(PESPICK)q.push("pp="+PESDAY);if(SHVPICK)q.push("sp="+SHVDAY);if(YKPICK&&DOY===FEST.yk.doy)q.push("yk="+YKSTAGE);if(DOY===FEST.sukkot.doy)q.push("kd="+SUKDAY);if(HOUR!=null)q.push("h="+HOUR.toFixed(2));if(CUR.d&&!card.hidden)q.push("o="+encodeURIComponent(CUR.d.n));q.push("ly="+["oP","oT","oL","oW","oF","oM","oS"].map(id=>{const b=$(id);return b&&b.getAttribute("aria-pressed")==="true"?"1":"0"}).join(""));/* 163.0: גם "יום במקדש" (היום והשלב), הליכה, הולך ורחפן */try{const DL=window.__DAYLINE;if(DL&&DL.active)q.push("dy="+DL.active+"."+(DL.stage||""))}catch(e){}if(PER.on)q.push("m=per");else if(WALK)q.push("m=walk");else if(DRONE)q.push("m=drone");return location.href.split("#")[0]+"#"+q.join("&")}
 function share(){const u=shareURL();try{history.replaceState(null,"",u)}catch(e){}const done=()=>toast("הקישור הועתק. מי שיפתח אותו יראה בדיוק את המבט הזה.");if(navigator.share&&window.innerWidth<=700){navigator.share({title:"הדמיית המקדש",url:u}).catch(()=>{})}else if(navigator.clipboard)navigator.clipboard.writeText(u).then(done,()=>toast(u));else toast(u)}
 function restore(){const h=location.hash.slice(1);if(!h||!/v=/.test(h))return false;const Q={};h.split("&").forEach(kv=>{const i=kv.indexOf("=");if(i>0)Q[kv.slice(0,i)]=decodeURIComponent(kv.slice(i+1))});
   const click=id=>{const b=$(id);if(b&&b.getAttribute("aria-pressed")!=="true")b.click()};
@@ -476,6 +477,8 @@ function restore(){const h=location.hash.slice(1);if(!h||!/v=/.test(h))return fa
   if(Q.s){const id={sat:"sS",satm:"sM",model:"sD"}[Q.s];if(id)click(id)}if(Q.ly){const ids=["oP","oT","oL","oW","oF","oM","oS"];[...Q.ly].forEach((ch,i)=>{const b=$(ids[i]);if(!b)return;const want=ch==="1";const cur=b.getAttribute("aria-pressed")==="true";if(cur!==want)b.click()})}closeInfo();
   const v=(Q.v||"").split(",").map(Number);if(v.length===6&&v.every(isFinite)){tween=null;camAt(new THREE.Vector3(v[0],v[1],v[2]),new THREE.Vector3(v[3],v[4],v[5]));document.querySelectorAll("#viewSeg button[data-v]").forEach(x=>x.setAttribute("aria-pressed","false"))}
   /* 122.6: after a quality switch, go back into the same tour at the same station. Only once: the mark is taken off the link */if(Q.tr){const m=/^([a-z]+)\.(\d+)$/.exec(Q.tr);try{history.replaceState(null,"",location.href.replace(/&tr=[^&]*/,""))}catch(e){}const SA=window.__STORY;if(m&&SA){setTimeout(()=>{try{closeInfo();SA.start(m[1]);const d=SA.S.def;if(d&&SA.S.key===m[1]){const i=Math.min(+m[2],d.steps.length-1);if(i>0)SA.go(i)}}catch(e){console.warn("tr",e)}},300);return true}}
+  /* 163.0: חוזרים ל"יום במקדש" ולמצב ההליכה מהקישור */if(Q.dy){const m=/^([a-z]+)\.([a-z0-9_]*)$/.exec(Q.dy);if(m)setTimeout(()=>{try{window.__DAYLINE.open(m[1],m[2]||null)}catch(e){console.warn("dy",e)}},300);return true}
+  if(Q.m&&v.length===6&&v.every(isFinite)){setTimeout(()=>{try{if(Q.m==="walk")window.__GA.walkPose(v[0],v[2],v[3],v[5]);else if(Q.m==="drone")startDrone();else if(Q.m==="per")window.__PERSON.start(new THREE.Vector3(v[3],v[4],v[5]))}catch(e){console.warn("m",e)}},300);return true}
   if(Q.o){const L=labels.find(L=>L.txt===Q.o);if(L){UIPT=L.v.clone();UIPT._L=L;showInfo(L.info||{n:L.txt})}else{const o=cPick.concat(PICK).find(o=>o.userData&&o.userData.n===Q.o);if(o){const cr=objCenter(o);UIPT=cr?cr[0]:null;showInfo(o.userData)}}}
   return true}
 // --- corner controls: compass, home, zoom, full screen ---
@@ -506,7 +509,7 @@ function cancelIntro(){if(introFlight)introFlight();intro.hidden=true;LS.set("tm
 function flyIn(then){if(introFlight)introFlight();if(STORY)return;try{const [p,t]=viewPose("olives");if(camera.position.distanceTo(p)>5)camAt(p,t);
   let cut=false,first=null,last=null,flightTween=null;const evs=["pointerdown","wheel","keydown","touchstart"];
   const clean=()=>{evs.forEach(ev=>removeEventListener(ev,stop,{capture:true}));if(introFlight===stop)introFlight=null};
-  const stop=()=>{cut=true;clearTimeout(first);clearTimeout(last);if(flightTween&&tween===flightTween)tween=null;clean()};introFlight=stop;
+  const stop=e=>{const wasCut=cut;cut=true;clearTimeout(first);clearTimeout(last);if(flightTween&&tween===flightTween)tween=null;clean();/* 163.0: נגיעה שקטעה את הטיסה לא מוותרת על כרטיסי הפתיחה: הם באים פעם אחת, שנייה וחצי אחר כך */if(e&&!wasCut)setTimeout(()=>{if(!STORY&&!WALK&&!DRONE&&!(window.__DAYLINE&&window.__DAYLINE.active)&&intro.hidden)then()},1500)};introFlight=stop;
   evs.forEach(ev=>addEventListener(ev,stop,{capture:true,passive:true}));
   first=setTimeout(()=>{if(cut||STORY){stop();return}flyTo("home",4200);flightTween=tween;last=setTimeout(()=>{clean();if(!cut&&!STORY)then()},4300)},400)
 }catch(e){if(!STORY)then()}}
