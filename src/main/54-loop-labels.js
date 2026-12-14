@@ -125,15 +125,14 @@ function depthProbe(){const now=performance.now();if(!WALK&&camera.position.y-fl
       for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const x=Math.max(0,Math.min(PRB.W-1,px+i)),y=Math.max(0,Math.min(PRB.H-1,py+j)),k=(y*PRB.W+x)*4;const d=B[k]/4294967296+B[k+1]/16777216+B[k+2]/65536+B[k+3]/256;far=Math.max(far,d)}
       const ld=camera.position.distanceTo(L.v);L.docc=far<0.9999&&dist(far)<ld-Math.max(4,ld*0.06)})}catch(e){PRB.t=now+10000}} // שגיאה אחת לא מכבה את הבדיקה לתמיד: מנסים שוב אחרי 10 שניות
 function seg(id,attr,cb){const box=document.getElementById(id);box.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!b.dataset[attr])return;box.querySelectorAll("button[data-"+attr+"]").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));cb(b.dataset[attr])})}
-let VIEW="home";
-seg("viewSeg","v",v=>{if(STORY)STORY.stop();if(TRN&&TRN.riding)TRN.stopRide();VIEW=v;closeInfo();if(v==="drone"){startDrone();return}if(v==="walk"){fadeJump(startWalk);return}if(DRONE){stopDrone();flyTo(v,1400);return}if(WALK){fadeJump(()=>{stopWalk();flyTo(v,0)});return}flyTo(v,1200)});
+seg("viewSeg","v",v=>{if(STORY)STORY.stop();if(TRN&&TRN.riding)TRN.stopRide();closeInfo();if(v==="drone"){startDrone();return}if(v==="walk"){fadeJump(startWalk);return}if(DRONE){stopDrone();flyTo(v,1400);return}if(WALK){fadeJump(()=>{stopWalk();flyTo(v,0)});return}flyTo(v,1200)});
 seg("timeSeg","t",v=>{TIME=v;HOUR=null;applyTime()});
 seg("facSeg","f",v=>{FMODE=v;build()});
 seg("gateSeg","g",v=>{GATE=v;build()});
 function applyFloor(){renderer.shadowMap.needsUpdate=true;const today=FLOOR==="satm";TODAYG.visible=today;if(group)group.visible=!today;SATG.visible=FLOOR!=="model";SATTOP.visible=FLOOR==="satm";CITYSAT.visible=FLOOR==="model";ROOFS.forEach(r=>r.m.material=FLOOR==="model"?r.plain:r.sat);if(PLATTOP)PLATTOP.visible=FLOOR!=="satm";document.getElementById("attrib").hidden=FLOOR!=="satm";GATEG.visible=!today}
 seg("floorSeg","s",v=>{FLOOR=v;applyFloor()});applyFloor();window.__FLOORREADY=true;
 function keepCam(fn){const o=C.clone();fn();const d=C.clone().sub(o);d.y=0;camera.position.add(d);controls.target.add(d);controls.update()}
-seg("locSeg","l",v=>{LOC=v;build();VIEW="top";document.querySelectorAll("#viewSeg button[data-v]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v==="top"?"true":"false"));flyTo("top",1200);showInfo(HELP.loc)});
+seg("locSeg","l",v=>{LOC=v;build();document.querySelectorAll("#viewSeg button[data-v]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v==="top"?"true":"false"));flyTo("top",1200);showInfo(HELP.loc)});
 seg("amahSeg","a",v=>{A=parseFloat(v);keepCam(build)});
 document.getElementById("shabSeg").addEventListener("click",e=>{const b=e.target.closest("button[data-sh]");if(!b)return;const on=b.dataset.sh==="1";document.querySelectorAll("#shabSeg button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));LIFE.shabbat(on);TRN.shab(on);if(on!==(DAY==="shabbat"))setDay(on?"shabbat":"chol"); /* מכונות מצב: אותה שבת כמו בסוג היום */
   if(on)showInfo({n:"שבת / יום טוב",r:"שמות כ, י; שמות לה, ג; שמות יב, טז",t:"⚖️ בשבת וביום טוב לא נוסעים: אין מכוניות, אוטובוסים, רכבות ורכבל. 💡 הרחובות מתמלאים בהולכי רגל, והרבה מהם בבגדי שבת."});else{const h=document.querySelector("#infocard h2");if(h&&/שבת/.test(h.textContent))closeInfo()}});

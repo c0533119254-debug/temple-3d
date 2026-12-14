@@ -13357,7 +13357,7 @@ const STORIES={};
     const ve=$("stVerse");if(st.verse){const h=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");ve.hidden=false;ve.innerHTML='<span>'+h(st.verse)+'</span><cite>'+h(st.verseRef||"")+'</cite>'}else ve.hidden=true;
     S.pending=st;S.narrDone=false;if("speechSynthesis" in window)speechSynthesis.cancel();const tx=$("stText");if(tx)tx.textContent="";settleNarr()};
   const api={start(key){const d=STORIES[key];if(!d)return;
-      if(window.__UI&&window.__UI.cancelIntro)window.__UI.cancelIntro();
+      if(window.__UI&&window.__UI.cancelIntro)window.__UI.cancelIntro();/* 163.0: "יום במקדש" נסגר לפני שהסיור שומר את השעה */try{if(window.__DAYLINE&&window.__DAYLINE.active)window.__DAYLINE.close()}catch(e){}
       if(WALK)stopWalk();if(DRONE)stopDrone();if(TRN&&TRN.riding)TRN.stopRide();closeInfo();const introEl=document.getElementById("intro");if(introEl)introEl.hidden=true;
       document.querySelectorAll("#viewSeg button[data-v]").forEach(x=>x.setAttribute("aria-pressed","false"));S.def=d;S.key=key;S.paused=false;$("stTitle").textContent=d.title;$("stLearn").hidden=!d.learn;box.hidden=false;STORY=api;try{window.TempleMusic&&(TempleMusic.endLoading(),TempleMusic.startTour(key,d.steps.map(st=>st.title)))}catch(e){}SND.init();if(d.open)d.open();go(0)},
     pause(){if(!STORY||S.paused)return;S.paused=true;try{window.TempleMusic&&TempleMusic.pauseTour()}catch(e){}S.user=true;S.move=null;clearTimeout(S.timer);if("speechSynthesis" in window)speechSynthesis.pause();$("stPlay").textContent="▶ המשך סיור"},
@@ -15426,7 +15426,7 @@ const YKD=(function(){
     /* בוחרים שלב: השעה, הכהן הגדול, והמצלמה (אם לא בהליכה) */
     go(k,o){o=o||{};const s=BY[k];if(!s)return;YKSTAGE=k;sig="";
       if(!o.noHour){const h=hourOf(s);if(h==null){const b=document.getElementById("tL");if(b)b.click()}else{const sl=document.getElementById("hslider");if(sl){sl.value=String(Math.max(+sl.min||4.5,Math.min(+sl.max||23.5,h)));sl.dispatchEvent(new Event("change"))}else setHour(h)}}
-      if(!o.noCam&&s.pose&&!WALK&&!story()){try{const [p,t]=AP(...s.pose)();tween={p0:camera.position.clone(),t0:controls.target.clone(),p1:p,t1:t,start:performance.now(),dur:reduce?1:2200,arc:true}}catch(e){}}
+      if(!o.noCam&&s.pose&&!WALK&&!DRONE&&!(TRN&&TRN.riding)&&!story()){try{const [p,t]=AP(...s.pose)();tween={p0:camera.position.clone(),t0:controls.target.clone(),p1:p,t1:t,start:performance.now(),dur:reduce?1:2200,arc:true}}catch(e){}}
       if(!o.noCard)showInfo({n:"יום הכיפורים · "+s.n,r:s.r,t:s.t});if(window.__ykUI)window.__ykUI()},
     tick(dt,tt,still){const on=this.on,tk=story(),k=[on,tk,YKSTAGE,!!ACTS&&ACTS.yk&&ACTS.yk.g.uuid].join();
       if(k!==sig){sig=k;hud.hidden=!on||!!tk;
@@ -15477,7 +15477,7 @@ const SUKD=(function(){const Y=YKD;
   const api={ST,BY,get k(){return K},
     go(k){const s=BY[k];if(!s)return;K=k;t0=performance.now()/1000;sig="";const h=s.h?Math.round(s.h(Y.zz())*20)/20:null;
       if(h==null){const b=document.getElementById("tL");if(b)b.click()}else{const sl=document.getElementById("hslider");if(sl){sl.value=String(Math.max(+sl.min||4.5,Math.min(+sl.max||23.5,h)));sl.dispatchEvent(new Event("change"))}}
-      if(!WALK&&!(STORY)){try{const [p,t]=poseOf(s);tween={p0:camera.position.clone(),t0:controls.target.clone(),p1:p,t1:t,start:performance.now(),dur:reduce?1:2200,arc:true}}catch(e){}}
+      if(!WALK&&!DRONE&&!(TRN&&TRN.riding)&&!(STORY)){try{const [p,t]=poseOf(s);tween={p0:camera.position.clone(),t0:controls.target.clone(),p1:p,t1:t,start:performance.now(),dur:reduce?1:2200,arc:true}}catch(e){}}
       showInfo({n:"סוכות · "+s.n,r:s.r,t:s.t});if(window.__sukUI)window.__sukUI()},
     tick(dt){const on=DOY===FEST.sukkot.doy&&!STORY&&K==="east"&&!!ACTS&&!!ACTS.yk,k=[on,ACTS&&ACTS.yk&&ACTS.yk.g.uuid].join();
       if(DOY!==FEST.sukkot.doy&&K){K=null;if(window.__sukUI)window.__sukUI()}
@@ -15646,7 +15646,7 @@ function blocked(x,z,feet){
   if(EGATE&&EGATE[0]&&EGATE[0].visible){if(!EGATE._c)EGATE._c=EGATE.map(m=>new THREE.Box3().setFromObject(m));for(const b of EGATE._c){if(x>b.min.x-r&&x<b.max.x+r&&z>b.min.z-r&&z<b.max.z+r&&b.max.y>feet+0.55&&b.min.y<feet+1.7)return true}}return false}
 const JOY={x:0,y:0};
 // מכונות מצב (7.11.2026): יציאה אחת מכל מצבי המצלמה — סיור מסופר, רכיבה ברכבת, הליכה, רחפן וטיסה. כל כניסה למצב חדש עוברת כאן, כדי ששני מצבים לא יפעלו יחד
-function endModes(keepStory){if(STORY&&!keepStory)STORY.stop();if(TRN&&TRN.riding)TRN.stopRide();if(WALK)stopWalk();if(DRONE)stopDrone();tween=null}
+function endModes(keepStory){if(STORY&&!keepStory)STORY.stop();if(TRN&&TRN.riding)TRN.stopRide();if(WALK)stopWalk();if(DRONE)stopDrone();tween=null;/* 163.0 (מכונות מצב): גם "יום במקדש" מפסיק להזיז את המצלמה. השעון ממשיך לרוץ */try{if(window.__DAYLINE&&window.__DAYLINE.active)window.__DAYLINE.unfollow()}catch(e){}}
 let DRONE=false,WALK=false,yaw=0,pitch=0;const keys={};
 function syncWalkHud(){const off=WALK||DRONE,zg=document.querySelector(".zgrp");if(zg)zg.querySelectorAll("button").forEach(b=>{b.disabled=off;b.setAttribute("aria-disabled",off?"true":"false");b.title=off?"בהליכה וברחפן כפתורי הזום אינם פעילים. בהליכה גובה העין קבוע, ומתקרבים בצעידה.":(b.getAttribute("aria-label")||"")});const c=document.getElementById("compass");if(c){const t=WALK?"בהליכה: לחצו כדי לפנות צפונה":"צפון — לחצו כדי לפנות צפונה";c.title=t;c.setAttribute("aria-label",t)}}
 /* 125.0 (ביקורת 40): במסך מגע לא מזכירים מקלדת */
@@ -15909,7 +15909,7 @@ function frameView(c,r,dmin,box,od){const sr=stage.getBoundingClientRect(),W=sr.
 // ---- picking ----
 const ray=new THREE.Raycaster(),mv=new THREE.Vector2();let down=null;
 renderer.domElement.addEventListener("pointerdown",e=>{down=[e.clientX,e.clientY];if(STORY&&STORY.pause)STORY.pause()});
-document.addEventListener("click",e=>{if(STORY&&e.target.closest&&e.target.closest("#facSeg button,#locSeg button,#amahSeg button,#gateSeg button,#floorSeg button,#optSeg button[data-o=people]"))STORY.stop()},true);
+document.addEventListener("click",e=>{/* 163.0: רק לחיצה של המשתמש. סיור עליה לרגל מחליף שיטה בלחיצה מהקוד, וזה עצר את הסיור עצמו */if(STORY&&e.isTrusted&&e.target.closest&&e.target.closest("#facSeg button,#locSeg button,#amahSeg button,#gateSeg button,#floorSeg button,#optSeg button[data-o=people]"))STORY.stop()},true);
 renderer.domElement.addEventListener("pointerup",e=>{
   /* 128.4: בהולך, נגיעה בקרקע שולחת את הדמות — בלי לפתוח כרטיס */if(PER.on&&PER.tapT===e.timeStamp){down=null;return}
   if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5)return;down=null;{const el=document.elementFromPoint(e.clientX,e.clientY);if(el&&el.closest&&el.closest(".lbl,.story,.infocard,.hud,#sbox,#rail,.dr,#intro"))return}
@@ -16047,15 +16047,14 @@ function depthProbe(){const now=performance.now();if(!WALK&&camera.position.y-fl
       for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const x=Math.max(0,Math.min(PRB.W-1,px+i)),y=Math.max(0,Math.min(PRB.H-1,py+j)),k=(y*PRB.W+x)*4;const d=B[k]/4294967296+B[k+1]/16777216+B[k+2]/65536+B[k+3]/256;far=Math.max(far,d)}
       const ld=camera.position.distanceTo(L.v);L.docc=far<0.9999&&dist(far)<ld-Math.max(4,ld*0.06)})}catch(e){PRB.t=now+10000}} // שגיאה אחת לא מכבה את הבדיקה לתמיד: מנסים שוב אחרי 10 שניות
 function seg(id,attr,cb){const box=document.getElementById(id);box.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!b.dataset[attr])return;box.querySelectorAll("button[data-"+attr+"]").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));cb(b.dataset[attr])})}
-let VIEW="home";
-seg("viewSeg","v",v=>{if(STORY)STORY.stop();if(TRN&&TRN.riding)TRN.stopRide();VIEW=v;closeInfo();if(v==="drone"){startDrone();return}if(v==="walk"){fadeJump(startWalk);return}if(DRONE){stopDrone();flyTo(v,1400);return}if(WALK){fadeJump(()=>{stopWalk();flyTo(v,0)});return}flyTo(v,1200)});
+seg("viewSeg","v",v=>{if(STORY)STORY.stop();if(TRN&&TRN.riding)TRN.stopRide();closeInfo();if(v==="drone"){startDrone();return}if(v==="walk"){fadeJump(startWalk);return}if(DRONE){stopDrone();flyTo(v,1400);return}if(WALK){fadeJump(()=>{stopWalk();flyTo(v,0)});return}flyTo(v,1200)});
 seg("timeSeg","t",v=>{TIME=v;HOUR=null;applyTime()});
 seg("facSeg","f",v=>{FMODE=v;build()});
 seg("gateSeg","g",v=>{GATE=v;build()});
 function applyFloor(){renderer.shadowMap.needsUpdate=true;const today=FLOOR==="satm";TODAYG.visible=today;if(group)group.visible=!today;SATG.visible=FLOOR!=="model";SATTOP.visible=FLOOR==="satm";CITYSAT.visible=FLOOR==="model";ROOFS.forEach(r=>r.m.material=FLOOR==="model"?r.plain:r.sat);if(PLATTOP)PLATTOP.visible=FLOOR!=="satm";document.getElementById("attrib").hidden=FLOOR!=="satm";GATEG.visible=!today}
 seg("floorSeg","s",v=>{FLOOR=v;applyFloor()});applyFloor();window.__FLOORREADY=true;
 function keepCam(fn){const o=C.clone();fn();const d=C.clone().sub(o);d.y=0;camera.position.add(d);controls.target.add(d);controls.update()}
-seg("locSeg","l",v=>{LOC=v;build();VIEW="top";document.querySelectorAll("#viewSeg button[data-v]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v==="top"?"true":"false"));flyTo("top",1200);showInfo(HELP.loc)});
+seg("locSeg","l",v=>{LOC=v;build();document.querySelectorAll("#viewSeg button[data-v]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v==="top"?"true":"false"));flyTo("top",1200);showInfo(HELP.loc)});
 seg("amahSeg","a",v=>{A=parseFloat(v);keepCam(build)});
 document.getElementById("shabSeg").addEventListener("click",e=>{const b=e.target.closest("button[data-sh]");if(!b)return;const on=b.dataset.sh==="1";document.querySelectorAll("#shabSeg button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));LIFE.shabbat(on);TRN.shab(on);if(on!==(DAY==="shabbat"))setDay(on?"shabbat":"chol"); /* מכונות מצב: אותה שבת כמו בסוג היום */
   if(on)showInfo({n:"שבת / יום טוב",r:"שמות כ, י; שמות לה, ג; שמות יב, טז",t:"⚖️ בשבת וביום טוב לא נוסעים: אין מכוניות, אוטובוסים, רכבות ורכבל. 💡 הרחובות מתמלאים בהולכי רגל, והרבה מהם בבגדי שבת."});else{const h=document.querySelector("#infocard h2");if(h&&/שבת/.test(h.textContent))closeInfo()}});
@@ -16199,10 +16198,11 @@ const press=id=>{const b=$(id);if(b&&b.getAttribute("aria-pressed")!=="true")b.c
 const unpress=id=>{const b=$(id);if(b&&b.getAttribute("aria-pressed")==="true")b.click()};
 const TID={morning:"tM",noon:"tN",evening:"tE",night:"tL"};
 // remember what a tour changed, and put it back when it ends
-const keep=()=>({fest:$("oF").getAttribute("aria-pressed")==="true",time:TIME,hour:HOUR,doy:DOY,plan:PLAN,pp:PESPICK,sp:SHVPICK});
+const keep=()=>({fest:$("oF").getAttribute("aria-pressed")==="true",time:TIME,hour:HOUR,doy:DOY,plan:PLAN,pp:PESPICK,sp:SHVPICK,yk:YKPICK,ys:YKSTAGE}); /* 163.0: גם שלב יום הכיפורים */
 // מכונות מצב: בסוף סיור מחזירים בדיוק את השעה שהייתה בסרגל ואת החג, לא רק "בוקר/צהריים"
 const festB=k=>document.querySelector('#festSeg button[data-fest="'+k+'"]'),setFestUI=k=>{const b=festB(k);if(b&&b.getAttribute("aria-pressed")!=="true")b.click()};
-const back=k=>{if(!k)return;if(!k.fest)unpress("oF");if(DOY!==k.doy){const f=Object.keys(FEST).find(q=>FEST[q].doy===k.doy);if(f)setFestUI(f)}if(k.hour!=null){const s=$("hslider");if(s){s.value=String(k.hour);s.dispatchEvent(new Event("change"))}}else if(TIME!==k.time||HOUR!=null)$(TID[k.time]).click();PESPICK=!!k.pp;if(window.__pesUI)window.__pesUI();SHVPICK=!!k.sp;if(window.__shvUI)window.__shvUI()};
+const back=k=>{if(!k)return;if(!k.fest)unpress("oF");else press("oF");if(DOY!==k.doy){const f=Object.keys(FEST).find(q=>FEST[q].doy===k.doy);if(f)setFestUI(f)}if(k.hour!=null){const s=$("hslider");if(s){s.value=String(k.hour);s.dispatchEvent(new Event("change"))}}else if(TIME!==k.time||HOUR!=null)$(TID[k.time]).click();PESPICK=!!k.pp;if(window.__pesUI)window.__pesUI();SHVPICK=!!k.sp;if(window.__shvUI)window.__shvUI();YKSTAGE=k.ys||YKSTAGE;YKPICK=!!k.yk&&DOY===FEST.yk.doy;if(window.__ykUI)window.__ykUI()};
+/* 163.0 (מכונות מצב): אותו שמירה והחזרה גם ל"יום במקדש" ולעליה לרגל, ולא דרך משלהם */window.__KEEP={keep,back};
 let KP=null;const festOpen=()=>{KP=keep();setFestUI("sukkot");press("oF");closeInfo()}; /* סוכות והקהל (דברים לא, י: "בחג הסוכות"): השמש והירח של תשרי */const festClose=()=>{back(KP);KP=null};
 /* גרסה 123: תנועת מצלמה איטית בתוך תחנה (דולי, טיסה): מן המסגור של התחנה אל המסגור השני */
 const tourDrift=(b,dur)=>{DRIFT={i:STORY_API.S.i,b:b(),dur:dur||14000,t0:0,a:null}};
@@ -16218,7 +16218,8 @@ STORIES.pesach={title:"קרבן פסח",open(){KP=keep();setFestUI("pesach");PES
  {title:"יוצאים",enter(){PES.tour.go(6,true);DRIFT=null},pose:AP(410,250,42,324,250,9.5),fov:38,nofc:true,cap:"יצאה הכת הראשונה וישבה בהר הבית. השנייה ממתינה מחוץ לעזרה, והשלישית נשארת במקומה עד שתסיים. לא יוצאים בערבוב, כדי שהעזרה תוכל להתרוקן ולהתמלא שוב בכבוד. כשחשכה, יצאו כולם וצלו את פסחיהם, איש איש בחבורתו. לפניכם אנשים יוצאים מן השער אל החצר. משם נעלה אל הלילה, אל הבתים שבהם ייאכל הפסח בלילה הזה, בשמחה רבה מאוד.",src:"משנה פסחים ה, י (בבית שני הכת השנייה ישבה בחיל)",full:"משנה פסחים ה, י (הכת השנייה ישבה בחיל; כאן מתוארת ההמתנה מחוץ לעזרה, כפי שנראה בפריים, בלי הסבר על מה שאין בדגם). הפריים: השער והחצר, אנשים יוצאים. ההמחשה משתמשת בסצנה הקיימת; פרטים שאינם נראים לא נוספו בעדכון הנוסח."},
  {title:"בכל הבתים",enter(){PES.tour.go(7);tourDrift(()=>{const q=viewPose("city");return[q[0].clone().add(new THREE.Vector3(70,-25,-45)),q[1].clone()]},20000)},pose:VP("city"),fov:46,nofc:true,cap:"בלילה אוכלים את הבשר צלי אש, עם מצות ומרורים, בחבורה שהתוועדה עליו מבעוד יום. אין מוציאים מן הבשר חוץ לחבורה, ואין שוברים את העצם. ירושלים מלאה חבורות, ובכל בית יושבים יחד, מספרים ביציאת מצרים, וההלל עולה מן החלונות. לפניכם העיר בלילה מלמעלה. היום התחיל בשחיטה בעזרה, והוא נשלם בשמחה שבבתים, זכר ללילה שבו יצאו ממצרים. תשארו על המבט הזה עוד רגע אחד, ותשמעו איך ירושלים כולה, מכל חלון ומכל חבורה, אומרת הלל בשמחה גדולה של חירות, בכל הבתים האלה יחד.",src:"שמות יב, ח; יב, מו; משנה פסחים ז, יא–יג; י, ד–ז (הלל על הפסח).",full:"שמות יב, ח; יב, מו; משנה פסחים ז, יא–יג; י, ד–ז (הלל על הפסח). הפריים: ירושלים בלילה מלמעלה. תיאור «ההלל עולה מן החלונות» הוא ציור אווירה על יסוד אמירת ההלל בלילה, לא ציטוט משנה: 💡. ההמחשה משתמשת בסצנה הקיימת; פרטים שאינם נראים לא נוספו בעדכון הנוסח.",verse:"וְאָכְלוּ אֶת־הַבָּשָׂר בַּלַּיְלָה הַזֶּה צְלִי־אֵשׁ וּמַצּוֹת עַל־מְרֹרִים יֹאכְלֻהוּ׃",verseRef:"שמות יב, ח"}
 ]};
-{const T=STORIES.tamid;if(T){const o=T.open,c=T.close;T.open=function(){KP=keep();o.call(this)};T.close=function(){c.call(this);back(KP);KP=null}}} // סדר התמיד משנה שעה; בסוף חוזרים לשעה של המשתמש
+{const T=STORIES.tamid;if(T){const o=T.open,c=T.close;T.open=function(){KP=keep();o.call(this)};T.close=function(){c.call(this);back(KP);KP=null}}}
+/* 163.0: סיור יום הכיפורים עובר ליום הכיפורים (תאריך, שמש, קהל בלבן כמו בשאר סיורי החגים), ובסוף חוזר */{const T=STORIES.yk;if(T){const o=T.open,c=T.close;T.open=function(){KP=keep();setFestUI("yk");if(o)o.call(this)};T.close=function(){if(c)c.call(this);back(KP);KP=null}}} // סדר התמיד משנה שעה; בסוף חוזרים לשעה של המשתמש
 STORIES.shavuot={title:"הבאת הביכורים ושתי הלחם",open(){KP=keep();setFestUI("shavuot");SHVPICK=false;if(window.__shvUI)window.__shvUI();SND.crowd(0.05)},close(){DRIFT=null;try{SHV.tour.end()}catch(e){}back(KP);KP=null},steps:[
  {title:"עיר המעמד",enter(){SHV.tour.go(0)},pose:()=>SHV.tour.pos([SHV.tour.sR()-68,0,6.5,SHV.tour.sR()-30,0,0.9]),fov:44,nofc:true,cap:"הפירות הראשונים כבר בשלו, והם יוצאים לדרך אל ירושלים. אין מביאים ביכורים לפני חג השבועות, ומן החג הזה מתחילה העלייה. לפניכם עיר המעמד: כל העיירות שבמעמד התכנסו לכאן, כדי לעלות יחד ולא איש לבדו. הם ישנים ברחובה של העיר, ואינם נכנסים לבתים, כדי לשמור על טהרת הביכורים. הקרובים מביאים תאנים וענבים, והרחוקים גרוגרות וצימוקים, וכולם משבעת המינים. בבוקר הממונה קורא: קומו ונעלה ציון, אל בית השם אלוקינו. והשיירה כולה קמה ויוצאת לדרך.",src:"ביכורים ג, ב",full:"📜 הכפרים שבמעמד מתכנסים לעיר המעמד, לנים ברחובה של עיר, והממונה אומר: \"קומו ונעלה ציון אל ה׳ אלהינו\" (ביכורים ג, ב). 💡 מקום עיר המעמד הוא הצעה לתצוגה, וכך מספר הישנים."},
  {title:"השור והחליל",enter(){SHV.tour.go(1)},pose:()=>SHV.tour.pos([SHV.tour.sR()-40,0.4,4.4,SHV.tour.sR()-45,0,1.2]),fov:42,nofc:true,cap:"מי הולך בראש השיירה? שור. לפניכם השור, וקרניו מצופות זהב, ועטרת של זית בראשו. העטרה מודיעה לכל הרואים שהפירות שבסלים הם משבעת המינים. לפניהם מכה החליל, והולכים וקוראים כל הדרך: שמחתי באומרים לי, בית השם נלך. זו לא שיירת סוחרים, זו תהלוכה של שמחה. וכך הם צועדים, עד שמגיעים קרוב לירושלים.",src:"ביכורים ג, ג",full:"📜 \"השור הולך לפניהם, וקרניו מצופות זהב ועטרה של זית בראשו, החליל מכה לפניהם עד שמגיעים קרוב לירושלים\" (ביכורים ג, ג). 💡 גודל השור והחליל הם הצעה לתצוגה."},
@@ -16252,7 +16253,7 @@ STORIES.hakhel={title:"מצוות הקהל",open(){festOpen();SND.trumpets();SND
  const HGP=(da,sa,dy,ta,tb,ty)=>()=>{const H=window.__HG;if(!H)return VP("kotel")();const a=H.P2(H.tot+da,sa),b=H.P2(ta,tb);return GP(a[0],a[1],dy,b[0],b[1],ty)()};
  const HGA=(da,sa,y,ta,tb,ty)=>()=>{const H=window.__HG;if(!H)return VP("kotel")();const a=H.P2(da,sa),b=H.P2(ta,tb);return GP(a[0],a[1],y,b[0],b[1],ty,true)()};
  const HGG=(da,sa,dy,ta,tb,ty)=>()=>{const H=window.__HG;if(!H)return VP("kotel")();const a=H.P2(da,sa),b=H.P2(ta,tb);return GP(a[0],a[1],dy,b[0],b[1],ty)()};
-STORIES.tahara={title:"טומאה וטהרה במקדש",open(){KZP=!!window.__KZON;setTime("morning");SND.crowd(0.03)},close(){kz(KZP);TOURFIGS.clear()},steps:[
+STORIES.tahara={title:"טומאה וטהרה במקדש",open(){KZP=!!window.__KZON;KP=keep();setTime("morning");SND.crowd(0.03)},close(){kz(KZP);TOURFIGS.clear();back(KP);KP=null},steps:[
  {title:"טובלים לפני העלייה",enter(){kz(false)},pose:HGA(110,0,12,22,0,-19),nofc:true,fov:55,cap:"לפני שעולים להר, טובלים. חכמים אמרו: חייב אדם לטהר את עצמו ברגל. לפניכם, בתחתית המדרגות של שערי חולדה, שני בתי מקוואות, אחד לגברים ואחד לנשים. מי שצריך טבילה טובל כאן במים, ורק אחר כך עולה. גם בחפירות שמדרום להר הבית נמצאו עשרות מקוואות מימי בית שני. הטהרה מתחילה עוד לפני השער, בדרך אל ההר.",src:"ראש השנה טז ע״ב; רמב״ם, הלכות ביאת מקדש ג; ממצאי החפירות שמדרום להר",full:"⚖️ \"חייב אדם לטהר עצמו ברגל\" (ראש השנה טז ע״ב). 📜 בחפירות שמדרום להר הבית ובעופל נמצאו עשרות מקוואות מימי בית שני. 💡 החופרים מקשרים אותם לעולי הרגל. זו פרשנות שלהם. 💡 מקום בתי המקוואות במודל ומידותיהם הם הצעה."},
  {title:"נכנסים בימין",enter(){kz(false)},pose:HGA(48,22,-2,0,34,-12),nofc:true,fov:50,cap:"על השער שלפניכם כתוב מי אינו נכנס להר: זב וזבה, נדה ויולדת. כל השאר נכנסים, גם מי שנטמא במת. ובהר עצמו יש סדר: כל הנכנסים נכנסים בדרך ימין, מקיפים, ויוצאים בדרך שמאל. רק מי שאירע לו דבר מקיף לשמאל, מול כולם. מי שפוגש אותו שואל: מה לך מקיף לשמאל? אם אומר: שאני אבל, עונים לו: השוכן בבית הזה ינחמך. כך גם הדרך בהר מלמדת: יש סדר, ויש בו מקום גם למי שלבו שבור.",src:"כלים א, ח; מידות ב, ב",full:"\"הר הבית מקודש ממנו, שאין זבים וזבות, נדות ויולדות נכנסים לשם\" (כלים א, ח). \"כל הנכנסין להר הבית נכנסין דרך ימין ומקיפין ויוצאין דרך שמאל, חוץ ממי שארעו דבר, שהוא מקיף לשמאל. מה לך מקיף לשמאל? שאני אבל — השוכן בבית הזה ינחמך\" (מידות ב, ב). 💡 במודל: שער אחד לכניסה ושער אחד ליציאה."},
  {title:"לפני החצר החיצונה",enter(){kz(true)},pose:AP(330,420,40,250,470,4),nofc:true,fov:48,cap:"עכשיו אנחנו מול השער של החצר החיצונה. בבית שני עמד בהר סורג, גדר נמוכה של עשרה טפחים, ולפנים ממנו החיל. נכרי וטמא מת אינם נכנסים לפנים מן החיל. ביחזקאל אין סורג וחיל נפרדים, ולכן במודל הגבול הזה הוא השער של החצר. הצבע הצהוב מראה את החצר החיצונה, ובה דין עזרת הנשים: גם טבול יום אינו נכנס. ובחפירות בירושלים נמצאו שלטי אבן ביוונית מימי בית שני, שאסרו על נכרי להיכנס פנימה. את השלטים לא בנינו כאן, כי הם מן הבית השני.",src:"מידות ב, ג; כלים א, ח; יחזקאל מד, ט",full:"\"לפנים ממנו סורג, גבוה עשרה טפחים, ושלש עשרה פרצות היו שם, שפרצום מלכי יון, חזרו וגדרום וגזרו כנגדם שלש עשרה השתחויות. לפנים ממנו החיל, עשר אמות\" (מידות ב, ג). \"החיל מקודש ממנו, שאין גוים וטמא מת נכנסים לשם. עזרת נשים מקודשת ממנו, שאין טבול יום נכנס לשם\" (כלים א, ח). 📜 \"כל בן נכר ערל לב וערל בשר לא יבוא אל מקדשי\" (יחזקאל מד, ט). 📜 שלטי האזהרה ביוונית: ממצא ארכאולוגי, ויוסף בן מתתיהו מתאר אותם (מלחמת היהודים ה, ה, ב). זה מקור חיצוני. 💡 במודל: מי שאינו נכנס לחיל אינו נכנס כבר לחצר החיצונה. זו הצעה."},
@@ -17360,7 +17361,7 @@ const ALIYA=(function(){
   const setGoal=()=>{const t=TW.pts[TW.k];PER.goal={x:t.x,z:t.z,ct:performance.now(),cx:PER.p.x,cz:PER.p.z,tw:1}};
   /* שיטה: הדרך נמדדה בחצרות של יחזקאל ובשערים הרגילים. אם נבחרה שיטה אחרת, הסיור עובר אליהם, ובסוף מחזיר */
   const seg=(id,a,v)=>{const b=document.querySelector("#"+id+" button[data-"+a+'="'+v+'"]');if(b&&b.getAttribute("aria-pressed")!=="true")b.click()};
-  function begin(d){TW.on=true;TW.def=d;TW.bare=null;TW.placed=false;TW.meth={f:FMODE,g:GATE};if(FMODE!=="ez")seg("facSeg","f","ez");if(GATE!=="low")seg("gateSeg","g","low");
+  function begin(d){TW.on=true;TW.def=d;TW.bare=null;TW.placed=false;TW.meth={f:FMODE,g:GATE};if(FMODE!=="ez")seg("facSeg","f","ez");if(GATE!=="low")seg("gateSeg","g","low");/* 163.0: אם הסיור נעצר בזמן החלפת השיטה, לא מדליקים הולך בלי סיור */if(!TW.on||!STORY)return;
     perMesh();WALK=true;PER.on=true;controls.enabled=false;try{clearGoal()}catch(e){}perGoalClear();["pad","fastB","walkhint"].forEach(id=>{const e=document.getElementById(id);if(e)e.hidden=true});
     PER.D=PER.cd=5;PER.ly=-0.45;camera.rotation.order="YXZ";dressFather();dressFather();kid();syncWalkHud();let last=performance.now();
     const loop=()=>{if(!TW.on)return;requestAnimationFrame(loop);const now=performance.now(),dt=Math.min(0.1,(now-last)/1000);last=now;try{tick(dt,now)}catch(e){console.error(e);(window.__ERRS||[]).push("ALIYA "+e.message)}};requestAnimationFrame(loop)}
@@ -17390,7 +17391,7 @@ const ALIYA=(function(){
   return{go,end,busy:()=>TW.on&&(TW.busy||TW.hold),LEG,pose,state:()=>({on:TW.on,k:TW.k,n:TW.pts?TW.pts.length:0,busy:TW.busy,hold:TW.hold,bare:TW.bare,p:[PER.p.x,PER.p.z],kid:TW.kid&&TW.kid.b.visible&&TW.kid.b.parent&&TW.kid.b.parent.visible!==undefined?Math.hypot(TW.kid.p.x-PER.p.x,TW.kid.p.z-PER.p.z):null})}})();
 window.__TW=ALIYA;
 {const L=ALIYA.LEG,E=k=>L[k][L[k].length-1],st=(o,k,look)=>Object.assign(o,{walk:k<0?[[-207,-238]]:L[k],look,pose:ALIYA.pose(k<0?[-207,-238]:E(k),look)});
-STORIES.aliya={title:"עליה לרגל: מהבית אל העזרה",min:12,open(){SND.crowd(0.04)},close(){ALIYA.end()},steps:[
+STORIES.aliya={title:"עליה לרגל: מהבית אל העזרה",min:12,open(){/* 163.0: הסיור עובר לבוקר; בסוף חוזרים לשעה של המשתמש */this._kp=window.__KEEP?window.__KEEP.keep():null;SND.crowd(0.04)},close(){ALIYA.end();try{if(this._kp&&window.__KEEP)window.__KEEP.back(this._kp)}catch(e){}this._kp=null},steps:[
  st({title:"יוצאים מהבית",time:"morning",cap:"בוקר של חג בירושלים. אב ובנו הקטן יוצאים מביתם ברובע היהודי, והולכים ברגל אל הר הבית. המשנה מתארת בדיוק את הדרך הזאת: ילד שיכול לאחוז בידו של אביו ולעלות מירושלים להר הבית, חייב לעלות. שלוש פעמים בשנה עולים כך, בפסח, בשבועות ובסוכות. נלך איתם כל הדרך, בגובה העיניים שלהם, צעד אחר צעד.",verse:"שָׁלוֹשׁ פְּעָמִים בַּשָּׁנָה יֵרָאֶה כׇל־זְכוּרְךָ אֶת־פְּנֵי ה׳ אֱלֹהֶיךָ בַּמָּקוֹם אֲשֶׁר יִבְחָר",verseRef:"דברים טז, טז",src:"חגיגה א, א; דברים טז, טז; 💡 הבית: בית רגיל בסמטה אמיתית ברובע",full:"⚖️ \"איזהו קטן? כל שאינו יכול לרכוב על כתפיו של אביו ולעלות מירושלים להר הבית, דברי בית שמאי. ובית הלל אומרים: כל שאינו יכול לאחוז בידו של אביו ולעלות מירושלים להר הבית\" (משנה חגיגה א, א). 📜 \"שלוש פעמים בשנה יראה כל זכורך את פני ה׳ אלהיך במקום אשר יבחר, בחג המצות ובחג השבועות ובחג הסוכות, ולא יראה את פני ה׳ ריקם\" (דברים טז, טז). 💡 האב והבן הם דמויות להמחשה. הבית הוא בית רגיל בסמטה של הרובע, כמו במפה, ולא בית מסוים. 💡 הדרך נמצאה במודל: כ־600 מטר ברגל."},-1,[-211,-250,1.5]),
  st({title:"עומדות היו רגלינו",cap:"יורדים במדרגות מבתי מחסה אל הרחבה. לפניכם הפינה הדרומית־מערבית של הר הבית. האבנים הגדולות הן קירות התמך של ההר מימי בית שני. עוד לא נכנסנו בשום שער, וכבר מרגישים שמתקרבים. כך שרו עולי הרגל: שמחתי באומרים לי, בית ה׳ נלך. עומדות היו רגלינו בשערייך, ירושלים.",verse:"שָׂמַחְתִּי בְּאֹמְרִים לִי בֵּית ה׳ נֵלֵךְ׃ עֹמְדוֹת הָיוּ רַגְלֵינוּ בִּשְׁעָרַיִךְ יְרוּשָׁלָ͏ִם׃",verseRef:"תהלים קכב, א-ב",src:"תהלים קכב, א-ב; 💡 המדרגות והרחבה: תוכנית רחבת הכותל",full:"📜 \"שיר המעלות לדוד: שמחתי באומרים לי בית ה׳ נלך. עומדות היו רגלינו בשעריך ירושלים\" (תהלים קכב, א-ב). 📜 הקירות שלפניכם הם קירות התמך של הר הבית מימי בית שני. 💡 אין מקור שעולי הרגל שרו את המזמור דווקא כאן. הוא מובא כי הוא שיר של עולי רגל."},0,[-100,-238,10]),
  st({title:"לאורך הכותל הדרומי",cap:"ממשיכים מזרחה, ברחוב שלמרגלות הכותל. ברחוב הזה, מתחת לקשת רובינסון, נחשף בחפירות רחוב מרוצף מימי בית שני, עם חנויות קטנות. לפנינו הכותל הדרומי, ובו שני שערי חולדה. המשנה אומרת: שני שערי חולדה מן הדרום, משמשין כניסה ויציאה. אנחנו הולכים אל השער שנכנסים בו. אבל לפני שעולים, יש עוד עצירה אחת למטה.",src:"מידות א, ג; 📜 חפירות הרחוב שלמרגלות קשת רובינסון",full:"⚖️ \"חמשה שערים היו להר הבית: שני שערי חולדה מן הדרום, משמשין כניסה ויציאה\" (משנה מידות א, ג). 📜 ברחוב שלמרגלות קשת רובינסון נחשפו ריצוף מימי בית שני ושורת חנויות קטנות. 💡 הדרך כאן היא שביל ההליכה של המודל, שנבדק בבדיקות ההליכה בעיר."},1,[-40,-276,5]),
@@ -17527,7 +17528,7 @@ const DR={};
   const d=mk("section","dr gl ui",'<div class="grab"></div><button type="button" class="x" aria-label="סגירה">'+I("x")+'</button><h2>'+a[2]+'</h2>');d.id="dr-"+a[0];d.setAttribute("aria-label",a[2]);d.querySelector(".x").onclick=closeDr;stage.appendChild(d);DR[a[0]]={b,d}});
 /* 154.0: חדר הכלים — כפתור "כלים" לפני "עזרה". הקובץ showroom/showroom.js נטען רק בלחיצה הראשונה */
 {const b=mk("button",null,I("vessel"));b.type="button";b.id="showroomB";b.dataset.tip="כלים";b.setAttribute("aria-pressed","false");b.setAttribute("aria-label","כלים");
-  const go=()=>{try{window.TempleShowroom.open({altar:(typeof GATE!=="undefined"&&GATE==="high")?"torah":"ezekiel"})}catch(e){}};
+  const go=()=>{/* 163.0: מאחורי חדר הכלים שום דבר לא ממשיך לרוץ: הסיור (קריינות ומוזיקה) והשעון נעצרים, ו"המשך" מחזיר */try{if(STORY&&STORY_API.pause)STORY_API.pause()}catch(e){}try{if(window.__DAYLINE&&window.__DAYLINE.active)window.__DAYLINE.pause()}catch(e){}try{window.TempleShowroom.open({altar:(typeof GATE!=="undefined"&&GATE==="high")?"torah":"ezekiel"})}catch(e){}};
   b.onclick=()=>{closeDr();try{closeInfo()}catch(e){}if(window.TempleShowroom)return go();if(b.dataset.ld)return;b.dataset.ld="1";const s=document.createElement("script");s.src="showroom/showroom.js?v=154.0";s.onload=()=>{delete b.dataset.ld;go()};s.onerror=()=>{delete b.dataset.ld};document.head.appendChild(s)};
   rail.insertBefore(b,DR.help.b)}
 function drMore(d){d.classList.toggle("more",d.classList.contains("open")&&d.scrollHeight-d.scrollTop-d.clientHeight>12)}
@@ -17542,6 +17543,7 @@ window.addEventListener("keydown",e=>{if(e.key!=="Escape"||e.defaultPrevented)re
   if(closeDr(true))return;
   const ic=document.getElementById("infocard");if(ic&&!ic.hidden){closeInfo();return}
   if(STORY){STORY_API.stop();return}
+  /* 163.0: "יום במקדש" באותו תור, אחרי הסיור */if(window.__DAYLINE&&window.__DAYLINE.active){window.__DAYLINE.close();return}
   if(PER.on){perExit();return}if(WALK||DRONE||(TRN&&TRN.riding)){const h=document.getElementById("homeB");if(h)h.click()}});
 const grabSwipe=(g,el,close)=>{let y0=null;g.addEventListener("pointerdown",e=>{y0=e.clientY;g.setPointerCapture(e.pointerId)});g.addEventListener("pointerup",e=>{if(y0==null)return;const dy=e.clientY-y0;y0=null;if(dy>40){if(el.classList.contains("full"))el.classList.remove("full");else close()}else if(dy<-40)el.classList.add("full");else el.classList.toggle("full")})};
 Object.values(DR).forEach(x=>grabSwipe(x.d.querySelector(".grab"),x.d,closeDr));
@@ -17867,7 +17869,7 @@ function cardTick(){requestAnimationFrame(cardTick);
   svg.style.display="";const ln=svg.firstChild,ci=svg.lastChild;ln.setAttribute("x1",cx);ln.setAttribute("y1",cy);ln.setAttribute("x2",x);ln.setAttribute("y2",y);ci.setAttribute("cx",x);ci.setAttribute("cy",y)}
 requestAnimationFrame(cardTick);
 // --- share link ---
-function shareURL(){const p=camera.position,t=controls.target,f=v=>v.toFixed(1);const q=["v="+[p.x,p.y,p.z,t.x,t.y,t.z].map(f).join(","),"a="+A,"f="+FMODE,"l="+LOC,"g="+GATE,"t="+TIME,"d="+DAY,"s="+FLOOR,"y="+DOY];if(PESPICK)q.push("pp="+PESDAY);if(SHVPICK)q.push("sp="+SHVDAY);if(YKPICK&&DOY===FEST.yk.doy)q.push("yk="+YKSTAGE);if(DOY===FEST.sukkot.doy)q.push("kd="+SUKDAY);if(HOUR!=null)q.push("h="+HOUR.toFixed(2));if(CUR.d&&!card.hidden)q.push("o="+encodeURIComponent(CUR.d.n));q.push("ly="+["oP","oT","oL","oW","oF","oM","oS"].map(id=>{const b=$(id);return b&&b.getAttribute("aria-pressed")==="true"?"1":"0"}).join(""));return location.href.split("#")[0]+"#"+q.join("&")}
+function shareURL(){const p=camera.position,t=controls.target,f=v=>v.toFixed(1);const q=["v="+[p.x,p.y,p.z,t.x,t.y,t.z].map(f).join(","),"a="+A,"f="+FMODE,"l="+LOC,"g="+GATE,"t="+TIME,"d="+DAY,"s="+FLOOR,"y="+DOY];if(PESPICK)q.push("pp="+PESDAY);if(SHVPICK)q.push("sp="+SHVDAY);if(YKPICK&&DOY===FEST.yk.doy)q.push("yk="+YKSTAGE);if(DOY===FEST.sukkot.doy)q.push("kd="+SUKDAY);if(HOUR!=null)q.push("h="+HOUR.toFixed(2));if(CUR.d&&!card.hidden)q.push("o="+encodeURIComponent(CUR.d.n));q.push("ly="+["oP","oT","oL","oW","oF","oM","oS"].map(id=>{const b=$(id);return b&&b.getAttribute("aria-pressed")==="true"?"1":"0"}).join(""));/* 163.0: גם "יום במקדש" (היום והשלב), הליכה, הולך ורחפן */try{const DL=window.__DAYLINE;if(DL&&DL.active)q.push("dy="+DL.active+"."+(DL.stage||""))}catch(e){}if(PER.on)q.push("m=per");else if(WALK)q.push("m=walk");else if(DRONE)q.push("m=drone");return location.href.split("#")[0]+"#"+q.join("&")}
 function share(){const u=shareURL();try{history.replaceState(null,"",u)}catch(e){}const done=()=>toast("הקישור הועתק. מי שיפתח אותו יראה בדיוק את המבט הזה.");if(navigator.share&&window.innerWidth<=700){navigator.share({title:"הדמיית המקדש",url:u}).catch(()=>{})}else if(navigator.clipboard)navigator.clipboard.writeText(u).then(done,()=>toast(u));else toast(u)}
 function restore(){const h=location.hash.slice(1);if(!h||!/v=/.test(h))return false;const Q={};h.split("&").forEach(kv=>{const i=kv.indexOf("=");if(i>0)Q[kv.slice(0,i)]=decodeURIComponent(kv.slice(i+1))});
   const click=id=>{const b=$(id);if(b&&b.getAttribute("aria-pressed")!=="true")b.click()};
@@ -17881,6 +17883,8 @@ function restore(){const h=location.hash.slice(1);if(!h||!/v=/.test(h))return fa
   if(Q.s){const id={sat:"sS",satm:"sM",model:"sD"}[Q.s];if(id)click(id)}if(Q.ly){const ids=["oP","oT","oL","oW","oF","oM","oS"];[...Q.ly].forEach((ch,i)=>{const b=$(ids[i]);if(!b)return;const want=ch==="1";const cur=b.getAttribute("aria-pressed")==="true";if(cur!==want)b.click()})}closeInfo();
   const v=(Q.v||"").split(",").map(Number);if(v.length===6&&v.every(isFinite)){tween=null;camAt(new THREE.Vector3(v[0],v[1],v[2]),new THREE.Vector3(v[3],v[4],v[5]));document.querySelectorAll("#viewSeg button[data-v]").forEach(x=>x.setAttribute("aria-pressed","false"))}
   /* 122.6: after a quality switch, go back into the same tour at the same station. Only once: the mark is taken off the link */if(Q.tr){const m=/^([a-z]+)\.(\d+)$/.exec(Q.tr);try{history.replaceState(null,"",location.href.replace(/&tr=[^&]*/,""))}catch(e){}const SA=window.__STORY;if(m&&SA){setTimeout(()=>{try{closeInfo();SA.start(m[1]);const d=SA.S.def;if(d&&SA.S.key===m[1]){const i=Math.min(+m[2],d.steps.length-1);if(i>0)SA.go(i)}}catch(e){console.warn("tr",e)}},300);return true}}
+  /* 163.0: חוזרים ל"יום במקדש" ולמצב ההליכה מהקישור */if(Q.dy){const m=/^([a-z]+)\.([a-z0-9_]*)$/.exec(Q.dy);if(m)setTimeout(()=>{try{window.__DAYLINE.open(m[1],m[2]||null)}catch(e){console.warn("dy",e)}},300);return true}
+  if(Q.m&&v.length===6&&v.every(isFinite)){setTimeout(()=>{try{if(Q.m==="walk")window.__GA.walkPose(v[0],v[2],v[3],v[5]);else if(Q.m==="drone")startDrone();else if(Q.m==="per")window.__PERSON.start(new THREE.Vector3(v[3],v[4],v[5]))}catch(e){console.warn("m",e)}},300);return true}
   if(Q.o){const L=labels.find(L=>L.txt===Q.o);if(L){UIPT=L.v.clone();UIPT._L=L;showInfo(L.info||{n:L.txt})}else{const o=cPick.concat(PICK).find(o=>o.userData&&o.userData.n===Q.o);if(o){const cr=objCenter(o);UIPT=cr?cr[0]:null;showInfo(o.userData)}}}
   return true}
 // --- corner controls: compass, home, zoom, full screen ---
@@ -17911,7 +17915,7 @@ function cancelIntro(){if(introFlight)introFlight();intro.hidden=true;LS.set("tm
 function flyIn(then){if(introFlight)introFlight();if(STORY)return;try{const [p,t]=viewPose("olives");if(camera.position.distanceTo(p)>5)camAt(p,t);
   let cut=false,first=null,last=null,flightTween=null;const evs=["pointerdown","wheel","keydown","touchstart"];
   const clean=()=>{evs.forEach(ev=>removeEventListener(ev,stop,{capture:true}));if(introFlight===stop)introFlight=null};
-  const stop=()=>{cut=true;clearTimeout(first);clearTimeout(last);if(flightTween&&tween===flightTween)tween=null;clean()};introFlight=stop;
+  const stop=e=>{const wasCut=cut;cut=true;clearTimeout(first);clearTimeout(last);if(flightTween&&tween===flightTween)tween=null;clean();/* 163.0: נגיעה שקטעה את הטיסה לא מוותרת על כרטיסי הפתיחה: הם באים פעם אחת, שנייה וחצי אחר כך */if(e&&!wasCut)setTimeout(()=>{if(!STORY&&!WALK&&!DRONE&&!(window.__DAYLINE&&window.__DAYLINE.active)&&intro.hidden)then()},1500)};introFlight=stop;
   evs.forEach(ev=>addEventListener(ev,stop,{capture:true,passive:true}));
   first=setTimeout(()=>{if(cut||STORY){stop();return}flyTo("home",4200);flightTween=tween;last=setTimeout(()=>{clean();if(!cut&&!STORY)then()},4300)},400)
 }catch(e){if(!STORY)then()}}
@@ -18086,7 +18090,7 @@ function levels(P){const L={city:0,market:0,quiet:0,stream:0,birds:0,night:0,coi
 /* עוצמת בסיס לכל קובץ (אחרי נרמול), כדי שהשכבות יישבו יחד 💡 */
 /* 136.2: מעל גובה זה (גובה קרקע בעולם; רחבת הכותל ‎-13, שער יפו 39, ראש הר הזיתים 61) מתחילה רוח */const WIND0=30;
 const BASE={laver:0.4,spring:0.5,city:0.5,market:0.6,quiet:0.45,stream:0.55,birds:0.35,night:0.3,steps:0.55};
-function tick(){if(!AMB.on||!ctx){return}
+function tick(){if(!AMB.on||!ctx){return}/* 163.0: בחדר הכלים קולות הרקע של העיר שותקים, וחוזרים ביציאה */if(window.__SHOWROOM){if(ctx.state==="running"){ctx.suspend().catch(()=>{});AMB.hushed=true}return}if(AMB.hushed){AMB.hushed=false;if(!document.hidden)ctx.resume().catch(()=>{})}
   if(typeof camera==="undefined"||!camera||!window.__LOADT)return;
   /* מהירות ההולך: הדמות במצב «הולך», אחרת המצלמה. קפיצה או טיסה (מעל 8 מ׳ לשנייה) אינה הליכה */
   {const cp=(typeof PER!=="undefined"&&PER.on&&PER.p)?PER.p:camera.position,t=performance.now(),H=AMB._hist||(AMB._hist=[]);H.push([t,cp.x,cp.z]);while(H.length>2&&t-H[1][0]>=1000)H.shift();/* מהירות לאורך כשנייה, כי בטלפון איטי הדמות זזה רק בכל פריים */const o=H[0],dt=(t-o[0])/1000,v=dt>0.2?Math.hypot(cp.x-o[1],cp.z-o[2])/dt:0;AMB.spd=v>8?0:v}
@@ -18201,7 +18205,7 @@ const fill=(s,which)=>{let t=s[which]||"";const so=song();
   if(which==="src"&&s.k==="shir")t+="; "+so.src;return t};
 
 // ---- the clock ----
-const DEFS={chol:{title:"יום במקדש",stages:CHOL}};
+const DEFS={chol:{title:"יום במקדש",fest:"chol",stages:CHOL}}; /* 163.0: יום רגיל קובע יום רגיל, ולא רץ על החג שנבחר קודם */
 const S={key:null,def:null,list:[],i:-1,h:0,run:false,pace:"norm",follow:true,lastSet:0,lastH:-99,kp:null,figOk:false,end:0};
 window.__DAYTM=false;
 const box=document.createElement("div");box.className="story daybox";box.id="dayBox";box.hidden=true;box.setAttribute("role","region");box.setAttribute("aria-label","יום במקדש");
@@ -18236,7 +18240,7 @@ function stageAt(h){let k=0;for(let i=0;i<S.list.length;i++)if(S.list[i].H<=h+1e
 // the sun: setHour is heavy (sky, shadows), so it runs in steps: every 2 game minutes and at most once a second
 function sun(h,force){const now=performance.now();if(!force&&(Math.abs(h-S.lastH)<2/60||now-S.lastSet<1000))return;S.lastSet=now;S.lastH=h;
   const sl=$("hslider");if(sl&&h>=+sl.min&&h<=+sl.max){sl.value=String(h);sl.dispatchEvent(new Event("change"))}else setHour(h)}
-function fly(pose){if(!S.follow||!pose)return;try{S.lastFly=performance.now();const q=pose();let p=q[0].clone(),t=q[1].clone();/* 💡 phone (portrait): a narrow screen and a card over the bottom third, so the camera steps back along the same line and a little up */if(innerHeight>innerWidth*1.2){p=t.clone().add(p.clone().sub(t).multiplyScalar(1.7));p.y+=2}if(typeof needFade==="function"&&needFade(camera.position,p)){routeTo(p,t,2400);return}tween={p0:camera.position.clone(),t0:controls.target.clone(),p1:p,t1:t,start:performance.now(),dur:2400}}catch(e){console.warn("day fly",e)}}
+function fly(pose){if(!S.follow||!pose)return;/* 163.0: בהליכה, ברחפן וברכבת המצלמה של המשתמש */if(WALK||DRONE||(TRN&&TRN.riding))return;try{S.lastFly=performance.now();const q=pose();let p=q[0].clone(),t=q[1].clone();/* 💡 phone (portrait): a narrow screen and a card over the bottom third, so the camera steps back along the same line and a little up */if(innerHeight>innerWidth*1.2){p=t.clone().add(p.clone().sub(t).multiplyScalar(1.7));p.y+=2}if(typeof needFade==="function"&&needFade(camera.position,p)){routeTo(p,t,2400);return}tween={p0:camera.position.clone(),t0:controls.target.clone(),p1:p,t1:t,start:performance.now(),dur:2400}}catch(e){console.warn("day fly",e)}}
 function poseOf(s){const t=s.pose||s.tm;if(!t)return null;const j=tamidIdx(t);return j>=0?STORIES.tamid.steps[j].pose:null}
 function figs(s){S.figOk=false;const TF=window.__TOURFIG;if(!TF)return;try{if(s.tm&&s.act){const j=tamidIdx(s.tm);if(j>=0&&TF.ready){TF.onStep(STORIES.tamid,j,STORIES.tamid.steps[j]);S.figOk=true}}else TF.clear()}catch(e){console.warn("day figs",e)}}
 function enter(i,jump){const s=S.list[i];if(!s)return;const prev=S.list[S.i];if(prev&&prev!==s&&prev.leave)try{prev.leave()}catch(e){}S.i=i;
@@ -18264,8 +18268,10 @@ function tick(){if(!S.key)return;const now=performance.now(),dt=last?Math.min(2,
   const s=S.list[S.i];if(s&&s.tm&&s.act&&!S.figOk&&window.__TOURFIG&&window.__TOURFIG.ready)figs(s)}
 setInterval(tick,100);
 function open(key,k){const d=DEFS[key||"chol"];if(!d)return;
-  try{closeInfo()}catch(e){}try{if(typeof STORY!=="undefined"&&STORY)STORY.stop()}catch(e){}try{if(WALK)stopWalk()}catch(e){}
-  if(S.key)close(false);S.key=key||"chol";S.def=d;S.kp={hour:HOUR,time:TIME};
+  try{closeInfo()}catch(e){}/* 163.0: יציאה אחת מכל מצבי המצלמה (סיור, הליכה, רחפן, רכבת) */try{endModes()}catch(e){}
+  /* 163.0: במעבר מיום ליום שומרים את מה שהיה לפני היום הראשון (שעה, חג, שלב), ולא את השעה של השעון */const kp0=S.key?S.kp:null;
+  if(S.key)close(false);S.key=key||"chol";S.def=d;S.kp=kp0||(window.__KEEP?window.__KEEP.keep():{hour:HOUR,time:TIME});
+  if(d.fest)try{const b=document.querySelector('#festSeg button[data-fest="'+d.fest+'"]');if(b&&b.getAttribute("aria-pressed")!=="true")b.click()}catch(e){}
   try{SND.init()}catch(e){}if(d.open)try{d.open()}catch(e){}
   document.body.classList.add("dayon");build();$("dyTitle").textContent=d.title||"יום במקדש";box.hidden=false;S.run=true;S.follow=true;$("dyCam").setAttribute("aria-pressed","true");$("dyPlay").textContent="⏸";$("dyPlay").setAttribute("aria-label","עצירה");
   let i=0;if(k!=null){const j=typeof k==="number"?k:S.list.findIndex(s=>s.k===k);if(j>=0)i=j}
@@ -18275,7 +18281,7 @@ function close(restore){if(!S.key)return;const s=S.list[S.i];if(s&&s.leave)try{s
   try{SND.levites(0)}catch(e){}
   try{if(ACTS&&ACTS.tm){ACTS.tm.show(false);ACTS.amb.forEach(m=>m.visible=true);["fig","head","hat"].forEach(q=>{if(ACTS.tm[q])ACTS.tm[q].visible=true})}}catch(e){}
   try{if(window.__TOURFIG)window.__TOURFIG.clear()}catch(e){}
-  if(restore!==false&&S.kp){const k=S.kp,sl=$("hslider");if(k.hour!=null&&sl){sl.value=String(k.hour);sl.dispatchEvent(new Event("change"))}else{const b=$({morning:"tM",noon:"tN",evening:"tE",night:"tL"}[k.time]);if(b)b.click()}}
+  /* 163.0: בסגירה חוזרים לשעה, לחג ולשלב שהיו לפני (שלבי החג בחרו חג בכפתור) */if(restore!==false&&S.kp){const k=S.kp;if(window.__KEEP&&k.doy!=null)try{window.__KEEP.back(k)}catch(e){console.warn("day back",e)}else{const sl=$("hslider");if(k.hour!=null&&sl){sl.value=String(k.hour);sl.dispatchEvent(new Event("change"))}else{const b=$({morning:"tM",noon:"tN",evening:"tE",night:"tL"}[k.time]);if(b)b.click()}}}
   S.kp=null}
 $("dyX").onclick=()=>close(true);
 $("dyFold").onclick=e=>{box.classList.toggle("fold");e.currentTarget.textContent=box.classList.contains("fold")?"▴":"▾"};
@@ -18288,8 +18294,10 @@ $("dyCam").onclick=e=>{S.follow=!S.follow;e.currentTarget.setAttribute("aria-pre
 {let p0=null;const cv=renderer.domElement;cv.addEventListener("pointerdown",e=>{p0=S.key?[e.clientX,e.clientY]:null},true);
   cv.addEventListener("pointermove",e=>{if(p0&&S.follow&&Math.hypot(e.clientX-p0[0],e.clientY-p0[1])>8){S.follow=false;$("dyCam").setAttribute("aria-pressed","false");p0=null}},true);
   cv.addEventListener("wheel",()=>{if(S.key&&S.follow){S.follow=false;$("dyCam").setAttribute("aria-pressed","false")}},{passive:true,capture:true})}
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&S.key&&!(typeof STORY!=="undefined"&&STORY))close(true)});
-const API={register(key,def){if(!key||!def||!def.stages)return;DEFS[key]=def},open,close:()=>close(true),go:k=>{const j=typeof k==="number"?k:S.list.findIndex(s=>s.k===k);if(j>=0)go(j)},
+/* 163.0: Escape של השעון עבר למקום האחד שמטפל ב־Escape (64-shell-ui), שכבה אחת בכל לחיצה */
+const unfollow=()=>{if(!S.key||!S.follow)return;S.follow=false;$("dyCam").setAttribute("aria-pressed","false")};
+const pause=()=>{if(!S.key||!S.run)return;S.run=false;$("dyPlay").textContent="▶";$("dyPlay").setAttribute("aria-label","המשך")};
+const API={register(key,def){if(!key||!def||!def.stages)return;DEFS[key]=def},open,close:()=>close(true),unfollow,pause,go:k=>{const j=typeof k==="number"?k:S.list.findIndex(s=>s.k===k);if(j>=0)go(j)},
   get active(){return S.key},get stage(){const s=S.list[S.i];return s?s.k:null},get hour(){return S.h},get list(){return S.list.map(s=>({k:s.k,n:s.n,h:s.H}))},S,defs:DEFS,cam:()=>[camera.position.toArray().map(x=>+x.toFixed(1)),controls.target.toArray().map(x=>+x.toFixed(1)),!!tween]};
 window.__DAYLINE=API;
 (window.__DAYQ||[]).forEach(q=>{try{API.register(q[0],q[1])}catch(e){}});window.__DAYQ={push:q=>API.register(q[0],q[1])};
