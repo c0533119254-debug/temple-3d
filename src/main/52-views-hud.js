@@ -43,7 +43,7 @@ function blocked(x,z,feet){
   if(EGATE&&EGATE[0]&&EGATE[0].visible){if(!EGATE._c)EGATE._c=EGATE.map(m=>new THREE.Box3().setFromObject(m));for(const b of EGATE._c){if(x>b.min.x-r&&x<b.max.x+r&&z>b.min.z-r&&z<b.max.z+r&&b.max.y>feet+0.55&&b.min.y<feet+1.7)return true}}return false}
 const JOY={x:0,y:0};
 // מכונות מצב (7.11.2026): יציאה אחת מכל מצבי המצלמה — סיור מסופר, רכיבה ברכבת, הליכה, רחפן וטיסה. כל כניסה למצב חדש עוברת כאן, כדי ששני מצבים לא יפעלו יחד
-function endModes(keepStory){if(STORY&&!keepStory)STORY.stop();if(TRN&&TRN.riding)TRN.stopRide();if(WALK)stopWalk();if(DRONE)stopDrone();tween=null}
+function endModes(keepStory){if(STORY&&!keepStory)STORY.stop();if(TRN&&TRN.riding)TRN.stopRide();if(WALK)stopWalk();if(DRONE)stopDrone();tween=null;/* 163.0 (מכונות מצב): גם "יום במקדש" מפסיק להזיז את המצלמה. השעון ממשיך לרוץ */try{if(window.__DAYLINE&&window.__DAYLINE.active)window.__DAYLINE.unfollow()}catch(e){}}
 let DRONE=false,WALK=false,yaw=0,pitch=0;const keys={};
 function syncWalkHud(){const off=WALK||DRONE,zg=document.querySelector(".zgrp");if(zg)zg.querySelectorAll("button").forEach(b=>{b.disabled=off;b.setAttribute("aria-disabled",off?"true":"false");b.title=off?"בהליכה וברחפן כפתורי הזום אינם פעילים. בהליכה גובה העין קבוע, ומתקרבים בצעידה.":(b.getAttribute("aria-label")||"")});const c=document.getElementById("compass");if(c){const t=WALK?"בהליכה: לחצו כדי לפנות צפונה":"צפון — לחצו כדי לפנות צפונה";c.title=t;c.setAttribute("aria-label",t)}}
 /* 125.0 (ביקורת 40): במסך מגע לא מזכירים מקלדת */
@@ -306,7 +306,7 @@ function frameView(c,r,dmin,box,od){const sr=stage.getBoundingClientRect(),W=sr.
 // ---- picking ----
 const ray=new THREE.Raycaster(),mv=new THREE.Vector2();let down=null;
 renderer.domElement.addEventListener("pointerdown",e=>{down=[e.clientX,e.clientY];if(STORY&&STORY.pause)STORY.pause()});
-document.addEventListener("click",e=>{if(STORY&&e.target.closest&&e.target.closest("#facSeg button,#locSeg button,#amahSeg button,#gateSeg button,#floorSeg button,#optSeg button[data-o=people]"))STORY.stop()},true);
+document.addEventListener("click",e=>{/* 163.0: רק לחיצה של המשתמש. סיור עליה לרגל מחליף שיטה בלחיצה מהקוד, וזה עצר את הסיור עצמו */if(STORY&&e.isTrusted&&e.target.closest&&e.target.closest("#facSeg button,#locSeg button,#amahSeg button,#gateSeg button,#floorSeg button,#optSeg button[data-o=people]"))STORY.stop()},true);
 renderer.domElement.addEventListener("pointerup",e=>{
   /* 128.4: בהולך, נגיעה בקרקע שולחת את הדמות — בלי לפתוח כרטיס */if(PER.on&&PER.tapT===e.timeStamp){down=null;return}
   if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5)return;down=null;{const el=document.elementFromPoint(e.clientX,e.clientY);if(el&&el.closest&&el.closest(".lbl,.story,.infocard,.hud,#sbox,#rail,.dr,#intro"))return}

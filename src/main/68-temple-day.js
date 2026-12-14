@@ -73,7 +73,7 @@ const fill=(s,which)=>{let t=s[which]||"";const so=song();
   if(which==="src"&&s.k==="shir")t+="; "+so.src;return t};
 
 // ---- the clock ----
-const DEFS={chol:{title:"יום במקדש",stages:CHOL}};
+const DEFS={chol:{title:"יום במקדש",fest:"chol",stages:CHOL}}; /* 163.0: יום רגיל קובע יום רגיל, ולא רץ על החג שנבחר קודם */
 const S={key:null,def:null,list:[],i:-1,h:0,run:false,pace:"norm",follow:true,lastSet:0,lastH:-99,kp:null,figOk:false,end:0};
 window.__DAYTM=false;
 const box=document.createElement("div");box.className="story daybox";box.id="dayBox";box.hidden=true;box.setAttribute("role","region");box.setAttribute("aria-label","יום במקדש");
@@ -108,7 +108,7 @@ function stageAt(h){let k=0;for(let i=0;i<S.list.length;i++)if(S.list[i].H<=h+1e
 // the sun: setHour is heavy (sky, shadows), so it runs in steps: every 2 game minutes and at most once a second
 function sun(h,force){const now=performance.now();if(!force&&(Math.abs(h-S.lastH)<2/60||now-S.lastSet<1000))return;S.lastSet=now;S.lastH=h;
   const sl=$("hslider");if(sl&&h>=+sl.min&&h<=+sl.max){sl.value=String(h);sl.dispatchEvent(new Event("change"))}else setHour(h)}
-function fly(pose){if(!S.follow||!pose)return;try{S.lastFly=performance.now();const q=pose();let p=q[0].clone(),t=q[1].clone();/* 💡 phone (portrait): a narrow screen and a card over the bottom third, so the camera steps back along the same line and a little up */if(innerHeight>innerWidth*1.2){p=t.clone().add(p.clone().sub(t).multiplyScalar(1.7));p.y+=2}if(typeof needFade==="function"&&needFade(camera.position,p)){routeTo(p,t,2400);return}tween={p0:camera.position.clone(),t0:controls.target.clone(),p1:p,t1:t,start:performance.now(),dur:2400}}catch(e){console.warn("day fly",e)}}
+function fly(pose){if(!S.follow||!pose)return;/* 163.0: בהליכה, ברחפן וברכבת המצלמה של המשתמש */if(WALK||DRONE||(TRN&&TRN.riding))return;try{S.lastFly=performance.now();const q=pose();let p=q[0].clone(),t=q[1].clone();/* 💡 phone (portrait): a narrow screen and a card over the bottom third, so the camera steps back along the same line and a little up */if(innerHeight>innerWidth*1.2){p=t.clone().add(p.clone().sub(t).multiplyScalar(1.7));p.y+=2}if(typeof needFade==="function"&&needFade(camera.position,p)){routeTo(p,t,2400);return}tween={p0:camera.position.clone(),t0:controls.target.clone(),p1:p,t1:t,start:performance.now(),dur:2400}}catch(e){console.warn("day fly",e)}}
 function poseOf(s){const t=s.pose||s.tm;if(!t)return null;const j=tamidIdx(t);return j>=0?STORIES.tamid.steps[j].pose:null}
 function figs(s){S.figOk=false;const TF=window.__TOURFIG;if(!TF)return;try{if(s.tm&&s.act){const j=tamidIdx(s.tm);if(j>=0&&TF.ready){TF.onStep(STORIES.tamid,j,STORIES.tamid.steps[j]);S.figOk=true}}else TF.clear()}catch(e){console.warn("day figs",e)}}
 function enter(i,jump){const s=S.list[i];if(!s)return;const prev=S.list[S.i];if(prev&&prev!==s&&prev.leave)try{prev.leave()}catch(e){}S.i=i;
@@ -136,8 +136,10 @@ function tick(){if(!S.key)return;const now=performance.now(),dt=last?Math.min(2,
   const s=S.list[S.i];if(s&&s.tm&&s.act&&!S.figOk&&window.__TOURFIG&&window.__TOURFIG.ready)figs(s)}
 setInterval(tick,100);
 function open(key,k){const d=DEFS[key||"chol"];if(!d)return;
-  try{closeInfo()}catch(e){}try{if(typeof STORY!=="undefined"&&STORY)STORY.stop()}catch(e){}try{if(WALK)stopWalk()}catch(e){}
-  if(S.key)close(false);S.key=key||"chol";S.def=d;S.kp={hour:HOUR,time:TIME};
+  try{closeInfo()}catch(e){}/* 163.0: יציאה אחת מכל מצבי המצלמה (סיור, הליכה, רחפן, רכבת) */try{endModes()}catch(e){}
+  /* 163.0: במעבר מיום ליום שומרים את מה שהיה לפני היום הראשון (שעה, חג, שלב), ולא את השעה של השעון */const kp0=S.key?S.kp:null;
+  if(S.key)close(false);S.key=key||"chol";S.def=d;S.kp=kp0||(window.__KEEP?window.__KEEP.keep():{hour:HOUR,time:TIME});
+  if(d.fest)try{const b=document.querySelector('#festSeg button[data-fest="'+d.fest+'"]');if(b&&b.getAttribute("aria-pressed")!=="true")b.click()}catch(e){}
   try{SND.init()}catch(e){}if(d.open)try{d.open()}catch(e){}
   document.body.classList.add("dayon");build();$("dyTitle").textContent=d.title||"יום במקדש";box.hidden=false;S.run=true;S.follow=true;$("dyCam").setAttribute("aria-pressed","true");$("dyPlay").textContent="⏸";$("dyPlay").setAttribute("aria-label","עצירה");
   let i=0;if(k!=null){const j=typeof k==="number"?k:S.list.findIndex(s=>s.k===k);if(j>=0)i=j}
@@ -147,7 +149,7 @@ function close(restore){if(!S.key)return;const s=S.list[S.i];if(s&&s.leave)try{s
   try{SND.levites(0)}catch(e){}
   try{if(ACTS&&ACTS.tm){ACTS.tm.show(false);ACTS.amb.forEach(m=>m.visible=true);["fig","head","hat"].forEach(q=>{if(ACTS.tm[q])ACTS.tm[q].visible=true})}}catch(e){}
   try{if(window.__TOURFIG)window.__TOURFIG.clear()}catch(e){}
-  if(restore!==false&&S.kp){const k=S.kp,sl=$("hslider");if(k.hour!=null&&sl){sl.value=String(k.hour);sl.dispatchEvent(new Event("change"))}else{const b=$({morning:"tM",noon:"tN",evening:"tE",night:"tL"}[k.time]);if(b)b.click()}}
+  /* 163.0: בסגירה חוזרים לשעה, לחג ולשלב שהיו לפני (שלבי החג בחרו חג בכפתור) */if(restore!==false&&S.kp){const k=S.kp;if(window.__KEEP&&k.doy!=null)try{window.__KEEP.back(k)}catch(e){console.warn("day back",e)}else{const sl=$("hslider");if(k.hour!=null&&sl){sl.value=String(k.hour);sl.dispatchEvent(new Event("change"))}else{const b=$({morning:"tM",noon:"tN",evening:"tE",night:"tL"}[k.time]);if(b)b.click()}}}
   S.kp=null}
 $("dyX").onclick=()=>close(true);
 $("dyFold").onclick=e=>{box.classList.toggle("fold");e.currentTarget.textContent=box.classList.contains("fold")?"▴":"▾"};
@@ -160,8 +162,10 @@ $("dyCam").onclick=e=>{S.follow=!S.follow;e.currentTarget.setAttribute("aria-pre
 {let p0=null;const cv=renderer.domElement;cv.addEventListener("pointerdown",e=>{p0=S.key?[e.clientX,e.clientY]:null},true);
   cv.addEventListener("pointermove",e=>{if(p0&&S.follow&&Math.hypot(e.clientX-p0[0],e.clientY-p0[1])>8){S.follow=false;$("dyCam").setAttribute("aria-pressed","false");p0=null}},true);
   cv.addEventListener("wheel",()=>{if(S.key&&S.follow){S.follow=false;$("dyCam").setAttribute("aria-pressed","false")}},{passive:true,capture:true})}
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&S.key&&!(typeof STORY!=="undefined"&&STORY))close(true)});
-const API={register(key,def){if(!key||!def||!def.stages)return;DEFS[key]=def},open,close:()=>close(true),go:k=>{const j=typeof k==="number"?k:S.list.findIndex(s=>s.k===k);if(j>=0)go(j)},
+/* 163.0: Escape של השעון עבר למקום האחד שמטפל ב־Escape (64-shell-ui), שכבה אחת בכל לחיצה */
+const unfollow=()=>{if(!S.key||!S.follow)return;S.follow=false;$("dyCam").setAttribute("aria-pressed","false")};
+const pause=()=>{if(!S.key||!S.run)return;S.run=false;$("dyPlay").textContent="▶";$("dyPlay").setAttribute("aria-label","המשך")};
+const API={register(key,def){if(!key||!def||!def.stages)return;DEFS[key]=def},open,close:()=>close(true),unfollow,pause,go:k=>{const j=typeof k==="number"?k:S.list.findIndex(s=>s.k===k);if(j>=0)go(j)},
   get active(){return S.key},get stage(){const s=S.list[S.i];return s?s.k:null},get hour(){return S.h},get list(){return S.list.map(s=>({k:s.k,n:s.n,h:s.H}))},S,defs:DEFS,cam:()=>[camera.position.toArray().map(x=>+x.toFixed(1)),controls.target.toArray().map(x=>+x.toFixed(1)),!!tween]};
 window.__DAYLINE=API;
 (window.__DAYQ||[]).forEach(q=>{try{API.register(q[0],q[1])}catch(e){}});window.__DAYQ={push:q=>API.register(q[0],q[1])};

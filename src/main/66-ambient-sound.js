@@ -162,7 +162,7 @@ function levels(P){const L={city:0,market:0,quiet:0,stream:0,birds:0,night:0,coi
 /* עוצמת בסיס לכל קובץ (אחרי נרמול), כדי שהשכבות יישבו יחד 💡 */
 /* 136.2: מעל גובה זה (גובה קרקע בעולם; רחבת הכותל ‎-13, שער יפו 39, ראש הר הזיתים 61) מתחילה רוח */const WIND0=30;
 const BASE={laver:0.4,spring:0.5,city:0.5,market:0.6,quiet:0.45,stream:0.55,birds:0.35,night:0.3,steps:0.55};
-function tick(){if(!AMB.on||!ctx){return}
+function tick(){if(!AMB.on||!ctx){return}/* 163.0: בחדר הכלים קולות הרקע של העיר שותקים, וחוזרים ביציאה */if(window.__SHOWROOM){if(ctx.state==="running"){ctx.suspend().catch(()=>{});AMB.hushed=true}return}if(AMB.hushed){AMB.hushed=false;if(!document.hidden)ctx.resume().catch(()=>{})}
   if(typeof camera==="undefined"||!camera||!window.__LOADT)return;
   /* מהירות ההולך: הדמות במצב «הולך», אחרת המצלמה. קפיצה או טיסה (מעל 8 מ׳ לשנייה) אינה הליכה */
   {const cp=(typeof PER!=="undefined"&&PER.on&&PER.p)?PER.p:camera.position,t=performance.now(),H=AMB._hist||(AMB._hist=[]);H.push([t,cp.x,cp.z]);while(H.length>2&&t-H[1][0]>=1000)H.shift();/* מהירות לאורך כשנייה, כי בטלפון איטי הדמות זזה רק בכל פריים */const o=H[0],dt=(t-o[0])/1000,v=dt>0.2?Math.hypot(cp.x-o[1],cp.z-o[2])/dt:0;AMB.spd=v>8?0:v}
