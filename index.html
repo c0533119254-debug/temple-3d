@@ -10062,10 +10062,10 @@ const SUKC={roofs:[],apply:null,heads:null};const PESC={b:[],apply:null};const R
     let L=0;PARTS.forEach(([pp,yt,cf,yd])=>{const m=pp.length;for(let i=0;i<m;i++){const q0=pp[i],q1=pp[(i+1)%m],l=Math.hypot(q1[0]-q0[0],q1[1]-q0[1]);
       /* קיר על קו החלוקה: בחצי התחתון לא בונים אותו (הוא בתוך הבית), ובחצי העליון רק מעל הגג של החצי התחתון */
       let yb=y0;if(cf&&Math.abs(cf(q0))<0.05&&Math.abs(cf(q1))<0.05){if(yd===undefined){L+=l;continue}yb=yd-1}
-      const yw=SV?yt-0.9:yt,P=[[q0[0],yb,-q0[1],L],[q1[0],yb,-q1[1],L+l],[q1[0],yw,-q1[1],L+l],[q0[0],yw,-q0[1],L]];
+      const yw=yt,P=[[q0[0],yb,-q0[1],L],[q1[0],yb,-q1[1],L+l],[q1[0],yw,-q1[1],L+l],[q0[0],yw,-q0[1],L]];
       [0,1,2,0,2,3].forEach(j=>{const v=P[j];wp.push(v[0],v[1],v[2]);wu.push(v[3]/24,(v[1]-hmin)/12);wc.push(c.r,c.g,c.b)});
       /* 164.0: מעקה הגג — רצועה חלקה בלי חלונות (החלק הריק של המרקם), בגוון מעט בהיר יותר */
-      if(SV){const Q=[[q0[0],yw,-q0[1],L,0.93],[q1[0],yw,-q1[1],L+l,0.93],[q1[0],yt,-q1[1],L+l,0.995],[q0[0],yt,-q0[1],L,0.995]];[0,1,2,0,2,3].forEach(j=>{const v=Q[j];wp.push(v[0],v[1],v[2]);wu.push(v[3]/24,v[4]);wc.push(c.r*1.05,c.g*1.05,c.b*1.05)})}
+      /* 164.3: המעקה הוא המשך הקיר עד 0.9 מ׳ מעל הגג (בלי רצועה נפרדת), כדי לחסוך חצי מהמשולשים של הקירות; הגג עדיין נמוך מראש הקיר */
       L+=l}});if(PARTS.length>1)SVS++;
     {let xa=1e9,xb=-1e9,na=1e9,nb=-1e9;pts.forEach(q=>{xa=Math.min(xa,q[0]);xb=Math.max(xb,q[0]);na=Math.min(na,q[1]);nb=Math.max(nb,q[1])});for(let gx=Math.floor((xa-BG.x0)/BG.st);gx<=Math.floor((xb-BG.x0)/BG.st);gx++)for(let gn=Math.floor((na-BG.n0)/BG.st);gn<=Math.floor((nb-BG.n0)/BG.st);gn++){if(gx<0||gn<0||gx>=BG.nx||gn>=BG.nn)continue;const cxx=BG.x0+(gx+0.5)*BG.st,cnn=BG.n0+(gn+0.5)*BG.st;if(inPoly(cxx,cnn,pts)||(xb-xa<BG.st*1.5)){const k=gn*BG.nx+gx;BG.h[k]=Math.max(BG.h[k],y1)}}}
     FOOT.push(pts);{let xa=1e9,xb=-1e9,na=1e9,nb=-1e9;pts.forEach(q=>{xa=Math.min(xa,q[0]);xb=Math.max(xb,q[0]);na=Math.min(na,q[1]);nb=Math.max(nb,q[1])});cbAdd(CB.b,{p:pts,y1,xa,xb,na,nb},xa,xb,na,nb)}const tri=THREE.ShapeUtils.triangulateShape(pts.map(q=>new THREE.Vector2(q[0],q[1])),[]);
@@ -10488,8 +10488,8 @@ setTimeout(()=>{fetch(SMALL?"bld_outer_s.bin":"bld_outer.bin").then(r=>r.ok?r.ar
         const U=clip(1),D=clip(-1);if(U.length>=3&&D.length>=3){let gm=-1e9;D.forEach(q=>{gm=Math.max(gm,H(q[0],q[1]))});const yd=Math.max(y1-3,gm+3);if(yd<y1-1){PARTS=[[U,y1,f,yd],[D,yd,f]];VS++}}}}
     let L=0;PARTS.forEach(([pp,yt,cf,yd])=>{const m=pp.length,yw=yt-0.9;for(let i=0;i<m;i++){const q0=pp[i],q1=pp[(i+1)%m],l=Math.hypot(q1[0]-q0[0],q1[1]-q0[1]);
         let yb=y0;if(cf&&Math.abs(cf(q0))<0.05&&Math.abs(cf(q1))<0.05){if(yd===undefined){L+=l;continue}yb=yd-1}
-        const W=[[q0[0],yb,-q0[1],L,(yb-lo)/12],[q1[0],yb,-q1[1],L+l,(yb-lo)/12],[q1[0],yw,-q1[1],L+l,(yw-lo)/12],[q0[0],yw,-q0[1],L,(yw-lo)/12]],R=[[q0[0],yw,-q0[1],L,0.93],[q1[0],yw,-q1[1],L+l,0.93],[q1[0],yt,-q1[1],L+l,0.995],[q0[0],yt,-q0[1],L,0.995]];
-        [0,1,2,0,2,3].forEach(j=>{let q=W[j];VQ.p.push(q[0],q[1],q[2]);VQ.u.push(q[3]/24,q[4]);VQ.c.push(c[0],c[1],c[2]);q=R[j];VQ.p.push(q[0],q[1],q[2]);VQ.u.push(q[3]/24,q[4]);VQ.c.push(c[0]*1.05,c[1]*1.05,c[2]*1.05)});L+=l}
+        const W=[[q0[0],yb,-q0[1],L,(yb-lo)/12],[q1[0],yb,-q1[1],L+l,(yb-lo)/12],[q1[0],yt,-q1[1],L+l,(yt-lo)/12],[q0[0],yt,-q0[1],L,(yt-lo)/12]];
+        [0,1,2,0,2,3].forEach(j=>{const q=W[j];VQ.p.push(q[0],q[1],q[2]);VQ.u.push(q[3]/24,q[4]);VQ.c.push(c[0],c[1],c[2])});L+=l}
       let tr;try{tr=THREE.ShapeUtils.triangulateShape(pp.map(q=>new THREE.Vector2(q[0],q[1])),[])}catch(e){tr=[]}
       tr.forEach(t=>{const a=pp[t[0]],b=pp[t[1]],d=pp[t[2]],cw=(b[0]-a[0])*(d[1]-a[1])-(b[1]-a[1])*(d[0]-a[0])<0;(cw?[a,d,b]:[a,b,d]).forEach(q=>{VQ.p.push(q[0],yw,-q[1]);VQ.u.push(0.5,0.96);VQ.c.push(c[0]*0.86,c[1]*0.86,c[2]*0.86)})});
       if(SMALL)return;let xa=1e9,xb=-1e9,na=1e9,nb=-1e9;pp.forEach(q=>{xa=Math.min(xa,q[0]);xb=Math.max(xb,q[0]);na=Math.min(na,q[1]);nb=Math.max(nb,q[1])});const ext=Math.min(xb-xa,nb-na);if(ext<4.5)return;
