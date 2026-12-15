@@ -971,7 +971,9 @@ function cardoY(x,n){const C=cardoGeom.C;if(!C)return null;const dx=x-C.cx,dn=n-
   const gaps=[[GATES.damascus,24],[GATES.herod,9],[GATES.lions,12]];
   const CR=[];ROADS.forEach(rd=>{if(!rd.p)return;for(let i=0;i<rd.p.length-1;i++){const a=rd.p[i],b=rd.p[i+1];if(Math.max(a[1],b[1])<300||Math.min(a[0],b[0])>260||Math.max(a[0],b[0])<-560)continue;CR.push([a,b,rd.w/2])}});
   const dSeg=(x,n,a,b)=>{const dx=b[0]-a[0],dn=b[1]-a[1],l2=dx*dx+dn*dn||1,t=Math.max(0,Math.min(1,((x-a[0])*dx+(n-a[1])*dn)/l2));return Math.hypot(a[0]+dx*t-x,a[1]+dn*t-n)};
-  const onRoad=(x,n)=>{if(CR.some(([a,b,h])=>dSeg(x,n,a,b)<h+0.5))return true;const gx=Math.floor((x-RG.x0)/RG.st),gn=Math.floor((n-RG.n0)/RG.st);if(gx<0||gn<0||gx>=RG.nx||gn>=RG.nn)return false;const k=gn*RG.nx+gx;return RG.d[k]<=0.001&&RG.c[k]>=1};/* גם מדרכה או שביל שכבר מצוירים בדגם */
+  /* 167.1 מהירות: הקטעים נשמרים ברשת של 20 מ׳, וכל נקודה נבדקת רק מול הקטעים שליד המשבצת שלה. אותה תשובה, בלי לעבור על כל כבישי העיר בכל נקודה */
+  const CRG=new Map(),CRS=20,crK=(i,j)=>i*100003+j;CR.forEach(c=>{const[a,b,h]=c,m=h+0.5;for(let i=Math.floor((Math.min(a[0],b[0])-m)/CRS);i<=Math.floor((Math.max(a[0],b[0])+m)/CRS);i++)for(let j=Math.floor((Math.min(a[1],b[1])-m)/CRS);j<=Math.floor((Math.max(a[1],b[1])+m)/CRS);j++){const k=crK(i,j);let L=CRG.get(k);if(!L)CRG.set(k,L=[]);L.push(c)}});
+  const onRoad=(x,n)=>{const L=CRG.get(crK(Math.floor(x/CRS),Math.floor(n/CRS)));if(L&&L.some(([a,b,h])=>dSeg(x,n,a,b)<h+0.5))return true;const gx=Math.floor((x-RG.x0)/RG.st),gn=Math.floor((n-RG.n0)/RG.st);if(gx<0||gn<0||gx>=RG.nx||gn>=RG.nn)return false;const k=gn*RG.nx+gx;return RG.d[k]<=0.001&&RG.c[k]>=1};/* גם מדרכה או שביל שכבר מצוירים בדגם */
   const inB=(x,n)=>{const L=CB.b.get(cbK(Math.floor(x/CB.st),Math.floor(n/CB.st)));if(!L)return false;for(const o of L){if(x<o.xa||x>o.xb||n<o.na||n>o.nb)continue;if(inPoly(x,n,o.p))return true}return false};
   const ROCKX=x=>(x>-335&&x<-175)||(x>15&&x<115);/* 📜 סלע ליד יסוד החומה בתמונות (-255,543) ו־(56,633); 💡 אורך הקטעים בקירוב */
   const gy=(x,n)=>{const t=(typeof TMESH!=="undefined"&&TMESH&&TMESH.ready)?TMESH.y(x,n):NaN;return Math.max(isNaN(t)?TY(x,n):t,H(x,n))};
