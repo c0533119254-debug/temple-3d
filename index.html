@@ -9984,11 +9984,11 @@ const VILP=[[-560,-1100],[1700,-1100],[1700,-3000],[720,-3000],[650,-2700],[500,
      המדרון המערבי (הכנסיות, גת שמנים) ממערב ל־x=500 לא בגבול. בית גדול (מלון שבעת הקשתות, אוגוסטה ויקטוריה, מעלה הזיתים) לא מקבל סגנון כפר */
   VILZ=(x,n)=>(n<=-1100&&n>-3000&&x>-560&&inPoly(x,n,VILP))||(n>-1100&&n<850&&x>470&&inPoly(x,n,VILP2));
 const polyArea=P=>{let a=0;for(let i=0;i<P.length;i++){const q0=P[i],q1=P[(i+1)%P.length];a+=q0[0]*q1[1]-q1[0]*q0[1]}return Math.abs(a)/2};
-/* 164.0/164.2: מיכלי מים ודודי שמש על גגות הכפר (InstancedMesh, שלוש קריאות ציור לכל קבוצה) */
+/* 164.0/164.2: מיכלי מים ודודי שמש על גגות הכפר (InstancedMesh, שלוש קריאות ציור לכל קבוצה). 164.3: פחות פאות לגליל (7 ו־6, הדוד בלי מכסים), כדי להישאר בתקציב המשולשים */
 function svTanks(L,inf){if(!L.length)return;const d=new THREE.Object3D(),SOL=L.filter(q=>q[3]>0.4),cc=new THREE.Color();
-  const tk=new THREE.InstancedMesh(new THREE.CylinderGeometry(0.55,0.55,1.2,10),new THREE.MeshStandardMaterial({roughness:0.6,envMapIntensity:0.3}),L.length);
+  const tk=new THREE.InstancedMesh(new THREE.CylinderGeometry(0.55,0.55,1.2,7),new THREE.MeshStandardMaterial({roughness:0.6,envMapIntensity:0.3}),L.length);
   L.forEach((q,i)=>{d.rotation.set(0,0,0);d.position.set(q[0],q[1]+0.6,-q[2]);d.scale.set(1,1,1);d.updateMatrix();tk.setMatrixAt(i,d.matrix);cc.setHex(q[3]*7%1<0.62?0x26282a:0xe8e6df);tk.setColorAt(i,cc)});
-  const pn=new THREE.InstancedMesh(new THREE.BoxGeometry(1.0,0.06,1.9),new THREE.MeshStandardMaterial({color:0x2c3a4c,roughness:0.35,metalness:0.4}),Math.max(1,SOL.length)),bl=new THREE.InstancedMesh(new THREE.CylinderGeometry(0.28,0.28,1.4,10),new THREE.MeshStandardMaterial({color:0xdedbd2,roughness:0.5}),Math.max(1,SOL.length));
+  const pn=new THREE.InstancedMesh(new THREE.BoxGeometry(1.0,0.06,1.9),new THREE.MeshStandardMaterial({color:0x2c3a4c,roughness:0.35,metalness:0.4}),Math.max(1,SOL.length)),bl=new THREE.InstancedMesh(new THREE.CylinderGeometry(0.28,0.28,1.4,6,1,true),new THREE.MeshStandardMaterial({color:0xdedbd2,roughness:0.5}),Math.max(1,SOL.length));
   pn.count=bl.count=SOL.length;SOL.forEach((q,i)=>{const x=q[0]+1.3,z=-q[2];d.rotation.set(0.7,0,0);d.position.set(x,q[1]+0.75,z);d.updateMatrix();pn.setMatrixAt(i,d.matrix);d.rotation.set(0,0,Math.PI/2);d.position.set(x,q[1]+1.55,z-0.75);d.updateMatrix();bl.setMatrixAt(i,d.matrix)});
   [tk,pn,bl].forEach(m=>{m.castShadow=true;m.receiveShadow=true;m.userData=inf;WG.add(m);PICK.push(m)});return SOL.length}
 const SILZ=(()=>{const K=KIDRON.filter(q=>q[1]<-150&&q[1]>-1150).map(q=>[q[0],q[1]]).sort((a,b)=>b[1]-a[1]);const kx=n=>{for(let i=0;i<K.length-1;i++){const a=K[i],b=K[i+1];if(n<=a[1]&&n>=b[1]){const t=(a[1]-n)/((a[1]-b[1])||1);return a[0]+(b[0]-a[0])*t}}return 1e9};return(x,n,ar)=>(n<-200&&n>-1100&&x<950&&x>kx(n)+4)||(VILZ(x,n)&&!(ar>=400&&n>-1100))})();
