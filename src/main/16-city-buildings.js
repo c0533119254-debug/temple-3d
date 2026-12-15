@@ -37,7 +37,18 @@ function jdetail(x,img,px,W,Hh,base){if(!img)return;x.fillStyle=base;x.fillRect(
 /* 162.0: הרובע הארמני (בקירוב): בתוך החומות, מדרום לרחוב דוד ומערבית לשער ציון, בלי המצודה. 💡 הגבול המדויק בהערכה */
 const ARMQ=(x,n)=>x<-540&&n<-168&&Math.hypot(x+680,n+190)>55&&inPoly(x,n,OLD);
 /* 164.0: סילוואן וראס אל־עמוד — ממזרח לקו התחתית של נחל קדרון (KIDRON), מדרום להר הבית ועד עמק הקדרון בדרום. 💡 הגבול בקירוב */
-const SILZ=(()=>{const K=KIDRON.filter(q=>q[1]<-150&&q[1]>-1150).map(q=>[q[0],q[1]]).sort((a,b)=>b[1]-a[1]);const kx=n=>{for(let i=0;i<K.length-1;i++){const a=K[i],b=K[i+1];if(n<=a[1]&&n>=b[1]){const t=(a[1]-n)/((a[1]-b[1])||1);return a[0]+(b[0]-a[0])*t}}return 1e9};return(x,n)=>n<-200&&n>-1100&&x<950&&x>kx(n)+4})();
+/* 164.2 (האופק הדרומי): הכפרים שמדרום לסילוואן — מזרח אבו טור, דרום סילוואן וראס אל־עמוד, וג׳בל מוכבר עד מתחת לטיילת ארמון הנציב.
+   📜 הגבול צויר לפי צילום הלוויין (Esri, 2026): בתים קטנים בהירים בצפיפות, בלי שורות בנייני דירות. תלפיות מזרח, היער שמתחת לטיילת ומתחם ארמון הנציב מחוץ לגבול.
+   💡 הקו עצמו מקורב (כ־50 מ׳), ולכן בנוסף רק בית קטן (עד 400 מ״ר) מקבל את סגנון הכפר */
+const VILP=[[-560,-1100],[1700,-1100],[1700,-3000],[720,-3000],[650,-2700],[500,-2560],[250,-2480],[0,-2450],[-250,-2300],[-250,-2050],[-450,-1850],[-560,-1750]],VILZ=(x,n)=>n<=-1100&&n>-3000&&x>-560&&inPoly(x,n,VILP);
+/* 164.0/164.2: מיכלי מים ודודי שמש על גגות הכפר (InstancedMesh, שלוש קריאות ציור לכל קבוצה) */
+function svTanks(L,inf){if(!L.length)return;const d=new THREE.Object3D(),SOL=L.filter(q=>q[3]>0.4),cc=new THREE.Color();
+  const tk=new THREE.InstancedMesh(new THREE.CylinderGeometry(0.55,0.55,1.2,10),new THREE.MeshStandardMaterial({roughness:0.6,envMapIntensity:0.3}),L.length);
+  L.forEach((q,i)=>{d.rotation.set(0,0,0);d.position.set(q[0],q[1]+0.6,-q[2]);d.scale.set(1,1,1);d.updateMatrix();tk.setMatrixAt(i,d.matrix);cc.setHex(q[3]*7%1<0.62?0x26282a:0xe8e6df);tk.setColorAt(i,cc)});
+  const pn=new THREE.InstancedMesh(new THREE.BoxGeometry(1.0,0.06,1.9),new THREE.MeshStandardMaterial({color:0x2c3a4c,roughness:0.35,metalness:0.4}),Math.max(1,SOL.length)),bl=new THREE.InstancedMesh(new THREE.CylinderGeometry(0.28,0.28,1.4,10),new THREE.MeshStandardMaterial({color:0xdedbd2,roughness:0.5}),Math.max(1,SOL.length));
+  pn.count=bl.count=SOL.length;SOL.forEach((q,i)=>{const x=q[0]+1.3,z=-q[2];d.rotation.set(0.7,0,0);d.position.set(x,q[1]+0.75,z);d.updateMatrix();pn.setMatrixAt(i,d.matrix);d.rotation.set(0,0,Math.PI/2);d.position.set(x,q[1]+1.55,z-0.75);d.updateMatrix();bl.setMatrixAt(i,d.matrix)});
+  [tk,pn,bl].forEach(m=>{m.castShadow=true;m.receiveShadow=true;m.userData=inf;WG.add(m);PICK.push(m)});return SOL.length}
+const SILZ=(()=>{const K=KIDRON.filter(q=>q[1]<-150&&q[1]>-1150).map(q=>[q[0],q[1]]).sort((a,b)=>b[1]-a[1]);const kx=n=>{for(let i=0;i<K.length-1;i++){const a=K[i],b=K[i+1];if(n<=a[1]&&n>=b[1]){const t=(a[1]-n)/((a[1]-b[1])||1);return a[0]+(b[0]-a[0])*t}}return 1e9};return(x,n)=>(n<-200&&n>-1100&&x<950&&x>kx(n)+4)||VILZ(x,n)})();
 function facadeTex(old){const W=1024,Hh=512,bw=256,fh=128,arm=old===2,vil=old===3;let r;
   /* 164.0 (סילוואן וראס אל־עמוד, לפי תמונות Mapillary): בתי כפר במדרון. חלונות קטנים ומרובעים, רובם עם סורג, חלקם עם תריס מתכת צבוע, ומפרצים בלי חלון. כתמי טיח על האבן */
   const vilBlank=(f,b)=>((f*7+b*13+f*b*5)%10)<(f===3?6:4);
@@ -139,12 +150,7 @@ const SUKC={roofs:[],apply:null,heads:null};const PESC={b:[],apply:null};const R
   {const d=new THREE.Object3D();
     if(DOMES.length){const dm=new THREE.InstancedMesh(new THREE.SphereGeometry(1,14,7,0,Math.PI*2,0,Math.PI/2),new THREE.MeshStandardMaterial({color:0xcfc4ad,roughness:0.9,envMapIntensity:0.3}),DOMES.length);DOMES.forEach((q,i)=>{d.position.set(q[0],q[1]-0.1,-q[2]);d.scale.set(q[3],q[3]*0.62,q[3]);d.updateMatrix();dm.setMatrixAt(i,d.matrix)});dm.castShadow=true;dm.receiveShadow=true;WG.add(dm)}
     /* 164.0: מיכלי מים ודודי שמש על גגות סילוואן וראס אל־עמוד (תמונות Mapillary). מיכל עומד שחור או לבן, ובחלק מהגגות גם קולט שמש פונה דרומה עם דוד שוכב מעליו */
-    if(SVT.length){const SOL=SVT.filter(q=>q[3]>0.4),inf={n:"מיכלי מים ודודי שמש",r:"תמונות Mapillary (2016) מעל עיר דוד",t:"📜 על הגגות השטוחים בסילוואן ובראס אל־עמוד יש מיכלי מים ודודי שמש, כמו בתמונות הרחוב. 💡 המספר והמקום על כל גג הם הערכה."};
-      const tk=new THREE.InstancedMesh(new THREE.CylinderGeometry(0.55,0.55,1.2,10),new THREE.MeshStandardMaterial({roughness:0.6,envMapIntensity:0.3}),SVT.length),cc=new THREE.Color();
-      SVT.forEach((q,i)=>{d.rotation.set(0,0,0);d.position.set(q[0],q[1]+0.6,-q[2]);d.scale.set(1,1,1);d.updateMatrix();tk.setMatrixAt(i,d.matrix);cc.setHex(q[3]*7%1<0.62?0x26282a:0xe8e6df);tk.setColorAt(i,cc)});
-      const pn=new THREE.InstancedMesh(new THREE.BoxGeometry(1.0,0.06,1.9),new THREE.MeshStandardMaterial({color:0x2c3a4c,roughness:0.35,metalness:0.4}),Math.max(1,SOL.length)),bl=new THREE.InstancedMesh(new THREE.CylinderGeometry(0.28,0.28,1.4,10),new THREE.MeshStandardMaterial({color:0xdedbd2,roughness:0.5}),Math.max(1,SOL.length));
-      pn.count=bl.count=SOL.length;SOL.forEach((q,i)=>{const x=q[0]+1.3,z=-q[2];d.rotation.set(0.7,0,0);d.position.set(x,q[1]+0.75,z);d.updateMatrix();pn.setMatrixAt(i,d.matrix);d.rotation.set(0,0,Math.PI/2);d.position.set(x,q[1]+1.55,z-0.75);d.updateMatrix();bl.setMatrixAt(i,d.matrix)});d.rotation.set(0,0,0);
-      [tk,pn,bl].forEach(m=>{m.castShadow=true;m.receiveShadow=true;m.userData=inf;WG.add(m);PICK.push(m)});window.__SIL164={tanks:SVT.length,solar:SOL.length,stepped:SVS}}
+    if(SVT.length){const ns=svTanks(SVT,{n:"מיכלי מים ודודי שמש",r:"תמונות Mapillary (2016) מעל עיר דוד",t:"📜 על הגגות השטוחים בסילוואן, בראס אל־עמוד ובג׳בל מוכבר יש מיכלי מים ודודי שמש, כמו בתמונות הרחוב. 💡 המספר והמקום על כל גג הם הערכה."});window.__SIL164={tanks:SVT.length,solar:ns,stepped:SVS}}
     ;}
   const BUD={n:"בתי העיר",r:"עיריית ירושלים — שכבת הבניינים 2022; השלמות מ־OpenStreetMap",t:"📜 כ־11,000 בניינים, כל אחד במקום, בצורה ובגובה האמיתיים שלו, לפי המדידה של עיריית ירושלים (2022). איפה שאין מדידה, הנתונים מ־OpenStreetMap. מבנים לשימור מסומנים באבן עתיקה כהה יותר, עם חלונות קשתיים."};wms.forEach(m=>{m.castShadow=true;m.receiveShadow=true;m.userData=BUD;WG.add(m);PICK.push(m)});
   const plain=new THREE.MeshStandardMaterial({color:0xe3d9c4,roughness:0.95,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2});
@@ -158,7 +164,7 @@ const SUKC={roofs:[],apply:null,heads:null};const PESC={b:[],apply:null};const R
     gx.save();try{gx.filter="blur("+(SMALL?1:2)+"px)"}catch(e){}gx.globalAlpha=0.88;gx.drawImage(mk,0,0);gx.restore();GROUND.poly(OLD,"rgba(196,186,166,0.75)");
     gx.save();gx.lineCap="round";gx.lineJoin="round";ROADS.forEach(rd=>{gx.strokeStyle=rd.c===4?"rgba(190,182,166,0.9)":"rgba(176,170,160,0.95)";gx.lineWidth=(rd.w+(rd.c>=1&&rd.c<4?5:2.5))*k;gx.beginPath();rd.p.forEach((q,i)=>{const pp=GROUND.P(q[0],q[1]);i?gx.lineTo(pp[0],pp[1]):gx.moveTo(pp[0],pp[1])});gx.stroke()});gx.restore();GROUND.update()}
   // night: lit windows
-  {BLDMAT=MATN;BLDMAT.userData.twin=MATO}
+  {BLDMAT=MATN;BLDMAT.userData.twin=MATO;BLDMAT.userData.vil=MATV}
 })();
 
 // ---- real trees, cemeteries and terrace walls (OpenStreetMap) ----
@@ -528,9 +534,27 @@ setTimeout(()=>{fetch(SMALL?"bld_outer_s.bin":"bld_outer.bin").then(r=>r.ok?r.ar
     if(!sw){const e=W/2,R1=X(Math.min(um,u0+e),vm,rh),R2=X(Math.max(um,u1-e),vm,rh);T=[[A,B,R2],[A,R2,R1],[C,D,R1],[C,R1,R2],[B,C,R2],[D,A,R1]]}
     else{const e=L/2,R1=X(um,Math.min(vm,v0+e),rh),R2=X(um,Math.max(vm,v1-e),rh);T=[[B,C,R2],[B,R2,R1],[D,A,R1],[D,R1,R2],[A,B,R1],[C,D,R2]]}
     T.forEach(t=>t.forEach(q=>{R.push(q[0],q[1],q[2]);RC.push(c.r,c.g,c.b)}))};
+  /* 164.2 (האופק הדרומי): בתים קטנים בכפרים שמדרום לסילוואן ובג׳בל מוכבר נבנים כמו בסילוואן (164.0): אבן בהירה, טיח לבן או בגוון חול, חלונות קטנים עם תריסים וסורגים, מעקה גג,
+     בית מדורג במדרון תלול (החצי שבמורד נמוך בקומה), ועל הגג מיכלי מים ודודי שמש. קודם כולם היו קופסאות בצבע אחד. 💡 הגוונים והמיכלים לפי התמונות מסילוואן; קו החלוקה של בית מדורג הוא הערכה */
+  const VQ={p:[],u:[],c:[]},VT=[],vr=rng(1642),vc=new THREE.Color();let VS=0,VN=0;
+  const skyVil=(P,cx,cn,lo,hi,fl)=>{VN++;const nv=P.length,y0=lo-1.5,y1=Math.max(hi+2.5,(lo+hi)/2+fl*3.2),pk=vr();
+    if(pk<0.55)vc.setRGB(1.06,1.0,0.9);else if(pk<0.8)vc.setRGB(1.14,1.12,1.07);else if(pk<0.9)vc.setRGB(1.1,0.96,0.84);else vc.setRGB(0.92,0.92,0.9);vc.multiplyScalar(0.92+vr()*0.14);const c=[vc.r,vc.g,vc.b];
+    let PARTS=[[P,y1,null]];
+    if(hi-lo>2.2&&y1-hi>3.2){const gx=H(cx+3,cn)-H(cx-3,cn),gn=H(cx,cn+3)-H(cx,cn-3),gl=Math.hypot(gx,gn);
+      if(gl>0.3){const ux=gx/gl,un=gn/gl,f=q=>(q[0]-cx)*ux+(q[1]-cn)*un,clip=sg=>{const o=[];for(let i=0;i<nv;i++){const a=P[i],b=P[(i+1)%nv],fa=sg*f(a),fb=sg*f(b);if(fa>=0)o.push(a);if((fa>=0)!==(fb>=0)){const t=fa/(fa-fb);o.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t])}}return o};
+        const U=clip(1),D=clip(-1);if(U.length>=3&&D.length>=3){let gm=-1e9;D.forEach(q=>{gm=Math.max(gm,H(q[0],q[1]))});const yd=Math.max(y1-3,gm+3);if(yd<y1-1){PARTS=[[U,y1,f,yd],[D,yd,f]];VS++}}}}
+    let L=0;PARTS.forEach(([pp,yt,cf,yd])=>{const m=pp.length,yw=yt-0.9;for(let i=0;i<m;i++){const q0=pp[i],q1=pp[(i+1)%m],l=Math.hypot(q1[0]-q0[0],q1[1]-q0[1]);
+        let yb=y0;if(cf&&Math.abs(cf(q0))<0.05&&Math.abs(cf(q1))<0.05){if(yd===undefined){L+=l;continue}yb=yd-1}
+        const W=[[q0[0],yb,-q0[1],L,(yb-lo)/12],[q1[0],yb,-q1[1],L+l,(yb-lo)/12],[q1[0],yw,-q1[1],L+l,(yw-lo)/12],[q0[0],yw,-q0[1],L,(yw-lo)/12]],R=[[q0[0],yw,-q0[1],L,0.93],[q1[0],yw,-q1[1],L+l,0.93],[q1[0],yt,-q1[1],L+l,0.995],[q0[0],yt,-q0[1],L,0.995]];
+        [0,1,2,0,2,3].forEach(j=>{let q=W[j];VQ.p.push(q[0],q[1],q[2]);VQ.u.push(q[3]/24,q[4]);VQ.c.push(c[0],c[1],c[2]);q=R[j];VQ.p.push(q[0],q[1],q[2]);VQ.u.push(q[3]/24,q[4]);VQ.c.push(c[0]*1.05,c[1]*1.05,c[2]*1.05)});L+=l}
+      let tr;try{tr=THREE.ShapeUtils.triangulateShape(pp.map(q=>new THREE.Vector2(q[0],q[1])),[])}catch(e){tr=[]}
+      tr.forEach(t=>{const a=pp[t[0]],b=pp[t[1]],d=pp[t[2]],cw=(b[0]-a[0])*(d[1]-a[1])-(b[1]-a[1])*(d[0]-a[0])<0;(cw?[a,d,b]:[a,b,d]).forEach(q=>{VQ.p.push(q[0],yw,-q[1]);VQ.u.push(0.5,0.96);VQ.c.push(c[0]*0.86,c[1]*0.86,c[2]*0.86)})});
+      if(SMALL)return;let xa=1e9,xb=-1e9,na=1e9,nb=-1e9;pp.forEach(q=>{xa=Math.min(xa,q[0]);xb=Math.max(xb,q[0]);na=Math.min(na,q[1]);nb=Math.max(nb,q[1])});const ext=Math.min(xb-xa,nb-na);if(ext<4.5)return;
+      const k=(ext>11?2:1)+(vr()<0.35?1:0);for(let q=0;q<k;q++){const tx=xa+1.6+vr()*(xb-xa-3.2),tn=na+1.6+vr()*(nb-na-3.2);if(!inPoly(tx,tn,pp)||!inPoly(tx+1.3,tn+1.3,pp)||!inPoly(tx-1.3,tn-1.3,pp))continue;VT.push([tx,yw,tn,vr()])}})};
   while(o+2<=ab.byteLength){const f0=v.getUint8(o),fl=f0&127,hip=f0>127,nv=v.getUint8(o+1);o+=2;const P=[];for(let i=0;i<nv;i++){P.push([v.getInt16(o,true)/2,v.getInt16(o+2,true)/2]);o+=4}bi++;
     let cx=0,cn=0,lo=1e9,hi=-1e9;P.forEach(q=>{cx+=q[0];cn+=q[1];const h=H(q[0],q[1]);lo=Math.min(lo,h);hi=Math.max(hi,h)});cx/=nv;cn/=nv;
     if(bldTop(cx,cn)>-1e3||STQ.clear(cx,cn))continue;
+    if(!hip&&VILZ(cx,cn)){let ar=0;for(let i=0;i<nv;i++){const q0=P[i],q1=P[(i+1)%nv];ar+=q0[0]*q1[1]-q1[0]*q0[1]}if(Math.abs(ar)/2<400){skyVil(P,cx,cn,lo,hi,fl);continue}}
     const G=Q[Math.abs(cx)>Math.abs(cn)?(cx>0?0:1):(cn>0?2:3)],y0=lo-1.5,y1=Math.max(hi+2.5,(lo+hi)/2+fl*3.2),r=0.84+0.1*rnd(bi),c=[r,r*(0.97+0.03*rnd(bi+7)),r*(0.9+0.06*rnd(bi+3))];
     for(let i=0;i<nv;i++){const a=P[i],b=P[(i+1)%nv],L=Math.hypot(b[0]-a[0],b[1]-a[1])/16,vt=(y1-y0)/12.8;
       G.p.push(a[0],y0,-a[1],b[0],y0,-b[1],b[0],y1,-b[1],a[0],y0,-a[1],b[0],y1,-b[1],a[0],y1,-a[1]);G.u.push(0,0,L,0,L,vt,0,0,L,vt,0,vt);for(let k=0;k<6;k++)G.c.push(c[0],c[1],c[2])}
@@ -540,6 +564,10 @@ setTimeout(()=>{fetch(SMALL?"bld_outer_s.bin":"bld_outer.bin").then(r=>r.ok?r.ar
     TR.forEach(t=>{const a=P[t[0]],b=P[t[1]],d=P[t[2]],cw=(b[0]-a[0])*(d[1]-a[1])-(b[1]-a[1])*(d[0]-a[0])<0;(cw?[a,d,b]:[a,b,d]).forEach(q=>{G.p.push(q[0],y1,-q[1]);G.u.push(0.125,0.985);G.c.push(c[0]*0.93,c[1]*0.93,c[2]*0.93)})})}
   Q.forEach(G=>{if(!G.p.length)return;const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(G.p,3));g.setAttribute("uv",new THREE.Float32BufferAttribute(G.u,2));g.setAttribute("color",new THREE.Float32BufferAttribute(G.c,3));g.computeVertexNormals();g.computeBoundingSphere();
     const m=new THREE.Mesh(g,mat);m.name="skylineBld";m.matrixAutoUpdate=false;m.updateMatrix();m.userData={n:"השכונות מסביב",r:"Overture Maps (OpenStreetMap, Microsoft ML Buildings), ODbL",t:"📜 טביעות הרגל של הבניינים מחוץ לאזור המפורט. 💡 הגובה משוער לפי השטח, חוץ מבניינים שמספר הקומות שלהם מסומן במפה."};WG.add(m)})
+  if(VQ.p.length){const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(VQ.p,3));g.setAttribute("uv",new THREE.Float32BufferAttribute(VQ.u,2));g.setAttribute("color",new THREE.Float32BufferAttribute(VQ.c,3));g.computeVertexNormals();g.computeBoundingSphere();
+    const m=new THREE.Mesh(g,(BLDMAT&&BLDMAT.userData.vil)||mat);m.name="skylineVil";m.matrixAutoUpdate=false;m.updateMatrix();m.receiveShadow=true;m.userData={n:"הכפרים מדרום לעיר: ג׳בל מוכבר, מזרח אבו טור ודרום סילוואן",r:"Overture Maps (OpenStreetMap, Microsoft ML Buildings), ODbL · צילום לוויין Esri",t:"📜 טביעות הרגל של הבתים, והגבול של הכפרים לפי צילום הלוויין. 💡 הגובה, הגוונים ומיכלי המים על הגגות הם הערכה לפי התמונות מסילוואן."};WG.add(m);PICK.push(m);
+    svTanks(VT,{n:"מיכלי מים ודודי שמש",r:"תמונות Mapillary מסילוואן",t:"📜 על הגגות השטוחים בג׳בל מוכבר ובאבו טור יש מיכלי מים ודודי שמש, כמו בסילוואן. 💡 המספר והמקום על כל גג הם הערכה."})}
+  window.__VIL164={houses:VN,stepped:VS,tanks:VT.length};
   /* 147.0: הגגות, חומר אחד לכל ארבעת החלקים, כמו הגגות שבאזור המפורט */
   const RM=new THREE.MeshStandardMaterial({vertexColors:true,roughness:0.85,side:THREE.DoubleSide,envMapIntensity:0.3});
   Q.forEach(G=>{if(!G.r.length)return;const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(G.r,3));g.setAttribute("color",new THREE.Float32BufferAttribute(G.rc,3));g.computeVertexNormals();g.computeBoundingSphere();
