@@ -112,9 +112,8 @@ async function run(dev, q) {
   pg.on("pageerror", (e) => errs.push(String(e).slice(0, 300)));
   const t0 = Date.now();
   await pg.goto(base, { timeout: 120000, waitUntil: "domcontentloaded" });
-  await pg.waitForSelector("#enterBtn", { state: "visible", timeout: 600000 });
+  await pg.waitForFunction(() => !document.getElementById("loading"), null, { timeout: 600000 }); // 167.5: אין כפתור כניסה, נכנסים לבד
   const enterMs = Date.now() - t0;
-  await pg.click("#enterBtn");
   const v = await views(pg, q ? dev + "-high" : dev);
   await browser.close();
   return { dev, q: q || "auto", enterMs, errs, ...v };
@@ -137,7 +136,7 @@ async function run(dev, q) {
   const all = { phone, desktop, high, fails };
   fs.writeFileSync(path.join(OUT, "perf.json"), JSON.stringify(all, null, 2));
   const line = (dev, r) => ["opening", "shoeva", "city"].map((k) => `| ${dev} | ${k} | ${r[k].triangles} | ${r[k].calls} | ${r[k].dpr} | ${r[k].ql} |`).join("\n");
-  const report = ["# תקציב ציור", "", "בלי כרטיס מסך. לא נמדדו כאן פריימים לשנייה של טלפון אמיתי.", "", "| מכשיר | מבט | משולשים | קריאות | פיקסלים | איכות |", "|---|---|---:|---:|---:|---|", line("טלפון", phone), line("מחשב", desktop), line("טלפון גבוה", high), "", "קהל שואבה בטלפון: " + (phone.shoeva.shoe && phone.shoeva.shoe.crowd) + ", במחשב: " + (desktop.shoeva.shoe && desktop.shoeva.shoe.crowd), "כניסה עד הכפתור, שניות: טלפון " + Math.round(phone.enterMs / 1000) + ", מחשב " + Math.round(desktop.enterMs / 1000), fails.length ? "\nחריגות:\n- " + fails.join("\n- ") : "\nבתוך התקציב.", ""].join("\n");
+  const report = ["# תקציב ציור", "", "בלי כרטיס מסך. לא נמדדו כאן פריימים לשנייה של טלפון אמיתי.", "", "| מכשיר | מבט | משולשים | קריאות | פיקסלים | איכות |", "|---|---|---:|---:|---:|---|", line("טלפון", phone), line("מחשב", desktop), line("טלפון גבוה", high), "", "קהל שואבה בטלפון: " + (phone.shoeva.shoe && phone.shoeva.shoe.crowd) + ", במחשב: " + (desktop.shoeva.shoe && desktop.shoeva.shoe.crowd), "טעינה עד הכניסה, שניות: טלפון " + Math.round(phone.enterMs / 1000) + ", מחשב " + Math.round(desktop.enterMs / 1000), fails.length ? "\nחריגות:\n- " + fails.join("\n- ") : "\nבתוך התקציב.", ""].join("\n");
   fs.writeFileSync(path.join(OUT, "report.md"), report);
   console.log(report);
   if (fails.length) process.exit(1);
