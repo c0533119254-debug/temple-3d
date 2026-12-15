@@ -354,7 +354,7 @@ function clip(P,U,M,own,outP,outU,t,R){
     /* כביש אחר ליד הנקודה הוא צומת, אלא אם הוא ההמשך של אותו רחוב (קו המפה נחתך לכמה קטעים): אז הוא באותו כיוון ומתחיל או נגמר שם */
     const dirAt=(o,x,n)=>{const p=car[o].p;let bi=0,bd=1e9;for(let i=0;i<p.length;i++){const d=Math.hypot(p[i][0]-x,p[i][1]-n);if(d<bd){bd=d;bi=i}}const a=p[Math.max(0,bi-1)],b=p[Math.min(p.length-1,bi+1)],L=Math.hypot(b[0]-a[0],b[1]-a[1])||1;return[(b[0]-a[0])/L,(b[1]-a[1])/L,bi===0||bi===p.length-1]};
     const cross=(x,n,k,o)=>{const A=dirAt(k,x,n),B=dirAt(o,x,n);return!(B[2]&&Math.abs(A[0]*B[0]+A[1]*B[1])>0.9)};
-    car.forEach((rd,k)=>{if(rd.c<2||rd.p.length<2)return;const P=rd.p,C=[0];for(let i=1;i<P.length;i++)C.push(C[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));const TL=C[C.length-1];if(TL<20)return;
+    car.forEach((rd,k)=>{if(rd.c<2||rd.p.length<2||rd.l===1)return;/* 165.4: בכביש חד־סטרי עם נתיב אחד (אטלס ישראל) אין קו אמצע */const P=rd.p,C=[0];for(let i=1;i<P.length;i++)C.push(C[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));const TL=C[C.length-1];if(TL<20)return;
       let seg=0;const at=d=>{while(seg>0&&C[seg]>d)seg--;while(seg<P.length-2&&C[seg+1]<d)seg++;const L=C[seg+1]-C[seg]||1,t=Math.max(0,Math.min(1,(d-C[seg])/L));return[P[seg][0]+(P[seg+1][0]-P[seg][0])*t,P[seg][1]+(P[seg+1][1]-P[seg][1])*t,yAt(rd,seg)*(1-t)+yAt(rd,seg+1)*t-0.04]};
       const half=rd.w/2,clear=(x,n)=>{for(const o of others(x,n,k,half+4)){if(!cross(x,n,k,o))continue;return false}return true};
       for(let d=6;d+3<=TL-6;d+=9){const A=at(d),B=at(d+3);if(!clear(A[0],A[1])||!clear(B[0],B[1]))continue;dash.push([(A[0]+B[0])/2,(A[2]+B[2])/2,(A[1]+B[1])/2,Math.atan2(B[1]-A[1],B[0]-A[0])])}});
