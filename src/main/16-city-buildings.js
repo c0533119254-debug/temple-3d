@@ -305,7 +305,7 @@ TMESH.clip=(P,U,M,own,outP,outU,t,R)=>{/* P: 9 מספרים, U: 6 */const go=(p,
    st.cells=M.size;st.ms=Math.round(performance.now()-t0);__v6=Object.assign(__v6||{},{layerClip:st})}
   /* v116: רישום המשטחים שהולכים עליהם, והתאמת הקרקע אל הכבישים */
   {const F=G=>{const P=G.p;for(let t=0;t+8<P.length;t+=9)WALKG.tri(P[t],P[t+1],P[t+2],P[t+3],P[t+4],P[t+5],P[t+6],P[t+7],P[t+8])};F(geo.p);F(geo.s);
-   const t0=performance.now();TMESH.roads=geo.a.p.concat(geo.p.p,geo.s.p);/* v116: כל סוגי הכבישים יחד — אחרת הרמת הקרקע מתחת לאחד מכסה את השני */const c1=TMESH.conform(TMESH.roads,{lo:0.1,hi:0.45});TMESH.ready=true;__v6=Object.assign(__v6||{},{conformRoads:c1,conformMs:Math.round(performance.now()-t0)})}
+   const t0=performance.now();TMESH.roads=geo.a.p.concat(geo.p.p,geo.s.p);/* v116: כל סוגי הכבישים יחד — אחרת הרמת הקרקע מתחת לאחד מכסה את השני */const c1=TMESH.conform(TMESH.roads,{lo:0.1,hi:0.45,keepLo:0.03});/* 167.3: keepLo = ה-lo של הקריאה השנייה בקובץ 24 (מסילה + כבישים) */TMESH.roadRest=c1.rest;TMESH.ready=true;__v6=Object.assign(__v6||{},{conformRoads:c1,conformMs:Math.round(performance.now()-t0)})}
   // Exact road-surface overlap: the grid finds candidates, not coverage.
   {const started=performance.now(),M=new Map(),P=[],U=[];
 function raster(M,P,t,own){
