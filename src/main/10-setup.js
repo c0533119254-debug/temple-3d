@@ -1,7 +1,10 @@
 <script>
 (async function(){
 let __v6={}; /* 117: נתוני המדידה נשארים פנימיים, לא על window */
-const __Q=[];let __DONE=false;const __AFTER=f=>__DONE?f():__Q.push(f);const __Y=p=>new Promise(r=>{const l=document.getElementById("loading");if(l){l.style.setProperty("--p",p+"%");const t=l.querySelector("b");if(t)t.textContent=p+"%"}requestAnimationFrame(()=>setTimeout(r,0))});
+const __Q=[];let __DONE=false;const __AFTER=f=>__DONE?f():__Q.push(f);/* 167.6: פס הטעינה זז בקצב אחיד. לכל שלב נמדד איזה חלק מזמן הטעינה הוא לוקח (טלפון, 167.4), והפס נע בתנועת transform שהדפדפן מריץ גם כשהבנייה תופסת את הדף. המהירות מחושבת מהזמן שכבר עבר, כך שבמכשיר איטי הפס פשוט זז לאט יותר */
+const __YF={8:.032,27:.076,53:.114,56:.155,64:.184,75:.549,80:.716,84:.723,86:.724,93:.724,96:.725,98:.78},__YN=[8,27,53,56,64,75,80,84,86,93,96,98];
+window.__LBAR=(p,ms)=>{const l=document.getElementById("loading"),i=l&&l.querySelector(".ldbar i");if(!i)return;const f=p>=100?1:(__YF[p]||p/100),j=__YN.indexOf(p),fn=p>=100?1:(j>=0&&j<__YN.length-1?__YF[__YN[j+1]]:1),k=performance.now()/Math.max(f,0.02),d=ms!=null?ms:Math.max(300,Math.min(60000,(fn-f)*k));i.style.transition="transform "+Math.round(d)+"ms linear";i.style.transform="scaleX("+(ms!=null?f:fn).toFixed(4)+")"};
+const __Y=p=>new Promise(r=>{const l=document.getElementById("loading");if(l){l.style.setProperty("--p",p+"%");const t=l.querySelector("b");if(t)t.textContent=p+"%";try{window.__LBAR(p)}catch(e){}}requestAnimationFrame(()=>setTimeout(r,0))});
 const stage=document.getElementById("stage");
 if(!window.THREE||!THREE.OrbitControls||!THREE.Sky){if(window.__noGL)__noGL("lib");else document.getElementById("loading").textContent="לא הצלחתי לטעון את ספריית התלת־ממד.";return;}
 {let ok=false;try{const c=document.createElement("canvas");ok=!!(c.getContext("webgl2")||c.getContext("webgl")||c.getContext("experimental-webgl"))}catch(e){}if(!ok){if(window.__noGL)__noGL("probe");return}}

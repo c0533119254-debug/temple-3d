@@ -19,8 +19,7 @@ const ARGS = { args: ["--use-gl=swiftshader", "--enable-unsafe-swiftshader", "--
   pg.on("pageerror", (e) => errs.push(String(e).slice(0, 400)));
   await pg.addInitScript(() => { try { localStorage.setItem("tm_intro", "1"); } catch (e) {} });
   await pg.goto(URL, { timeout: 120000, waitUntil: "domcontentloaded" });
-  await pg.waitForSelector("#enterBtn", { state: "visible", timeout: 600000 });
-  await pg.click("#enterBtn");
+  await pg.waitForFunction(() => !document.getElementById("loading"), null, { timeout: 600000 }); // 167.5: אין כפתור כניסה, נכנסים לבד
   await pg.waitForTimeout(1500);
   await pg.evaluate(() => window.__STORY.start("sukkot"));
   await pg.waitForTimeout(800);

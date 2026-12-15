@@ -58,13 +58,12 @@ async function run(dev) {
   const step = async (name, fn) => { try { const note = await fn(); log(dev, true, name, note); return true; } catch (e) { log(dev, false, name, String(e.message || e).split("\n")[0].slice(0, 200)); await shot("fail-" + name.replace(/[\s:<>"|*?\r\n]+/g, "_")); return false; } };
 
   const t0 = Date.now();
-  await step("טעינה עד כפתור הכניסה", async () => {
+  await step("טעינה עד הכניסה (בלי כפתור)", async () => {
     await pg.goto(URL, { timeout: 120000, waitUntil: "domcontentloaded" });
-    await pg.waitForSelector("#enterBtn", { state: "visible", timeout: 600000 });
+    await pg.waitForFunction(() => !document.getElementById("loading"), null, { timeout: 600000 }); // 167.5: אין כפתור כניסה, נכנסים לבד
     return `${Math.round((Date.now() - t0) / 1000)} שניות (במכונת בדיקה בלי כרטיס מסך)`;
   });
   await step("כניסה וכרטיסי פתיחה", async () => {
-    await pg.click("#enterBtn");
     await pg.waitForSelector("#intro:not([hidden])", { timeout: 60000 });
     await pg.waitForTimeout(1500);
     const r = await pg.evaluate(() => { const b = document.querySelector("#intro .box").getBoundingClientRect(); const s = document.getElementById("stage").getBoundingClientRect(); return { top: b.top - s.top, h: s.height }; });

@@ -17,8 +17,7 @@ const rep = [], probs = [];
   const pg = await ctx.newPage(); const errs = [];
   pg.on("pageerror", (e) => errs.push(String(e).slice(0, 300)));
   await pg.goto(URL, { timeout: 120000, waitUntil: "domcontentloaded" });
-  await pg.waitForSelector("#enterBtn", { state: "visible", timeout: 600000 });
-  await pg.click("#enterBtn");
+  await pg.waitForFunction(() => !document.getElementById("loading"), null, { timeout: 600000 }); // 167.5: אין כפתור כניסה, נכנסים לבד
   await pg.waitForTimeout(1500);
   await pg.evaluate(() => { const b = document.querySelector("#intro button:not(.pri)"); if (b) b.click(); });
   await pg.waitForTimeout(1500);
