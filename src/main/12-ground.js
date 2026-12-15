@@ -425,6 +425,12 @@ const GROUND=(function(){const b=SATB.old,X0=(b.w-LON0)*94630,X1=(b.e-LON0)*9463
   const tex=new THREE.CanvasTexture(cvs);tex.encoding=THREE.sRGBEncoding;tex.anisotropy=8;tex.wrapS=tex.wrapT=THREE.ClampToEdgeWrapping;
   const forTile=t=>{const c=tex.clone();c.repeat.set((t.e-t.w)/(b.e-b.w),(MERC(t.nn)-MERC(t.s))/(MERC(b.nn)-MERC(b.s)));c.offset.set((t.w-b.w)/(b.e-b.w),(MERC(t.s)-MERC(b.s))/(MERC(b.nn)-MERC(b.s)));c.needsUpdate=true;CL.push(c);return c},CL=[];
   return{x,P,poly,S,forTile,update(){CL.forEach(c=>c.needsUpdate=true)}}})();
+/* 164.1 (נחל קדרון ובכל הקרקע של צילום הלוויין): מקרוב, בגובה אדם, צילום הלוויין מטושטש וחלק כמו פלסטיק. מוסיפים פירוט של אדמה: כתמים של עשב יבש ואדמה (כ־3 מ׳), גרגר (חצי מטר עד 20 ס״מ) וכתמי סלע בהירים,
+   רק עד כ־110 מ׳ מהמצלמה. הצבע של הלוויין נשאר; הפירוט רק מכהה ומבהיר אותו מעט. 💡 הדפוס הוא הצעה, לא מדידה.
+   שמות המשתנים מתחילים ב־gd, כי בשיידרים יש define גלובלי בשם v1 (הוא שבר את הגרסה הראשונה). */
+const GDET=(()=>{window.__GDET={set:0,comp:0};return mat=>{window.__GDET.set++;mat.onBeforeCompile=sh=>{window.__GDET.comp++;
+  sh.vertexShader="varying vec3 vDW;\n"+sh.vertexShader.replace("#include <project_vertex>","#include <project_vertex>\nvDW=(modelMatrix*vec4(transformed,1.0)).xyz;");
+  sh.fragmentShader="varying vec3 vDW;\nfloat gdh(vec2 gp){return fract(sin(dot(gp,vec2(127.1,311.7)))*43758.5453);}float gdn(vec2 gp){vec2 gi=floor(gp),gf=fract(gp);gf=gf*gf*(3.0-2.0*gf);return mix(mix(gdh(gi),gdh(gi+vec2(1.0,0.0)),gf.x),mix(gdh(gi+vec2(0.0,1.0)),gdh(gi+vec2(1.0,1.0)),gf.x),gf.y);}\n"+sh.fragmentShader.replace("#include <map_fragment>","#include <map_fragment>\n{float gdF=1.0-smoothstep(30.0,110.0,distance(vDW,cameraPosition));if(gdF>0.0){vec2 gdQ=vDW.xz;float gdA=gdn(gdQ*0.35+1.3),gdB=gdn(gdQ*1.7)*0.55+gdn(gdQ*5.3+2.2)*0.45,gdS=smoothstep(0.8,0.9,gdn(gdQ*1.1+5.0));vec3 gdD=mix(vec3(0.9,0.87,0.84),vec3(1.07,1.05,0.92),gdA)*(0.74+0.52*gdB);gdD=mix(gdD,vec3(1.2,1.19,1.15),gdS*0.8);diffuseColor.rgb*=mix(vec3(1.0),gdD,gdF*0.9);}}")};mat.customProgramCacheKey=()=>"gdet164";mat.needsUpdate=true}})();
 (function(){
   (SMALL?[["old",-1],["mt",-3]]:T19.map((t,i)=>["t"+i,0])).forEach(([k,po])=>{const b=SATB[k];
     const x0=(b.w-LON0)*94630,x1=(b.e-LON0)*94630,n0=(b.s-LAT0)*110574,n1=(b.nn-LAT0)*110574,sx=Math.round((x1-x0)/b.st),sn=Math.round((n1-n0)/b.st);
@@ -433,7 +439,7 @@ const GROUND=(function(){const b=SATB.old,X0=(b.w-LON0)*94630,X1=(b.e-LON0)*9463
     g.computeVertexNormals();
     if(k==="old"){const B=SATB.mt,mx0=(B.w-LON0)*94630+b.st,mx1=(B.e-LON0)*94630-b.st,mn0=(B.s-LAT0)*110574+b.st,mn1=(B.nn-LAT0)*110574-b.st,ins=v=>{const x=p.getX(v),n=-p.getZ(v);return x>mx0&&x<mx1&&n>mn0&&n<mn1};
       const idx=g.index.array,keep=[];for(let t=0;t<idx.length;t+=3)if(!(ins(idx[t])&&ins(idx[t+1])&&ins(idx[t+2])))keep.push(idx[t],idx[t+1],idx[t+2]);g.setIndex(keep)}
-    const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({map:GROUND.forTile(b),emissive:0xffffff,emissiveIntensity:0.18,roughness:1,metalness:0,envMapIntensity:0.2,polygonOffset:po<0,polygonOffsetFactor:po,polygonOffsetUnits:po}));m.material.emissiveMap=m.material.map;/* 123.4: הרמת הצללים בעמקים */m.name="satTile_"+k;m.receiveShadow=true;SATG.add(m)}); /* ריצודים: בשוליים האריח של הר הבית חופף לאריח העיר (13 ס״מ ביניהם); polygonOffset שומר שהפנימי תמיד מעל */
+    const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({map:GROUND.forTile(b),emissive:0xffffff,emissiveIntensity:0.18,roughness:1,metalness:0,envMapIntensity:0.2,polygonOffset:po<0,polygonOffsetFactor:po,polygonOffsetUnits:po}));m.material.emissiveMap=m.material.map;/* 123.4: הרמת הצללים בעמקים */GDET(m.material);m.name="satTile_"+k;m.receiveShadow=true;SATG.add(m)}); /* ריצודים: בשוליים האריח של הר הבית חופף לאריח העיר (13 ס״מ ביניהם); polygonOffset שומר שהפנימי תמיד מעל */
   const sh=new THREE.Shape();MOUNT.forEach((q,i)=>i?sh.lineTo(q[0],q[1]):sh.moveTo(q[0],q[1]));sh.closePath();
   const g=new THREE.ShapeGeometry(sh),uv=g.attributes.uv,p=g.attributes.position;for(let i=0;i<p.count;i++){const q=satUV(SATB.mt,p.getX(i),p.getY(i));uv.setXY(i,q[0],q[1])}
   g.rotateX(-Math.PI/2);const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({map:loadSat(SATB.mt),roughness:1,envMapIntensity:0.2}));m.position.y=0;m.receiveShadow=true;SATTOP.add(m);
