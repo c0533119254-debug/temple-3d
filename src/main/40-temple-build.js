@@ -1580,7 +1580,7 @@ function build(){
     // roads near the stream: where one crosses, the water goes under it in a culvert
     let bx0=1e9,bx1=-1e9,bn0=1e9,bn1=-1e9;R.forEach(q=>{bx0=Math.min(bx0,q[0]);bx1=Math.max(bx1,q[0]);bn0=Math.min(bn0,q[1]);bn1=Math.max(bn1,q[1])});
     const RDN=ROADS.filter(rd=>rd.c<4&&rd.p.some(q=>q[0]>bx0-40&&q[0]<bx1+40&&q[1]>bn0-40&&q[1]<bn1+40));
-    const onRoad=(x,n,pad)=>RDN.some(rd=>segDist(x,n,rd.p)[0]<rd.w/2+pad);
+    const onRoad=(x,n,pad)=>RDN.some(rd=>!segFar(x,n,rd.p,rd.w/2+pad)&&segDist(x,n,rd.p)[0]<rd.w/2+pad);/* 167.4 מהירות: כביש שהנקודה מחוץ למלבן שלו (עם השוליים) לא נבדק קטע־קטע. אותה תשובה */
     const FLAG=R.map((q,i)=>onRoad(q[0],q[1],2.2+wid[i]*0.15));
     const strip=(w,lift,mat,ro)=>{const pos=[],uv=[],idx=[];let a2=0;for(let k=0;k<pts.length;k++){const p=pts[k],q=pts[Math.min(k+1,pts.length-1)],o=pts[Math.max(k-1,0)];const dx=q[0]-o[0],dz=q[2]-o[2],l=Math.hypot(dx,dz)||1,nx=-dz/l,nz=dx/l,ww=w(k)/2;if(k)a2+=Math.hypot(p[0]-pts[k-1][0],p[2]-pts[k-1][2]);
         pos.push(p[0]+nx*ww,p[1]+lift,p[2]+nz*ww,p[0]-nx*ww,p[1]+lift,p[2]-nz*ww);uv.push(0,a2/10,1,a2/10);if(k<pts.length-1&&!FLAG[k]&&!FLAG[k+1]){const b=k*2;idx.push(b,b+1,b+2,b+1,b+3,b+2)}}
