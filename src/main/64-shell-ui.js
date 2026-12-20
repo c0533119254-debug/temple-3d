@@ -30,7 +30,7 @@ const kindOf=(n,city)=>{n=String(n||"").trim();if(city)return /^(שער|השער
   if(/^(הבית|ההיכל|היכל|קודש הקודשים|האולם|אולם הבית|הצלעות|הר הבית)/.test(n))return"house";
   if(/לשכ|^בית (הטבילה|אבטינס|המוקד|החליפות|המטבחיים)|מבשלות|^תאי|^תאים/.test(n))return"room";
   return"place"};
-const KCAT={house:"הבית",fire:"מזבח",gate:"שערים",room:"לשכות",vessel:"כלים",place:"חלקי המקדש",zone:"חלקי המקדש",city:"מקומות בעיר",cgate:"מקומות בעיר"},KIC={house:"house",fire:"fire",gate:"gate",room:"room",vessel:"vessel",place:"diamond",zone:"layers",city:"city",cgate:"gate"};
+const KCAT={house:"הבית",fire:"מזבח",gate:"שערים",room:"לשכות",vessel:"כלים",place:"חלקי המקדש",zone:"חלקי המקדש",city:"מקומות בעיר",cgate:"מקומות בעיר",wiki:"ויקיפדיה"},KIC={wiki:"book",house:"house",fire:"fire",gate:"gate",room:"room",vessel:"vessel",place:"diamond",zone:"layers",city:"city",cgate:"gate"};
 const catOf=(n,city)=>{const k=kindOf(n,city);return[KCAT[k],KIC[k]]};
 const isCity=L=>!L.c&&!cLabels.includes(L);
 /* 152.0 · סיכה לכל תווית: עיגול צבעוני עם סמל במקום עצמו, והשם בפס בהיר. שם ארוך מתקצר (החלק שאחרי " · " נשאר בכרטיס) */
@@ -38,8 +38,8 @@ const shortName=t=>{t=String(t||"");let s=t.split(" · ")[0];if(s.length>22)s=s.
 /* 152.1 · דרגת חשיבות: 1 = תמיד עם שם, 2 = עם שם מקרוב ובינוני, 3 = עם שם רק מקרוב */
 const T1=/^(הבית|המזבח|שער צפון|שער דרום|שער המזרח|הכותל המערבי|רחבת הכותל|הר הזיתים|עיר דוד)$/,T2=/^(לשכת הגזית|מגדל דוד|כנסיית הקבר|נחל קדרון|הקרדו|בית הכנסת החורבה|שער קיפונוס|שער חולדה)/;
 const tierOf=(L,k)=>{const n=L.sn||L.txt||"";if(L.kz||L.reeds||L.wall)return 2;if(T1.test(n))return 1;if(T2.test(n)||L.pr||k==="gate"||k==="cgate"||k==="house")return 2;return 3};
-window.__pinDeco=L=>{if(!L||!L.el||L._pd)return;L._pd=1;const k=L.kz?"zone":L.wall?"city":kindOf(L.txt,isCity(L));L.kind=k;L.sn=shortName(L.txt);L.tier=tierOf(L,k);
-  const el=L.el;el.classList.add("pin","k-"+k);el.innerHTML='<span class="pd">'+I(KIC[k])+'</span><span class="pt">'+esc(L.sn)+'</span>';if(L.sn!==L.txt)el.title=L.txt;el.setAttribute("aria-label",L.txt)};
+window.__pinDeco=L=>{if(!L||!L.el||L._pd)return;L._pd=1;const k=L.wk?"wiki":L.kz?"zone":L.wall?"city":kindOf(L.txt,isCity(L));L.kind=k;L.sn=shortName(L.txt);L.tier=tierOf(L,k);
+  const el=L.el;el.classList.add("pin","k-"+k);el.innerHTML='<span class="pd'+(L.wk?' wkd">W':'">'+I(KIC[k]))+'</span><span class="pt">'+esc(L.sn)+'</span>';if(L.sn!==L.txt)el.title=L.txt;el.setAttribute("aria-label",L.txt)};
 labels.forEach(L=>window.__pinDeco(L));
 // area of a place, for the Places drawer (compound units: u east, v south; house 100-200, inner court 200-300)
 function areaOf(L){if(isCity(L))return"העיר";const n=L.txt||"";if(/שער/.test(n))return"שערים";if(!COMP)return"עזרה חיצונה";const u=(L.v.x-COMP.X0)/A,v=(COMP.N0+L.v.z)/A;
@@ -245,7 +245,7 @@ DR.tours.fill=()=>{const d=DR.tours.d;d.querySelectorAll(".tcard,.tnote").forEac
   /* 152.6 · חלון שכבות כמו בגוגל מפות: קודם הרקע בתמונות קטנות, אחר כך "פרטים במפה" כאריחים עם סמל, ורק אחריהם הזמן, הקול ושכבות הדרך */
   {const h2=d.querySelector("h2");if(h2)h2.textContent="שכבות ותצוגה";const fl=$("floorSeg"),op=$("optSeg"),fc=fl&&fl.closest(".ctl"),oc=op&&op.closest(".ctl");
    if(fc){fc.classList.add("lyr");fl.classList.add("tiles");fl.querySelectorAll("button").forEach(b=>{b.innerHTML='<span class="th th-'+b.dataset.s+'" aria-hidden="true"></span><span>'+esc(b.textContent)+'</span>'})}
-   if(oc){oc.classList.add("lyr");op.classList.add("otiles");const OI={people:"people",transit:"city",labels:"pin",wall:"ruler",kz:"layers",reeds:"diamond",fest:"tour",mini:"pin",ssao:"size"};op.querySelectorAll("button").forEach(b=>{b.innerHTML=I(OI[b.dataset.o]||"diamond")+'<span>'+esc(b.textContent)+'</span>'});const cl=oc.querySelector(".cl");if(cl&&cl.firstChild&&cl.firstChild.nodeType===3)cl.firstChild.textContent="פרטים במפה "}
+   if(oc){oc.classList.add("lyr");op.classList.add("otiles");const OI={wiki:"book",people:"people",transit:"city",labels:"pin",wall:"ruler",kz:"layers",reeds:"diamond",fest:"tour",mini:"pin",ssao:"size"};op.querySelectorAll("button").forEach(b=>{b.innerHTML=I(OI[b.dataset.o]||"diamond")+'<span>'+esc(b.textContent)+'</span>'});const cl=oc.querySelector(".cl");if(cl&&cl.firstChild&&cl.firstChild.nodeType===3)cl.firstChild.textContent="פרטים במפה "}
    const after=d.querySelector("h2");[oc,fc].forEach(c=>{if(c&&after)after.after(c)})}}
 // help drawer
 {const d=DR.help.d;d.appendChild(mk("div",null,'<h3>איך זזים</h3><ul class="plain"><li>גרירה: הזזת המפה.</li><li>גרירה ימנית, או <kbd>Ctrl</kbd> וגרירה: סיבוב והטיה.</li><li>גלגלת או צביטה: זום אל המקום שמתחת לסמן.</li><li>לחיצה כפולה: טיסה אל הנקודה.</li><li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> או החצים: תנועה. <kbd>Q</kbd>/<kbd>E</kbd>: למטה ולמעלה. <kbd>Shift</kbd>: מהר.</li><li><kbd>/</kbd>: חיפוש. <kbd>Esc</kbd>: סגירה.</li><li>המצפן: לחיצה מפנה צפונה, ולחיצה כפולה מיישרת את המבט.</li></ul><h3>הסימנים</h3><p>📜 מפורש במקור · ⚖️ לפי ההלכה · 💡 הצעה שלנו</p>'));
@@ -335,9 +335,11 @@ showInfo=function(d){if(!d)return;_show(d);const pt=UIPT;UIPT=null;CUR.d=d;CUR.p
   /* 125.3 (ביקורת, שיפור 15): חתך מצויר של הצלעות ושל לשכות הכהנים, עם הקומות ומסלול הכניסה */
   {const sk=/צלע/.test(d.n||"")?"rib":/^לשכות הכהנים/.test(d.n||"")?"lish":d.n==="המזבח"?"alt":/^תרומת הקדש/.test(d.n||"")?"ter":null;if(sk){const q=SECT[sk];h+='<details class="ic-sec" open><summary><b>'+(q.lb||"חתך")+'</b></summary>'+q.svg+'<div class="ic-txt" style="font-size:13px">'+q.t+'</div></details>'}}
   
+  /* 168.0 · ויקיפדיה: כשהשכבה דלוקה, תקציר הערך וקישור אליו */
+  const wkT=window.__WIKI?window.__WIKI.titleFor(d,CUR.pt):null;if(wkT)h+='<div class="ic-wk"></div>';
   if(src.length)h+='<h3 class="ic-h">מקורות</h3><div class="ic-row">'+I("book")+'<div class="ic-src">'+srcHTML(d.r||"",CUR.pt)+'</div></div>';
   h+='<div class="ic-row ic-near" hidden></div></div>';
-  $("infobody").innerHTML=h;card.hidden=false;card.classList.remove("full");card.scrollTop=0;document.body.classList.add("pane");
+  $("infobody").innerHTML=h;if(wkT)window.__WIKI.fill($("infobody").querySelector(".ic-wk"),wkT);card.hidden=false;card.classList.remove("full");card.scrollTop=0;document.body.classList.add("pane");
   sheetOpen();if(!CUR.pt&&isPhone())setTimeout(()=>{if(!card.hidden)sheetSet(2)},30)}; /* 152.3: כרטיס הסבר (בלי מקום) נפתח עד חצי, כדי שהטקסט ייראה מיד */
 // ---- phone: the info card is a bottom sheet, like a map app. Drag it (anywhere on it) down to a strip with the name, or up to the buttons, half, or full screen; it snaps to the nearest; the model stays visible above it ----
 const SHEET={st:1,nc:0},isPhone=()=>window.innerWidth<=700;
@@ -522,6 +524,36 @@ function flyIn(then){if(introFlight)introFlight();if(STORY)return;try{const [p,t
   first=setTimeout(()=>{if(cut||STORY){stop();return}flyTo("home",4200);flightTween=tween;last=setTimeout(()=>{clean();if(!cut&&!STORY)then()},4300)},400)
 }catch(e){if(!STORY)then()}}
 {const t0=performance.now();const wait=()=>{if($("loading")&&performance.now()-t0<240000){setTimeout(wait,200);return}const r=restore();if(!r&&!LS.get("tm_intro")&&!window.__EV){LS.set("tm_intro","1");if(window.__TOUCHED)showIntro(0);else flyIn(()=>showIntro(0))}};setTimeout(wait,300)}
+/* 168.0 · שכבת ויקיפדיה (רעיון מהמודל של הראל קין, בלי קוד שלו). כשהשכבה דלוקה:
+   1. סיכה W על כ־780 מקומות בעיר שיש להם ערך בוויקיפדיה העברית (wiki_places.txt: מיקום הערך לפי GeoSearch של ויקיפדיה, 2026-12-20). בלי קברים ובתי קברות, כנסיות, מסגדים ואירועים.
+   2. תג W קטן על מקומות של הדגם שיש להם ערך: חלקי המקדש, שערי ההר, הרכבל והרכבת הקלה העתידיים, ומקומות בעיר שכבר מסומנים.
+   נגיעה פותחת את הכרטיס הרגיל, ובו תקציר הערך (נמשך מוויקיפדיה בזמן הצפייה) וקישור לערך המלא. התוכן מוויקיפדיה, CC BY-SA 4.0.
+   הסיכות נוצרות רק בהדלקה הראשונה, והקובץ נטען רק אז, כדי שהטעינה של הדגם לא תתארך */
+window.__WIKI=(function(){
+  /* [תחילת שם התווית בדגם, שם הערך]. ⚠ הערכים על המקדש מתארים את הבית השני ואת המסורת; הדגם בנוי לפי יחזקאל, ולכן הכרטיס מציין שזה "מוויקיפדיה" */
+  const MAP=[["הבית","בית המקדש השלישי"],["ההיכל","בית המקדש"],["קודש הקודשים","קודש הקודשים"],["המזבח","מזבח העולה"],["אבן השתייה","אבן השתייה"],["לשכת הגזית","לשכת הגזית"],["החצר הפנימית","העזרה"],["הר הבית","הר הבית"],
+    ["שער קיפונוס","שער קיפונוס"],["שער חולדה","שערי חולדה"],["שער טדי","שער טדי"],["שער הרחמים","שער הרחמים"],["קשת רובינסון","קשת רובינסון"],["קשת וילסון","קשת וילסון"],["הכותל המערבי","הכותל המערבי"],["רחבת הכותל","רחבת הכותל המערבי"],["מנהרות הכותל","מנהרות הכותל"],
+    ["הר הזיתים","הר הזיתים"],["נחל קדרון","נחל קדרון"],["שער האשפות","שער האשפות"],["מעיין הגיחון","גיחון"],["מגדל דוד","מגדל דוד"],["שער יפו","שער יפו"],["שער שכם","שער שכם"],["שער ציון","שער ציון"],["שער האריות","שער האריות"],["שער הפרחים","שער הפרחים"],["השער החדש","השער החדש"],
+    ["תחנת רכבל","הרכבל לכותל"],["תחנת כיכר פלומר","הקו הכחול של הרכבת הקלה בירושלים"],["תחנת שער שכם","הרכבת הקלה בירושלים"],["תחנת העירייה","הרכבת הקלה בירושלים"],["עיר דוד","עיר דוד"],["בריכת השילוח","בריכת השילוח"],["גיא בן הינום","גיא בן הינום"]];
+  const plain=t=>String(t||"").replace(/\s*\([^()]*\)\s*$/,"").trim(),key=t=>norm(plain(t).split(" · ")[0]);
+  let on=false,PINS=null,loading=null;const cache=new Map();
+  const mapTo=L=>{if(L.wk)return null;const n=String(L.txt||"");for(const m of MAP)if(n===m[0]||n.startsWith(m[0]+" ")||n.startsWith(m[0]+" ·"))return m[1];return null};
+  function tag(){labels.forEach(L=>{if(L.wk)return;if(L.wkt===undefined)L.wkt=mapTo(L);if(L.el)L.el.classList.toggle("wkb",on&&!!L.wkt)})}
+  function load(){if(loading)return loading;loading=fetch("wiki_places.txt").then(r=>r.ok?r.text():"").then(txt=>{
+      const have=new Map();labels.forEach(L=>{if(!L.wk&&L.txt)have.set(key(L.txt),L)});PINS=[];
+      txt.split("\n").forEach(line=>{if(!line||line[0]==="#")return;const a=line.split("|");if(a.length<3)return;const t=a[0],x=+a[1],n=+a[2];if(!isFinite(x)||!isFinite(n))return;
+        const ex=have.get(key(t));if(ex){if(!ex.wkt)ex.wkt=t;return} /* כבר יש תווית של הדגם באותו שם: מוסיפים לה את הערך, בלי סיכה כפולה */
+        const q=G2S(x,n),nm=plain(t),L=label(nm,q[0],H(x,n)+12,-q[1],null,{n:nm,kc:"wiki",t:"",r:"ויקיפדיה העברית",wk:t});L.wk=1;L.tier=3;labels.splice(labels.indexOf(L),1);L.el.hidden=true;PINS.push(L)});
+      return PINS}).catch(()=>{PINS=[];return PINS});return loading}
+  function set(v){on=!!v;tag();if(on){load().then(P=>{if(!on)return;P.forEach(L=>{if(!labels.includes(L)){labels.push(L);if(window.__pinDeco)window.__pinDeco(L)}});tag();
+        showInfo({n:"ויקיפדיה",kc:"wiki",r:"ויקיפדיה העברית · CC BY-SA 4.0",t:"סיכה W על "+P.length+" מקומות בעיר שיש להם ערך בוויקיפדיה, ותג W קטן על חלקי המקדש, השערים, הרכבל והרכבת הקלה העתידיים. נגיעה בסיכה פותחת תקציר וקישור לערך. 💡 הערכים על המקדש מתארים את הבית השני ואת המסורת. הדגם בנוי לפי יחזקאל, ולכן בכרטיס של כל מקום ההסבר של הדגם בא קודם."})})}
+    else if(PINS){PINS.forEach(L=>{const i=labels.indexOf(L);if(i>=0)labels.splice(i,1);L.el.hidden=true;L._on=false})}}
+  function titleFor(d,pt){if(!on||!d)return null;if(d.wk)return d.wk;const L=pt&&pt._L;if(L&&L.wkt)return L.wkt;const k=key(d.n||"");const M=labels.find(L=>L.wkt&&key(L.txt)===k);return M?M.wkt:null}
+  function fill(el,t){if(!el)return;const url="https://he.wikipedia.org/wiki/"+encodeURIComponent(t.replace(/ /g,"_"));
+    const draw=x=>{if(!el.isConnected)return;el.innerHTML='<h3 class="ic-h">מוויקיפדיה</h3>'+(x?'<div class="ic-txt">'+esc(x)+'</div>':'')+'<a class="wkl" href="'+url+'" target="_blank" rel="noopener">לערך "'+esc(t)+'" בוויקיפדיה ↗</a><div class="wkc">תוכן מוויקיפדיה העברית, ברישיון CC BY-SA 4.0</div>'};
+    if(cache.has(t)){draw(cache.get(t));return}draw("טוען…");
+    fetch("https://he.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(t.replace(/ /g,"_"))).then(r=>r.ok?r.json():null).then(j=>{const x=j&&j.extract?String(j.extract):"";cache.set(t,x);draw(x)}).catch(()=>draw(""))}
+  return{set,titleFor,fill,get on(){return on},count:()=>PINS?PINS.length:0}})();
 window.__UI={cancelIntro,buildIndex,run,toggleDr,showIntro,share,shareURL,restore,closeDr,chip,flyIn};
 })();
 // the stage must never scroll (focus on an off-screen item scrolled it sideways and showed a blue strip)
