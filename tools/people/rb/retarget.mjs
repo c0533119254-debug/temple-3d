@@ -7,7 +7,7 @@ import fs from 'fs';
 const [,,FBX,OUT,TEXJSON]=process.argv;
 const rd=f=>{const b=fs.readFileSync(f);return b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength)};
 const ue=await new Promise(r=>new GLTFLoader().parse(rd('/home/user/temple-3d/chars/kohen.glb'),'',g=>r(g.scene)));
-const rb=new FBXLoader().parse(rd(FBX),'');
+const rb=new FBXLoader().parse(rd(FBX),'');rb.traverse(o=>{if(o.isBone&&/^Bip0[2-9]/.test(o.name))o.name='Bip01'+o.name.slice(5)});/* children use Bip02 */
 ue.updateMatrixWorld(true);rb.updateMatrixWorld(true);
 const UB={},RB={};ue.traverse(o=>{if(o.isBone)UB[o.name]=o});rb.traverse(o=>{if(o.isBone)RB[o.name]=o});
 const skm=(()=>{let m;rb.traverse(o=>{if(o.isSkinnedMesh)m=o});return m})();
@@ -98,6 +98,7 @@ for(const gr of (geo.groups.length?geo.groups:[{start:0,count:n,materialIndex:0}
 if(process.env.HEADOUT){const hs=prims.filter(p=>/head/.test(p.mat)).map(p=>{const g=p.geo;return {mat:p.mat,pos:Array.from(g.attributes.position.array),nor:Array.from(g.attributes.normal.array),uv:Array.from(g.attributes.uv.array),j:Array.from(g.attributes.skinIndex.array),w:Array.from(g.attributes.skinWeight.array),idx:Array.from(g.index.array)}});
   fs.writeFileSync(process.env.HEADOUT,JSON.stringify({head:newPos.Head.toArray(),neck:newPos.neck_01.toArray(),prims:hs}));console.error('head dump',hs.map(h=>h.mat+':'+h.idx.length/3));process.exit(0)}
 if(process.env.KOHEN){ (await import('./kohenize.mjs')).default(prims,{newPos,THREE,bi}); }
+if(process.env.CIV){ (await import('./civize.mjs')).default(prims,{newPos,THREE,bi}); }
 if(process.env.AN){prims.forEach((p,i)=>{const g=p.geo;g.computeBoundingBox();const bb=g.boundingBox;const uv=g.attributes.uv.array;let u0=9,u1=-9,v0=9,v1=-9;for(let k=0;k<uv.length;k+=2){u0=Math.min(u0,uv[k]);u1=Math.max(u1,uv[k]);v0=Math.min(v0,uv[k+1]);v1=Math.max(v1,uv[k+1])}
  const ix=g.index.array,E=new Map();for(let t=0;t<ix.length;t+=3)for(let e=0;e<3;e++){const a=ix[t+e],b=ix[t+(e+1)%3];const pa=g.attributes.position,ka=[pa.getX(a),pa.getY(a),pa.getZ(a)].map(x=>x.toFixed(4)).join(),kb=[pa.getX(b),pa.getY(b),pa.getZ(b)].map(x=>x.toFixed(4)).join();const k=ka<kb?ka+'|'+kb:kb+'|'+ka;E.set(k,(E.get(k)||0)+1)}
  const bnd=[...E].filter(x=>x[1]==1).map(x=>x[0].split('|').map(s=>s.split(',').map(Number)));const ys={};bnd.forEach(e=>{const y=((e[0][1]+e[1][1])/2).toFixed(1);ys[y]=(ys[y]||0)+1});
