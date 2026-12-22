@@ -441,6 +441,7 @@ const TOURFIGS=(function(){
     if(type==="bowl"){const m=new THREE.Mesh(new THREE.CylinderGeometry(0.13,0.10,0.10,14),new THREE.MeshStandardMaterial({color:0xd4af37,metalness:0.85,roughness:0.28}));return m}
     if(type==="willow"){const m=new THREE.Mesh(new THREE.CylinderGeometry(0.015,0.03,1.4,6),new THREE.MeshStandardMaterial({color:0x6f8a45,roughness:0.9}));m.rotation.z=-0.4;return m}
     if(type==="sefer"){const m=new THREE.Mesh(new THREE.BoxGeometry(0.16,0.24,0.06),new THREE.MeshStandardMaterial({color:0xc9a36a,roughness:0.7}));return m}
+    /* 170.0: סכין השחיטה (חולין א, ב: "בכל שוחטין") */if(type==="knife"){const g=new THREE.Group(),bl=new THREE.Mesh(new THREE.BoxGeometry(0.012,0.03,0.26),new THREE.MeshStandardMaterial({color:0xcfd3d6,metalness:0.9,roughness:0.25})),hd=new THREE.Mesh(new THREE.CylinderGeometry(0.016,0.016,0.11,8),new THREE.MeshStandardMaterial({color:0x5a3d26,roughness:0.8}));bl.position.z=0.17;hd.rotation.x=Math.PI/2;g.add(bl,hd);return g}
     if(type==="jug"){const m=new THREE.Mesh(new THREE.CylinderGeometry(0.055,0.08,0.2,10),new THREE.MeshStandardMaterial({color:0xd4b45a,metalness:0.55,roughness:0.35}));return m}
     return null;
   }
@@ -507,74 +508,85 @@ const TOURFIGS=(function(){
     function qAdd(bind,ex,ey,ez){
       return bind.clone().multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(ex,ey,ez,"XYZ")));
     }
-    tracks("Idle",4,(set)=>{
-      set("upperarm_r",idleUR,0);set("upperarm_r",idleUR,4);
-      set("upperarm_l",idleUL,0);set("upperarm_l",idleUL,4);
-      set("lowerarm_r",idleLR,0);set("lowerarm_r",idleLR,4);
-      set("lowerarm_l",idleLL,0);set("lowerarm_l",idleLL,4);
-      const sp0=bq("spine_01"),sp1=qAdd(bq("spine_01"),0.03,0,0);
-      set("spine_01",sp0,0);set("spine_01",sp1,2);set("spine_01",sp0,4);
-    });
-    tracks("Walk",1,(set)=>{
-      const keys=[0,0.25,0.5,0.75,1];
-      keys.forEach(t=>{
-        const sw=Math.sin(t*Math.PI*2)*0.2, sw2=Math.sin(t*Math.PI*2+Math.PI)*0.2;/* גרסה 116: צעד קצר — בכתונת עד הקרסול הרגל לא יוצאת מהבגד (נמדד: 0 קודקודי רגל מחוץ לבגד ב־8 שלבי צעד) */
-        set("thigh_r",qAdd(bq("thigh_r"),sw,0,0),t);
-        set("thigh_l",qAdd(bq("thigh_l"),sw2,0,0),t);
-        set("calf_r",qAdd(bq("calf_r"),Math.max(0,-Math.sin(t*Math.PI*2))*0.22,0,0),t);
-        set("calf_l",qAdd(bq("calf_l"),Math.max(0,-Math.sin(t*Math.PI*2+Math.PI))*0.22,0,0),t);
-        set("upperarm_r",aimLocal(uR,new THREE.Vector3(0.12,-1,0.08-Math.sin(t*Math.PI*2)*0.25)),t);
-        set("upperarm_l",aimLocal(uL,new THREE.Vector3(-0.12,-1,0.08+Math.sin(t*Math.PI*2)*0.25)),t);
+    /* 170.0: תנועה אמיתית לכוהנים שבסיורים. עד עכשיו כל תנוחת עבודה הייתה פריים אחד קפוא ("כמו פסלים").
+       כל תנוחה נבנית מכיוונים בעולם (לא מזוויות של עצם), ולכן גם כשהגוף שוחה הידיים יורדות אל הרצפה ולא "עם הגב".
+       המקורות לכל תנועה כתובים ליד הקליפ. 💡 הקצב והגובה המדויק של כל תנועה הם הצעה לתצוגה */
+    const Xw=new THREE.Vector3(1,0,0),Yw=new THREE.Vector3(0,1,0),Zw=new THREE.Vector3(0,0,1),V3=(x,y,z)=>new THREE.Vector3(x,y,z);
+    const sp1b=findBone(root,"spine_01"),sp2b=findBone(root,"spine_02"),sp3b=findBone(root,"spine_03"),nkb=findBone(root,"neck_01"),hRb=findBone(root,"hand_r"),hLb=findBone(root,"hand_l");
+    /* סיבוב עצם סביב ציר בעולם (במסגרת של ההורה כפי שהוא עכשיו), מעל קוואטרניון מקומי נתון */
+    function rotW(bone,axis,ang,base){const b0=(base||bq(bone.name)).clone();if(!bone||!bone.parent||!ang)return b0;bone.parent.updateWorldMatrix(true,false);const Pw=bone.parent.getWorldQuaternion(new THREE.Quaternion());return Pw.clone().invert().multiply(new THREE.Quaternion().setFromAxisAngle(axis,ang)).multiply(Pw).multiply(b0)}
+    /* אורכי הירך והשוק, כדי להוריד את האגן בדיוק כשכורעים */
+    const pelB=findBone(root,"pelvis"),ftR=findBone(root,"foot_r"),wp=b=>{const v=new THREE.Vector3();if(b)b.getWorldPosition(v);return v};root.updateMatrixWorld(true);
+    const LT=thR&&cfR?wp(thR).distanceTo(wp(cfR)):0.45,LC=cfR&&ftR?wp(cfR).distanceTo(wp(ftR)):0.42,P0=wp(pelB);
+    const pelAt=drop=>{if(!pelB||!pelB.parent)return null;const w=P0.clone();w.y-=drop;return pelB.parent.worldToLocal(w)};
+    const HANG=[V3(0.12,-1,0.08),V3(0.05,-0.85,0.20)],CARRY=[V3(0.30,-0.52,0.78),V3(0.14,0.62,0.70)],mir=a=>a.map(d=>V3(-d.x,d.y,d.z));
+    /* תנוחה אחת: o.bend (שחייה קדימה, ברדיאנים), o.side, o.twist, o.yaw ו־o.nod של הראש, R/L = [כיוון הזרוע, כיוון האמה] בעולם, hR/hL = [ציר, זווית] לכף היד */
+    function pose(o){
+      const out={},held=[],hold=(b,q)=>{if(!b)return;held.push([b,b.quaternion.clone()]);b.quaternion.copy(q);b.updateWorldMatrix(true,true)};
+      const bd=o.bend||0;
+      if(o.crouch!=null){const a=o.crouch,b=o.crouch*(o.kb||1);
+        [["r",thR,cfR,0.07],["l",thL,cfL,-0.07]].forEach(([sd,tb,cb,sx])=>{if(!tb||!cb)return;const qt=aimLocal(tb,V3(sx,-Math.cos(a),Math.sin(a)));out["thigh_"+sd]=qt;hold(tb,qt);const qc=aimLocal(cb,V3(sx*0.3,-Math.cos(b),-Math.sin(b)));out["calf_"+sd]=qc;hold(cb,qc)});
+        out.__drop=LT*(1-Math.cos(a))+LC*(1-Math.cos(b))}else out.__drop=0;
+      if(sp1b){const q=rotW(sp1b,Xw,bd*0.45,rotW(sp1b,Zw,o.side||0,rotW(sp1b,Yw,(o.twist||0)*0.6)));out.spine_01=q;hold(sp1b,q)}
+      if(sp2b){const q=rotW(sp2b,Xw,bd*0.33,rotW(sp2b,Yw,(o.twist||0)*0.4));out.spine_02=q;hold(sp2b,q)}
+      if(sp3b){const q=rotW(sp3b,Xw,bd*0.22);out.spine_03=q;hold(sp3b,q)}
+      if(nkb){const q=rotW(nkb,Yw,o.yaw||0,rotW(nkb,Xw,(o.nod||0)-bd*0.25));out.neck_01=q;hold(nkb,q)}
+      [["r",uR,loR,hRb,o.R||HANG,o.hR],["l",uL,loL,hLb,o.L||mir(HANG),o.hL]].forEach(([s,ub,lb,hb,dir,hr])=>{
+        if(ub){const q=aimLocal(ub,dir[0]);out["upperarm_"+s]=q;hold(ub,q)}
+        if(lb){const q=aimLocal(lb,dir[1]);out["lowerarm_"+s]=q;hold(lb,q)}
+        if(hb)out["hand_"+s]=hr?rotW(hb,hr[0],hr[1]):bq(hb.name).clone();
       });
-      set("lowerarm_r",idleLR,0);set("lowerarm_r",idleLR,1);
-      set("lowerarm_l",idleLL,0);set("lowerarm_l",idleLL,1);
-    });
-    // Reach: bent elbows, both hands at lamp/head height in front of the body. Never a straight raised arm.
-    const reachUR=aimLocal(uR,new THREE.Vector3(0.22,-0.30,0.86));
-    const reachUL=aimLocal(uL,new THREE.Vector3(-0.22,-0.30,0.86));
-    const reachLR=withPose(uR,reachUR,()=>aimLocal(loR,new THREE.Vector3(0.08,0.48,0.86)));
-    const reachLL=withPose(uL,reachUL,()=>aimLocal(loL,new THREE.Vector3(-0.08,0.48,0.86)));
-    tracks("Reach",2,(set)=>{
-      set("upperarm_r",reachUR,0);set("upperarm_r",reachUR,2);
-      set("upperarm_l",reachUL,0);set("upperarm_l",reachUL,2);
-      set("lowerarm_r",reachLR,0);set("lowerarm_r",reachLR,2);
-      set("lowerarm_l",reachLL,0);set("lowerarm_l",reachLL,2);
-    });
-    const wkUR=aimLocal(uR,new THREE.Vector3(0.28,-0.42,0.82));
-    const wkUL=aimLocal(uL,new THREE.Vector3(-0.28,-0.42,0.82));
-    const wkLR=withPose(uR,wkUR,()=>aimLocal(loR,new THREE.Vector3(0.10,0.22,0.95)));
-    const wkLL=withPose(uL,wkUL,()=>aimLocal(loL,new THREE.Vector3(-0.10,0.22,0.95)));
-    tracks("Working",2,(set)=>{
-      set("upperarm_r",wkUR,0);set("upperarm_r",wkUR,2);
-      set("upperarm_l",wkUL,0);set("upperarm_l",wkUL,2);
-      set("lowerarm_r",wkLR,0);set("lowerarm_r",wkLR,2);
-      set("lowerarm_l",wkLL,0);set("lowerarm_l",wkLL,2);
-    });
-    // Carry/WalkCarry: vessel held at mid-torso, elbows clearly bent. Never a straight arm forward.
-    const carUR=aimLocal(uR,new THREE.Vector3(0.30,-0.52,0.78));
-    const carUL=aimLocal(uL,new THREE.Vector3(-0.30,-0.52,0.78));
-    const carLR=withPose(uR,carUR,()=>aimLocal(loR,new THREE.Vector3(0.14,0.62,0.70)));
-    const carLL=withPose(uL,carUL,()=>aimLocal(loL,new THREE.Vector3(-0.14,0.62,0.70)));
-    tracks("Carry",1,(set)=>{
-      set("upperarm_r",carUR,0);set("upperarm_r",carUR,1);
-      set("upperarm_l",carUL,0);set("upperarm_l",carUL,1);
-      set("lowerarm_r",carLR,0);set("lowerarm_r",carLR,1);
-      set("lowerarm_l",carLL,0);set("lowerarm_l",carLL,1);
-    });
-    tracks("WalkCarry",1,(set)=>{
-      const keys=[0,0.25,0.5,0.75,1];
-      keys.forEach(t=>{
-        const sw=Math.sin(t*Math.PI*2)*0.2, sw2=Math.sin(t*Math.PI*2+Math.PI)*0.2;
-        set("thigh_r",qAdd(bq("thigh_r"),sw,0,0),t);
-        set("thigh_l",qAdd(bq("thigh_l"),sw2,0,0),t);
-        set("calf_r",qAdd(bq("calf_r"),Math.max(0,-Math.sin(t*Math.PI*2))*0.22,0,0),t);
-        set("calf_l",qAdd(bq("calf_l"),Math.max(0,-Math.sin(t*Math.PI*2+Math.PI))*0.22,0,0),t);
-      });
-      set("upperarm_r",carUR,0);set("upperarm_r",carUR,1);
-      set("upperarm_l",carUL,0);set("upperarm_l",carUL,1);
-      set("lowerarm_r",carLR,0);set("lowerarm_r",carLR,1);
-      set("lowerarm_l",carLL,0);set("lowerarm_l",carLL,1);
-    });
+      for(let i=held.length-1;i>=0;i--){held[i][0].quaternion.copy(held[i][1]);held[i][0].updateWorldMatrix(true,true)}
+      return out;
+    }
+    /* קליפ בלולאה מרשימת פריימים [זמן, תנוחה]; הפריים האחרון חוזר לראשון, כדי שהלולאה תהיה חלקה */
+    function loopClip(name,dur,keys,legs){
+      if(keys.some(k=>k[1].crouch!=null))keys=keys.map(k=>k[1].crouch!=null?k:[k[0],Object.assign({crouch:0},k[1])]);
+      const pt=[],pv=[];
+      const c=tracks(name,dur,set=>{const ks=keys.concat([[dur,keys[0][1]]]);ks.forEach(([t,o])=>{const p=pose(o);const pl=pelAt(p.__drop);if(pl){pt.push(t);pv.push(pl.x,pl.y,pl.z)}delete p.__drop;Object.keys(p).forEach(b=>set(b,p[b],t))});if(legs)legs(set)});
+      /* האגן יורד כשכורעים. בכל קליפ יש מסלול כזה, כדי שבמעבר בין קליפים הגוף לא "יקפוץ" */if(pelB&&pt.length){c.tracks.push(new THREE.VectorKeyframeTrack(pelB.name+".position",pt,pv));c.resetDuration();c.duration=dur}}
+    const stepLegs=(set)=>{[0,0.25,0.5,0.75,1].forEach(t=>{const sw=Math.sin(t*Math.PI*2)*0.2,sw2=Math.sin(t*Math.PI*2+Math.PI)*0.2;/* גרסה 116: צעד קצר — בכתונת עד הקרסול הרגל לא יוצאת מהבגד */
+      set("thigh_r",qAdd(bq("thigh_r"),sw,0,0),t);set("thigh_l",qAdd(bq("thigh_l"),sw2,0,0),t);
+      set("calf_r",qAdd(bq("calf_r"),Math.max(0,-Math.sin(t*Math.PI*2))*0.22,0,0),t);set("calf_l",qAdd(bq("calf_l"),Math.max(0,-Math.sin(t*Math.PI*2+Math.PI))*0.22,0,0),t)})};
+    /* עמידה חיה: נשימה, העברת משקל, הראש מסתכל סביב. כל דמות מתחילה בנקודה אחרת בלולאה */
+    loopClip("Idle",7,[[0,{bend:0.02}],[1.8,{bend:0.05,side:0.02,yaw:0.16,R:[V3(0.14,-1,0.12),V3(0.06,-0.85,0.26)]}],[3.4,{bend:0.03,side:0.025,yaw:0.22}],[5.2,{bend:0.05,side:-0.015,yaw:-0.12,nod:0.06,L:[V3(-0.14,-1,0.13),V3(-0.06,-0.85,0.27)]}]]);
+    /* הליכה: הזרועות מתנדנדות, הגו מסתובב מעט נגד הצעד */
+    loopClip("Walk",1,[0,0.25,0.5,0.75].map(t=>{const s=Math.sin(t*Math.PI*2);return[t,{bend:0.06,twist:-s*0.08,R:[V3(0.12,-1,0.08-s*0.25),HANG[1]],L:[V3(-0.12,-1,0.08+s*0.25),mir(HANG)[1]]}]}),stepLegs);
+    loopClip("WalkCarry",1,[0,0.25,0.5,0.75].map(t=>{const s=Math.sin(t*Math.PI*2);return[t,{bend:0.08+Math.abs(s)*0.03,twist:-s*0.04,R:CARRY,L:mir(CARRY)}]}),stepLegs);
+    loopClip("Carry",3,[[0,{bend:0.04,R:CARRY,L:mir(CARRY)}],[1.5,{bend:0.07,yaw:0.1,R:[V3(0.30,-0.5,0.8),V3(0.14,0.66,0.66)],L:mir(CARRY)}]]);
+    /* עבודה כללית (חיתוי, סידור): הידיים עולות ויורדות לסירוגין */
+    const WK=[V3(0.28,-0.42,0.82),V3(0.10,0.22,0.95)];
+    loopClip("Working",3,[[0,{bend:0.15,R:WK,L:mir(WK)}],[1,{bend:0.24,R:[V3(0.28,-0.58,0.76),V3(0.1,-0.08,0.99)],L:[V3(-0.28,-0.38,0.84),V3(-0.1,0.3,0.93)]}],[2,{bend:0.18,R:[V3(0.28,-0.38,0.84),V3(0.1,0.3,0.93)],L:[V3(-0.28,-0.58,0.76),V3(-0.1,-0.08,0.99)]}]]);
+    const RC=[V3(0.22,-0.30,0.86),V3(0.08,0.48,0.86)];
+    loopClip("Reach",3,[[0,{bend:0.02,R:RC,L:mir(RC)}],[1.5,{bend:0.0,nod:-0.08,R:[V3(0.22,-0.22,0.9),V3(0.08,0.56,0.82)],L:[V3(-0.22,-0.22,0.9),V3(-0.08,0.56,0.82)]}]]);
+    /* שחיטה: "שחיטה בהולכה והובאה" (חולין ל ע״ב). השוחט שוחה אל הצוואר, יד שמאל אוחזת, הימנית מוליכה ומביאה. 📜 השוחט עומד במזרח ופניו למערב (תמיד ד, א) */
+    loopClip("Shecht",2,[[0,{bend:0.62,crouch:1.05,nod:0.3,R:[V3(0.2,-0.86,0.44),V3(0.1,-0.78,0.62)],L:[V3(-0.16,-0.9,0.4),V3(-0.05,-0.95,0.3)]}],[0.8,{bend:0.66,crouch:1.05,nod:0.3,R:[V3(0.2,-0.7,0.68),V3(0.08,-0.52,0.85)],L:[V3(-0.16,-0.9,0.4),V3(-0.05,-0.95,0.3)]}],[1.6,{bend:0.62,crouch:1.05,nod:0.3,R:[V3(0.2,-0.86,0.44),V3(0.1,-0.78,0.62)],L:[V3(-0.16,-0.9,0.4),V3(-0.05,-0.95,0.3)]}]]);
+    /* קבלת הדם בכלי שרת: "וקבל המקבל" (תמיד ד, א). שוחה ומחזיק את המזרק בשתי ידיים מתחת לצוואר */
+    const KB=[V3(0.18,-0.86,0.48),V3(-0.22,-0.72,0.66)];
+    loopClip("Kabbalah",2.4,[[0,{bend:0.6,crouch:1.0,nod:0.25,R:KB,L:mir(KB)}],[1.2,{bend:0.64,crouch:1.02,nod:0.27,R:[V3(0.18,-0.9,0.4),V3(-0.22,-0.78,0.58)],L:[V3(-0.18,-0.9,0.4),V3(0.22,-0.78,0.58)]}]]);
+    /* "מי שזכו באיברים אוחזים בו" (תמיד ד, א) */
+    const HD=[V3(0.14,-0.95,0.28),V3(0.05,-0.9,0.42)];
+    loopClip("Hold",3,[[0,{bend:0.55,crouch:1.15,nod:0.2,R:HD,L:mir(HD)}],[1.5,{bend:0.58,crouch:1.15,side:0.03,nod:0.22,R:[V3(0.14,-0.96,0.24),V3(0.05,-0.93,0.36)],L:mir(HD)}]]);
+    /* זריקה: עומד מול הקרן ונותן מן הכלי בתנופה אחת אל הקיר (תמיד ד, א: "בא לו לקרן מזרחית צפונית ונותן מזרחה צפונה") */
+    loopClip("Zerikah",2.6,[[0,{bend:0.1,R:CARRY}],[0.75,{bend:0.04,twist:-0.18,R:[V3(0.45,-0.3,0.4),V3(0.25,0.55,0.5)]}],[1.05,{bend:0.36,twist:0.1,R:[V3(0.12,-0.18,0.98),V3(0.05,-0.32,0.95)]}],[1.6,{bend:0.32,twist:0.08,R:[V3(0.12,-0.2,0.97),V3(0.05,-0.36,0.93)]}]]);
+    /* "שירי הדם היה שופך על יסוד דרומי" (תמיד ד, א): שוחה ומטה את הכלי */
+    const PR=[V3(0.15,-0.62,0.77),V3(0.05,-0.7,0.71)];
+    loopClip("Pour",3,[[0,{bend:0.45,crouch:0.55,R:PR}],[1.1,{bend:0.5,crouch:0.6,R:PR,hR:[Zw,1.1]}],[2.2,{bend:0.5,crouch:0.6,R:PR,hR:[Zw,1.1]}]]);
+    /* הנחת האיברים: "ונתנום מחצי הכבש ולמטה במערבו, ומלחום" (תמיד ד, ג). שוחה, מניח, ומפזר מלח ביד ימין */
+    const PL=[V3(0.15,-0.9,0.42),V3(0.05,-0.74,0.67)];
+    loopClip("Place",4.4,[[0,{bend:0.06,R:CARRY,L:mir(CARRY)}],[1.3,{bend:0.7,crouch:0.8,nod:0.2,R:PL,L:mir(PL)}],[1.9,{bend:0.7,crouch:0.8,nod:0.2,R:PL,L:mir(PL)}],[2.5,{bend:0.62,crouch:0.7,nod:0.2,R:[V3(0.25,-0.72,0.55),V3(0.1,-0.42,0.9)]}],[2.9,{bend:0.62,crouch:0.7,nod:0.2,R:[V3(0.25,-0.72,0.55),V3(0.1,-0.42,0.9)],hR:[Xw,0.7]}],[3.3,{bend:0.62,crouch:0.7,nod:0.2,R:[V3(0.25,-0.72,0.55),V3(0.1,-0.42,0.9)]}],[4.1,{bend:0.05}]]);
+    /* העלאה לאש: מגביה את האבר אל מול החזה וזורקו אל המערכה (תמיד ז, ג: "וסמך עליהם וזרקן") */
+    loopClip("Toss",2.8,[[0,{bend:0.06,R:CARRY,L:mir(CARRY)}],[0.8,{bend:-0.04,R:[V3(0.3,-0.2,0.9),V3(0.1,0.5,0.85)],L:[V3(-0.3,-0.2,0.9),V3(-0.1,0.5,0.85)]}],[1.2,{bend:0.18,R:[V3(0.2,0.1,0.97),V3(0.1,0.15,0.98)],L:[V3(-0.2,0.1,0.97),V3(-0.1,0.15,0.98)]}],[1.7,{bend:0.16,R:[V3(0.2,0.08,0.97),V3(0.1,0.1,0.99)],L:[V3(-0.2,0.08,0.97),V3(-0.1,0.1,0.99)]}],[2.5,{bend:0.04}]]);
+    /* הפשט ונתוח בבית המטבחיים (תמיד ד, ב-ג): יד שמאל מחזיקה, הימנית חותכת מלמעלה למטה */
+    loopClip("Cut",2,[[0,{bend:0.1,R:[V3(0.25,-0.15,0.95),V3(0.05,0.45,0.88)],L:[V3(-0.25,-0.25,0.93),V3(-0.05,0.35,0.93)]}],[1,{bend:0.15,R:[V3(0.25,-0.46,0.85),V3(0.05,-0.28,0.96)],L:[V3(-0.25,-0.25,0.93),V3(-0.05,0.35,0.93)]}]]);
+    /* הזאה "כמצליף" (יומא ה, ג): הקערה ביד שמאל, ויד ימין מצליפה מטה */
+    const SPL=mir(CARRY),SPU=[V3(0.25,-0.45,0.85),V3(0.05,0.35,0.93)],SPD=[V3(0.25,-0.5,0.83),V3(0.05,-0.45,0.89)];
+    loopClip("Sprinkle",2.2,[[0,{bend:0.22,R:SPU,L:SPL}],[0.3,{bend:0.24,R:SPD,L:SPL}],[0.65,{bend:0.22,R:SPU,L:SPL}],[1.0,{bend:0.24,R:SPD,L:SPL}],[1.35,{bend:0.22,R:SPU,L:SPL}]]);
+    /* "מחטא ויורד" על קרנות מזבח הזהב (יומא ה, ה): האצבע עוברת על הקרן */
+    loopClip("Smear",2.4,[[0,{bend:0.1,R:[V3(0.2,-0.3,0.93),V3(0.05,0.15,0.99)],L:SPL}],[1.2,{bend:0.14,R:[V3(0.04,-0.34,0.94),V3(-0.12,0.08,0.99)],L:SPL}]]);
+    /* הגורלות: "טרף בקלפי והעלה שני גורלות" (יומא ד, א) — יורד בשתי ידיו אל הקלפי ומעלה אותן */
+    const LD=[V3(0.15,-0.85,0.5),V3(0.05,-0.8,0.6)],LU=[V3(0.3,0.05,0.95),V3(0.1,0.6,0.8)];
+    loopClip("Lots",4,[[0,{bend:0.45,R:LD,L:mir(LD)}],[1.2,{bend:0.5,yaw:0.1,R:[V3(0.17,-0.88,0.45),V3(0.07,-0.84,0.54)],L:mir(LD)}],[2.0,{bend:0.03,R:LU,L:mir(LU)}],[3.0,{bend:0.0,nod:-0.06,R:[V3(0.3,0.12,0.94),V3(0.1,0.66,0.74)],L:[V3(-0.3,0.12,0.94),V3(-0.1,0.66,0.74)]}]]);
     // Tamid 7:2 / Sotah 7:6 — במקדש נושאים ידיהם על גבי ראשיהן.
     // Arms extended forward, hands slightly above the head, elbows only slightly bent, symmetric.
     // Palms toward the people (forward/down). Fingers split in the priestly shin (index+middle / ring+pinky, thumb out).
@@ -603,6 +615,7 @@ const TOURFIGS=(function(){
       set("hand_r",huHR,0);set("hand_r",huHR,2);
       set("hand_l",huHL,0);set("hand_l",huHL,2);
       Object.keys(huFin).forEach(nm=>{set(nm,huFin[nm],0);set(nm,huFin[nm],2)});
+      /* 170.0: נשימה בלבד. הידיים עצמן נשארות פרושות כל זמן הברכה (סוטה ז, ו) */if(sp1b){const s0=bq("spine_01"),s1=rotW(sp1b,Xw,0.035);set("spine_01",s0,0);set("spine_01",s1,1);set("spine_01",s0,2)}
     });
     const bowSP=qAdd(bq("spine_01"),0.45,0,0);
     tracks("Bow",2,(set)=>{
@@ -715,18 +728,19 @@ const TOURFIGS=(function(){
     root.add(body);
     const mixer=new THREE.AnimationMixer(body);
     let clipName=spec.clip||"Idle";
+    if(spec.seq){const sq=compileSeq(spec);clipName=sq.ph[0].clip;}
     if(clipName==="Walk"&&spec.prop)clipName="WalkCarry";
     if(clipName==="Working"&&spec.prop)clipName="Carry";
     const act=play(mixer,clipName,spec.speed||1);
-    const o={root,body,mixer,spec,t:Math.random()*10};root.userData.fig=o;
+    const o={root,body,mixer,spec,t:spec.seq?(spec.t0||0):Math.random()*10,act,_clip:clipName};root.userData.fig=o;
     place(o);
     /* v114: קצב הצעדים לפי מהירות ההליכה בפועל (מחזור הליכה מלא = כ-1.78 מ׳), ופאזה אקראית כדי שלא יזוזו כולם יחד */
-    if(act){if(spec.path&&spec._len&&!spec.speed&&/Walk/.test(clipName))act.timeScale=Math.max(0.3,Math.min(1.3,(spec._len*A/(spec.period||8))/1.78));try{act.time=Math.random()*act.getClip().duration}catch(e){}}
+    if(act&&spec.seq){act.time=0}else if(act){if(spec.path&&spec._len&&!spec.speed&&/Walk/.test(clipName))act.timeScale=Math.max(0.3,Math.min(1.3,(spec._len*A/(spec.period||8))/1.78));try{act.time=Math.random()*act.getClip().duration}catch(e){}}
     try{mixer.update(0.02)}catch(e){}
     body.updateMatrixWorld(true);
     const prop=spec.prop?mkProp(spec.prop):null;
     if(prop){
-      const hand=findBone(body,"hand_r")||findBone(body,"hand_l");
+      const hand=(spec.hand==="l"&&findBone(body,"hand_l"))||findBone(body,"hand_r")||findBone(body,"hand_l");
       const handL=findBone(body,"hand_l");
       if(hand){
         if(spec.prop==="limb"&&handL){
@@ -743,6 +757,7 @@ const TOURFIGS=(function(){
           hand.attach(prop);
         }
       }else root.add(prop);
+      o.prop=prop;
     }
     root.traverse(q=>{if(q.isMesh)noSh(q)});
     g.add(root);actors.push(o);mixers.push(mixer);
@@ -754,8 +769,24 @@ const TOURFIGS=(function(){
     if(!o.fmats){o.fmats=[];o.root.traverse(q=>{if(!q.isMesh||!q.material)return;const cl=m=>{const c=m.clone();if(m.skinning)c.skinning=true;if(m.onBeforeCompile)c.onBeforeCompile=m.onBeforeCompile;if(m.customProgramCacheKey)c.customProgramCacheKey=m.customProgramCacheKey;c.userData=m.userData;o.fmats.push(c);return c};q.material=Array.isArray(q.material)?q.material.map(cl):cl(q.material)})}
     o.fmats.forEach(m=>{m.transparent=f<1;m.opacity=f});o.root.visible=f>0.01;
   }
+  /* 170.0: רצף פעולות לדמות אחת: הולך למקום, עושה פעולה, ממשיך. [{to:[u,v,y],clip,sp}] = הליכה; [{clip,dur,fu,fv}] = פעולה במקום.
+     prop:true/false בתחילת שלב, propOff/propOn = אחרי כמה שניות בשלב החפץ נעלם/מופיע. בסוף הרצף הדמות נמוגה ומתחילה מחדש */
+  function compileSeq(s){if(s._sq)return s._sq;const ph=[];let t=0,pos=[s.u,s.v,s.y],pv=s.propStart!==false;
+    s.seq.forEach(p=>{const q=Object.assign({},p);q.from=pos.slice();if(p.to){const d=Math.hypot(p.to[0]-pos[0],p.to[1]-pos[1],p.to[2]-pos[2]);q.dur=p.dur||Math.max(0.3,d*A/(p.sp||0.8));pos=p.to.slice();if(!q.clip)q.clip="Walk"}else if(!q.clip)q.clip="Idle";
+      q.at=pos.slice();q.t0=t;t+=q.dur||2;q.t1=t;q.pv0=p.prop!==undefined?!!p.prop:pv;pv=p.propOff!=null?false:p.propOn!=null?true:q.pv0;ph.push(q)});
+    const a=ph[0].from,b=ph[ph.length-1].at;s._sq={ph,T:Math.max(t,s.cycle||0),closed:Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])<0.5};return s._sq}
+  function seqClip(o,name,sp){if(o._clip===name&&o.act)return;const c=clipOf(name);if(!c)return;const a=o.mixer.clipAction(c);a.reset();a.setLoop(THREE.LoopRepeat,Infinity);a.timeScale=/Walk/.test(name)?Math.max(0.3,Math.min(1.3,(sp||0.8)/1.78)):1;a.enabled=true;a.setEffectiveWeight(1);a.play();if(o.act&&o.act!==a)o.act.crossFadeTo(a,0.3,false);o.act=a;o._clip=name}
   function place(o,dt){
     const s=o.spec;let u=s.u,v=s.v,y=s.y,fu=s.fu,fv=s.fv,fade=1;
+    if(s.seq){const sq=compileSeq(s);o.t=((o.t||0)%sq.T+sq.T)%sq.T;const t=o.t;let i=0;while(i<sq.ph.length-1&&t>=sq.ph[i].t1)i++;const p=sq.ph[i],f=Math.max(0,Math.min(1,(t-p.t0)/((p.t1-p.t0)||1)));
+      if(p.to){u=p.from[0]+(p.to[0]-p.from[0])*f;v=p.from[1]+(p.to[1]-p.from[1])*f;y=p.from[2]+(p.to[2]-p.from[2])*f;fu=p.fu!=null?p.fu:p.to[0];fv=p.fv!=null?p.fv:p.to[1];if(Math.hypot(fu-u,fv-v)<0.05){fu=null;fv=null}}
+      else{u=p.at[0];v=p.at[1];y=p.at[2];fu=p.fu;fv=p.fv}
+      if(o._pi!==i){o._pi=i;if(i===0&&o.yaw!=null&&!sq.closed)o.yaw=null;let nm=p.clip;if(nm==="Walk"&&s.prop&&p.pv0)nm="WalkCarry";seqClip(o,nm,p.sp)}
+      if(o.prop){const e=t-p.t0;o.prop.visible=(p.propOff!=null&&e>p.propOff)?false:(p.propOn!=null&&e>p.propOn)?true:p.pv0}
+      if(!sq.closed){const e=Math.min(0.6,sq.T*0.05);fade=Math.min(1,t/e,(sq.T-t)/e)}
+      const pp=worldOf(u,v,y);o.root.position.copy(pp);
+      if(fu!=null&&fv!=null){const ty=yawTowards(pp,worldOf(fu,fv,y));if(o.yaw!=null&&dt){let d=ty-o.yaw;d=((d+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;o.yaw+=d*Math.min(1,dt*5)}else o.yaw=ty}
+      if(o.yaw!=null)o.root.rotation.y=o.yaw;setFade(o,fade);return}
     if(s.path&&s.path.length>=2){
       const L=s.path,per=s.period||8,n=L.length-1;
       if(!s._cl){let acc=0;const cl=[0];for(let i=0;i<n;i++){acc+=Math.hypot(L[i+1][0]-L[i][0],L[i+1][1]-L[i][1],L[i+1][2]-L[i][2]);cl.push(acc)}s._cl=cl;s._len=acc;s._loop=Math.hypot(L[n][0]-L[0][0],L[n][1]-L[0][1])<0.5}
@@ -926,22 +957,39 @@ const TOURFIGS=(function(){
         /* 138.0: על גג בית הפרוה — הכהן הגדול בבגדי זהב בפתח בית הטבילה */[{kind:GG,u:231.5,v:317.6,y:11.6,fu:231.5,fv:319,clip:"Idle"}],
         // Yoma 3:8 — bull head south, face west; kohen stands to the east
         [{kind:G,u:220,v:248,y:7.5,fu:214,fv:248,clip:"Idle"},{kind:K,u:222,v:252,y:7.5,fu:214,fv:248,clip:"Idle"}],
-        [{kind:G,u:278,v:232,y:7.5,fu:272,fv:232,clip:"Working"},{kind:K,u:280,v:236,y:7.5,fu:276,fv:232,clip:"Idle"}],
-        [{kind:G,u:220,v:248,y:7.5,fu:214,fv:248,clip:"Working"},{kind:K,u:218,v:252,y:7.5,fu:220,fv:248,clip:"Idle"}],
+        [{kind:G,u:278,v:232,y:7.5,fu:272,fv:232,clip:"Lots"},{kind:K,u:280,v:236,y:7.5,fu:276,fv:232,clip:"Idle"}],
+        /* 170.0: "שחטו וקבל במזרק את דמו" (יומא ד, ג) */[{kind:G,u:220,v:248,y:7.5,fu:214,fv:248,clip:"Shecht",prop:"knife"},{kind:K,u:218,v:252,y:7.5,fu:220,fv:248,clip:"Idle"}],
         [{kind:G,u:127,v:250,y:13.56,fu:123,fv:250,clip:"Idle"}], // לבדו
-        [{kind:G,u:127,v:250,y:13.56,fu:129,fv:252,clip:"Working"}],
-        [{kind:G,u:152,v:252,y:13.56,fu:152,fv:250,clip:"Working"}],
+        /* 170.0: "כמצליף" (יומא ה, ג) */[{kind:G,u:127,v:250,y:13.56,fu:129,fv:252,clip:"Sprinkle",prop:"bowl",hand:"l"}],
+        /* 170.0: "מחטא ויורד" (יומא ה, ה) */[{kind:G,u:152,v:252,y:13.56,fu:152,fv:250,clip:"Smear",prop:"bowl",hand:"l"}],
         [{kind:G,u:276,v:232,y:7.5,fu:272,fv:236,clip:"Idle"},{kind:K,u:282,v:234,y:7.5,fu:276,fv:232,clip:"Idle"}],
         [{kind:GG,u:226,v:264,y:9.6,fu:222,fv:270,clip:"Idle"},{kind:P,u:230,v:268,y:7.5,fu:226,fv:264,clip:"Idle"},{kind:P2,u:220,v:268,y:7.5,fu:226,fv:264,clip:"Idle"}]
       ][i]||[];
     }
     if(key==="tamid"){
       const gz=310,gv=295.2,gy=7.56;
+      /* 170.0: גובה הכבש האמיתי: 9 אמות על 32 (מ־264.25 עד 296.25), ולא קירוב */const rY=v=>7.5+Math.max(0,Math.min(32,296.25-v))*9/32;
+      /* 170.0 · השחיטה והזריקה, לפי משנה תמיד ד, א: הטלה מעוקד ליד הקרן הצפונית־מערבית על הטבעת השנייה, ראשו לדרום ופניו למערב; השוחט במזרח ופניו למערב;
+         מי שזכו באיברים אוחזים בו; המקבל מקבל בכלי, הולך לקרן מזרחית צפונית ונותן, ומשם לקרן מערבית דרומית ונותן, ושופך את השיריים על יסוד דרומי.
+         💡 איזו טבעת היא "השנייה", הדרך שבה הוא מקיף (בצפון ובמערב, כי בדרום עומד הכבש) והקצב */
+      const NK=[240.4,220.3],CY=60;
+      const shechita=()=>[
+        {kind:K,u:241.5,v:220.3,y:7.5,fu:239.5,fv:220.3,prop:"knife",cycle:CY,seq:[{clip:"Shecht",dur:5.5,fu:239.5,fv:220.3},{clip:"Idle",dur:2,fu:239.5,fv:220.3}]},
+        {kind:K,u:240.6,v:221.25,y:7.5,prop:"bowl",cycle:CY,seq:[{clip:"Idle",dur:1.5,fu:NK[0],fv:NK[1]},{clip:"Kabbalah",dur:5,fu:NK[0],fv:NK[1]},
+          {to:[267.3,232.7,7.5],sp:1.3},{clip:"Zerikah",dur:2.6,fu:265.5,fv:234.5},{to:[232.7,232.7,7.5],sp:1.3},{to:[232.6,266.5,7.5],sp:1.3},{clip:"Zerikah",dur:2.6,fu:234.6,fv:265.4},/* בין היסוד לאמת המים */{to:[235.6,266.55,7.5],sp:0.8},{clip:"Pour",dur:3,fu:235.6,fv:265.2}]},
+        {kind:K,u:238.2,v:218.6,y:7.5,fu:239.6,fv:219.0,clip:"Hold"},{kind:K,u:238.1,v:219.9,y:7.5,fu:239.6,fv:219.9,clip:"Hold"},
+        {line:1,n:4,u0:250,v0:213.5,u1:259,v1:213.5,y:7.5,kind:K,clip:"Idle",fu:241,fv:219}];
+      /* 170.0 · "הלכו ונתנום מחצי הכבש ולמטה במערבו, ומלחום" (תמיד ד, ג). תשעה זכו: איברים, הקרביים בבזך, הסולת, החביתין והיין. כאן חמישה מהם. 💡 המקום המדויק של כל אחד */
+      const limbs=()=>[[244.2,290,"limb"],[246.0,287,"limb"],[247.8,284,"bowl"],[245.1,292.5,"limb"],[246.9,285.5,"jug"]].map((q,i)=>({kind:K,u:q[0],v:304,y:7.5,prop:q[2],t0:i*4.6,cycle:23,
+        seq:[{to:[q[0],296.6,7.5]},{to:[q[0],q[1],rY(q[1])]},{clip:"Place",dur:4.4,propOff:1.6,fu:q[0],fv:q[1]-4},{to:[q[0]+0.4,296.6,7.5],sp:0.9},{to:[q[0]+0.4,304,7.5],sp:0.9}]}));
+      /* 170.0 · העלאת האיברים לאש: עולה בימין הכבש, זורק אל המערכה הגדולה, מקיף, ויורד בשמאל (זבחים ו, ג: "עולין דרך ימין, ומקיפין ויורדין דרך שמאל"; תמיד ז, ג) */
+      const upRamp=t0=>({kind:K,u:254,v:301,y:7.5,prop:"limb",t0,seq:[{to:[254,296.25,7.5],sp:0.9},{to:[254,264.25,16.5],sp:0.9},{to:[254,258.5,16.5],sp:0.9},{clip:"Toss",dur:2.8,propOff:1.25,fu:256.5,fv:251.5},
+        {to:[262,256,16.5],sp:1},{to:[262,241,16.5],sp:1},{to:[239,241,16.5],sp:1},{to:[239,259,16.5],sp:1},{to:[246,263.6,16.5],sp:1},{to:[246,264.25,16.5],sp:1},{to:[246,296.25,7.5],sp:1},{to:[246,301,7.5],sp:1}]});
       // Bind existing scenes to station topics, never to the old 13-stop ordinal.
       const topics=["לילה — השומרים והמפתחות", "הפיס הראשון", "תרומת הדשן", "סידור המערכה", "הפיס השני — 13 כהנים", "ברקאי — האיר המזרח", "השחיטה והזריקה", "דישון המזבח הפנימי והמנורה", "הולכת האיברים לכבש", "קריאת שמע בלשכת הגזית", "הקטורת", "ברכת כהנים", "ניסוך, שיר ותקיעות"];
       const topic=STORIES.tamid.steps[i]&&STORIES.tamid.steps[i].title;
       /* 138.0: שתי תחנות חדשות */if(topic==="בית הטבילה")return [{kind:K,u:231.25,v:168.6,y:3.5,fu:231.25,fv:172,clip:"Walk"},{kind:K,u:225.5,v:171.5,y:3.5,fu:231,fv:174,clip:"Idle"}];
-      if(topic==="בית המטבחיים")return [{kind:K,u:269.5,v:215.5,y:7.5,fu:269.5,fv:212,clip:"Working"},{kind:K,u:272.5,v:215.5,y:7.5,fu:272.5,fv:219,clip:"Working"},{kind:K,u:244,v:216.5,y:7.5,fu:244,fv:214,clip:"Idle"}];
+      /* 170.0: מפשיטים ומנתחים (תמיד ד, ב-ג) */if(topic==="בית המטבחיים")return [{kind:K,u:269.5,v:215.5,y:7.5,fu:269.5,fv:212,clip:"Cut",prop:"knife"},{kind:K,u:272.5,v:215.5,y:7.5,fu:272.5,fv:219,clip:"Cut",prop:"knife"},{kind:K,u:244,v:216.5,y:7.5,fu:244,fv:214,clip:"Idle"}];
       if(topic==="הפיס השלישי והרביעי")return [{kind:K,u:gz,v:gv,y:gy,fu:gz+1,fv:gv,clip:"Idle"},{ring:1,n:8,u:gz,v:gv,y:gy,r:2.8,kind:K,clip:"Idle",fu:gz,fv:gv}];
       return [
         {line:1,n:8,u0:222,v0:186,u1:238,v1:186,y:3.5,kind:K,clip:"Idle",fu:230,fv:175},
@@ -950,18 +998,14 @@ const TOURFIGS=(function(){
         [{line:1,n:4,u0:244,v0:247,u1:256,v1:253,y:16.5,kind:K,clip:"Working",fu:250,fv:250},{line:1,n:4,u0:226,v0:272,u1:244,v1:272,y:7.5,kind:K,clip:"Idle",fu:250,fv:262}],
         [{kind:K,u:gz,v:gv,y:gy,fu:gz+1,fv:gv,clip:"Idle"},{ring:1,n:8,u:gz,v:gv,y:gy,r:2.8,kind:K,clip:"Idle",fu:gz,fv:gv}],
         [{kind:K,u:250,v:166,y:27.6,fu:300,fv:140,clip:"Idle"},{kind:K,u:250.6,v:201,y:7.5,fu:250,fv:203,clip:"Idle"},{kind:K,u:249.4,v:201,y:7.5,fu:250,fv:203,clip:"Idle"}],
-        [{kind:K,u:244.6,v:214.6,y:7.5,fu:244,fv:216,clip:"Working"},{kind:K,u:245.6,v:217.6,y:7.5,fu:244,fv:216,clip:"Idle"},{line:1,n:5,u0:234,v0:224,u1:260,v1:224,y:7.5,kind:K,clip:"Idle",fu:244,fv:216}],
+        shechita(),
         [{kind:K,u:155.2,v:250,y:13.56,fu:153,fv:250,clip:"Carry",prop:"bowl"},{kind:K,u:150.95,v:257.5,y:13.81,fu:150,fv:257.5,clip:"Reach",prop:"bowl"}],
-        [{path:1,kind:K,clip:"WalkCarry",prop:"limb",period:10,u:247,v:292,y:ramp(292),path:[[247,292,ramp(292)],[247,282,ramp(282)]],fu:247,fv:270},
-         {path:1,kind:K,clip:"WalkCarry",prop:"limb",period:11,u:247,v:290,y:ramp(290),path:[[247,290,ramp(290)],[247,280,ramp(280)]],fu:247,fv:270},
-         {path:1,kind:K,clip:"WalkCarry",prop:"limb",period:9,u:247,v:288,y:ramp(288),path:[[247,288,ramp(288)],[247,278,ramp(278)]],fu:247,fv:270},
-         {kind:K,u:247,v:284,y:ramp(284),fu:247,fv:270,clip:"Carry",prop:"limb"},
-         {kind:K,u:247,v:282,y:ramp(282),fu:247,fv:270,clip:"Carry",prop:"limb"}],
+        limbs(),
         [{line:1,n:6,u0:283,v0:293,u1:299,v1:293,y:7.56,kind:K,clip:"Idle",fu:292,fv:290},{line:1,n:5,u0:284,v0:297.5,u1:298,v1:297.5,y:7.56,kind:K,clip:"Idle",fu:292,fv:290}],
         [{kind:K,u:154,v:250,y:13.56,fu:152,fv:250,clip:"Working"}],
         [{line:1,n:7,u0:203.5,v0:241,u1:203.5,v1:259,y:11.5,kind:K,clip:"HandsUp",fu:240,fv:250}],
         [{kind:K,u:238,v:262,y:16.5,fu:234,fv:266,clip:"Working"},{kind:K,u:240.5,v:263,y:16.5,fu:250,fv:280,clip:"Idle"},{kind:L,u:239.3,v:268.2,y:8.6,fu:250,fv:268,clip:"Idle"},{kind:L,u:239.3,v:270.4,y:8.6,fu:250,fv:268,clip:"Idle"},
-         {path:1,kind:K,clip:"WalkCarry",prop:"limb",period:10,path:[[247,286,ramp(286)],[247,270,ramp(270)]],u:247,v:280,y:ramp(280),fu:250,fv:262}]
+         upRamp(0),upRamp(46)]
       ][topics.indexOf(topic)]||[];
     }
     /* 138.3: סיור טומאה וטהרה */if(key==="tahara"){const tp=STORIES.tahara.steps[i]&&STORIES.tahara.steps[i].title;
@@ -1039,7 +1083,7 @@ const TOURFIGS=(function(){
     if(ambN){if(st&&!ambSt){try{if(ACTS&&ACTS.amb&&STORY_API.S.def!==STORIES.tamid&&!dayTm)ACTS.amb.forEach(m=>m.visible=true)}catch(e){}}
       else if(!st){try{if(ACTS&&ACTS.amb)ACTS.amb.forEach(m=>{if(m.visible)m.visible=false})}catch(e){}}}
     ambSt=st;
-    actors.forEach(o=>{if(o.amb){if(!showAmb){o.root.visible=false;return}if(!o.root.visible&&(o.fade===undefined||o.fade>0.01))o.root.visible=true}if(o.spec&&o.spec.path){o.t=(o.t||0)+dt;place(o,dt)}});
+    actors.forEach(o=>{if(o.amb){if(!showAmb){o.root.visible=false;return}if(!o.root.visible&&(o.fade===undefined||o.fade>0.01))o.root.visible=true}if(o.spec&&(o.spec.path||o.spec.seq)){o.t=(o.t||0)+dt;place(o,dt)}});
   }
   function arm(){if(arm.d)return;arm.d=1;load()}
   const api={g,clear,tick,ambient,onStep:onStep2,refit,frameCheck,arm,get ready(){return ready},get fail(){return fail},spawn,stylized};

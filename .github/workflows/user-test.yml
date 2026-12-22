@@ -168,6 +168,34 @@ jobs:
           path: aliya-out
           retention-days: 14
 
+  kohanim:
+    name: הכוהנים בסיורים זזים (שחיטה, זריקה, הולכה, יום הכיפורים)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: התקנת דפדפן לבדיקה
+        run: |
+          npm i --no-save playwright@1.49.1
+          npx playwright install --with-deps chromium
+      - name: בדיקת התנועה בתחנות
+        run: |
+          python3 -m http.server 8765 >/dev/null 2>&1 &
+          sleep 2
+          node tools/test/kohen-motion.js http://localhost:8765/ kohen-out
+      - name: דוח
+        if: always()
+        run: cat kohen-out/report.md >> "$GITHUB_STEP_SUMMARY" || true
+      - name: צילומי מסך
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kohen-screens
+          path: kohen-out
+          retention-days: 14
   perf:
     name: תקציב ציור (משולשים וקריאות)
     runs-on: ubuntu-latest
