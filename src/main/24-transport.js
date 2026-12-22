@@ -290,7 +290,7 @@ if(oP.length!==P.length){g.setAttribute("position",new THREE.Float32BufferAttrib
     shab(on){SHAB=on;if(on)PG.forEach(o=>{if(o.mode==="wait"||(o.mode==="in"&&o.nx==="walk")){o.mode="walk";o.t=0;o.hold=0;o.skip=0}});[typeof tb!=="undefined"&&tb,typeof tc!=="undefined"&&tc,typeof tw!=="undefined"&&tw,typeof tn!=="undefined"&&tn,typeof tpn!=="undefined"&&tpn,typeof bb!=="undefined"&&bb,typeof bw!=="undefined"&&bw,typeof bd!=="undefined"&&bd,cb].forEach(m=>{if(m)m.visible=!on});if(on)this.stopRide()},
     night(on){[winM,entM].forEach(m=>{m.emissive.setHex(on?0xffd9a0:0);m.emissiveIntensity=on?0.9:0});canM.emissive.setHex(on?0x8899aa:0);if(cb)cb.material.emissive.setHex(on?0x552222:0)},
     set visible(v){g.visible=v}};
-  ;await __CY();window.__TRN=api;;await __CY();return api})()});
+  ;await __CY();window.__TRN=api;;await __CY();return api})();/* 171.0: התחבורה נבנית אחרי הכניסה: מקבלת את מה שהמבקר כבר בחר (שבת, הסתרת תחבורה) */try{if(!SHOW_TR)TRN.visible=false;const sb=document.querySelector('#shabSeg button[aria-pressed="true"]');if(sb&&sb.dataset.sh==="1")TRN.shab(true)}catch(e){console.warn("trn state",e)}});
 
 // ---- topic 4 (Claude): transport of a city with a Temple. This file belongs to Claude (decided by Shmuel, 5.11.2026). ----
 // 📜 three pilgrimage feasts a year (Devarim 16:16). 💡 where the pilgrims' buses stop: next to the start of each pilgrim road.
