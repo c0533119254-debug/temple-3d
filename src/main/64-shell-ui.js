@@ -129,7 +129,7 @@ let pushView=()=>{}; /* 126.1 (בדיקה חוזרת, ד): גם יעדי החי�
 {const hud=$("hud");if(hud&&!$("backB")){const bb=document.createElement("button");bb.type="button";bb.className="hb";bb.id="backB";bb.style.display="none";bb.setAttribute("aria-label","חזרה למבט הקודם");bb.title="חזרה למבט הקודם";
     bb.innerHTML='<svg class="ico" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>';
     const VS=[];let lastP=0;const push=()=>{try{if(STORY||WALK||DRONE)return;const n=performance.now();if(n-lastP<400)return;lastP=n;VS.push([camera.position.clone(),controls.target.clone()]);if(VS.length>10)VS.shift();bb.style.display=""}catch(e){}};
-    const wrap=f=>function(){push();return f.apply(this,arguments)};pickLabel=wrap(pickLabel);pickObj=wrap(pickObj);flyToPoint=wrap(flyToPoint);pushView=push;/* 126.1: המפה הקטנה (בקוד אחר) טסה דרך כאן; קודם קראה לשם שלא קיים שם ולא זזה */window.__flyToPoint=(c,r)=>flyToPoint(c,r);
+    const wrap=f=>function(){push();return f.apply(this,arguments)};pickLabel=wrap(pickLabel);pickObj=wrap(pickObj);flyToPoint=wrap(flyToPoint);pushView=push;/* 172.0: טיסת הפתיחה לא משאירה כפתור "חזרה" — הוא מופיע רק אחרי טיסה שהמבקר עשה */window.__backReset=()=>{VS.length=0;bb.style.display="none"};/* 126.1: המפה הקטנה (בקוד אחר) טסה דרך כאן; קודם קראה לשם שלא קיים שם ולא זזה */window.__flyToPoint=(c,r)=>flyToPoint(c,r);
     bb.onclick=()=>{const v=VS.pop();bb.style.display=VS.length?"":"none";if(!v)return;try{if(STORY)STORY.stop();if(WALK)stopWalk();closeInfo()}catch(e){}tween={p0:camera.position.clone(),t0:controls.target.clone(),p1:v[0],t1:v[1],start:performance.now(),dur:reduce?1:1400,arc:true};lastP=performance.now()};
     const hm=$("homeB");if(hm&&hm.nextSibling)hud.insertBefore(bb,hm.nextSibling);else hud.appendChild(bb)}}
 function startTour(key){closeInfo();closeDr();if(STORY)STORY.stop();if(WALK)stopWalk();try{stopDrone()}catch(e){}STORY_API.start(key)}
@@ -261,8 +261,18 @@ DR.tours.fill=()=>{const d=DR.tours.d;d.querySelectorAll(".tcard,.tnote").forEac
 // help drawer
 {const d=DR.help.d;d.appendChild(mk("div",null,'<h3>איך זזים</h3><ul class="plain"><li>גרירה: הזזת המפה.</li><li>גרירה ימנית, או <kbd>Ctrl</kbd> וגרירה: סיבוב והטיה.</li><li>גלגלת או צביטה: זום אל המקום שמתחת לסמן.</li><li>לחיצה כפולה: טיסה אל הנקודה.</li><li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> או החצים: תנועה. <kbd>Q</kbd>/<kbd>E</kbd>: למטה ולמעלה. <kbd>Shift</kbd>: מהר.</li><li><kbd>/</kbd>: חיפוש. <kbd>Esc</kbd>: סגירה.</li><li>המצפן: לחיצה מפנה צפונה, ולחיצה כפולה מיישרת את המבט.</li></ul><h3>הסימנים</h3><p>📜 מפורש במקור · ⚖️ לפי ההלכה · 💡 הצעה שלנו</p>'));
   /* 125.2 (ביקורת, עומס מסך): השיתוף נשאר בכפתור שבפס הצד ובכרטיס המקום, ולא כאן פעם שלישית */
-  const intro=mk("button","tcard",'<span class="tim">'+I("chat")+'</span><span><b>מדריך קצר</b><small>להציג שוב את כרטיסי הפתיחה</small></span>');intro.type="button";intro.onclick=()=>{closeDr();showIntro(0)};d.appendChild(intro);
+  const intro=mk("button","tcard",'<span class="tim">'+I("chat")+'</span><span><b>מדריך קצר</b><small>להציג שוב את כרטיס הפתיחה</small></span>');intro.type="button";intro.onclick=()=>{closeDr();showIntro(0)};d.appendChild(intro);
   const about=[...document.querySelectorAll(".grid .panel")].find(p=>!p.id);if(about)d.appendChild(about);const f=document.querySelector("footer.foot");if(f)d.appendChild(f)}
+/* 172.0 · פחות עומס בטלפון (בדיקה כמבקר חדש, 2026-12-22). שום דבר לא נמחק, רק עובר מקום:
+   1. "שיטה" יוצא מהסרגל התחתון: שורה "שיטה ומידות" בראש חלון השכבות פותחת אותו.
+   2. "כלים" (חדר הכלים) יוצא מהסרגל: כרטיס ראשון בחלון הסיורים. (שבב "כלים" שמאיר את הכלים במודל נשאר.)
+   3. תווית הגרסה וקרדיט המוזיקה: בתחתית חלון העזרה. הקרדיט מופיע על המסך 10 שניות כשהמוזיקה מתחילה, ואז נעלם.
+   במחשב הכול כמו קודם (השורות החדשות מוסתרות ב־CSS מעל 700 פיקסלים). */
+{const mrow=mk("button","tcard ph172",'<span class="tim">'+I("ruler")+'</span><span><b>שיטה ומידות</b><small>לפי המלבי״ם או רש״י והרמח״ל, גודל האמה, חזית הבית</small></span>');mrow.type="button";mrow.id="methodRow";mrow.onclick=()=>toggleDr("method");
+  const vh=DR.view.d.querySelector("h2");if(vh)vh.after(mrow);
+  const tf=DR.tours.fill;DR.tours.fill=()=>{tf();const d=DR.tours.d,sr=$("showroomB");if(!sr)return;const b=mk("button","tcard ph172",'<span class="tim">'+I("vessel")+'</span><span><b>חדר הכלים</b><small>המנורה, השולחן, מזבח הזהב ובגדי הכהונה, מקרוב</small></span>');b.type="button";b.id="showroomCard";b.onclick=()=>{closeDr();sr.click()};const h=d.querySelector("h2");if(h)h.after(b);else d.appendChild(b)};
+  const cr=mk("p","cred172 ph172");DR.help.d.appendChild(cr);DR.help.fill=()=>{const v=$("verTag"),c=$("temple-music-credit");cr.textContent=[c&&c.textContent.trim()?"מוזיקה: "+c.textContent.trim():"",v?v.textContent.split(" · ")[0]:""].filter(Boolean).join(" · ")};
+  let seen=0;const ck=setInterval(()=>{const c=$("temple-music-credit");if(!c||c.hidden||!c.textContent.trim())return;if(!seen){seen=performance.now();return}if(performance.now()-seen>10000){document.body.classList.add("credoff");clearInterval(ck)}},1000)}
 // --- the place panel (left, like Google Maps) ---
 const card=$("infocard");card.classList.add("ui");$("infoX").innerHTML=I("x");$("infoX").setAttribute("aria-label","סגירה");
 const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.id="icline";svg.innerHTML='<line stroke="#C9A24B" stroke-width="1.6" stroke-dasharray="4 4"/><circle r="6" fill="none" stroke="#C9A24B" stroke-width="2"/>';stage.appendChild(svg);svg.style.display="none";
@@ -517,13 +527,14 @@ function restore(){const h=location.hash.slice(1);if(!h||!/v=/.test(h))return fa
 // --- idle: the controls fade a little after 5 s ---
 {let t=null;const wake=()=>{document.body.classList.remove("idle");clearTimeout(t);t=setTimeout(()=>document.body.classList.add("idle"),5000)};["pointermove","pointerdown","keydown","wheel","touchstart"].forEach(ev=>window.addEventListener(ev,wake,{passive:true,capture:true}));wake()}
 // --- first visit: fly in from the Mount of Olives, then 3 short cards ---
-const IN=[["move","גוררים כדי לזוז","גרירה מזיזה את המפה, גלגלת או צביטה מקרבות, וגרירה ימנית מסובבת. לחיצה כפולה טסה אל המקום."],["pin","לוחצים על כל חלק","לחיצה על חלק במקדש פותחת כרטיס עם השם, המקור והמידות. 📜 מפורש · ⚖️ הלכה ופירוש · 💡 הצעה."],["search","מחפשים או יוצאים לסיור","אפשר לחפש למעלה (למשל \"גזית\"), או לבחור סיור מודרך בתפריט."]];
+/* 172.0: כרטיס פתיחה אחד במקום שלושה (בטלפון הם כיסו חצי מסך בדקה הראשונה). אותו תוכן, בקצרה */
+const IN=[["move","ברוכים הבאים למקדש",window.innerWidth<=700?"גוררים כדי לזוז, וצובטים כדי להתקרב. נגיעה בכל חלק פותחת כרטיס עם השם, המקור והמידות (📜 מפורש · ⚖️ הלכה · 💡 הצעה). אפשר לחפש למעלה, או לצאת לסיור.":"גוררים כדי לזוז, גלגלת מקרבת, וגרירה ימנית מסובבת. לחיצה על כל חלק פותחת כרטיס עם השם, המקור והמידות (📜 מפורש · ⚖️ הלכה · 💡 הצעה). אפשר לחפש למעלה (למשל \"גזית\"), או לצאת לסיור."]];
 P.move='<path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/>';
-const intro=mk("div","ui");intro.id="intro";intro.hidden=true;intro.innerHTML='<div class="box gl" role="dialog" aria-modal="true" aria-labelledby="inH"><div class="ill"></div><div class="dots"><i></i><i></i><i></i></div><h2 id="inH"></h2><p id="inP"></p><div class="ib"></div></div>';stage.appendChild(intro);
+const intro=mk("div","ui");intro.id="intro";intro.hidden=true;intro.innerHTML='<div class="box gl" role="dialog" aria-modal="true" aria-labelledby="inH"><div class="ill"></div><div class="dots">'+IN.map(()=>"<i></i>").join("")+'</div><h2 id="inH"></h2><p id="inP"></p><div class="ib"></div></div>';stage.appendChild(intro);
 function showIntro(i){intro.hidden=false;intro.querySelector(".ill").innerHTML=I(IN[i][0]);intro.querySelectorAll(".dots i").forEach((d,k)=>d.classList.toggle("on",k===i));$("inH").textContent=IN[i][1];$("inP").textContent=IN[i][2];const ib=intro.querySelector(".ib");ib.innerHTML="";
   const B=(t,pri,fn)=>{const b=mk("button",pri?"pri":null,t);b.type="button";b.onclick=fn;ib.appendChild(b);return b};
   const end=()=>{intro.hidden=true;LS.set("tm_intro","1")};
-  if(i<2){B("דלג",0,end);B("הבא",1,()=>showIntro(i+1)).focus()}else{B("✈ חקירה חופשית",0,end);B("🧭 סיור היכרות",1,()=>{end();startTour("pilgrim")}).focus()}}
+  if(i===0)try{window.__backReset&&window.__backReset()}catch(e){}intro.querySelector(".dots").hidden=IN.length<2;if(i<IN.length-1){B("דלג",0,end);B("הבא",1,()=>showIntro(i+1)).focus()}else{B("✈ חקירה חופשית",0,end);B("🧭 סיור היכרות",1,()=>{end();startTour("pilgrim")}).focus()}}
 const dismissIntro=()=>{if(!intro.hidden){intro.hidden=true;LS.set("tm_intro","1")}};intro.addEventListener("click",e=>{if(e.target===intro)dismissIntro()});(document.querySelector("#stage canvas")||(typeof renderer!=="undefined"&&renderer.domElement))&&(document.querySelector("#stage canvas")||renderer.domElement).addEventListener("pointerdown",dismissIntro,{passive:true});
 let introFlight=null;
 function cancelIntro(){if(introFlight)introFlight();intro.hidden=true;LS.set("tm_intro","1")}
@@ -534,7 +545,7 @@ function flyIn(then){if(introFlight)introFlight();if(STORY)return;try{const [p,t
   evs.forEach(ev=>addEventListener(ev,stop,{capture:true,passive:true}));
   first=setTimeout(()=>{if(cut||STORY){stop();return}flyTo("home",4200);flightTween=tween;last=setTimeout(()=>{clean();if(!cut&&!STORY)then()},4300)},400)
 }catch(e){if(!STORY)then()}}
-{const t0=performance.now();const wait=()=>{if($("loading")&&performance.now()-t0<240000){setTimeout(wait,200);return}const r=restore();if(!r&&!LS.get("tm_intro")&&!window.__EV){LS.set("tm_intro","1");if(window.__TOUCHED)showIntro(0);else flyIn(()=>showIntro(0))}};setTimeout(wait,300)}
+{const t0=performance.now();const wait=()=>{if($("loading")&&performance.now()-t0<240000){setTimeout(wait,200);return}/* 172.0: מה שנדחף בזמן הבנייה לא נחשב "מבט קודם" */try{window.__backReset&&window.__backReset()}catch(e){}const r=restore();if(!r&&!LS.get("tm_intro")&&!window.__EV){LS.set("tm_intro","1");if(window.__TOUCHED)showIntro(0);else flyIn(()=>showIntro(0))}};setTimeout(wait,300)}
 /* 168.0 · שכבת ויקיפדיה (רעיון מהמודל של הראל קין, בלי קוד שלו). כשהשכבה דלוקה:
    1. סיכה W על כ־780 מקומות בעיר שיש להם ערך בוויקיפדיה העברית (wiki_places.txt: מיקום הערך לפי GeoSearch של ויקיפדיה, 2026-12-20). בלי קברים ובתי קברות, כנסיות, מסגדים ואירועים.
    2. תג W קטן על מקומות של הדגם שיש להם ערך: חלקי המקדש, שערי ההר, הרכבל והרכבת הקלה העתידיים, ומקומות בעיר שכבר מסומנים.
