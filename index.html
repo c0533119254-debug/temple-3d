@@ -17138,7 +17138,7 @@ const TOURFIGS=(function(){
      עד 8 במחשב ו־4 בטלפון, בטווח של כ־9 מ׳. הדמות הפשוטה של אותו אדם לא מצוירת (FIG.LOD ex), והחדשה הולכת באותו מקום ובאותו כיוון.
      174.2: לא רק כוהנים. לוי, גבר, אישה (חצאית ארוכה), חרדי (זקן, כובע שחור), ילד וילדה, מאותה ספרייה. כיפה, כובע ומטפחת לפי הלבוש של אותו אדם.
      כל דמות נטענת רק כשצריך אותה בפעם הראשונה. נשארים בדמות הפשוטה: עמים (לבוש ארצם), טלית ותפילין, כוהן גדול, בגדי לבן של יום הכיפורים. ‎?rbb=0 מכבה */
-  const BUB={ft:1/60,ke:0,on:!/[?&]rbb=0/.test(location.search),K:SMALL?4:8,R:SMALL?8:9.5,sl:[],t:0,root:null,n:0,M:{}};
+  const BUB={ft:0.045,ke:0,on:!/[?&]rbb=0/.test(location.search),K:SMALL?4:8,R:SMALL?8:9.5,sl:[],t:0,root:null,n:0,M:{}};
   const bv=new THREE.Vector3(),bm=new THREE.Matrix4(),bfr=new THREE.Frustum(),bpm=new THREE.Matrix4(),bsp=new THREE.Sphere(new THREE.Vector3(),1.2);
   const visW=o=>{for(let q=o;q;q=q.parent){if(!q.visible)return false;if(q.isScene)return true}return false};
   function bubPos(e,i,out){const a=e.body.instanceMatrix.array,o=i*16;if(a[o]*a[o]+a[o+1]*a[o+1]+a[o+2]*a[o+2]<1e-4)return false;bm.fromArray(a,o).premultiply(e.body.matrixWorld);out.setFromMatrixPosition(bm);return true}
@@ -17181,7 +17181,7 @@ const TOURFIGS=(function(){
     if(off){BUB.sl.forEach(s=>{if(s.key)bubFree(s)});BUB.n=0;return}
     if(!BUB.root){BUB.root=new THREE.Group();BUB.root.name="rbBubble";scene.add(BUB.root)}
     const now=performance.now(),cp=camera.position,R2=BUB.R*BUB.R,RO2=(BUB.R+1.5)*(BUB.R+1.5);
-    BUB.t-=dt;/* 174.2: מכשיר איטי מקבל פחות דמויות קרובות (לפי זמן הפריים הממוצע), כדי שהתנועה תישאר חלקה */BUB.ft+=(Math.min(dt,0.2)-BUB.ft)*0.05;const KE=BUB.kf!=null?BUB.kf:BUB.ft>0.06?0:BUB.ft>0.042?Math.ceil(BUB.K/4):BUB.ft>0.03?Math.ceil(BUB.K/2):BUB.K;BUB.ke=KE;
+    BUB.t-=dt;/* 174.2: מכשיר איטי מקבל פחות דמויות קרובות (לפי זמן הפריים הממוצע), כדי שהתנועה תישאר חלקה */BUB.ft+=(Math.min(dt,0.2)-BUB.ft)*0.08;const KE=BUB.kf!=null?BUB.kf:BUB.ft>0.06?0:BUB.ft>0.042?Math.ceil(BUB.K/4):BUB.ft>0.03?Math.ceil(BUB.K/2):BUB.K;BUB.ke=KE;
     if(BUB.t<=0){BUB.t=0.25;camera.updateMatrixWorld();bpm.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);bfr.setFromProjectionMatrix(bpm);
       const cand=[],have=new Set(BUB.sl.filter(s=>s.key).map(s=>s.key));
       for(const e of FIG.LOD.G){const I=bubCls(e,now);if(!I||!I.length||!visW(e.body))continue;
@@ -17192,9 +17192,10 @@ const TOURFIGS=(function(){
         const list=c.kind==="kohen"?["kohen"]:PEO[c.kind];c.nm=list[hsh%list.length];/* מטפחת: רק דמות שהשיער שלה נאסף ונכנס מתחת למטפחת */if(c.kind==="w"&&has(c.e.body.L[c.i],"TI"))c.nm="w02";c.m=bubModel(c.nm);if(c.m)pick.push(c)}
       const keep=new Set(pick.map(c=>c.key));
       BUB.sl.forEach(s=>{if(s.key&&!keep.has(s.key))bubFree(s)});
+      /* דמות חדשה אחת בכל פעם (הבנייה וההכנה של החומר כבדות), כדי שלא תהיה עצירה */let nb=0;
       for(const c of pick){if(BUB.sl.some(s=>s.key===c.key))continue;
-        let s=BUB.sl.find(s=>!s.key&&s.nm===c.nm)||BUB.sl.find(s=>!s.key);if(!s){if(BUB.sl.length>=BUB.K)break;s=bubMake();BUB.sl.push(s)}
-        if(s.nm!==c.nm)bubBuild(s,c.nm,c.m);
+        let s=BUB.sl.find(s=>!s.key&&s.nm===c.nm);if(!s&&nb)continue;if(!s)s=BUB.sl.find(s=>!s.key);if(!s){if(BUB.sl.length>=BUB.K)break;s=bubMake();BUB.sl.push(s)}
+        if(s.nm!==c.nm){bubBuild(s,c.nm,c.m);nb++}
         s.e=c.e;s.i=c.i;s.key=c.key;if(!c.e.ex)c.e.ex=new Set();c.e.ex.add(c.i);c.e.exD=true;
         bubDress(s,c.e.body.L[c.i],c.h>>>3);
         bubPos(c.e,c.i,s.lp);s.sp=0;s.clip=null;s.root.visible=false;s.fresh=true}}
