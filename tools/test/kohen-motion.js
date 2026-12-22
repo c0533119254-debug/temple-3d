@@ -35,11 +35,15 @@ const CHECK = { tamid: ["השחיטה והזריקה", "בית המטבחיים"
           return { q, clip: o._clip || o.spec.clip || "Idle", p: o.root.position.toArray() };
         });
       });
-      const a = await snap(); await pg.waitForTimeout(3000); const b = await snap();
+      const a = await snap();
+      // מקדמים את השעון של כל דמות פעמיים (0.45 ואחר כך עוד 0.8 שניות) (בלי לחכות לפריימים: במכונת הבדיקה יש מעט מאוד פריימים בשנייה)
+      const adv = (dt) => pg.evaluate((dt) => window.__TF.g.children.map((c) => c.userData.fig).filter((o) => o && !o.amb && o.root.visible).forEach((o) => { o.mixer.update(dt); if (o.spec.seq || o.spec.path) o.t = (o.t || 0) + dt; o.body.updateMatrixWorld(true); }), dt);
+      await adv(0.45); const b = await snap(); await adv(0.8); const c2 = await snap();
       let still = 0;
-      a.forEach((f, k) => { const g = b[k]; if (!g) return; let mx = 0;
-        Object.keys(f.q).forEach((n) => { const x = f.q[n], y = g.q[n]; const d = Math.abs(x[0] * y[0] + x[1] * y[1] + x[2] * y[2] + x[3] * y[3]); mx = Math.max(mx, 2 * Math.acos(Math.min(1, d))); });
-        const moved = Math.hypot(f.p[0] - g.p[0], f.p[2] - g.p[2]) > 0.01;
+      a.forEach((f, k) => { let mx = 0, moved = false;
+        [b[k], c2[k]].forEach((g) => { if (!g) return;
+          Object.keys(f.q).forEach((n) => { const x = f.q[n], y = g.q[n]; if (!y) return; const d = Math.abs(x[0] * y[0] + x[1] * y[1] + x[2] * y[2] + x[3] * y[3]); mx = Math.max(mx, 2 * Math.acos(Math.min(1, d))); });
+          if (Math.hypot(f.p[0] - g.p[0], f.p[2] - g.p[2]) > 0.01) moved = true; });
         if (mx < 0.002 && !moved) { still++; probs.push(`${title}: כוהן ${k + 1} (${f.clip}) לא זז`); } });
       rep.push(`${still ? "❌" : "✅"} ${title}: ${a.length} כוהנים, ${a.length - still} זזים`);
       if (key === "tamid" && title === "השחיטה והזריקה") {
