@@ -114,7 +114,9 @@ async function run(dev, q) {
   await pg.goto(base, { timeout: 120000, waitUntil: "domcontentloaded" });
   await pg.waitForFunction(() => !document.getElementById("loading") && window.__CITYT, null, { timeout: 900000 });
   // 171.0: בסוף בניית העיר יש פריים אחד כבד (מפת הצל מתעדכנת, ה־LOD נכנס לרשתות החדשות). מודדים אחרי שהוא עובר, כמו קודם, כשהמדידה הייתה כמה שניות אחרי הכניסה
-  await pg.waitForFunction(() => performance.now() - window.__CITYT > 6000, null, { timeout: 120000 }); // 167.5: אין כפתור כניסה, נכנסים לבד. 171.0: מחכים גם לסוף בניית העיר, שנבנית עכשיו אחרי הכניסה
+  await pg.waitForFunction(() => performance.now() - window.__CITYT > 6000, null, { timeout: 120000 });
+  // ב־CI הפריימים איטיים יותר, וה־LOD של הרשתות החדשות נכנס לאט יותר: מחכים עד שמספר המשולשים מתייצב (שלוש קריאות בהפרש של פחות מאחוז), עד דקה
+  { let prev = [], t1 = Date.now(); while (Date.now() - t1 < 60000) { await pg.waitForTimeout(1500); const tr = await pg.evaluate(() => { const d = window.__PERFDUMP && window.__PERFDUMP(); return d ? d.triangles : 0; }); prev.push(tr); if (prev.length > 3) prev.shift(); if (prev.length === 3 && Math.max(...prev) - Math.min(...prev) < 0.01 * Math.max(...prev)) break; } } // 167.5: אין כפתור כניסה, נכנסים לבד. 171.0: מחכים גם לסוף בניית העיר, שנבנית עכשיו אחרי הכניסה
   const tm = await pg.evaluate(() => [window.__LOADT || 0, window.__CITYT || 0]); // 171.0: הכניסה, וסוף בניית העיר ברקע
   const enterMs = tm[0], cityMs = tm[1];
   const v = await views(pg, q ? dev + "-high" : dev);

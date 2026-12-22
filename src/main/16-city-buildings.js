@@ -539,7 +539,7 @@ __CITY(async function(){const st=M.stoneL,wh=M.white,gold=new THREE.MeshStandard
    לכן הוא רק מגביה: בניין שהגובה שלו היה משוער מקבל את מספר הקומות של החלקה רק כשהוא גבוה יותר (רוב השינויים: 4 קומות שהפכו ל־5 עד 12). בניין שהמפה נתנה לו קומות נשאר כמו שהיה. כ־8,000 בניינים בלי חלקה רשומה נשארים בהערכה */
 /* 141.7: גם בטלפון, בגרסה קלה: 4,000 הבניינים הגדולים (מעל 285 מ״ר), כל אחד כמלבן (10 משולשים), כ־40 אלף משולשים בסך הכול. נטען 8 שניות אחרי שהדגם עולה */
 /* 168.6: הקבצים נקראים .wasm (התוכן לא השתנה): כך אפשר להעלות גרסה חדשה שלהם גם לדגם שבתוך Claude, שמגיש אותם רק בשם הזה */
-__CITY(async function(){/* 171.0: הקבצים הרחוקים נטענים אחרי שכל העיר נבנתה, כמו קודם */setTimeout(()=>__AFTER(()=>{fetch(SMALL?"bld_outer_s.wasm":"bld_outer.wasm").then(r=>r.ok?r.arrayBuffer():null).then(ab=>{if(!ab)return;const v=new DataView(ab);
+__CITYL(async function(){/* 171.0: הקבצים הרחוקים נטענים בסוף התור של העיר, אחרי כל התאמות הקרקע לכבישים, והעיר מחכה להם: כמו קודם, הם מוכנים לפני ניקוי העצים ושכבת הצבע שבסוף */await new Promise(__res=>{fetch(SMALL?"bld_outer_s.wasm":"bld_outer.wasm").then(r=>r.ok?r.arrayBuffer():null).then(ab=>{if(!ab)return;const v=new DataView(ab);
   /* 141.8: חומר כמו בעיר (מקבל את אור הסביבה), צבע אבן חם, חלונות קטנים יותר, ובערך רבע מהמקומות בלי חלון, כמו בבניינים שבאזור המפורט. קודם השכונות מסביב נראו כהות יותר מהעיר, והגבול ביניהן בלט. 4 על 4 חלונות בתמונה אחת. בלילה חלק מהחלונות דולקים (141.3), כמו בבניינים שבאזור המפורט */
   const cv=document.createElement("canvas");cv.width=cv.height=256;const x=cv.getContext("2d"),cl=document.createElement("canvas");cl.width=cl.height=256;const xl=cl.getContext("2d");x.fillStyle="#dccaa6";x.fillRect(0,0,256,256);xl.fillStyle="#000";xl.fillRect(0,0,256,256);
   for(let i=0;i<4;i++)for(let j=0;j<4;j++){const win=(i*3+j*5)%4!==0;if(win){x.fillStyle="#968c7a";x.fillRect(i*64+26,j*64+22,12,18)}x.fillStyle="#cfbd9a";x.fillRect(i*64,j*64+58,64,6);if(win&&(i*7+j*5+i*j*3)%8<3){xl.fillStyle="#ffcf8a";xl.fillRect(i*64+26,j*64+22,12,18)}}
@@ -594,13 +594,13 @@ __CITY(async function(){/* 171.0: הקבצים הרחוקים נטענים אח�
   const RM=new THREE.MeshStandardMaterial({vertexColors:true,roughness:0.85,side:THREE.DoubleSide,envMapIntensity:0.3});
   Q.forEach(G=>{if(!G.r.length)return;const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(G.r,3));g.setAttribute("color",new THREE.Float32BufferAttribute(G.rc,3));g.computeVertexNormals();g.computeBoundingSphere();
     const m=new THREE.Mesh(g,RM);m.name="skylineRoofs";m.matrixAutoUpdate=false;m.updateMatrix();m.userData={n:"גג רעפים",r:"OpenStreetMap (roof:shape=hipped, roof:material=roof_tiles) דרך Overture Maps, ODbL",t:"📜 גג רעפים בארבעה שיפועים, רק על בית שהמפה הפתוחה מסמנת כך: בתי הטמפלרים במושבה הגרמנית, הבתים בבקעה, בקטמון, בטלביה וברחביה, ובתי מאה שערים וגאולה. 💡 השיפוע (כ־30°) והבליטה מעבר לקיר הם מידות רגילות, לא מדידה."};WG.add(m)});window.__ROOF147={roofs:nh}
-}).catch(()=>{})}),SMALL?8000:4000);});
+}).catch(()=>{}).finally(__res)});});
 /* 141.9: היערות, הפארקים והמטעים מסביב לעיר כעצים בתלת־ממד. עד עכשיו מחוץ לאזור המפורט היה רק צילום לוויין שטוח, ובקו הרקיע לא היה אף עץ.
    📜 היכן: השטחים המסומנים במפה הפתוחה כיער, חורש, פארק, גינה או מטע (Overture Maps, מתוך OpenStreetMap), וגם עצים בודדים המסומנים במפה.
    📜 בתוך השטחים עץ נשתל רק במקום שבו צילום הלוויין (Sentinel-2) כהה וירקרק, כלומר צמרות, ולא דשא, שביל או בניין. לא על כבישים, לא על בניינים, לא במגרשי ספורט ובבתי קברות.
    💡 סוג העץ משוער: ביער בעיקר אורן ירושלים, במטעים זיתים, בפארקים תערובת.
    קובץ trees_outer.bin: לכל עץ x,n (חצאי מטר) וסוג. מקרוב העץ הרגיל, מרחוק צורה פשוטה של 8 משולשים, ומעבר ל־1.4 ק״מ לא מצוירים. בטלפון רק שליש מהעצים */
-__CITY(async function(){setTimeout(()=>__AFTER(()=>{if(typeof TREES5==="undefined")return;fetch("trees_outer.bin").then(r=>r.ok?r.arrayBuffer():null).then(ab=>{if(!ab)return;const v=new DataView(ab),KS=["pine","olive","cypress","carob","shade"];
+__CITYL(async function(){await new Promise(__res=>{if(typeof TREES5==="undefined")return __res();fetch("trees_outer.bin").then(r=>r.ok?r.arrayBuffer():null).then(ab=>{if(!ab)return;const v=new DataView(ab),KS=["pine","olive","cypress","carob","shade"];
   /* מקומות שכבר יש בהם עץ (עצי האזורים האחרים): לא שותלים שוב */
   const occ=new Set(),m4=new THREE.Matrix4(),p=new THREE.Vector3();WG.children.forEach(o=>{if(!o.isInstancedMesh||o.material!==TREES5.mat)return;for(let i=0;i<o.count;i++){o.getMatrixAt(i,m4);p.setFromMatrixPosition(m4);occ.add(Math.floor(p.x/5)+","+Math.floor(-p.z/5))}});
   const BY={};KS.forEach(k=>BY[k]=[]);const rnd=k=>{const s=Math.sin(k*12.9898+3.1)*43758.5453;return s-Math.floor(s)};let n0=0;
@@ -613,7 +613,7 @@ __CITY(async function(){setTimeout(()=>__AFTER(()=>{if(typeof TREES5==="undefine
     const pos=Array.from(P.array),nor=Array.from(N.array);
     const b=new THREE.BufferGeometry();b.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));b.setAttribute("normal",new THREE.Float32BufferAttribute(nor,3));b.setAttribute("color",new THREE.Float32BufferAttribute(col,3));b.computeBoundingSphere();return b};
   const INF={n:"יערות ופארקים מסביב לעיר",r:"Overture Maps (OpenStreetMap), ODbL; Sentinel-2 cloudless 2016, EOX, CC BY 4.0",t:"📜 העצים עומדים בשטחים שמסומנים במפה הפתוחה כיער, חורש, פארק, גינה או מטע, ורק במקומות שבהם בצילום הלוויין רואים צמרות. 💡 סוג העץ משוער: ביער בעיקר אורן ירושלים, במטעים זיתים. 📷 ברחביה, בטלביה, במושבה האמריקאית ובשייח׳ ג׳ראח יש עצים גם לאורך הרחובות ובחצרות שבין הבתים (אורנים, ברושים, זיתים ועצי פרי), כמו שרואים בצילומי הרחוב (Mapillary). 💡 המקום של כל עץ שם משוער."};
-  KS.forEach(k=>{if(!BY[k].length)return;const m=TREES5.plant(WG,k,BY[k],INF);if(m){m.userData.farGeo=far(k);m.userData.lodR=SMALL?140:200;m.userData.farMax=1400;m.name="outerTrees"}});window.__TR141={trees:n0}}).catch(()=>{})}),SMALL?9000:5000);});
+  KS.forEach(k=>{if(!BY[k].length)return;const m=TREES5.plant(WG,k,BY[k],INF);if(m){m.userData.farGeo=far(k);m.userData.lodR=SMALL?140:200;m.userData.farMax=1400;m.name="outerTrees"}});window.__TR141={trees:n0}}).catch(()=>{}).finally(__res)});});
 /* 143.0: הר הצופים: שמות המקומות הגדולים על ההר, לפי המפה הפתוחה (OpenStreetMap). 📜 גובה המגדל 56 מ׳ לפי המפה */
 __CITY(async function(){__AFTER(()=>{try{const L=[["האוניברסיטה העברית",850,1600,34,{n:"האוניברסיטה העברית, הר הצופים",r:"📜 OpenStreetMap",t:"📜 הקמפוס של האוניברסיטה העברית על הר הצופים: הפקולטות למדעי הרוח, למשפטים ולמדעי החברה, ספריית בלומפילד, המכון לארכאולוגיה ומכון טרומן. 💡 גובה הבניינים משוער, חוץ מהמגדל."}],
   ["מגדל הר הצופים",1058,1651,64,{n:"מגדל הר הצופים",r:"📜 OpenStreetMap",t:"📜 המגדל של הקמפוס בהר הצופים, כ־56 מ׳ לפי המפה. נראה מכל העיר."}],
@@ -667,7 +667,7 @@ __CITY(async function(){__AFTER(()=>{try{const O="📜 OpenStreetMap",N=(t,x,n,h
 /* 143.2: הכבישים והשבילים מחוץ לאזור המפורט, בתלת־ממד. עד עכשיו הכבישים המפורטים נגמרו בקצה האזור המפורט באמצע הרחוב, ומשם היו רק פסים כהים בצילום הלוויין (שייח׳ ג׳ראח, המושבה האמריקאית, גבעת התחמושת, הר הצופים, תלפיות, רחביה).
    📜 קווי הכבישים, המדרכות והשבילים: Overture Maps (מתוך OpenStreetMap), עד 2 ק״מ ממרכז העיר. הרוחב לפי סוג הדרך. 💡 הרוחב והמדרכות (1.8 מ׳ לכל צד בכבישים) משוערים.
    הכביש מונח בדיוק על משטח הקרקע (אותם משולשים כמו הקרקע מחוץ לעיר). מצוירים רק החלקים הקרובים למצלמה (עד כ־700 מ׳ במחשב, 450 בטלפון): רחוק יותר ממילא רואים את הכביש בצילום הלוויין. בטלפון רק הכבישים, בלי מדרכות ושבילים */
-__CITY(async function(){setTimeout(()=>__AFTER(()=>{fetch("roads_outer.bin").then(r=>r.ok?r.arrayBuffer():null).then(ab=>{if(!ab)return;const v=new DataView(ab);
+__CITYL(async function(){await new Promise(__res=>{fetch("roads_outer.bin").then(r=>r.ok?r.arrayBuffer():null).then(ab=>{if(!ab)return;const v=new DataView(ab);
   /* גובה משטח הקרקע החיצוני (12-ground: רשת 260×299, הקרקע 0.8 מ׳ מתחת ל־H), באותם משולשים */
   const X0=-2200,X1=2400,N0=-3000,N1=2200,SX=260,SN=299,dx=(X1-X0)/SX,dn=(N1-N0)/SN,hn=(i,j)=>H(X0+i*dx,N1-j*dn)-0.8;
   const mY=(x,n)=>{const fu=(x-X0)/dx,fv=(N1-n)/dn,i=Math.max(0,Math.min(SX-1,Math.floor(fu))),j=Math.max(0,Math.min(SN-1,Math.floor(fv))),u=fu-i,w=fv-j;
@@ -709,7 +709,7 @@ __CITY(async function(){setTimeout(()=>__AFTER(()=>{fetch("roads_outer.bin").the
     const m=new THREE.Mesh(g,mat);m.name="outerRoads";m.receiveShadow=true;m.matrixAutoUpdate=false;m.updateMatrix();m.visible=false;m.userData=INF;m.__t=t;WG.add(m);M.push(m)});
   /* רק אריחים קרובים למצלמה */const VR=(SMALL?450:700)+TS*0.71,p=new THREE.Vector3(),inv=new THREE.Matrix4();
   const upd=()=>{WG.updateMatrixWorld();inv.copy(WG.matrixWorld).invert();p.copy(camera.position).applyMatrix4(inv);/* p.x = x, p.z = -n */M.forEach(m=>{m.visible=Math.hypot(m.__t.x-p.x,m.__t.n+p.z)<VR})};upd();setInterval(upd,400);
-  window.__RD143={curb:CURB,tiles:M.length,tris:M.reduce((s,m)=>s+m.geometry.attributes.position.count/3,0)}}).catch(e=>console.warn("outer roads",e))}),SMALL?10000:6000);});
+  window.__RD143={curb:CURB,tiles:M.length,tris:M.reduce((s,m)=>s+m.geometry.attributes.position.count/3,0)}}).catch(e=>console.warn("outer roads",e)).finally(__res)});});
 
 
 /* 164.3 (מורד הר הזיתים): מלון שבעת הקשתות בראש ההר. 📜 על שם שבע הקשתות בחזית המערבית שפונה אל העיר העתיקה והר הבית; טביעת הרגל של הבניין מ־OpenStreetMap כבר במודל.

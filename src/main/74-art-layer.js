@@ -208,7 +208,7 @@ window.__toursText=()=>{const v=x=>{try{return typeof x==="function"?x():x}catch
 __RDONE=true;__RQ.splice(0).forEach(f=>{try{f()}catch(e){console.warn(e)}});
 frame();
 (async()=>{/* העיר מתחילה להיבנות רק אחרי שמסך הטעינה נעלם (או אחרי 15 שניות לכל היותר), כדי שלא תעכב את הכניסה */await new Promise(r=>{const t0=performance.now(),w=()=>window.__LOADT||performance.now()-t0>15000?r():setTimeout(w,100);w()});await new Promise(r=>setTimeout(r,300));window.__CITY0=Math.round(performance.now());
-  for(const f of __CQ.splice(0)){await new Promise(r=>setTimeout(r,0));__CY.t=performance.now();try{await f()}catch(e){console.warn("city",e)}}
+  for(const f of __CQ.splice(0).concat(__CQL.splice(0))){await new Promise(r=>setTimeout(r,0));__CY.t=performance.now();try{await f()}catch(e){console.warn("city",e)}}
   try{__v6=Object.assign(__v6||{},{trees2:TREECLEAR()})}catch(e){console.warn("city trees",e)}
   try{WG.children.forEach(ch=>{if(/^(dung_terminal|osm_drop)$/.test(ch.name))mergeGroupStatic(ch)})}catch(e){console.warn("city merge",e)}
   try{ART.collect();applyTime()}catch(e){console.warn("city art",e)}
