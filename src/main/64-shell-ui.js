@@ -30,7 +30,7 @@ const kindOf=(n,city)=>{n=String(n||"").trim();if(city)return /^(שער|השער
   if(/^(הבית|ההיכל|היכל|קודש הקודשים|האולם|אולם הבית|הצלעות|הר הבית)/.test(n))return"house";
   if(/לשכ|^בית (הטבילה|אבטינס|המוקד|החליפות|המטבחיים)|מבשלות|^תאי|^תאים/.test(n))return"room";
   return"place"};
-const KCAT={house:"הבית",fire:"מזבח",gate:"שערים",room:"לשכות",vessel:"כלים",place:"חלקי המקדש",zone:"חלקי המקדש",city:"מקומות בעיר",cgate:"מקומות בעיר",wiki:"ויקיפדיה"},KIC={wiki:"book",house:"house",fire:"fire",gate:"gate",room:"room",vessel:"vessel",place:"diamond",zone:"layers",city:"city",cgate:"gate"};
+const KCAT={house:"הבית",fire:"מזבח",gate:"שערים",room:"לשכות",vessel:"כלים",place:"חלקי המקדש",zone:"חלקי המקדש",city:"מקומות בעיר",cgate:"מקומות בעיר",wiki:"ויקיפדיה",arch:"עתיקות"},KIC={wiki:"book",arch:"diamond",house:"house",fire:"fire",gate:"gate",room:"room",vessel:"vessel",place:"diamond",zone:"layers",city:"city",cgate:"gate"};
 const catOf=(n,city)=>{const k=kindOf(n,city);return[KCAT[k],KIC[k]]};
 const isCity=L=>!L.c&&!cLabels.includes(L);
 /* 152.0 · סיכה לכל תווית: עיגול צבעוני עם סמל במקום עצמו, והשם בפס בהיר. שם ארוך מתקצר (החלק שאחרי " · " נשאר בכרטיס) */
@@ -38,7 +38,7 @@ const shortName=t=>{t=String(t||"");let s=t.split(" · ")[0];if(s.length>22)s=s.
 /* 152.1 · דרגת חשיבות: 1 = תמיד עם שם, 2 = עם שם מקרוב ובינוני, 3 = עם שם רק מקרוב */
 const T1=/^(הבית|המזבח|שער צפון|שער דרום|שער המזרח|הכותל המערבי|רחבת הכותל|הר הזיתים|עיר דוד)$/,T2=/^(לשכת הגזית|מגדל דוד|כנסיית הקבר|נחל קדרון|הקרדו|בית הכנסת החורבה|שער קיפונוס|שער חולדה)/;
 const tierOf=(L,k)=>{const n=L.sn||L.txt||"";if(L.kz||L.reeds||L.wall)return 2;if(T1.test(n))return 1;if(T2.test(n)||L.pr||k==="gate"||k==="cgate"||k==="house")return 2;return 3};
-window.__pinDeco=L=>{if(!L||!L.el||L._pd)return;L._pd=1;const k=L.wk?"wiki":L.kz?"zone":L.wall?"city":kindOf(L.txt,isCity(L));L.kind=k;L.sn=shortName(L.txt);L.tier=tierOf(L,k);
+window.__pinDeco=L=>{if(!L||!L.el||L._pd)return;L._pd=1;const k=L.wk?"wiki":L.ar?"arch":L.kz?"zone":L.wall?"city":kindOf(L.txt,isCity(L));L.kind=k;L.sn=shortName(L.txt);L.tier=tierOf(L,k);
   const el=L.el;el.classList.add("pin","k-"+k);el.innerHTML='<span class="pd'+(L.wk?' wkd">W':'">'+I(KIC[k]))+'</span><span class="pt">'+esc(L.sn)+'</span>';if(L.sn!==L.txt)el.title=L.txt;el.setAttribute("aria-label",L.txt)};
 labels.forEach(L=>window.__pinDeco(L));
 // area of a place, for the Places drawer (compound units: u east, v south; house 100-200, inner court 200-300)
@@ -56,6 +56,8 @@ function buildIndex(){const out=[],seen=new Set();
   /* 166.2 · כיכרות העיר ורחובות העיר העתיקה, לפי שמות עיריית ירושלים (GIS העירייה, דרך omap.org.il). רק בחיפוש: נגיעה טסה אל המקום */
   MUNIPL.forEach(a=>{const nm=(a[3]?"רחוב ":"")+a[0],k=norm(nm);if(seen.has(k)||seen.has(norm(a[0])))return;seen.add(k);const src="עיריית ירושלים – "+(a[3]?"רחובות העיר העתיקה":"כיכרות");out.push({n:nm,sub:src,cat:"מקומות בעיר",ic:"city",w:words(nm+" "+(a[3]?"רחוב העיר העתיקה":"כיכר")),w2:[],go:()=>{const c=PG(a[1],a[2],0);flyToPoint(c,a[3]?45:70);UIPT=null;showInfo({kc:"city",n:nm,t:a[3]?"רחוב בעיר העתיקה.":"כיכר בעיר.",r:src+" (GIS העירייה, דרך omap.org.il)"})}})});
   MUNISM.forEach(a=>{const nm=a[0],k=norm(nm);if(seen.has(k))return;seen.add(k);const syn=a[3]===2,K=MSK[a[3]],src=syn&&a[4]?"OpenStreetMap (דרך Overture)":"עיריית ירושלים – "+K[0];out.push({n:nm,sub:src,cat:"מקומות בעיר",ic:"city",w:words(nm+" "+K[2]),w2:[],go:()=>{const c=PG(a[1],a[2],0);flyToPoint(c,a[3]===4||a[3]===7?160:50);UIPT=null;showInfo({kc:"city",n:nm,t:K[1],r:src+(a[4]?"":" (GIS העירייה, דרך omap.org.il)")})}})});
+  /* 168.2 · אתרים ארכאולוגיים (רשות העתיקות): בחיפוש אחרי שהקובץ נטען (בפעם הראשונה שנוגעים בחיפוש) */
+  if(window.__ARCH)window.__ARCH.items().forEach(a=>{const nm=a.t+" · "+a.nm;out.push({n:nm,sub:"רשות העתיקות – סקר ארכאולוגי",cat:"עתיקות",ic:"diamond",w:words(nm+" עתיקות ארכאולוגיה"),w2:words(a.d),go:()=>window.__ARCH.go(a)})});
   Object.keys(STORIES).forEach(key=>{const S=STORIES[key];out.push({n:"סיור: "+S.title,sub:S.steps.length+" תחנות",cat:"סיורים",ic:"tour",w:words(S.title+" סיור"),w2:words(S.steps.map(s=>s.title).join(" ")),go:()=>startTour(key)})});
   /* 125.0 (ביקורת 24): "היכל" ו"אולם" מובילים לחלל עצמו, לפני שער ההיכל ואולם השער */
   out.push({n:"ההיכל (מבפנים)",sub:"יחזקאל מא, א–ב",cat:"הבית",ic:"house",b:3,w:["יכל","היכל"],w2:words("מנורה שולחן מזבח הזהב"),go:()=>{pushView();const b=$("vIn");if(b)b.click()}});
@@ -82,7 +84,7 @@ function run(){const q=words(sq.value);$("sx").hidden=!sq.value&&!CHIP;if(!q.len
   if(r.length){const top=r[0][0].cat;gk.splice(gk.indexOf(top),1);gk.unshift(top)} // הקבוצה של התוצאה הטובה ביותר ראשונה
   gk.forEach(g=>{sres.appendChild(mk("h4",null,esc(g)));const all=groups[g],lim=CHIP||gk.length===1?all.length:4;all.forEach((it,ix)=>{if(ix===lim){const more=mk("button","smore","עוד "+(all.length-lim)+" ▾");more.type="button";more.onclick=e=>{e.stopPropagation();sres.querySelectorAll('[data-g="'+g+'"]').forEach(x=>x.hidden=false);more.remove()};sres.appendChild(more)}const b=mk("button",null,'<span class="ri k-'+((it.L&&it.L.kind)||kindOf(it.n,it.cat==="מקומות בעיר"))+'">'+I(it.ic)+'</span><span class="rt"><b>'+esc(it.n)+'</b>'+(it.sub?'<small>'+esc(it.sub)+'</small>':'')+'</span>');b.type="button";b.setAttribute("role","option");b.onclick=()=>choose(it);if(ix>=lim){b.hidden=true;b.dataset.g=g}sres.appendChild(b);ROWS.push([b,it])})});sres.hidden=false}
 function choose(it){sres.hidden=true;sq.blur();closeDr();/* 152.5: שם המקום שנבחר נשאר בשורת החיפוש, כמו בגוגל מפות */if(it.n&&!/^סיור: /.test(it.n))sq.value=it.n;$("sx").hidden=false;try{it.go()}catch(e){console.warn(e)}}
-sq.addEventListener("input",()=>{IDX=null;run()});sq.addEventListener("focus",()=>{IDX=null;if(sq.value||CHIP)run()});
+sq.addEventListener("input",()=>{IDX=null;run()});sq.addEventListener("focus",()=>{IDX=null;if(window.__ARCH)window.__ARCH.load().then(()=>{IDX=null;if(sq.value)run()});if(sq.value||CHIP)run()});
 sq.addEventListener("keydown",e=>{if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();if(!ROWS.length)return;SEL=(SEL+(e.key==="ArrowDown"?1:-1)+ROWS.length)%ROWS.length;ROWS.forEach((r,i)=>r[0].classList.toggle("on",i===SEL));ROWS[SEL][0].scrollIntoView({block:"nearest"})}else if(e.key==="Enter"){if(ROWS.length)choose(ROWS[Math.max(0,SEL)][1])}else if(e.key==="Escape"){sq.value="";run();sq.blur()}e.stopPropagation()});
 sq.addEventListener("keyup",e=>e.stopPropagation());
 $("sgo").onclick=()=>{if(ROWS.length)choose(ROWS[0][1]);else sq.focus()};
@@ -245,7 +247,7 @@ DR.tours.fill=()=>{const d=DR.tours.d;d.querySelectorAll(".tcard,.tnote").forEac
   /* 152.6 · חלון שכבות כמו בגוגל מפות: קודם הרקע בתמונות קטנות, אחר כך "פרטים במפה" כאריחים עם סמל, ורק אחריהם הזמן, הקול ושכבות הדרך */
   {const h2=d.querySelector("h2");if(h2)h2.textContent="שכבות ותצוגה";const fl=$("floorSeg"),op=$("optSeg"),fc=fl&&fl.closest(".ctl"),oc=op&&op.closest(".ctl");
    if(fc){fc.classList.add("lyr");fl.classList.add("tiles");fl.querySelectorAll("button").forEach(b=>{b.innerHTML='<span class="th th-'+b.dataset.s+'" aria-hidden="true"></span><span>'+esc(b.textContent)+'</span>'})}
-   if(oc){oc.classList.add("lyr");op.classList.add("otiles");const OI={wiki:"book",people:"people",transit:"city",labels:"pin",wall:"ruler",kz:"layers",reeds:"diamond",fest:"tour",mini:"pin",ssao:"size"};op.querySelectorAll("button").forEach(b=>{b.innerHTML=I(OI[b.dataset.o]||"diamond")+'<span>'+esc(b.textContent)+'</span>'});const cl=oc.querySelector(".cl");if(cl&&cl.firstChild&&cl.firstChild.nodeType===3)cl.firstChild.textContent="פרטים במפה "}
+   if(oc){oc.classList.add("lyr");op.classList.add("otiles");const OI={wiki:"book",arch:"diamond",people:"people",transit:"city",labels:"pin",wall:"ruler",kz:"layers",reeds:"diamond",fest:"tour",mini:"pin",ssao:"size"};op.querySelectorAll("button").forEach(b=>{b.innerHTML=I(OI[b.dataset.o]||"diamond")+'<span>'+esc(b.textContent)+'</span>'});const cl=oc.querySelector(".cl");if(cl&&cl.firstChild&&cl.firstChild.nodeType===3)cl.firstChild.textContent="פרטים במפה "}
    const after=d.querySelector("h2");[oc,fc].forEach(c=>{if(c&&after)after.after(c)})}}
 // help drawer
 {const d=DR.help.d;d.appendChild(mk("div",null,'<h3>איך זזים</h3><ul class="plain"><li>גרירה: הזזת המפה.</li><li>גרירה ימנית, או <kbd>Ctrl</kbd> וגרירה: סיבוב והטיה.</li><li>גלגלת או צביטה: זום אל המקום שמתחת לסמן.</li><li>לחיצה כפולה: טיסה אל הנקודה.</li><li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> או החצים: תנועה. <kbd>Q</kbd>/<kbd>E</kbd>: למטה ולמעלה. <kbd>Shift</kbd>: מהר.</li><li><kbd>/</kbd>: חיפוש. <kbd>Esc</kbd>: סגירה.</li><li>המצפן: לחיצה מפנה צפונה, ולחיצה כפולה מיישרת את המבט.</li></ul><h3>הסימנים</h3><p>📜 מפורש במקור · ⚖️ לפי ההלכה · 💡 הצעה שלנו</p>'));
@@ -554,6 +556,19 @@ window.__WIKI=(function(){
     if(cache.has(t)){draw(cache.get(t));return}draw("טוען…");
     fetch("https://he.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(t.replace(/ /g,"_"))).then(r=>r.ok?r.json():null).then(j=>{const x=j&&j.extract?String(j.extract):"";cache.set(t,x);draw(x)}).catch(()=>draw(""))}
   return{set,titleFor,fill,get on(){return on},count:()=>PINS?PINS.length:0}})();
+window.__ARCH=(function(){
+  /* 168.2 📜 אתרים ארכאולוגיים בתחום הדגם, מרשות העתיקות: "הסקר הארכאולוגי של ישראל" ו"אתרי עתיקות" מוכרזים (govmap), דרך over.org.il, 2026-12-22.
+     arch_sites.txt: סוג|שם|x|n|תיאור|קישור. 318 אתרים אחרי הסרת כפילויות (אותו סוג בטווח 15 מ׳). ⚠ לפי הכלל של הדגם אין קברים: 806 אתרים שבתיאור שלהם קבר, קבורה, כוכים, גלוסקמות או נפש הוסרו, וגם כל המערות (רובן בירושלים מערות קבורה).
+     הסוג נקבע לפי מילים בתיאור (בור מים, גת, מחצבה, אמת מים, בריכה, חומה, בית בד, מקווה, טרסות, דרך, מגדל, שרידי מבנה, ממצאים). התיאור הוא של רשות העתיקות, מקוצר ל־260 תווים */
+  let on=false,ITEMS=null,PINS=null,loading=null;
+  function load(){if(loading)return loading;loading=fetch("arch_sites.txt").then(r=>r.ok?r.text():"").then(txt=>{ITEMS=[];txt.split("\n").forEach(line=>{if(!line||line[0]==="#")return;const a=line.split("|");if(a.length<5)return;const x=+a[2],n=+a[3];if(!isFinite(x)||!isFinite(n))return;ITEMS.push({t:a[0],nm:a[1],x,n,d:a[4],u:a[5]||""})});return ITEMS}).catch(()=>{ITEMS=[];return ITEMS});return loading}
+  const info=a=>({n:a.t+" · "+a.nm,kc:"arch",t:"📜 "+a.d,r:"רשות העתיקות – "+(a.u?"הסקר הארכאולוגי של ישראל":"אתרי עתיקות")+" (דרך over.org.il)"+(a.u?" · "+a.u:"")});
+  function go(a){const c=PG(a.x,a.n,0);flyToPoint(c,60);UIPT=null;showInfo(info(a))}
+  function set(v){on=!!v;if(on){load().then(I=>{if(!on)return;if(!PINS){PINS=I.map(a=>{const q=G2S(a.x,a.n),L=label(a.t,q[0],H(a.x,a.n)+8,-q[1],null,info(a));L.ar=1;L.tier=3;labels.splice(labels.indexOf(L),1);L.el.hidden=true;return L})}
+        PINS.forEach(L=>{if(!labels.includes(L)){labels.push(L);if(window.__pinDeco)window.__pinDeco(L)}});
+        showInfo({n:"עתיקות",kc:"arch",r:"רשות העתיקות (דרך over.org.il)",t:"📜 "+PINS.length+" אתרים ארכאולוגיים בירושלים ובסביבה, לפי הסקר של רשות העתיקות: בורות מים, גתות, מחצבות, אמות מים, בריכות, חומות, בתי בד ומקוואות. נגיעה בסיכה פותחת את התיאור של רשות העתיקות. לפי הכלל של הדגם אין כאן קברים ומערות קבורה."})})}
+    else if(PINS){PINS.forEach(L=>{const i=labels.indexOf(L);if(i>=0)labels.splice(i,1);L.el.hidden=true;L._on=false})}}
+  return{set,load,go,items:()=>ITEMS||[],get on(){return on},count:()=>ITEMS?ITEMS.length:0}})();
 window.__UI={cancelIntro,buildIndex,run,toggleDr,showIntro,share,shareURL,restore,closeDr,chip,flyIn};
 })();
 // the stage must never scroll (focus on an off-screen item scrolled it sideways and showed a blue strip)
