@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<script>window.__ERRS=[];addEventListener("error",function(e){__ERRS.push((e.message||"")+" @"+(e.lineno||"")+":"+(e.colno||""))});addEventListener("unhandledrejection",function(e){__ERRS.push("P: "+String(e.reason&&e.reason.message||e.reason))});setTimeout(function(){var v=document.createElement("div");v.id="verTag";v.textContent="גרסה 168.0"+(__ERRS.length?" · שגיאה: "+__ERRS.slice(0,2).join(" | "):"");v.style.cssText="position:fixed;left:6px;top:6px;z-index:99999;font:11px/1.3 Arial,sans-serif;color:#F0D58C;background:rgba(9,13,10,.75);padding:2px 7px;border-radius:8px;max-width:90vw;pointer-events:none;direction:rtl";document.body.appendChild(v);0},12000)
+<script>window.__ERRS=[];addEventListener("error",function(e){__ERRS.push((e.message||"")+" @"+(e.lineno||"")+":"+(e.colno||""))});addEventListener("unhandledrejection",function(e){__ERRS.push("P: "+String(e.reason&&e.reason.message||e.reason))});setTimeout(function(){var v=document.createElement("div");v.id="verTag";v.textContent="גרסה 168.1"+(__ERRS.length?" · שגיאה: "+__ERRS.slice(0,2).join(" | "):"");v.style.cssText="position:fixed;left:6px;top:6px;z-index:99999;font:11px/1.3 Arial,sans-serif;color:#F0D58C;background:rgba(9,13,10,.75);padding:2px 7px;border-radius:8px;max-width:90vw;pointer-events:none;direction:rtl";document.body.appendChild(v);0},12000)
 /* גרסה 120: טעינת מרקם עם ניסיון חוזר אחד, כדי שרצפה לא תישאר שחורה אחרי תקלת רשת רגעית */window.LTX=function(u){var t=new THREE.TextureLoader().load(u,undefined,undefined,function(){setTimeout(function(){new THREE.ImageLoader().load(u,function(img){t.image=img;t.needsUpdate=true})},2500)});return t};
 </script>
 <title>והראנו בבניינו · הדמיית בית המקדש השלישי</title>
@@ -859,7 +859,7 @@ b.addEventListener("touchend",function(e){var t=e.changedTouches&&e.changedTouch
   </div>
   <footer class="foot">
     <p>מודל עקרוני ללימוד, לא תוכנית ביצוע. הר הבית מוצג כקרקע פנויה רעיונית: המודל לא מציג את המבנים שעומדים עליו היום ולא עוסק בהם, חוץ מבתצוגת "ההר היום" להשוואה.</p>
-    <p class="credits">מקורות ונתונים: בניינים ורחובות © OpenStreetMap contributors (ODbL) · Overture Maps (כולל Microsoft ML Buildings, ODbL) · תמונות לוויין Esri, Maxar, Earthstar Geographics · הקרקע מחוץ לעיר: Sentinel-2 cloudless – s2maps.eu, EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016, CC BY 4.0) · גבהים AWS Terrain Tiles (SRTM) · שמיים וטקסטורת אבן Poly Haven (CC0)</p>
+    <p class="credits">מקורות ונתונים: בניינים ורחובות © OpenStreetMap contributors (ODbL) · Overture Maps (כולל Microsoft ML Buildings, ODbL) · קומות בשכונות שמסביב: גרסאות לעם (over.org.il) וחלקות המרכז למיפוי ישראל · תמונות לוויין Esri, Maxar, Earthstar Geographics · הקרקע מחוץ לעיר: Sentinel-2 cloudless – s2maps.eu, EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016, CC BY 4.0) · גבהים AWS Terrain Tiles (SRTM) · שמיים וטקסטורת אבן Poly Haven (CC0)</p>
   </footer>
 </div>
 
@@ -10481,6 +10481,9 @@ const TODAYG=new THREE.Group();WG.add(TODAYG);TODAYG.visible=false;
    📜 טביעות הרגל של 10,030 בניינים מ־Overture Maps (גרסה 2026-11-18: OpenStreetMap ו־Microsoft ML Buildings, ODbL), מפושטות לפינות עד 1.5 מ׳.
    💡 הגובה: רק לכ־250 בניינים יש מספר קומות במפה. לשאר הגובה משוער לפי השטח (2 עד 5 קומות, 3.2 מ׳ לקומה), כמו בשכונות ירושלים.
    הקובץ bld_outer.bin נטען רק במחשב, אחרי שהדגם עולה. בטלפון אין אותם, כדי לשמור על מהירות. ארבעה חלקים (צפון, דרום, מזרח, מערב), בלי צללים */
+/* 168.1: 📜 מספר קומות אמיתי ל־176 בניינים (93 בגרסת הטלפון), מרישומי המקרקעין שבאתר "גרסאות לעם" (over.org.il): הקומה הגבוהה בכל חלקה, לפי צורת החלקה של המרכז למיפוי ישראל.
+   בדיקה לפני השינוי: מול מספר הקומות ב־OSM (293 בניינים) הנתון הזה טועה בממוצע ב־2.3 קומות, וההערכה לפי השטח ב־3.7. מול הגבהים המדודים של העירייה (400 בניינים באזור המפורט) הוא לא עדיף על ההערכה.
+   לכן הוא רק מגביה: בניין שהגובה שלו היה משוער מקבל את מספר הקומות של החלקה רק כשהוא גבוה יותר (רוב השינויים: 4 קומות שהפכו ל־5 עד 12). בניין שהמפה נתנה לו קומות נשאר כמו שהיה. כ־8,000 בניינים בלי חלקה רשומה נשארים בהערכה */
 /* 141.7: גם בטלפון, בגרסה קלה: 4,000 הבניינים הגדולים (מעל 285 מ״ר), כל אחד כמלבן (10 משולשים), כ־40 אלף משולשים בסך הכול. נטען 8 שניות אחרי שהדגם עולה */
 setTimeout(()=>{fetch(SMALL?"bld_outer_s.bin":"bld_outer.bin").then(r=>r.ok?r.arrayBuffer():null).then(ab=>{if(!ab)return;const v=new DataView(ab);
   /* 141.8: חומר כמו בעיר (מקבל את אור הסביבה), צבע אבן חם, חלונות קטנים יותר, ובערך רבע מהמקומות בלי חלון, כמו בבניינים שבאזור המפורט. קודם השכונות מסביב נראו כהות יותר מהעיר, והגבול ביניהן בלט. 4 על 4 חלונות בתמונה אחת. בלילה חלק מהחלונות דולקים (141.3), כמו בבניינים שבאזור המפורט */
