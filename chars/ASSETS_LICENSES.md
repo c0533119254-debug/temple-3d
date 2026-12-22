@@ -83,3 +83,12 @@ posed here, because it is not stated in those mishnayot.
   sandals removed; robe lengthened to above the heel (Rambam, Klei HaMikdash 8:17);
   avnet three fingers wide wound layer on layer (8:19) at the heart (10:2); mitznefet
   wound "like a hat" (10:2). Textures resized to WebP, mesh quantized.
+- **174.1:** beards painted on the faces of `Male_Adult_02` and `_03` from the beard of `Male_Adult_05`
+  (same library); robe skirt re-weighted so a kneeling kohen does not spread it.
+
+## Tamid lamb (174.1): Microsoft Rocketbox — `chars/lamb_rb.glb`
+
+- **Source:** https://github.com/microsoft/Microsoft-Rocketbox `Assets/Animals/Sheep_White_01`.
+- **License:** MIT (Copyright (c) 2020 Microsoft), same as above.
+- **Modifications** (`tools/people/rb/sheep.mjs`, pose in `lamb_pose.json`): baked to two static poses,
+  standing and bound (legs gathered together under the belly); texture resized to WebP and lightened.

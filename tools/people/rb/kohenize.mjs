@@ -52,7 +52,7 @@ export default function(prims,{newPos,THREE,bi}){
      const d=(yW-y)/(yW-yH),u=Math.min(1,d);const ny=yW-(yW-y)*f;const fl=1+0.12*Math.pow(u,1.5);
      P.setXYZ(i,rcx+(x-rcx)*fl,ny,rcz+(z-rcz)*fl);
      // weights: blend to a skirt rig (pelvis at the waist, thighs, a little calf at the hem)
-     const a=Math.atan2(x-rcx,z-rcz),side=Math.max(-1,Math.min(1,Math.sin(a)*1.5)),L=0.5+0.5*side,sh=Math.min(1,u*1.2),cf=Math.max(0,u-0.6)*0.5;
+     const a=Math.atan2(x-rcx,z-rcz),side=Math.max(-1,Math.min(1,Math.sin(a)*1.5)),L=0.5+0.5*side,sh=0.38*Math.min(1,u*1.1),cf=0;/* 174.1: the skirt hangs mostly from the pelvis, so a kneeling kohen does not spread it like a sheet */
      const sk={};const put=(j,w)=>{if(w>0.001)sk[j]=(sk[j]||0)+w};
      put(bi.pelvis,1-sh);put(bi.thigh_l,sh*L*(1-cf));put(bi.thigh_r,sh*(1-L)*(1-cf));put(bi.calf_l,sh*L*cf);put(bi.calf_r,sh*(1-L)*cf);
      const k=Math.min(1,u*1.6),m={};for(let c=0;c<4;c++){const w=SW.getComponent(i,c);if(w>0)m[SI.getComponent(i,c)]=(m[SI.getComponent(i,c)]||0)+w*(1-k)}

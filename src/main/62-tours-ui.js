@@ -667,7 +667,7 @@ const TOURFIGS=(function(){
   }
   /* 174.0: הכוהן המקצועי נטען אחרי השלד הישן (נדרש לתנועות), ורק כשנכנסים לסיור. אם הקובץ לא נטען, הכוהנים נשארים בגוף הקודם */
   function loadRB(ldr,s,done){
-    let fin=false;const end=()=>{if(!fin){fin=true;done()}};
+    let fin=false;const end=()=>{if(!fin){fin=true;done();/* 174.1: הכבש של התמיד, אחרי הכוהנים */if(!window.__RBOFF&&window.__TMLAMB)try{ldr.load("chars/lamb_rb.glb",gl=>{try{gl.scene.traverse(o=>{if(o.isMesh&&o.material){o.material.envMapIntensity=0.5;if(o.material.map)o.material.map.anisotropy=4}});window.__LAMBRB=window.__TMLAMB(gl.scene)}catch(e){console.warn("lamb",e)}},undefined,()=>{})}catch(e){}}};
     try{ldr.load("chars/kohen_rb.glb",gltf=>{try{
       const p=gltf.scene;p.scale.setScalar(s);p.position.set(0,0,0);p.updateMatrixWorld(true);/* הרגליים בקובץ כבר בגובה 0 */
       rbMats={};p.traverse(o=>{if(o.isSkinnedMesh){o.frustumCulled=false;const m=o.material;m.skinning=true;m.envMapIntensity=0.6;if(m.map)m.map.anisotropy=4;rbMats[m.name]=m}});
@@ -719,6 +719,48 @@ const TOURFIGS=(function(){
       if(ACTS&&ACTS.yk)["hp","head","mit","tz","ephod"].forEach(k=>{if(ACTS.yk[k])ACTS.yk[k].visible=on})
     }catch(e){}
   }
+  /* 174.1: «בועה» קרובה. הכוהנים של הקהל בעזרה (דמויות פשוטות במופעים) מוחלפים בדמות המקצועית כשהמצלמה קרובה אליהם:
+     עד 8 במחשב ו־4 בטלפון, בטווח של כ־9 מ׳. הדמות הפשוטה של אותו אדם לא מצוירת (FIG.LOD ex), והחדשה הולכת באותו מקום ובאותו כיוון.
+     הלוויים נשארים בלבוש שלהם. ‎?rbb=0 מכבה */
+  const BUB={on:!/[?&]rbb=0/.test(location.search),K:SMALL?4:8,R:SMALL?8:9.5,sl:[],t:0,root:null,n:0};
+  const bv=new THREE.Vector3(),bv2=new THREE.Vector3(),bm=new THREE.Matrix4(),bfr=new THREE.Frustum(),bpm=new THREE.Matrix4(),bsp=new THREE.Sphere(new THREE.Vector3(),1.2);
+  const visW=o=>{for(let q=o;q;q=q.parent){if(!q.visible)return false;if(q.isScene)return true}return false};
+  function bubPos(e,i,out){const a=e.body.instanceMatrix.array,o=i*16;if(a[o]*a[o]+a[o+1]*a[o+1]+a[o+2]*a[o+2]<1e-4)return false;bm.fromArray(a,o).premultiply(e.body.matrixWorld);out.setFromMatrixPosition(bm);return true}
+  function bubFree(s){if(s.e&&s.e.ex){s.e.ex.delete(s.i);s.e.exD=true}s.e=null;s.key=null;s.root.visible=false}
+  function bubMake(){const body=cloneRig(rbProto),root=new THREE.Group();const heads=[];
+    body.traverse(o=>{if(o.isMesh){noSh(o);o.frustumCulled=false;if(o.material&&/_head$/.test(o.material.name))heads.push(o)}});
+    root.add(body);root.visible=false;BUB.root.add(root);const mixer=new THREE.AnimationMixer(body);
+    return{root,body,mixer,heads,e:null,i:-1,key:null,clip:null,act:null,lp:new THREE.Vector3(),sp:0,yaw:0}}
+  function bubClip(s,name,ts){const c=clipOf(name,true);if(!c)return;if(s.clip===name){if(s.act)s.act.timeScale=ts;return}const a=s.mixer.clipAction(c);a.reset();a.setLoop(THREE.LoopRepeat,Infinity);a.timeScale=ts;a.play();if(s.act&&s.act!==a&&s.root.visible)s.act.crossFadeTo(a,0.3,false);else if(s.act&&s.act!==a)s.act.stop();if(!s.root.visible)try{a.time=Math.random()*c.duration}catch(e){}s.act=a;s.clip=name}
+  function bubKoh(e,now){const b=e.body;if(!b.L)return null;if(!e.__kI||now-e.__kIt>2000){const a=[];for(let i=0;i<e.n;i++){const L=b.L[i];if(L&&L.role==="kohen")a.push(i)}e.__kI=a;e.__kIt=now}return e.__kI}
+  function bubTick(dt){
+    const off=!BUB.on||!rbProto||window.__RBOFF||typeof FIG==="undefined"||!FIG.LOD||!FIG.LOD.on||typeof camera==="undefined"||(typeof SHOW_PEOPLE!=="undefined"&&!SHOW_PEOPLE);
+    if(off){BUB.sl.forEach(s=>{if(s.key)bubFree(s)});BUB.n=0;return}
+    if(!BUB.root){BUB.root=new THREE.Group();BUB.root.name="rbBubble";scene.add(BUB.root)}
+    const now=performance.now(),cp=camera.position,R2=BUB.R*BUB.R,RO2=(BUB.R+1.5)*(BUB.R+1.5);
+    BUB.t-=dt;
+    if(BUB.t<=0){BUB.t=0.25;camera.updateMatrixWorld();bpm.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);bfr.setFromProjectionMatrix(bpm);
+      const cand=[],have=new Set(BUB.sl.filter(s=>s.key).map(s=>s.key));
+      for(const e of FIG.LOD.G){const I=bubKoh(e,now);if(!I||!I.length||!visW(e.body))continue;
+        for(const i of I){if(!bubPos(e,i,bv))continue;const d2=bv.distanceToSquared(cp),key=e.body.uuid+":"+i,h=have.has(key);if(d2>(h?RO2:R2))continue;bsp.center.copy(bv);bsp.center.y+=0.9;if(!h&&!bfr.intersectsSphere(bsp))continue;cand.push({e,i,key,d2:h?d2*0.7:d2})}}
+      cand.sort((a,b)=>a.d2-b.d2);const keep=new Set(cand.slice(0,BUB.K).map(c=>c.key));
+      BUB.sl.forEach(s=>{if(s.key&&!keep.has(s.key))bubFree(s)});
+      for(const c of cand.slice(0,BUB.K)){if(have.has(c.key)&&BUB.sl.some(s=>s.key===c.key))continue;
+        let s=BUB.sl.find(s=>!s.key);if(!s){if(BUB.sl.length>=BUB.K)break;s=bubMake();BUB.sl.push(s)}
+        s.e=c.e;s.i=c.i;s.key=c.key;if(!c.e.ex)c.e.ex=new Set();c.e.ex.add(c.i);c.e.exD=true;
+        let hsh=0;for(let q=0;q<c.key.length;q++)hsh=(hsh*31+c.key.charCodeAt(q))|0;s.heads.forEach((h,j)=>h.visible=j===Math.abs(hsh)%s.heads.length);
+        const L=c.e.body.L[c.i];s.root.scale.setScalar(L&&L.hs?Math.min(1.06,Math.max(0.94,L.hs/1.02)):1);
+        bubPos(c.e,c.i,s.lp);s.sp=0;s.clip=null;s.root.visible=false;s.fresh=true}}
+    let n=0;for(const s of BUB.sl){if(!s.key)continue;
+      if(!visW(s.e.body)||!bubPos(s.e,s.i,bv)){bubFree(s);continue}
+      const mv=bv.distanceTo(s.lp)/Math.max(dt,1e-3);s.sp=s.fresh?0:s.sp+(Math.min(mv,4)-s.sp)*Math.min(1,dt*6);
+      /* הכיוון: הדמות הפשוטה פונה אל +X שלה, החדשה אל +Z */
+      const m=bm.elements,fx=m[0],fz=m[2];s.yaw=Math.atan2(fx,fz);
+      s.root.position.copy(bv);s.root.rotation.y=s.yaw;s.lp.copy(bv);
+      if(s.sp>0.25)bubClip(s,"Walk",Math.max(0.4,Math.min(1.4,s.sp/RBSTRIDE)));else if(!s.fresh||s.clip==null)bubClip(s,s.sp>0.12&&s.clip==="Walk"?"Walk":"Idle",s.clip==="Walk"?Math.max(0.4,s.sp/RBSTRIDE):1);
+      s.mixer.update(dt);s.root.visible=true;s.fresh=false;n++}
+    BUB.n=n}
+  BUB.lod=()=>typeof FIG!=="undefined"&&FIG.LOD;window.__RBB=BUB;
   /* v112 */const noSh=o=>{try{Object.defineProperty(o,"castShadow",{get:()=>false,set:()=>{},configurable:true});o.receiveShadow=false}catch(e){}};
   function spawn(spec){
     if(!ready||!proto){api&&(api.lastErr="not ready");return null}
@@ -1105,6 +1147,7 @@ const TOURFIGS=(function(){
   let lastTk=0;
   function tick(dt0){ /* v112: זמן משלו, פעם אחת לפריים — נקרא משתי לולאות, ולפני כן הדמויות קודמו פעמיים (מהירות כפולה וקפיצות) */
     const nowT=performance.now();if(nowT-lastTk<8)return;const dt=lastTk?Math.min(0.1,(nowT-lastTk)/1000):0.016;lastTk=nowT;
+    try{bubTick(dt)}catch(e){if(!BUB.err){BUB.err=String(e&&e.message||e);console.warn("RBB",e)}}
     try{const P=window.__PAISF,tm=(!!STORY&&STORY_API.S.def===STORIES.tamid)||!!window.__DAYTM;if(P&&P.length&&P[0].visible===tm)P.forEach(m=>m.visible=!tm)}catch(e){}
     if(!g.visible)return;
     /* v115: דמות רחוקה — בלי עיניים וגבות (לא נראות ממרחק), ורחוקה מאוד — בלי חישוב שלד */
