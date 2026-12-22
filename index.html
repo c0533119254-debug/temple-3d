@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<script>window.__ERRS=[];addEventListener("error",function(e){__ERRS.push((e.message||"")+" @"+(e.lineno||"")+":"+(e.colno||""))});addEventListener("unhandledrejection",function(e){__ERRS.push("P: "+String(e.reason&&e.reason.message||e.reason))});setTimeout(function(){var v=document.createElement("div");v.id="verTag";v.textContent="גרסה 168.5"+(__ERRS.length?" · שגיאה: "+__ERRS.slice(0,2).join(" | "):"");v.style.cssText="position:fixed;left:6px;top:6px;z-index:99999;font:11px/1.3 Arial,sans-serif;color:#F0D58C;background:rgba(9,13,10,.75);padding:2px 7px;border-radius:8px;max-width:90vw;pointer-events:none;direction:rtl";document.body.appendChild(v);0},12000)
+<script>window.__ERRS=[];addEventListener("error",function(e){__ERRS.push((e.message||"")+" @"+(e.lineno||"")+":"+(e.colno||""))});addEventListener("unhandledrejection",function(e){__ERRS.push("P: "+String(e.reason&&e.reason.message||e.reason))});setTimeout(function(){var v=document.createElement("div");v.id="verTag";v.textContent="גרסה 171.0"+(__ERRS.length?" · שגיאה: "+__ERRS.slice(0,2).join(" | "):"");v.style.cssText="position:fixed;left:6px;top:6px;z-index:99999;font:11px/1.3 Arial,sans-serif;color:#F0D58C;background:rgba(9,13,10,.75);padding:2px 7px;border-radius:8px;max-width:90vw;pointer-events:none;direction:rtl";document.body.appendChild(v);0},12000)
 /* גרסה 120: טעינת מרקם עם ניסיון חוזר אחד, כדי שרצפה לא תישאר שחורה אחרי תקלת רשת רגעית */window.LTX=function(u){var t=new THREE.TextureLoader().load(u,undefined,undefined,function(){setTimeout(function(){new THREE.ImageLoader().load(u,function(img){t.image=img;t.needsUpdate=true})},2500)});return t};
 </script>
 <title>והראנו בבניינו · הדמיית בית המקדש השלישי</title>
@@ -9205,7 +9205,7 @@ b.addEventListener("touchend",function(e){var t=e.changedTouches&&e.changedTouch
 <script>
 (async function(){
 let __v6={}; /* 117: נתוני המדידה נשארים פנימיים, לא על window */
-const __Q=[];let __DONE=false;const __AFTER=f=>__DONE?f():__Q.push(f);/* 171.0: המקדש קודם, העיר אחר כך. עבודה של העיר נרשמת כאן לפי הסדר, ורצה אחרי שהמסך נפתח (ראו __CITYRUN בסוף הקובץ 74) */const __CQ=[];const __CITY=f=>{__CQ.push(f)};/* __READY: רץ כשהמקדש מוכן והמסך נפתח. __AFTER: רץ אחרי שגם העיר נבנתה. __CY: הפסקה קצרה בתוך בנייה ארוכה של העיר, כדי שהתמונה תמשיך לזוז */const __RQ=[];let __RDONE=false;const __READY=f=>__RDONE?f():__RQ.push(f);const __CY=()=>performance.now()-__CY.t<40?null:new Promise(r=>setTimeout(()=>{__CY.t=performance.now();r()},0));__CY.t=0;/* 167.6: פס הטעינה זז בקצב אחיד. לכל שלב נמדד איזה חלק מזמן הטעינה הוא לוקח (טלפון, 167.4), והפס נע בתנועת transform שהדפדפן מריץ גם כשהבנייה תופסת את הדף. המהירות מחושבת מהזמן שכבר עבר, כך שבמכשיר איטי הפס פשוט זז לאט יותר */
+const __Q=[];let __DONE=false;const __AFTER=f=>__DONE?f():__Q.push(f);/* 171.0: המקדש קודם, העיר אחר כך. עבודה של העיר נרשמת כאן לפי הסדר, ורצה אחרי שהמסך נפתח (ראו __CITYRUN בסוף הקובץ 74) */const __CQ=[];const __CITY=f=>{__CQ.push(f)};/* __READY: רץ כשהמקדש מוכן והמסך נפתח. __AFTER: רץ אחרי שגם העיר נבנתה. __CY: הפסקה קצרה בתוך בנייה ארוכה של העיר, כדי שהתמונה תמשיך לזוז */const __RQ=[];let __RDONE=false;const __READY=f=>__RDONE?f():__RQ.push(f);/* קצב: כל חתיכת עבודה ארוכה כמו הזמן שהדפדפן לקח לצייר בהפסקה שלפניה (בין 30 ל־250 מ״ש). בטלפון מהיר החתיכות קצרות והתמונה חלקה; במכשיר שמצייר לאט העיר לא נמשכת לנצח */const __CY=()=>performance.now()-__CY.t<__CY.b?null:new Promise(r=>{const s=performance.now();setTimeout(()=>{const n=performance.now();__CY.b=Math.min(250,Math.max(30,n-s));__CY.t=n;r()},0)});__CY.t=0;__CY.b=30;/* 167.6: פס הטעינה זז בקצב אחיד. לכל שלב נמדד איזה חלק מזמן הטעינה הוא לוקח (טלפון, 167.4), והפס נע בתנועת transform שהדפדפן מריץ גם כשהבנייה תופסת את הדף. המהירות מחושבת מהזמן שכבר עבר, כך שבמכשיר איטי הפס פשוט זז לאט יותר */
 /* 171.0: חלקי הזמן נמדדו מחדש: העיר נבנית אחרי הכניסה, ורוב הזמן שנשאר הוא הציור הראשון אחרי 98 */const __YF={8:.025,27:.095,53:.15,56:.215,64:.265,75:.275,80:.285,84:.286,86:.287,93:.288,96:.29,98:.365},__YN=[8,27,53,56,64,75,80,84,86,93,96,98];
 window.__LBAR=(p,ms)=>{const l=document.getElementById("loading"),i=l&&l.querySelector(".ldbar i");if(!i)return;const f=p>=100?1:(__YF[p]||p/100),j=__YN.indexOf(p),fn=p>=100?1:(j>=0&&j<__YN.length-1?__YF[__YN[j+1]]:1),k=performance.now()/Math.max(f,0.02),d=ms!=null?ms:Math.max(300,Math.min(60000,(fn-f)*k));i.style.transition="transform "+Math.round(d)+"ms linear";i.style.transform="scaleX("+(ms!=null?f:fn).toFixed(4)+")"};
 const __Y=p=>new Promise(r=>{const l=document.getElementById("loading");if(l){l.style.setProperty("--p",p+"%");const t=l.querySelector("b");if(t)t.textContent=p+"%";try{window.__LBAR(p)}catch(e){}}requestAnimationFrame(()=>setTimeout(r,0))});
@@ -10491,12 +10491,13 @@ __CITY(async function(){const st=M.stoneL,wh=M.white,gold=new THREE.MeshStandard
 /* 141.1 (גובה הגג: מעל אמצע המדרון, כמו בית מדורג על צלע ההר): מחוץ לאזור המפורט (ארמון הנציב, תלפיות, א־טור, הר הצופים, רחביה, טלביה ועוד) לא היו בניינים בכלל, וקו הרקיע נראה כמו גבעות ריקות.
    📜 טביעות הרגל של 10,030 בניינים מ־Overture Maps (גרסה 2026-11-18: OpenStreetMap ו־Microsoft ML Buildings, ODbL), מפושטות לפינות עד 1.5 מ׳.
    💡 הגובה: רק לכ־250 בניינים יש מספר קומות במפה. לשאר הגובה משוער לפי השטח (2 עד 5 קומות, 3.2 מ׳ לקומה), כמו בשכונות ירושלים.
-   הקובץ bld_outer.bin נטען רק במחשב, אחרי שהדגם עולה. בטלפון אין אותם, כדי לשמור על מהירות. ארבעה חלקים (צפון, דרום, מזרח, מערב), בלי צללים */
+   הקובץ bld_outer.wasm נטען רק במחשב, אחרי שהדגם עולה. בטלפון אין אותם, כדי לשמור על מהירות. ארבעה חלקים (צפון, דרום, מזרח, מערב), בלי צללים */
 /* 168.1: 📜 מספר קומות אמיתי ל־176 בניינים (93 בגרסת הטלפון), מרישומי המקרקעין שבאתר "גרסאות לעם" (over.org.il): הקומה הגבוהה בכל חלקה, לפי צורת החלקה של המרכז למיפוי ישראל.
    בדיקה לפני השינוי: מול מספר הקומות ב־OSM (293 בניינים) הנתון הזה טועה בממוצע ב־2.3 קומות, וההערכה לפי השטח ב־3.7. מול הגבהים המדודים של העירייה (400 בניינים באזור המפורט) הוא לא עדיף על ההערכה.
    לכן הוא רק מגביה: בניין שהגובה שלו היה משוער מקבל את מספר הקומות של החלקה רק כשהוא גבוה יותר (רוב השינויים: 4 קומות שהפכו ל־5 עד 12). בניין שהמפה נתנה לו קומות נשאר כמו שהיה. כ־8,000 בניינים בלי חלקה רשומה נשארים בהערכה */
 /* 141.7: גם בטלפון, בגרסה קלה: 4,000 הבניינים הגדולים (מעל 285 מ״ר), כל אחד כמלבן (10 משולשים), כ־40 אלף משולשים בסך הכול. נטען 8 שניות אחרי שהדגם עולה */
-__CITY(async function(){/* 171.0: הקבצים הרחוקים נטענים אחרי שכל העיר נבנתה, כמו קודם */setTimeout(()=>__AFTER(()=>{fetch(SMALL?"bld_outer_s.bin":"bld_outer.bin").then(r=>r.ok?r.arrayBuffer():null).then(ab=>{if(!ab)return;const v=new DataView(ab);
+/* 168.6: הקבצים נקראים .wasm (התוכן לא השתנה): כך אפשר להעלות גרסה חדשה שלהם גם לדגם שבתוך Claude, שמגיש אותם רק בשם הזה */
+__CITY(async function(){/* 171.0: הקבצים הרחוקים נטענים אחרי שכל העיר נבנתה, כמו קודם */setTimeout(()=>__AFTER(()=>{fetch(SMALL?"bld_outer_s.wasm":"bld_outer.wasm").then(r=>r.ok?r.arrayBuffer():null).then(ab=>{if(!ab)return;const v=new DataView(ab);
   /* 141.8: חומר כמו בעיר (מקבל את אור הסביבה), צבע אבן חם, חלונות קטנים יותר, ובערך רבע מהמקומות בלי חלון, כמו בבניינים שבאזור המפורט. קודם השכונות מסביב נראו כהות יותר מהעיר, והגבול ביניהן בלט. 4 על 4 חלונות בתמונה אחת. בלילה חלק מהחלונות דולקים (141.3), כמו בבניינים שבאזור המפורט */
   const cv=document.createElement("canvas");cv.width=cv.height=256;const x=cv.getContext("2d"),cl=document.createElement("canvas");cl.width=cl.height=256;const xl=cl.getContext("2d");x.fillStyle="#dccaa6";x.fillRect(0,0,256,256);xl.fillStyle="#000";xl.fillRect(0,0,256,256);
   for(let i=0;i<4;i++)for(let j=0;j<4;j++){const win=(i*3+j*5)%4!==0;if(win){x.fillStyle="#968c7a";x.fillRect(i*64+26,j*64+22,12,18)}x.fillStyle="#cfbd9a";x.fillRect(i*64,j*64+58,64,6);if(win&&(i*7+j*5+i*j*3)%8<3){xl.fillStyle="#ffcf8a";xl.fillRect(i*64+26,j*64+22,12,18)}}
@@ -13512,6 +13513,68 @@ var STORY_API;
 const AP=(u,v,y,tu,tv,ty)=>()=>{const Wq=(a,b,c)=>new THREE.Vector3(COMP.X0+a*A,c*A,-(COMP.N0-b*A));return[Wq(u,v,y),Wq(tu,tv,ty)]};
 const GP=(x,n,dy,tx,tn,tdy,abs)=>()=>{const q=G2S(x,n),t=G2S(tx,tn);return[new THREE.Vector3(q[0],abs?dy:TY(x,n)+dy,-q[1]),new THREE.Vector3(t[0],abs?tdy:TY(tx,tn)+tdy,-t[1])]};
 const VP=v=>()=>viewPose(v);
+// ==== 169.1–169.3: מראה המקדש — אבן לפי סוג המבנה, ודלתות זהב בשערים (תוכנית: project files temple-look-169/תוכנית-מראה-המקדש-169.md) ====
+// אין כאן שום מידה ושום שינוי בצורת המבנים: רק איזה חומר מקבל כל חלק, ודלתות פתוחות שצמודות לקירות המעבר.
+// רץ בסוף build(), לפני mergeStatic, כי האיחוד מקבץ רשתות לפי חומר.
+const LOOK=(function(){
+  let MT=null;
+  function mats(){if(MT)return MT;MT={};
+    // 💡 הבית: שיש לבן, ושורה אחת מכל ארבע בגוון אפור־כחלחל ("כוחלא"), שורה בולטת ושורה שוקעת.
+    // 📜 "באבני שישא כוחלא ומרמרא. אפיק שפה ועייל שפה, כי היכי דלקבל סידא... דמיתחזי כאדותא דימא" (סוכה נא ע״ב; בבא בתרא ד ע״א).
+    // רש״י שם: מרמרא — שיש לבן; כוחלא — שיש צבוע ככחול; "שורה של אבנים נכנסה ושורה יוצאה".
+    const S=512,CH=S/4,r=rng(1690),rows=[];
+    for(let j=0;j<4;j++){const xs=[0];let x=r()*S*0.4;while(x<S){xs.push(x);x+=S*(0.3+r()*0.28)}rows.push(xs)}
+    const col=cv(S,S,(x,w,h)=>{for(let j=0;j<4;j++){const kc=j===2,y0=j*CH;rows[j].forEach((x0,i)=>{const x1=i+1<rows[j].length?rows[j][i+1]:S,v=r();
+        const base=kc?[200+v*8,204+v*8,206+v*8]:[228+v*10,224+v*10,214+v*10];x.fillStyle="rgb("+base.map(c=>Math.min(255,c|0)).join(",")+")";x.fillRect(x0,y0,x1-x0,CH);
+        // עורקי שיש דקים
+        x.strokeStyle=kc?"rgba(120,132,148,.28)":"rgba(160,150,135,.16)";x.lineWidth=1;for(let k=0;k<3;k++){x.beginPath();let px=x0+r()*(x1-x0),py=y0;x.moveTo(px,py);while(py<y0+CH){px+=(r()-0.5)*14;py+=6+r()*8;x.lineTo(px,Math.min(py,y0+CH))}x.stroke()}
+        if(i===0&&rows[j][0]===0){}x.fillStyle="rgba(120,110,95,.38)";x.fillRect(x0,y0,2,CH)});x.fillStyle="rgba(120,110,95,.45)";x.fillRect(0,y0,w,2)}
+      noiseFill(x,w,h,10,1691)});
+    const hc=cv(S,S,(x,w,h)=>{for(let j=0;j<4;j++){const y0=j*CH,out=j%2===0;const g=x.createLinearGradient(0,y0,0,y0+CH);const a=out?235:150,b=out?205:130;
+        g.addColorStop(0,"rgb(60,60,60)");g.addColorStop(0.05,"rgb("+a+","+a+","+a+")");g.addColorStop(0.92,"rgb("+b+","+b+","+b+")");g.addColorStop(1,"rgb(60,60,60)");x.fillStyle=g;x.fillRect(0,y0,w,CH);
+        rows[j].forEach(x0=>{x.fillStyle="rgb(70,70,70)";x.fillRect(x0-1,y0,3,CH)})}noiseFill(x,w,h,14,1692)});
+    const cT=tex(col,true),nT=tex(normalFrom(hc,2.4));[cT,nT].forEach(t=>t.repeat.set(0.5,0.5));
+    MT.house=new THREE.MeshStandardMaterial({map:cT,normalMap:nT,roughness:0.72,envMapIntensity:0.42,color:0xffffff});weather(MT.house,0.06,0.05);
+    // ⚖️ הבית מסויד לבן: "ומלבנים אותן פעמים בשנה... וההיכל — פעם אחת בפסח" (מידות ג, ד). לכן גם הקורנישים, המסגרות והיסוד של הבית בהירים
+    MT.houseT=M.stoneL.clone();MT.houseT.color=new THREE.Color(0xf1ebdf);MT.houseT.envMapIntensity=0.5;MT.houseT.onBeforeCompile=M.stoneL.onBeforeCompile;MT.houseT.customProgramCacheKey=M.stoneL.customProgramCacheKey;
+    // 💡 הלשכות, המטבחות והסטווים: אבן גיר מקומית חמה (גוון דבש), כהה מעט מהבית, כדי שהבית יבלוט. הצבע לא מפורש במקורות
+    const warm=(m,c)=>{const q=m.clone();q.color=new THREE.Color(c);q.onBeforeCompile=m.onBeforeCompile;q.customProgramCacheKey=m.customProgramCacheKey;return q};
+    MT.chL=warm(M.stoneL,0xe9cf9f);MT.ch2=warm(M.stone2,0xdcc192);MT.chS=warm(M.stone,0xe4c999);
+    // ⚖️ דלתות השערים מצופות זהב: "כל השערים שהיו שם נשתנו להיות של זהב, חוץ משער ניקנור" (מידות ב, ג); "אפילו שערי העזרה מחפין אותן זהב אם מצאה ידם" (רמב״ם, בית הבחירה א, יט)
+    const dc=cv(128,512,(x,w,h)=>{x.fillStyle="#b98b34";x.fillRect(0,0,w,h);const pn=(y0,y1)=>{x.fillStyle="#d6a94e";x.fillRect(16,y0,w-32,y1-y0);x.strokeStyle="rgba(80,52,12,.7)";x.lineWidth=3;x.strokeRect(16,y0,w-32,y1-y0);x.strokeStyle="rgba(255,232,170,.5)";x.lineWidth=1.5;x.strokeRect(22,y0+6,w-44,y1-y0-12)};
+      pn(18,150);pn(170,330);pn(350,494);x.fillStyle="rgba(80,52,12,.8)";for(let y=40;y<h;y+=56){x.beginPath();x.arc(8,y,3,0,7);x.fill();x.beginPath();x.arc(w-8,y,3,0,7);x.fill()}noiseFill(x,w,h,12,1693)});
+    MT.door=new THREE.MeshStandardMaterial({map:tex(dc,true),metalness:0.72,roughness:0.36,roughnessMap:T.metR,color:0xffffff,emissive:0x2a1904,emissiveIntensity:0.35,envMapIntensity:1.0});
+    return MT}
+  const STONE=new Set(),HOUSE_SKIP=/שולחן|שלחן|מנורה|כיור|מזבח/,
+    CHAMB=/לשכ|בתי הכהנים|בית המבשלים|בית אבטינס|מקום הבישול|בית המטבחיים|סטווים|הסטיו|מטבח|בתי טבילה|מרכז|בית המדרש|בן אחיה|הבניין שמול|המסיבה לבית|בית דין/;
+  const GATE_N="דלתות השער",GATE_T=" ⚖️ דלתות השער מצופות זהב: \"כל השערים שהיו שם נשתנו להיות של זהב, חוץ משער ניקנור\" (מידות ב, ג), ו\"אפילו שערי העזרה מחפין אותן זהב אם מצאה ידם\" (רמב״ם, הלכות בית הבחירה א, יט). 💡 שתי כנפיים פתוחות ביום וצמודות לקירות המעבר; מקומן בקצה השער, הגובה והעיטור הם הצעה.";
+  // X0,N0,A: אותו מיפוי כמו W(u,v) בתוך build
+  function apply(g,X0,N0,info){const m=mats();STONE.clear();[M.stone,M.stone2,M.stoneL,M.marble,M.stepD].forEach(q=>q&&STONE.add(q));
+    const U=x=>(x-X0)/A,V=z=>(z+N0)/A,bb=new THREE.Box3(),c=new THREE.Vector3();g.updateMatrixWorld(true);
+    const hv0=info.vmin-1,hv1=info.vmax+1,list=[],chBoxes=[];let nH=0,nC=0;
+    g.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||!o.geometry||!o.geometry.attributes.position)return;if(o.geometry.boundingBox==null)o.geometry.computeBoundingBox();bb.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld);bb.getCenter(c);
+      const n=o.userData&&o.userData.n||"",e={o,u:U(c.x),v:V(c.z),y:c.y/A,n,box:bb.clone()};list.push(e);if(n&&CHAMB.test(n))chBoxes.push(bb.clone().expandByScalar(1.2*A))});
+    const inHouse=e=>e.u>97.5&&e.u<203&&e.v>hv0&&e.v<hv1&&e.y>7.4&&!HOUSE_SKIP.test(e.n);
+    const swap=(o,f)=>{if(Array.isArray(o.material)){o.material=o.material.map(q=>STONE.has(q)?f(q):q);return true}if(!STONE.has(o.material))return false;o.material=f(o.material);return true};
+    const toHouse=q=>q===M.marble?m.house:m.houseT,toCh=q=>q===M.stoneL?m.chL:q===M.stone?m.chS:q===M.marble?q:m.ch2;
+    list.forEach(e=>{if(inHouse(e)){if(swap(e.o,toHouse))nH++;return}
+      let ch=e.n?CHAMB.test(e.n):false;if(!e.n&&!ch){for(const b of chBoxes)if(b.containsPoint(e.box.getCenter(c))){ch=true;break}}
+      if(ch&&swap(e.o,toCh))nC++});
+    // ⚖️ דלתות זהב בשערים הפתוחים (לא בשער המזרחי הפנימי, שכבר יש לו דלתות נחושת, ולא בשער המזרחי החיצוני הסגור)
+    let nD=0;const di={n:GATE_N,r:"מידות ב, ג; רמב״ם, הלכות בית הבחירה א, יט",t:GATE_T.trim()};
+    (GLIST||[]).forEach(G=>{if(G.axis==="e")return;const MI=G.floor>4,hB=GATE==="high"?40:20,top=G.floor+hB-5.05,s0=MI?44.4:0.6,s1=s0+4.9;
+      [-1,1].forEach(sd=>{const a0=G.outward*(G.L/2-s0),a1=G.outward*(G.L/2-s1),w0=sd*(G.pass/2-0.02),w1=sd*(G.pass/2-0.28);
+        const u0=Math.min(a0,a1),u1=Math.max(a0,a1),p0=Math.min(w0,w1),p1=Math.max(w0,w1);
+        const bx=G.axis==="n"?[G.cu+p0,G.cv+u0,G.cu+p1,G.cv+u1]:[G.cu+u0,G.cv+p0,G.cu+u1,G.cv+p1];
+        const w=(bx[2]-bx[0])*A,d=(bx[3]-bx[1])*A,h=(top-G.floor)*A,geo=new THREE.BoxGeometry(w,h,d),uv=geo.attributes.uv;
+        const mesh=new THREE.Mesh(geo,m.door);mesh.position.set(X0+(bx[0]+bx[2])/2*A,(G.floor+top)/2*A,-(N0-(bx[1]+bx[3])/2*A));mesh.castShadow=false;mesh.receiveShadow=true;mesh.userData=di;cPick.push(mesh);g.add(mesh);nD++})});
+    // הסבר בכרטיסים
+    list.forEach(e=>{const d=e.o.userData;if(!d||!d.t||d.look169)return;
+      if(d.n==="הבית"){d.look169=1;d.t+=" ⚖️ הבית מסויד לבן: \"ומלבנים אותן פעמים בשנה... וההיכל — פעם אחת בפסח\" (מידות ג, ד). 💡 אבן השיש הלבנה, עם שורה אפורה־כחלחלה, ושורה בולטת ושורה שוקעת, לפי בניין הבית השני: \"באבני שישא כוחלא ומרמרא, אפיק שפה ועייל שפה... דמיתחזי כאדותא דימא\" (סוכה נא ע״ב; רש״י שם: \"שורה של אבנים נכנסה ושורה יוצאה\"). ביחזקאל אין חומר לקירות מבחוץ."}
+      else if(d.n==="לשכה בחצר החיצונה"){d.look169=1;d.t+=" 💡 אבן הלשכות בגוון חם, כהה מעט מאבן הבית, כדי שהבית יבלוט. הצבע לא מפורש במקורות."}});
+    window.__LOOK169={house:nH,chambers:nC,doors:nD};return window.__LOOK169}
+  return{apply,mats}
+})();
 /* גרסה 116: בתחנות 1, 3 ו־5 של סיור יום הכיפורים המצלמה קרובה יותר לכהן הגדול (כ־16 אמה, מאותו כיוון). רק המצלמה זזה */STORIES.yk={title:"סדר העבודה ביום הכיפורים",learn:true,
   open(){if(ACTS&&ACTS.yk)ACTS.yk.show(true);SND.crowd(0.02)},close(){if(ACTS&&ACTS.yk)ACTS.yk.show(false)},
   steps:[
@@ -15459,7 +15522,7 @@ function build(){
     const RL=label("גבול 500 הקנים",cx,fl(cx,cn+1500*A)+14,-(cn+1500*A),"c",ri);RL.reeds=true;cLabels.push(RL)}
   COMP={X0,N0,vmin,vmax,nst:(FMODE==="ez"?10:12)};
   const cp=W(250,250);C.set(cp[0],15,cp[1]);
-  fixModern();mergeStatic();fixInst();if(ART)try{ART.built()}catch(e){console.warn("art",e)}renderer.shadowMap.needsUpdate=true;applyTime();fitCheck(X0+((0))*A,N0-((0))*A);if(window.__FLOORREADY)applyFloor(); /* v100 · משימה 08: אחרי בנייה מחדש (אמה/תוכנית/שער) מחילים שוב את מצב הרקע, כדי שבחירת "ההר היום" לא תחזיר את המקדש */try{renderer.compile(scene,camera)}catch(e){}
+  fixModern();if(typeof LOOK!=="undefined")try{LOOK.apply(group,X0,N0,{vmin,vmax})}catch(e){console.warn("look",e)}mergeStatic();fixInst();if(ART)try{ART.built()}catch(e){console.warn("art",e)}renderer.shadowMap.needsUpdate=true;applyTime();fitCheck(X0+((0))*A,N0-((0))*A);if(window.__FLOORREADY)applyFloor(); /* v100 · משימה 08: אחרי בנייה מחדש (אמה/תוכנית/שער) מחילים שוב את מצב הרקע, כדי שבחירת "ההר היום" לא תחזיר את המקדש */try{renderer.compile(scene,camera)}catch(e){}
 }
 await __Y(93);function overOf(X0,N0,S){const over={};for(let t=0.06;t<=0.9401;t+=0.02){[["s",X0+S*t,N0-S],["n",X0+S*t,N0],["w",X0,N0-S*t],["e",X0+S,N0-S*t]].forEach(([sd,x,n])=>{if(inPoly(x,n,MOUNT_S))return;let b=1e9;for(let i=0;i<MOUNT_S.length;i++){const r=segDist(x,n,[MOUNT_S[i],MOUNT_S[(i+1)%MOUNT_S.length]]);if(r[0]<b)b=r[0]}over[sd]=Math.max(over[sd]||0,b)})}return over}
 function fitTable(){const nm={e:"מזרח",w:"מערב",s:"דרום",n:"צפון"};let h="<table class='ft'><tr><th>אמה</th><th>קודש הקודשים על הסלע</th><th>המזבח על הסלע</th></tr>";
@@ -18765,9 +18828,10 @@ setTimeout(start,500);
 ART=(function(){
   const LOWQ=QL==="low";
   // האור הישיר של השמש הוא העיקר, ואור השמיים רק ממלא את הצל. קודם אור השמיים (מפת הסביבה) האיר כמעט הכול, ולכן האבן נראתה שטוחה.
-  const G={morning:{sun:0xffc88e,k:1.62,hemi:0.30,sky:0xb6c9ee,gnd:0xb48f5e,env:0.34,exp:1.0},
-           noon:{sun:0xfff0d8,k:1.75,hemi:0.32,sky:0xc4d6f2,gnd:0xb09468,env:0.40,exp:1.0},
-           evening:{sun:0xffb070,k:1.85,hemi:0.28,sky:0xb0bfe6,gnd:0xb88a58,env:0.34,exp:1.0},
+  /* 169.0: הצד שבצל יצא חום־בוץ: אור הקרקע (gnd) היה חום כהה וחלש, אבל הרצפה סביב המקדש בהירה, והיא מחזירה אור בהיר. עכשיו אור השמיים חזק יותר וכחלחל, ואור הקרקע בצבע הריצוף. השמש מעט חלשה יותר, כדי שהצד המואר לא יישרף. 💡 מראה בלבד */
+  const G={morning:{sun:0xffc88e,k:1.42,hemi:0.74,sky:0xbfd2f2,gnd:0xd2c19f,env:0.40,exp:1.0},
+           noon:{sun:0xfff0d8,k:1.54,hemi:0.76,sky:0xc8daf4,gnd:0xd0c2a4,env:0.46,exp:1.0},
+           evening:{sun:0xffb070,k:1.64,hemi:0.66,sky:0xb8c6ea,gnd:0xcdb48e,env:0.40,exp:1.0},
            night:{env:1}};
   let diff=[];
   function collect(){const seen=new Set();diff=[];scene.traverse(o=>{const mm=o.material;if(!mm)return;(Array.isArray(mm)?mm:[mm]).forEach(m=>{if(!m||seen.has(m)||!m.isMeshStandardMaterial)return;seen.add(m);if(m.metalness>=0.5)return;if(m.userData.e0==null)m.userData.e0=m.envMapIntensity;diff.push(m)})})}

@@ -1945,7 +1945,7 @@ function build(){
     const RL=label("גבול 500 הקנים",cx,fl(cx,cn+1500*A)+14,-(cn+1500*A),"c",ri);RL.reeds=true;cLabels.push(RL)}
   COMP={X0,N0,vmin,vmax,nst:(FMODE==="ez"?10:12)};
   const cp=W(250,250);C.set(cp[0],15,cp[1]);
-  fixModern();mergeStatic();fixInst();if(ART)try{ART.built()}catch(e){console.warn("art",e)}renderer.shadowMap.needsUpdate=true;applyTime();fitCheck(X0+((0))*A,N0-((0))*A);if(window.__FLOORREADY)applyFloor(); /* v100 · משימה 08: אחרי בנייה מחדש (אמה/תוכנית/שער) מחילים שוב את מצב הרקע, כדי שבחירת "ההר היום" לא תחזיר את המקדש */try{renderer.compile(scene,camera)}catch(e){}
+  fixModern();if(typeof LOOK!=="undefined")try{LOOK.apply(group,X0,N0,{vmin,vmax})}catch(e){console.warn("look",e)}mergeStatic();fixInst();if(ART)try{ART.built()}catch(e){console.warn("art",e)}renderer.shadowMap.needsUpdate=true;applyTime();fitCheck(X0+((0))*A,N0-((0))*A);if(window.__FLOORREADY)applyFloor(); /* v100 · משימה 08: אחרי בנייה מחדש (אמה/תוכנית/שער) מחילים שוב את מצב הרקע, כדי שבחירת "ההר היום" לא תחזיר את המקדש */try{renderer.compile(scene,camera)}catch(e){}
 }
 await __Y(93);function overOf(X0,N0,S){const over={};for(let t=0.06;t<=0.9401;t+=0.02){[["s",X0+S*t,N0-S],["n",X0+S*t,N0],["w",X0,N0-S*t],["e",X0+S,N0-S*t]].forEach(([sd,x,n])=>{if(inPoly(x,n,MOUNT_S))return;let b=1e9;for(let i=0;i<MOUNT_S.length;i++){const r=segDist(x,n,[MOUNT_S[i],MOUNT_S[(i+1)%MOUNT_S.length]]);if(r[0]<b)b=r[0]}over[sd]=Math.max(over[sd]||0,b)})}return over}
 function fitTable(){const nm={e:"מזרח",w:"מערב",s:"דרום",n:"צפון"};let h="<table class='ft'><tr><th>אמה</th><th>קודש הקודשים על הסלע</th><th>המזבח על הסלע</th></tr>";

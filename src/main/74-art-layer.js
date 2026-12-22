@@ -3,9 +3,10 @@
 ART=(function(){
   const LOWQ=QL==="low";
   // האור הישיר של השמש הוא העיקר, ואור השמיים רק ממלא את הצל. קודם אור השמיים (מפת הסביבה) האיר כמעט הכול, ולכן האבן נראתה שטוחה.
-  const G={morning:{sun:0xffc88e,k:1.62,hemi:0.30,sky:0xb6c9ee,gnd:0xb48f5e,env:0.34,exp:1.0},
-           noon:{sun:0xfff0d8,k:1.75,hemi:0.32,sky:0xc4d6f2,gnd:0xb09468,env:0.40,exp:1.0},
-           evening:{sun:0xffb070,k:1.85,hemi:0.28,sky:0xb0bfe6,gnd:0xb88a58,env:0.34,exp:1.0},
+  /* 169.0: הצד שבצל יצא חום־בוץ: אור הקרקע (gnd) היה חום כהה וחלש, אבל הרצפה סביב המקדש בהירה, והיא מחזירה אור בהיר. עכשיו אור השמיים חזק יותר וכחלחל, ואור הקרקע בצבע הריצוף. השמש מעט חלשה יותר, כדי שהצד המואר לא יישרף. 💡 מראה בלבד */
+  const G={morning:{sun:0xffc88e,k:1.42,hemi:0.74,sky:0xbfd2f2,gnd:0xd2c19f,env:0.40,exp:1.0},
+           noon:{sun:0xfff0d8,k:1.54,hemi:0.76,sky:0xc8daf4,gnd:0xd0c2a4,env:0.46,exp:1.0},
+           evening:{sun:0xffb070,k:1.64,hemi:0.66,sky:0xb8c6ea,gnd:0xcdb48e,env:0.40,exp:1.0},
            night:{env:1}};
   let diff=[];
   function collect(){const seen=new Set();diff=[];scene.traverse(o=>{const mm=o.material;if(!mm)return;(Array.isArray(mm)?mm:[mm]).forEach(m=>{if(!m||seen.has(m)||!m.isMeshStandardMaterial)return;seen.add(m);if(m.metalness>=0.5)return;if(m.userData.e0==null)m.userData.e0=m.envMapIntensity;diff.push(m)})})}

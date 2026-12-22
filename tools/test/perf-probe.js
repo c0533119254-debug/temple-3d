@@ -112,11 +112,14 @@ async function run(dev, q) {
   pg.on("pageerror", (e) => errs.push(String(e).slice(0, 300)));
   const t0 = Date.now();
   await pg.goto(base, { timeout: 120000, waitUntil: "domcontentloaded" });
-  await pg.waitForFunction(() => !document.getElementById("loading") && window.__CITYT, null, { timeout: 600000 }); // 167.5: אין כפתור כניסה, נכנסים לבד. 171.0: מחכים גם לסוף בניית העיר, שנבנית עכשיו אחרי הכניסה
-  const enterMs = Date.now() - t0;
+  await pg.waitForFunction(() => !document.getElementById("loading") && window.__CITYT, null, { timeout: 900000 });
+  // 171.0: בסוף בניית העיר יש פריים אחד כבד (מפת הצל מתעדכנת, ה־LOD נכנס לרשתות החדשות). מודדים אחרי שהוא עובר, כמו קודם, כשהמדידה הייתה כמה שניות אחרי הכניסה
+  await pg.waitForFunction(() => performance.now() - window.__CITYT > 6000, null, { timeout: 120000 }); // 167.5: אין כפתור כניסה, נכנסים לבד. 171.0: מחכים גם לסוף בניית העיר, שנבנית עכשיו אחרי הכניסה
+  const tm = await pg.evaluate(() => [window.__LOADT || 0, window.__CITYT || 0]); // 171.0: הכניסה, וסוף בניית העיר ברקע
+  const enterMs = tm[0], cityMs = tm[1];
   const v = await views(pg, q ? dev + "-high" : dev);
   await browser.close();
-  return { dev, q: q || "auto", enterMs, errs, ...v };
+  return { dev, q: q || "auto", enterMs, cityMs, errs, ...v };
 }
 
 (async () => {
@@ -136,7 +139,7 @@ async function run(dev, q) {
   const all = { phone, desktop, high, fails };
   fs.writeFileSync(path.join(OUT, "perf.json"), JSON.stringify(all, null, 2));
   const line = (dev, r) => ["opening", "shoeva", "city"].map((k) => `| ${dev} | ${k} | ${r[k].triangles} | ${r[k].calls} | ${r[k].dpr} | ${r[k].ql} |`).join("\n");
-  const report = ["# תקציב ציור", "", "בלי כרטיס מסך. לא נמדדו כאן פריימים לשנייה של טלפון אמיתי.", "", "| מכשיר | מבט | משולשים | קריאות | פיקסלים | איכות |", "|---|---|---:|---:|---:|---|", line("טלפון", phone), line("מחשב", desktop), line("טלפון גבוה", high), "", "קהל שואבה בטלפון: " + (phone.shoeva.shoe && phone.shoeva.shoe.crowd) + ", במחשב: " + (desktop.shoeva.shoe && desktop.shoeva.shoe.crowd), "טעינה עד הכניסה, שניות: טלפון " + Math.round(phone.enterMs / 1000) + ", מחשב " + Math.round(desktop.enterMs / 1000), fails.length ? "\nחריגות:\n- " + fails.join("\n- ") : "\nבתוך התקציב.", ""].join("\n");
+  const report = ["# תקציב ציור", "", "בלי כרטיס מסך. לא נמדדו כאן פריימים לשנייה של טלפון אמיתי.", "", "| מכשיר | מבט | משולשים | קריאות | פיקסלים | איכות |", "|---|---|---:|---:|---:|---|", line("טלפון", phone), line("מחשב", desktop), line("טלפון גבוה", high), "", "קהל שואבה בטלפון: " + (phone.shoeva.shoe && phone.shoeva.shoe.crowd) + ", במחשב: " + (desktop.shoeva.shoe && desktop.shoeva.shoe.crowd), "טעינה עד הכניסה, שניות: טלפון " + Math.round(phone.enterMs / 1000) + ", מחשב " + Math.round(desktop.enterMs / 1000) + " · העיר גמרה להיבנות ברקע: טלפון " + Math.round(phone.cityMs / 1000) + ", מחשב " + Math.round(desktop.cityMs / 1000), fails.length ? "\nחריגות:\n- " + fails.join("\n- ") : "\nבתוך התקציב.", ""].join("\n");
   fs.writeFileSync(path.join(OUT, "report.md"), report);
   console.log(report);
   if (fails.length) process.exit(1);
