@@ -767,6 +767,7 @@ const TOURFIGS=(function(){
     if(!BUB.root){BUB.root=new THREE.Group();BUB.root.name="rbBubble";scene.add(BUB.root)}
     const now=performance.now(),cp=camera.position,R2=BUB.R*BUB.R,RO2=(BUB.R+1.5)*(BUB.R+1.5);
     BUB.t-=dt;/* 174.2: מכשיר איטי מקבל פחות דמויות קרובות (לפי זמן הפריים הממוצע), כדי שהתנועה תישאר חלקה */BUB.ft+=(Math.min(dt,0.2)-BUB.ft)*0.08;const KE=BUB.kf!=null?BUB.kf:BUB.ft>0.06?0:BUB.ft>0.042?Math.ceil(BUB.K/4):BUB.ft>0.03?Math.ceil(BUB.K/2):BUB.K;BUB.ke=KE;
+    /* אין מקום לדמויות קרובות: לא סורקים בכלל את הקהל */if(!KE){BUB.sl.forEach(s=>{if(s.key)bubFree(s)});BUB.n=0;return}
     if(BUB.t<=0){BUB.t=0.25;camera.updateMatrixWorld();bpm.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);bfr.setFromProjectionMatrix(bpm);
       const cand=[],have=new Set(BUB.sl.filter(s=>s.key).map(s=>s.key));
       for(const e of FIG.LOD.G){const I=bubCls(e,now);if(!I||!I.length||!visW(e.body))continue;
