@@ -21,7 +21,7 @@ function fitCheck(X0,N0){
 }
 
 // ---- time of day ----
-function b64url(path,cb){fetch(path).then(r=>r.text()).then(t=>__AFTER(()=>cb(URL.createObjectURL(new Blob([b64bytes(t)]))))).catch(()=>{})}
+function b64url(path,cb){fetch(path).then(r=>r.text()).then(t=>__READY(()=>cb(URL.createObjectURL(new Blob([b64bytes(t)]))))).catch(()=>{})}
 const SKY={morning:{f:"sky_morning.hdr.txt",exp:0.5,sun:1.55,hemi:0.26,fog:[1.146,0.841,0.699]},noon:{f:"sky_noon.hdr.txt",exp:0.46,sun:1.2,hemi:0.34,fog:[0.613,0.66,0.796]},evening:{f:"sky_evening.hdr.txt",exp:0.46,sun:1.25,hemi:0.28,fog:[1.146,0.841,0.699]}},SKYT={};
 // topic 6 stage 2: the sun at its real place over Jerusalem for an hour of the day (NOAA solar position formulas, https://gml.noaa.gov/grad/solcalc/solareqns.PDF).
 // 📜 place: the Dome of the Rock, 31.778° N 35.235° E (OpenStreetMap). Local standard time UTC+2 (no summer time: the hours of the Temple are the hours of the sun).

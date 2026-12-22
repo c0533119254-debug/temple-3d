@@ -112,7 +112,7 @@ async function run(dev, q) {
   pg.on("pageerror", (e) => errs.push(String(e).slice(0, 300)));
   const t0 = Date.now();
   await pg.goto(base, { timeout: 120000, waitUntil: "domcontentloaded" });
-  await pg.waitForFunction(() => !document.getElementById("loading"), null, { timeout: 600000 }); // 167.5: אין כפתור כניסה, נכנסים לבד
+  await pg.waitForFunction(() => !document.getElementById("loading") && window.__CITYT, null, { timeout: 600000 }); // 167.5: אין כפתור כניסה, נכנסים לבד. 171.0: מחכים גם לסוף בניית העיר, שנבנית עכשיו אחרי הכניסה
   const enterMs = Date.now() - t0;
   const v = await views(pg, q ? dev + "-high" : dev);
   await browser.close();

@@ -233,49 +233,53 @@ PESC.trees=T.filter(t=>!STQ.clear(t[0],t[1])&&!SPT.near(t[0],t[1]));const BY={};
 })();
 
 // ---- road surfaces, curbs, markings and street lights ----
-await __Y(64);(function(){const asph=tex(cv(256,256,(x,w,h)=>{x.fillStyle="#8f9194";x.fillRect(0,0,w,h);/* 165.3: אספלט אפור בינוני ושחוק כמו בתמונות הרחוב (Mapillary); קודם #5d5f62 נראה כמעט שחור */const r=rng(71);for(let i=0;i<7000;i++){const v=r();x.fillStyle=v<0.45?"rgba(40,40,44,.28)":"rgba(175,175,172,.22)";x.fillRect(r()*w,r()*h,1+r()*1.5,1+r()*1.5)}}),true);
-  const pav=tex(cv(256,256,(x,w,h)=>{x.fillStyle="#cfc5b0";x.fillRect(0,0,w,h);x.strokeStyle="rgba(90,80,60,.35)";x.lineWidth=2;for(let i=0;i<=8;i++){x.beginPath();x.moveTo(0,i*32);x.lineTo(w,i*32);x.stroke()}for(let j=0;j<8;j++)for(let i=0;i<=4;i++){const o=(j%2)*32;x.beginPath();x.moveTo(i*64+o,j*32);x.lineTo(i*64+o,j*32+32);x.stroke()}noiseFill(x,w,h,16,72)}),true);jimg("tex_jpave.jpg").then(im=>{if(!im)return;const x=pav.image.getContext("2d");jdetail(x,im,128,256,256,"#ece2cc");pav.needsUpdate=true});
-  const mA=new THREE.MeshStandardMaterial({map:asph,roughness:0.92,envMapIntensity:0.15,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-4}),mP=new THREE.MeshStandardMaterial({map:pav,roughness:0.9,envMapIntensity:0.2,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-3}),mC=new THREE.MeshStandardMaterial({color:0x938e84,roughness:0.9,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-3}) /* 122.6: הסטת עומק לכביש, למדרכה ולשפה — בטלפון עומק של 16 ביט גרם לכתמי קרקע חומים על הכביש בתנועה */,mL=new THREE.MeshStandardMaterial({color:0xf3f1e6,roughness:0.6,emissive:0x111111});
-  const geo={a:{p:[],u:[]},p:{p:[],u:[]},c:{p:[],u:[]},s:{p:[],u:[]}},dash=[],poles=[];
-  const strip=(G,rd,o0,o1_,lift,uS,sk,uW)=>{let acc=0;for(let i=0;i<rd.p.length-1;i++){/* 165.2: o1 יכול להיות מערך (רוחב משתנה לכל נקודה): המדרכה ממשיכה עד הבניין */const VA=Array.isArray(o1_),o1=VA?o1_[i]:o1_,o1b=VA?o1_[i+1]:o1_,uA=VA?Math.abs(o1-o0)/uW:1,uB=VA?Math.abs(o1b-o0)/uW:1;const a=rd.p[i],b=rd.p[i+1],pa=rd.p[Math.max(0,i-1)],pb=rd.p[Math.min(rd.p.length-1,i+2)];
-      const nA=[-(b[1]-pa[1]),b[0]-pa[0]],nB=[-(pb[1]-a[1]),pb[0]-a[0]],la=Math.hypot(...nA)||1,lb=Math.hypot(...nB)||1,L=Math.hypot(b[0]-a[0],b[1]-a[1]);
-      const ya=(isNaN(rd.hs[i])?rd.h[i]:rd.hs[i])+lift,yb=(isNaN(rd.hs[i+1])?rd.h[i+1]:rd.hs[i+1])+lift,A0=[a[0]+nA[0]/la*o0,a[1]+nA[1]/la*o0],A1=[a[0]+nA[0]/la*o1,a[1]+nA[1]/la*o1],B0=[b[0]+nB[0]/lb*o0,b[1]+nB[1]/lb*o0],B1=[b[0]+nB[0]/lb*o1b,b[1]+nB[1]/lb*o1b];
-      if(sk&&sk(a[0],a[1],b[0],b[1])){acc+=L;continue}const v0=acc/uS,v1=(acc+L)/uS;acc+=L;const T1=[[A0,ya,0,v0],[B0,yb,0,v1],[B1,yb,uB,v1]],T2=[[A0,ya,0,v0],[B1,yb,uB,v1],[A1,ya,uA,v0]];/* v122.7: משולש שהפנים שלו כלפי מטה (קפל בפניית שיער או בלולאה) מסובב לכיוון מעלה, כדי שלא יוצג כפס שחור או ייעלם */const up=T=>{const e1x=T[1][0][0]-T[0][0][0],e1z=-(T[1][0][1]-T[0][0][1]),e2x=T[2][0][0]-T[0][0][0],e2z=-(T[2][0][1]-T[0][0][1]);return e1z*e2x-e1x*e2z>=0};if(!up(T1))T1.reverse();if(!up(T2))T2.reverse();T1.concat(T2).forEach(([q,y,u,v])=>{G.p.push(q[0],y,-q[1]);G.u.push(u,v)})}};
-  const covered=(x,n)=>{const gx=Math.floor((x-RG.x0)/RG.st),gn=Math.floor((n-RG.n0)/RG.st);if(gx<0||gn<0||gx>=RG.nx||gn>=RG.nn)return false;const k=gn*RG.nx+gx;return RG.d[k]<=0.001&&RG.c[k]>=1};
-  const edge=(G,rd,o_,lift,drop,col)=>{for(let i=0;i<rd.p.length-1;i++){const VA=Array.isArray(o_),o=VA?o_[i]:o_,ob=VA?o_[i+1]:o_;const a=rd.p[i],b=rd.p[i+1],pa=rd.p[Math.max(0,i-1)],pb=rd.p[Math.min(rd.p.length-1,i+2)];const nA=[-(b[1]-pa[1]),b[0]-pa[0]],nB=[-(pb[1]-a[1]),pb[0]-a[0]],la=Math.hypot(...nA)||1,lb=Math.hypot(...nB)||1;
-      const A=[a[0]+nA[0]/la*o,a[1]+nA[1]/la*o],B=[b[0]+nB[0]/lb*ob,b[1]+nB[1]/lb*ob],mo=o+Math.sign(o)*0.5,M_=[(a[0]+b[0])/2+(nA[0]/la+nB[0]/lb)/2*mo,(a[1]+b[1])/2+(nA[1]/la+nB[1]/lb)/2*mo];if(col&&coveredX(M_[0],M_[1]))continue;
-      const ya=(isNaN(rd.hs[i])?rd.h[i]:rd.hs[i])+lift,yb=(isNaN(rd.hs[i+1])?rd.h[i+1]:rd.hs[i+1])+lift;[[A,ya],[B,yb],[B,yb-drop],[A,ya],[B,yb-drop],[A,ya-drop]].forEach(([q,y],j)=>{G.p.push(q[0],y,-q[1]);G.u.push(j%3===0?0:1,y)})}};
+await __Y(64);
+/* 171.0: הכבישים מתעבים ומתיישרים, וכפולים יורדים, לפני שאר בניית הכבישים: גם הנחל של יחזקאל קורא את הרשימה הזו, והוא נבנה עכשיו לפני שאר העיר */
+{
   // densify each road (≤3.5 m) and read its surface from the shared height field
   ROADS.forEach(rd=>{const P=[rd.p[0]],Hh=[rd.h[0]];rd._=1;for(let i=0;i<rd.p.length-1;i++){const a=rd.p[i],b=rd.p[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]),k=Math.max(1,Math.ceil(L/3.5));for(let j=1;j<=k;j++){P.push([a[0]+(b[0]-a[0])*j/k,a[1]+(b[1]-a[1])*j/k]);Hh.push(rd.h[i]+(rd.h[i+1]-rd.h[i])*j/k)}}if(P.length>6){const W_=rd.c===4?1:3;for(let it=0;it<2;it++){const Q=P.map(q=>q.slice());for(let i=1;i<P.length-1;i++){let sx=0,sn=0,c=0;for(let j=Math.max(0,i-W_);j<=Math.min(P.length-1,i+W_);j++){sx+=P[j][0];sn+=P[j][1];c++}const e=Math.min(i,P.length-1-i,W_)/W_;Q[i]=[P[i][0]*(1-e)+sx/c*e,P[i][1]*(1-e)+sn/c*e]}for(let i=0;i<P.length;i++)P[i]=Q[i]}}rd.p=P;rd.h=Hh;rd.hs=P.map(q=>roadH(q[0],q[1]));rd.hc=rd.hs.map((v,i)=>isNaN(v)?Hh[i]:v)});
   // a lane that lies almost entirely on a bigger road is a duplicate of it: drop it (no double edges, no notches)
   ROADS.forEach(rd=>{const rank=rd.c===4?0:rd.c+1;let cov=0;rd.p.forEach(q=>{const gx=Math.floor((q[0]-RG.x0)/RG.st),gn=Math.floor((q[1]-RG.n0)/RG.st);if(gx<0||gn<0||gx>=RG.nx||gn>=RG.nn)return;const k=gn*RG.nx+gx;if(RG.d[k]<=0&&RG.c[k]>rank)cov++});rd.dup=cov>0.6*rd.p.length});
   for(let i=ROADS.length-1;i>=0;i--)if(ROADS[i].dup)ROADS.splice(i,1);
-  const slotBox=(x,n)=>x>=280.5&&x<=286.5&&n>=276.5&&n<=288.5;
-  const slotRescue=(x,n)=>slotBox(x,n)&&!coveredX(x,n);
+}
+__CITY(async function(){const asph=tex(cv(256,256,(x,w,h)=>{x.fillStyle="#8f9194";x.fillRect(0,0,w,h);/* 165.3: אספלט אפור בינוני ושחוק כמו בתמונות הרחוב (Mapillary); קודם #5d5f62 נראה כמעט שחור */const r=rng(71);for(let i=0;i<7000;i++){const v=r();x.fillStyle=v<0.45?"rgba(40,40,44,.28)":"rgba(175,175,172,.22)";x.fillRect(r()*w,r()*h,1+r()*1.5,1+r()*1.5)}}),true);
+  ;await __CY();const pav=tex(cv(256,256,(x,w,h)=>{x.fillStyle="#cfc5b0";x.fillRect(0,0,w,h);x.strokeStyle="rgba(90,80,60,.35)";x.lineWidth=2;for(let i=0;i<=8;i++){x.beginPath();x.moveTo(0,i*32);x.lineTo(w,i*32);x.stroke()}for(let j=0;j<8;j++)for(let i=0;i<=4;i++){const o=(j%2)*32;x.beginPath();x.moveTo(i*64+o,j*32);x.lineTo(i*64+o,j*32+32);x.stroke()}noiseFill(x,w,h,16,72)}),true);;await __CY();jimg("tex_jpave.jpg").then(im=>{if(!im)return;const x=pav.image.getContext("2d");jdetail(x,im,128,256,256,"#ece2cc");pav.needsUpdate=true});
+  ;await __CY();const mA=new THREE.MeshStandardMaterial({map:asph,roughness:0.92,envMapIntensity:0.15,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-4}),mP=new THREE.MeshStandardMaterial({map:pav,roughness:0.9,envMapIntensity:0.2,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-3}),mC=new THREE.MeshStandardMaterial({color:0x938e84,roughness:0.9,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-3}) /* 122.6: הסטת עומק לכביש, למדרכה ולשפה — בטלפון עומק של 16 ביט גרם לכתמי קרקע חומים על הכביש בתנועה */,mL=new THREE.MeshStandardMaterial({color:0xf3f1e6,roughness:0.6,emissive:0x111111});
+  ;await __CY();const geo={a:{p:[],u:[]},p:{p:[],u:[]},c:{p:[],u:[]},s:{p:[],u:[]}},dash=[],poles=[];
+  ;await __CY();const strip=(G,rd,o0,o1_,lift,uS,sk,uW)=>{let acc=0;for(let i=0;i<rd.p.length-1;i++){/* 165.2: o1 יכול להיות מערך (רוחב משתנה לכל נקודה): המדרכה ממשיכה עד הבניין */const VA=Array.isArray(o1_),o1=VA?o1_[i]:o1_,o1b=VA?o1_[i+1]:o1_,uA=VA?Math.abs(o1-o0)/uW:1,uB=VA?Math.abs(o1b-o0)/uW:1;const a=rd.p[i],b=rd.p[i+1],pa=rd.p[Math.max(0,i-1)],pb=rd.p[Math.min(rd.p.length-1,i+2)];
+      const nA=[-(b[1]-pa[1]),b[0]-pa[0]],nB=[-(pb[1]-a[1]),pb[0]-a[0]],la=Math.hypot(...nA)||1,lb=Math.hypot(...nB)||1,L=Math.hypot(b[0]-a[0],b[1]-a[1]);
+      const ya=(isNaN(rd.hs[i])?rd.h[i]:rd.hs[i])+lift,yb=(isNaN(rd.hs[i+1])?rd.h[i+1]:rd.hs[i+1])+lift,A0=[a[0]+nA[0]/la*o0,a[1]+nA[1]/la*o0],A1=[a[0]+nA[0]/la*o1,a[1]+nA[1]/la*o1],B0=[b[0]+nB[0]/lb*o0,b[1]+nB[1]/lb*o0],B1=[b[0]+nB[0]/lb*o1b,b[1]+nB[1]/lb*o1b];
+      if(sk&&sk(a[0],a[1],b[0],b[1])){acc+=L;continue}const v0=acc/uS,v1=(acc+L)/uS;acc+=L;const T1=[[A0,ya,0,v0],[B0,yb,0,v1],[B1,yb,uB,v1]],T2=[[A0,ya,0,v0],[B1,yb,uB,v1],[A1,ya,uA,v0]];/* v122.7: משולש שהפנים שלו כלפי מטה (קפל בפניית שיער או בלולאה) מסובב לכיוון מעלה, כדי שלא יוצג כפס שחור או ייעלם */const up=T=>{const e1x=T[1][0][0]-T[0][0][0],e1z=-(T[1][0][1]-T[0][0][1]),e2x=T[2][0][0]-T[0][0][0],e2z=-(T[2][0][1]-T[0][0][1]);return e1z*e2x-e1x*e2z>=0};if(!up(T1))T1.reverse();if(!up(T2))T2.reverse();T1.concat(T2).forEach(([q,y,u,v])=>{G.p.push(q[0],y,-q[1]);G.u.push(u,v)})}};
+  ;await __CY();const covered=(x,n)=>{const gx=Math.floor((x-RG.x0)/RG.st),gn=Math.floor((n-RG.n0)/RG.st);if(gx<0||gn<0||gx>=RG.nx||gn>=RG.nn)return false;const k=gn*RG.nx+gx;return RG.d[k]<=0.001&&RG.c[k]>=1};
+  ;await __CY();const edge=(G,rd,o_,lift,drop,col)=>{for(let i=0;i<rd.p.length-1;i++){const VA=Array.isArray(o_),o=VA?o_[i]:o_,ob=VA?o_[i+1]:o_;const a=rd.p[i],b=rd.p[i+1],pa=rd.p[Math.max(0,i-1)],pb=rd.p[Math.min(rd.p.length-1,i+2)];const nA=[-(b[1]-pa[1]),b[0]-pa[0]],nB=[-(pb[1]-a[1]),pb[0]-a[0]],la=Math.hypot(...nA)||1,lb=Math.hypot(...nB)||1;
+      const A=[a[0]+nA[0]/la*o,a[1]+nA[1]/la*o],B=[b[0]+nB[0]/lb*ob,b[1]+nB[1]/lb*ob],mo=o+Math.sign(o)*0.5,M_=[(a[0]+b[0])/2+(nA[0]/la+nB[0]/lb)/2*mo,(a[1]+b[1])/2+(nA[1]/la+nB[1]/lb)/2*mo];if(col&&coveredX(M_[0],M_[1]))continue;
+      const ya=(isNaN(rd.hs[i])?rd.h[i]:rd.hs[i])+lift,yb=(isNaN(rd.hs[i+1])?rd.h[i+1]:rd.hs[i+1])+lift;[[A,ya],[B,yb],[B,yb-drop],[A,ya],[B,yb-drop],[A,ya-drop]].forEach(([q,y],j)=>{G.p.push(q[0],y,-q[1]);G.u.push(j%3===0?0:1,y)})}};
+  ;await __CY();const slotBox=(x,n)=>x>=280.5&&x<=286.5&&n>=276.5&&n<=288.5;
+  ;await __CY();const slotRescue=(x,n)=>slotBox(x,n)&&!coveredX(x,n);
   /* seam-fix (slot-scoped): at geo x[280.5,286.5] n[276.5,288.5] (edge of footpath ROADS[1921], c4 w2.6, dressing offset ~1.7m from centerline) the RG 3m raster over-marks coverage and suppresses a connected 20-triangle curb run, leaving a sunken terrain seam at geo(284.3,284.5). Inside this measured box only, the exact coveredX test (true point-to-segment centerline distance vs true half-width over surviving non-footpath roads, one-time 6m-cell spatial hash) replaces the raster verdict. Everywhere else the original RG predicate stands, including all markings and street lights. */
-  const XHASH=(()=>{const cell=6,M=new Map(),NL=[];
+  ;await __CY();const XHASH=(()=>{const cell=6,M=new Map(),NL=[];
     ROADS.forEach((rd,ri)=>{if(rd.c===4)return;const half=rd.w/2;
       for(let i=0;i<rd.p.length-1;i++){const a=rd.p[i],b=rd.p[i+1];
         const x0=Math.min(a[0],b[0])-half-0.75,x1=Math.max(a[0],b[0])+half+0.75,n0=Math.min(a[1],b[1])-half-0.75,n1=Math.max(a[1],b[1])+half+0.75;
         for(let gx=Math.floor(x0/cell);gx<=Math.floor(x1/cell);gx++)for(let gn=Math.floor(n0/cell);gn<=Math.floor(n1/cell);gn++){const k=gx*1e6+gn;let arr=M.get(k);if(!arr)M.set(k,arr=[]);arr.push(NL.length)}NL.push([ri,i])}});
     return{cell,M,NL}})();
-  const COVX={probes:0,ms:0};
-  const coveredX=(x,n)=>{const t0=performance.now();COVX.probes++;const arr=XHASH.M.get(Math.floor(x/XHASH.cell)*1e6+Math.floor(n/XHASH.cell));let hit=false;
+  ;await __CY();const COVX={probes:0,ms:0};
+  ;await __CY();const coveredX=(x,n)=>{const t0=performance.now();COVX.probes++;const arr=XHASH.M.get(Math.floor(x/XHASH.cell)*1e6+Math.floor(n/XHASH.cell));let hit=false;
     if(arr)for(const li of arr){const nl=XHASH.NL[li],rd=ROADS[nl[0]],a=rd.p[nl[1]],b=rd.p[nl[1]+1];
       const dx=b[0]-a[0],dz=b[1]-a[1],L2=dx*dx+dz*dz||1;let t=((x-a[0])*dx+(n-a[1])*dz)/L2;t=t<0?0:t>1?1:t;
       const qx=a[0]+t*dx,qz=a[1]+t*dz,ex=x-qx,ez=n-qz,half=rd.w/2;
       if(ex*ex+ez*ez<=half*half){hit=true;break}}
     COVX.ms+=performance.now()-t0;return hit};
   /* v116: מדרכה (שביל OSM) שליד כביש עומדת אבן שפה אחת (15 ס״מ) מעל פני הכביש, ולא מתחתיהם; החלקים שלה שעל הכביש עצמו לא מצוירים (מעבר החצייה מסומן) */
-  {const carTop=k=>RG.h[k]+0.15+0.04*(RG.c[k]-1);
+  ;await __CY();{const carTop=k=>RG.h[k]+0.15+0.04*(RG.c[k]-1);
    ROADS.forEach(rd=>{if(rd.c!==4)return;let ch=false;const T=rd.p.map(q=>{const k=RGk(q[0],q[1]);if(k<0||RG.c[k]<1||RG.d[k]>1.0||isNaN(RG.h[k])||RG.d[k]<=0.001)return null;return carTop(k)+0.03});
      T.forEach((t,i)=>{if(t!==null&&!(rd.hs[i]>=t)){rd.hs[i]=t;ch=true}});
      if(ch){for(let it=0;it<2;it++){const h=rd.hs.slice();for(let i=1;i<h.length-1;i++)if(!isNaN(h[i-1])&&!isNaN(h[i])&&!isNaN(h[i+1]))rd.hs[i]=(h[i-1]+2*h[i]+h[i+1])/4}T.forEach((t,i)=>{if(t!==null&&!(rd.hs[i]>=t))rd.hs[i]=t});rd.hc=rd.hs.map((v,i)=>isNaN(v)?rd.h[i]:v)}});
    WALKG.h=new Int16Array(WALKG.nx*WALKG.nn).fill(-32768);WALKG.fw=new Uint8Array(WALKG.nx*WALKG.nn);
    const onCar=(x,n)=>{const k=RGk(x,n);return k>=0&&RG.c[k]>=1&&RG.d[k]<=0.001};
    ROADS.forEach(rd=>{if(rd.c!==4)return;const r=rd.w/2+0.4;for(let i=0;i<rd.p.length-1;i++){const a=rd.p[i],b=rd.p[i+1];if(onCar(a[0],a[1])&&onCar(b[0],b[1]))continue;const L=Math.hypot(b[0]-a[0],b[1]-a[1])||1;for(let s=0;s<=L;s+=0.75){const x=a[0]+(b[0]-a[0])*s/L,n=a[1]+(b[1]-a[1])*s/L;for(let dx=-r;dx<=r;dx+=0.75)for(let dn=-r;dn<=r;dn+=0.75){if(dx*dx+dn*dn>r*r)continue;const k=WALKG.k(x+dx,n+dn);if(k>=0)WALKG.fw[k]=1}}}})}
-  const SKIP=rd=>{const rk=rd.c===4?0:rd.c+1,f=(x,n)=>{const k=RGk(x,n);return k>=0&&RG.d[k]<=0.001&&(rk===0?RG.c[k]>=1:RG.c[k]>rk)};return(ax,an,bx,bn)=>f(ax,an)&&f(bx,bn)};
-  const OWN=[];ROADS.forEach(rd=>{OWN.push([geo.a.p.length,geo.p.p.length,geo.s.p.length]);const half=rd.w/2,ped=rd.c===4||(rd.c<=1&&inPoly(rd.p[0][0],rd.p[0][1],OLD)&&inPoly(rd.p[rd.p.length-1][0],rd.p[rd.p.length-1][1],OLD));const lift=ped?0.12:0.15+0.04*rd.c;const u0=geo.p.u.length;strip(ped?geo.p:geo.a,rd,-half,half,lift,ped?4:6,SKIP(rd));/* 160.0: בעיר העתיקה ה־u של המדרחוב במטרים (יחידות של 4 מ׳), כדי שהאבנים יהיו בגודל אמיתי לרוחב הרחוב */if(ped&&inPoly(rd.p[0][0],rd.p[0][1],OLD))for(let i=u0;i<geo.p.u.length;i+=2)geo.p.u[i]*=rd.w/4;
+  ;await __CY();const SKIP=rd=>{const rk=rd.c===4?0:rd.c+1,f=(x,n)=>{const k=RGk(x,n);return k>=0&&RG.d[k]<=0.001&&(rk===0?RG.c[k]>=1:RG.c[k]>rk)};return(ax,an,bx,bn)=>f(ax,an)&&f(bx,bn)};
+  ;await __CY();const OWN=[];;await __CY();__L171_0:for(const rd of ROADS){await __CY();OWN.push([geo.a.p.length,geo.p.p.length,geo.s.p.length]);const half=rd.w/2,ped=rd.c===4||(rd.c<=1&&inPoly(rd.p[0][0],rd.p[0][1],OLD)&&inPoly(rd.p[rd.p.length-1][0],rd.p[rd.p.length-1][1],OLD));const lift=ped?0.12:0.15+0.04*rd.c;const u0=geo.p.u.length;strip(ped?geo.p:geo.a,rd,-half,half,lift,ped?4:6,SKIP(rd));/* 160.0: בעיר העתיקה ה־u של המדרחוב במטרים (יחידות של 4 מ׳), כדי שהאבנים יהיו בגודל אמיתי לרוחב הרחוב */if(ped&&inPoly(rd.p[0][0],rd.p[0][1],OLD))for(let i=u0;i<geo.p.u.length;i+=2)geo.p.u[i]*=rd.w/4;
     edge(geo.c,rd,-half-(rd.c>=1&&!ped?0.6:0),lift+(rd.c>=1&&!ped?0.15:0),2.6,true);edge(geo.c,rd,half+(rd.c>=1&&!ped?0.6:0),lift+(rd.c>=1&&!ped?0.15:0),2.6,true);
     if(rd.c>=1&&!ped){[[-half-0.6,-half],[half,half+0.6]].forEach(([o0,o1])=>{const tmp={p:[],u:[]};strip(tmp,rd,o0,o1,lift+0.15,2);for(let q=0;q<tmp.p.length;q+=18){const mx=(tmp.p[q]+tmp.p[q+3]+tmp.p[q+6])/3,mz=(tmp.p[q+2]+tmp.p[q+5]+tmp.p[q+8])/3,o=(o0+o1)/2,ox=Math.sign(o)*0.6;
         const ii=Math.floor(q/18),a=rd.p[ii],b=rd.p[ii+1]||a,L=Math.hypot(b[0]-a[0],b[1]-a[1])||1,nx=-(b[1]-a[1])/L,nn=(b[0]-a[0])/L;if(coveredX(mx+nx*ox,-mz+nn*ox))continue;for(let r=0;r<18;r++)geo.c.p.push(tmp.p[q+r]);for(let r=0;r<12;r++)geo.c.u.push(tmp.u[ii*12+r]||0)}})}
@@ -288,14 +292,14 @@ await __Y(64);(function(){const asph=tex(cv(256,256,(x,w,h)=>{x.fillStyle="#8f91
         if(coveredX(px,pn)||coveredX(px+nx*Math.sign(o)*(sw/2),pn+nn*Math.sign(o)*(sw/2))||bldTop(px,pn)>-1e3||WALKG.isFW(px,pn)||WALKG.isFW(px+nx*Math.sign(o)*(sw/2),pn+nn*Math.sign(o)*(sw/2)))continue;any=true;for(let r=0;r<18;r++)geo.s.p.push(tmp.p[q+r]);for(let r=0;r<12;r++)geo.s.u.push(tmp.u[ii*12+r]||0)}
       if(any)edge(geo.c,rd,o1,lift+0.15,1.2,true)})}
     if(rd.c>=2&&!ped){let acc=0;for(let i=0;i<rd.p.length-1;i++){const a=rd.p[i],b=rd.p[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]);acc+=L;/* 165.3: קו האמצע נבנה עכשיו בשלב הצמתים (למטה), לפי מרחק אמיתי לאורך הכביש */
-      if(Math.floor(acc/38)!==Math.floor((acc-L)/38)){const sd=(poles.length%2?1:-1)*(half+0.35),nx=-(b[1]-a[1])/L,nn=(b[0]-a[0])/L;if(!covered(a[0]+nx*(sd+Math.sign(sd)*0.3),a[1]+nn*(sd+Math.sign(sd)*0.3)))poles.push([a[0]+nx*sd,(isNaN(rd.hs[i])?rd.h[i]:rd.hs[i])+0.25,a[1]+nn*sd,Math.atan2(b[1]-a[1],b[0]-a[0])+(sd>0?Math.PI:0)])}}}});
+      if(Math.floor(acc/38)!==Math.floor((acc-L)/38)){const sd=(poles.length%2?1:-1)*(half+0.35),nx=-(b[1]-a[1])/L,nn=(b[0]-a[0])/L;if(!covered(a[0]+nx*(sd+Math.sign(sd)*0.3),a[1]+nn*(sd+Math.sign(sd)*0.3)))poles.push([a[0]+nx*sd,(isNaN(rd.hs[i])?rd.h[i]:rd.hs[i])+0.25,a[1]+nn*sd,Math.atan2(b[1]-a[1],b[0]-a[0])+(sd>0?Math.PI:0)])}}}}
 /* גרסה 116: הפרדת שכבות — כביש, מדרכה, שביל ומסילה. משולש שכולו מעל משטח אחר (הפרש גובה עד 0.6 מ׳) נחתך; משולש חלקי מפוצל ונחתך החלק המכוסה */
-TMESH.clipK=(x,z)=>(Math.floor(x)+40000)*80000+(Math.floor(z)+40000);
-TMESH.raster=(M,P,t,own)=>{const ax=P[t],ay=P[t+1],az=P[t+2],bx=P[t+3],by=P[t+4],bz=P[t+5],cx=P[t+6],cy=P[t+7],cz=P[t+8];const d=(bz-cz)*(ax-cx)+(cx-bx)*(az-cz);if(Math.abs(d)<1e-9)return;
+;await __CY();TMESH.clipK=(x,z)=>(Math.floor(x)+40000)*80000+(Math.floor(z)+40000);
+;await __CY();TMESH.raster=(M,P,t,own)=>{const ax=P[t],ay=P[t+1],az=P[t+2],bx=P[t+3],by=P[t+4],bz=P[t+5],cx=P[t+6],cy=P[t+7],cz=P[t+8];const d=(bz-cz)*(ax-cx)+(cx-bx)*(az-cz);if(Math.abs(d)<1e-9)return;
  const x0=Math.floor(Math.min(ax,bx,cx)),x1=Math.floor(Math.max(ax,bx,cx)),z0=Math.floor(Math.min(az,bz,cz)),z1=Math.floor(Math.max(az,bz,cz));if((x1-x0)*(z1-z0)>4e4)return;
  for(let i=x0;i<=x1;i++)for(let j=z0;j<=z1;j++){const px=i+0.5,pz=j+0.5,l1=((bz-cz)*(px-cx)+(cx-bx)*(pz-cz))/d,l2=((cz-az)*(px-cx)+(ax-cx)*(pz-cz))/d,l3=1-l1-l2;if(l1<-0.02||l2<-0.02||l3<-0.02)continue;const k=TMESH.clipK(px,pz);if(M.has(k))continue;M.set(k,own*1e5+Math.round((l1*ay+l2*by+l3*cy+500)*100))}};
-TMESH.covAt=(M,x,y,z,own)=>{const v=M.get(TMESH.clipK(x,z));if(v===undefined)return false;const o=Math.floor(v/1e5),yy=(v-o*1e5)/100-500;return o!==own&&Math.abs(yy-y)<0.6};
-TMESH.clip=(P,U,M,own,outP,outU,t,R)=>{/* P: 9 מספרים, U: 6 */const go=(p,u,dep)=>{const cx=(p[0]+p[3]+p[6])/3,cy=(p[1]+p[4]+p[7])/3,cz=(p[2]+p[5]+p[8])/3;if(R&&cx*cx+cz*cz>R){outP.push(...p);outU.push(...u);return}
+;await __CY();TMESH.covAt=(M,x,y,z,own)=>{const v=M.get(TMESH.clipK(x,z));if(v===undefined)return false;const o=Math.floor(v/1e5),yy=(v-o*1e5)/100-500;return o!==own&&Math.abs(yy-y)<0.6};
+;await __CY();TMESH.clip=(P,U,M,own,outP,outU,t,R)=>{/* P: 9 מספרים, U: 6 */const go=(p,u,dep)=>{const cx=(p[0]+p[3]+p[6])/3,cy=(p[1]+p[4]+p[7])/3,cz=(p[2]+p[5]+p[8])/3;if(R&&cx*cx+cz*cz>R){outP.push(...p);outU.push(...u);return}
   let c=TMESH.covAt(M,cx,cy,cz,own)?1:0;for(let v=0;v<3;v++){const x=p[v*3]*0.85+cx*0.15,y=p[v*3+1]*0.85+cy*0.15,z=p[v*3+2]*0.85+cz*0.15;if(TMESH.covAt(M,x,y,z,own))c++}
   if(c===4)return;if(c===0){outP.push(...p);outU.push(...u);return}
   const e=Math.max(Math.hypot(p[0]-p[3],p[2]-p[5]),Math.hypot(p[3]-p[6],p[5]-p[8]),Math.hypot(p[6]-p[0],p[8]-p[2]));if(dep>=5||e<1.2){if(c<3){outP.push(...p);outU.push(...u)}return}
@@ -304,14 +308,14 @@ TMESH.clip=(P,U,M,own,outP,outU,t,R)=>{/* P: 9 מספרים, U: 6 */const go=(p,
   for(const [a,b,c2] of [[0,3,5],[3,1,4],[5,4,2],[3,4,5]])go([...V[a],...V[b],...V[c2]],[...W[a],...W[b],...W[c2]],dep+1)};
  go(Array.from(P.slice(t,t+9)),Array.from(U.slice(t/9*6,t/9*6+6)),0)};
   // Keep the original terrain and walking inputs; repair only the rendered vehicle-road surface.
-  const roadRenderInput={p:geo.a.p,u:geo.a.u};  {const M=new Map(),R=1000*1000,st={},t0=performance.now();const ownOf=(gi,pi)=>{let lo=0,hi=OWN.length-1;while(lo<hi){const md=(lo+hi+1)>>1;if(OWN[md][gi]<=pi)lo=md;else hi=md-1}return lo+1};
-   [["a",0],["s",2],["p",1]].forEach(([nm,gi])=>{const G=geo[nm],oP=[],oU=[];for(let t=0;t+8<G.p.length;t+=9){const o=ownOf(gi,t),b0=oP.length;TMESH.clip(G.p,G.u,M,o,oP,oU,t,R);for(let q=b0;q+8<oP.length;q+=9)TMESH.raster(M,oP,q,o)}st[nm]=[G.p.length/9,oP.length/9];G.p=oP;G.u=oU});
+  ;await __CY();const roadRenderInput={p:geo.a.p,u:geo.a.u};  ;await __CY();{const M=new Map(),R=1000*1000,st={},t0=performance.now();const ownOf=(gi,pi)=>{let lo=0,hi=OWN.length-1;while(lo<hi){const md=(lo+hi+1)>>1;if(OWN[md][gi]<=pi)lo=md;else hi=md-1}return lo+1};
+   __L171_1:for(const [nm,gi] of [["a",0],["s",2],["p",1]]){await __CY();const G=geo[nm],oP=[],oU=[];for(let t=0;t+8<G.p.length;t+=9){if(t%18000===0)await __CY();const o=ownOf(gi,t),b0=oP.length;TMESH.clip(G.p,G.u,M,o,oP,oU,t,R);for(let q=b0;q+8<oP.length;q+=9)TMESH.raster(M,oP,q,o)}st[nm]=[G.p.length/9,oP.length/9];G.p=oP;G.u=oU}
    st.cells=M.size;st.ms=Math.round(performance.now()-t0);__v6=Object.assign(__v6||{},{layerClip:st})}
   /* v116: רישום המשטחים שהולכים עליהם, והתאמת הקרקע אל הכבישים */
-  {const F=G=>{const P=G.p;for(let t=0;t+8<P.length;t+=9)WALKG.tri(P[t],P[t+1],P[t+2],P[t+3],P[t+4],P[t+5],P[t+6],P[t+7],P[t+8])};F(geo.p);F(geo.s);
-   const t0=performance.now();TMESH.roads=geo.a.p.concat(geo.p.p,geo.s.p);/* v116: כל סוגי הכבישים יחד — אחרת הרמת הקרקע מתחת לאחד מכסה את השני */const c1=TMESH.conform(TMESH.roads,{lo:0.1,hi:0.45,keepLo:0.03});/* 167.3: keepLo = ה-lo של הקריאה השנייה בקובץ 24 (מסילה + כבישים) */TMESH.roadRest=c1.rest;TMESH.ready=true;__v6=Object.assign(__v6||{},{conformRoads:c1,conformMs:Math.round(performance.now()-t0)})}
+  ;await __CY();{const F=G=>{const P=G.p;for(let t=0;t+8<P.length;t+=9)WALKG.tri(P[t],P[t+1],P[t+2],P[t+3],P[t+4],P[t+5],P[t+6],P[t+7],P[t+8])};F(geo.p);F(geo.s);
+   const t0=performance.now();TMESH.roads=geo.a.p.concat(geo.p.p,geo.s.p);/* v116: כל סוגי הכבישים יחד — אחרת הרמת הקרקע מתחת לאחד מכסה את השני */const c1=await TMESH.conformA(TMESH.roads,{lo:0.1,hi:0.45,keepLo:0.03});/* 167.3: keepLo = ה-lo של הקריאה השנייה בקובץ 24 (מסילה + כבישים) */TMESH.roadRest=c1.rest;TMESH.ready=true;__v6=Object.assign(__v6||{},{conformRoads:c1,conformMs:Math.round(performance.now()-t0)})}
   // Exact road-surface overlap: the grid finds candidates, not coverage.
-  {const started=performance.now(),M=new Map(),P=[],U=[];
+  ;await __CY();{const started=performance.now(),M=new Map(),P=[],U=[];
 function raster(M,P,t,own){
  const ax=P[t],ay=P[t+1],az=P[t+2],bx=P[t+3],by=P[t+4],bz=P[t+5],cx=P[t+6],cy=P[t+7],cz=P[t+8],d=(bz-cz)*(ax-cx)+(cx-bx)*(az-cz);
  if(Math.abs(d)<1e-9)return;
@@ -342,11 +346,11 @@ function clip(P,U,M,own,outP,outU,t,R){
 }
 
     const owner=pi=>{let lo=0,hi=OWN.length-1;while(lo<hi){const md=(lo+hi+1)>>1;if(OWN[md][0]<=pi)lo=md;else hi=md-1}return lo+1};
-    for(let t=0;t+8<roadRenderInput.p.length;t+=9){const o=owner(t),first=P.length;clip(roadRenderInput.p,roadRenderInput.u,M,o,P,U,t,1e6);for(let q=first;q+8<P.length;q+=9)raster(M,P,q,o)}
+    for(let t=0;t+8<roadRenderInput.p.length;t+=9){if(t%18000===0)await __CY();const o=owner(t),first=P.length;clip(roadRenderInput.p,roadRenderInput.u,M,o,P,U,t,1e6);for(let q=first;q+8<P.length;q+=9)raster(M,P,q,o)}
     __v6=Object.assign(__v6||{},{roadRenderClip:{before:geo.a.p.length/9,after:P.length/9,ms:Math.round(performance.now()-started),cells:M.size}});geo.a.p=P;geo.a.u=U;roadRenderInput.p=null;roadRenderInput.u=null;
   }
-  const mk=(G,m,name)=>{if(!G.p.length)return;const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(G.p,3));g.setAttribute("uv",new THREE.Float32BufferAttribute(G.u,2));g.computeVertexNormals();const me=new THREE.Mesh(g,m);me.name=G.nm||"road";me.receiveShadow=true;me.renderOrder=1;if(name)me.userData={n:name,r:"OpenStreetMap",t:"📜 הכבישים והמדרכות של היום, לפי OpenStreetMap. בכבישים הראשיים — פסי הפרדה, אבני שפה ותאורה."};WG.add(me);if(name)PICK.push(me)};
-  const mkC=(G,m,name,R)=>{const C={};for(let t=0;t<G.p.length;t+=9){const cx=(G.p[t]+G.p[t+3]+G.p[t+6])/3,cz=(G.p[t+2]+G.p[t+5]+G.p[t+8])/3,k=Math.floor(cx/400)+"_"+Math.floor(cz/400);const c=C[k]||(C[k]={p:[],u:[]});for(let j=0;j<9;j++)c.p.push(G.p[t+j]);const tu=t/3*2;for(let j=0;j<6;j++)c.u.push(G.u[tu+j]||0)}Object.values(C).forEach(c=>{c.nm=G.nm;const n0=WG.children.length;mk(c,m,name);const me=WG.children[n0];if(me){me.geometry.computeBoundingSphere();LODS.push({m:me,c:me.geometry.boundingSphere.center.clone(),d:R*(QL==="low"||SMALL?0.7:1)+me.geometry.boundingSphere.radius})}})};geo.a.nm="road_a";geo.p.nm="road_p";geo.s.nm="road_s";mkC(geo.a,mA,"כבישים",1100);{/* 160.0 (סרטוני הליכה בעיר העתיקה, 2025, ותמונות Mapillary): 📜 ברובע המוסלמי ובנוצרי הרחובות מרוצפים באבנים קטנות יחסית, אפורות־בהירות ושחוקות, בשורות לרוחב הרחוב; ברובע היהודי ובארמני אבנים גדולות ובהירות. לפני כן אותה רצפה בכל העיר, באבנים של כ־12 ס״מ שלא נראו מגובה העיניים */
+  ;await __CY();const mk=(G,m,name)=>{if(!G.p.length)return;const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(G.p,3));g.setAttribute("uv",new THREE.Float32BufferAttribute(G.u,2));g.computeVertexNormals();const me=new THREE.Mesh(g,m);me.name=G.nm||"road";me.receiveShadow=true;me.renderOrder=1;if(name)me.userData={n:name,r:"OpenStreetMap",t:"📜 הכבישים והמדרכות של היום, לפי OpenStreetMap. בכבישים הראשיים — פסי הפרדה, אבני שפה ותאורה."};WG.add(me);if(name)PICK.push(me)};
+  ;await __CY();const mkC=(G,m,name,R)=>{const C={};for(let t=0;t<G.p.length;t+=9){const cx=(G.p[t]+G.p[t+3]+G.p[t+6])/3,cz=(G.p[t+2]+G.p[t+5]+G.p[t+8])/3,k=Math.floor(cx/400)+"_"+Math.floor(cz/400);const c=C[k]||(C[k]={p:[],u:[]});for(let j=0;j<9;j++)c.p.push(G.p[t+j]);const tu=t/3*2;for(let j=0;j<6;j++)c.u.push(G.u[tu+j]||0)}Object.values(C).forEach(c=>{c.nm=G.nm;const n0=WG.children.length;mk(c,m,name);const me=WG.children[n0];if(me){me.geometry.computeBoundingSphere();LODS.push({m:me,c:me.geometry.boundingSphere.center.clone(),d:R*(QL==="low"||SMALL?0.7:1)+me.geometry.boundingSphere.radius})}})};;await __CY();geo.a.nm="road_a";;await __CY();geo.p.nm="road_p";;await __CY();geo.s.nm="road_s";;await __CY();mkC(geo.a,mA,"כבישים",1100);;await __CY();{/* 160.0 (סרטוני הליכה בעיר העתיקה, 2025, ותמונות Mapillary): 📜 ברובע המוסלמי ובנוצרי הרחובות מרוצפים באבנים קטנות יחסית, אפורות־בהירות ושחוקות, בשורות לרוחב הרחוב; ברובע היהודי ובארמני אבנים גדולות ובהירות. לפני כן אותה רצפה בכל העיר, באבנים של כ־12 ס״מ שלא נראו מגובה העיניים */
     const OQ={A:{p:[],u:[],nm:"road_p"},B:{p:[],u:[],nm:"road_p"}},REST={p:[],u:[],nm:"road_p"},P=geo.p.p,U=geo.p.u;
     for(let t=0;t+8<P.length;t+=9){const cx=(P[t]+P[t+3]+P[t+6])/3,cn=-(P[t+2]+P[t+5]+P[t+8])/3,G=inPoly(cx,cn,OLD)?(cn>-128?OQ.A:OQ.B):REST;for(let j=0;j<9;j++)G.p.push(P[t+j]);const tu=t/3*2;for(let j=0;j<6;j++)G.u.push(U[tu+j]||0)}
     const stones=(pal,rh0,rh1,sw0,sw1,joint,jw,noise,seed)=>tex(cv(512,512,(x,w,h)=>{const r=rng(seed);x.fillStyle=joint;x.fillRect(0,0,w,h);let y=0;const rows=[];while(y<h){let rh=Math.round(rh0+r()*(rh1-rh0));if(h-y-rh<rh0)rh=h-y;rows.push([y,rh]);y+=rh}
@@ -359,13 +363,13 @@ function clip(P,U,M,own,outP,outU,t,R){
     const IA={n:"רצפת הרחוב ברובע המוסלמי ובנוצרי",r:"סרטוני הליכה בעיר העתיקה (2025); תמונות רחוב Mapillary",t:"📜 אבנים אפורות־בהירות ושחוקות, בשורות לרוחב הרחוב, כמו היום ברחובות הרובע המוסלמי והנוצרי. 💡 הסידור המדויק של האבנים הוא השלמה."},
       IB={n:"רצפת הרחוב ברובע היהודי ובארמני",r:"סרטוני הליכה בעיר העתיקה (2025); תמונות רחוב Mapillary",t:"📜 אבנים גדולות ובהירות, כמו היום בסמטאות הרובע היהודי והארמני. 💡 הסידור המדויק של האבנים הוא השלמה."};
     const n0=WG.children.length;mkC(OQ.A,mat(tA),"x",900);const n1=WG.children.length;mkC(OQ.B,mat(tB),"x",900);WG.children.slice(n0).forEach((me,i)=>{me.userData=(n0+i<n1)?IA:IB});
-    window.__OQ={a:OQ.A.p.length/9,b:OQ.B.p.length/9}}{const swT=tex(cv(256,256,(x,w,h)=>{x.fillStyle="#cbc2b0";x.fillRect(0,0,w,h);noiseFill(x,w,h,12,73);x.strokeStyle="rgba(95,86,70,.30)"/* 165.3: מדרכת אבן בהירה כמו בתמונות */;x.lineWidth=2;for(let i=0;i<=8;i++){x.beginPath();x.moveTo(0,i*32);x.lineTo(w,i*32);x.stroke();x.beginPath();x.moveTo(i*32,0);x.lineTo(i*32,h);x.stroke()}}),true);
+    window.__OQ={a:OQ.A.p.length/9,b:OQ.B.p.length/9}};await __CY();{const swT=tex(cv(256,256,(x,w,h)=>{x.fillStyle="#cbc2b0";x.fillRect(0,0,w,h);noiseFill(x,w,h,12,73);x.strokeStyle="rgba(95,86,70,.30)"/* 165.3: מדרכת אבן בהירה כמו בתמונות */;x.lineWidth=2;for(let i=0;i<=8;i++){x.beginPath();x.moveTo(0,i*32);x.lineTo(w,i*32);x.stroke();x.beginPath();x.moveTo(i*32,0);x.lineTo(i*32,h);x.stroke()}}),true);
     mkC(geo.s,new THREE.MeshStandardMaterial({map:swT,roughness:0.92,envMapIntensity:0.15}),null,450)}
-  {const P=geo.c.p,U=geo.c.u,C={};for(let t=0;t<P.length;t+=9){const cx=(P[t]+P[t+3]+P[t+6])/3,cz=(P[t+2]+P[t+5]+P[t+8])/3,k=Math.floor(cx/300)+"_"+Math.floor(cz/300);const c=C[k]||(C[k]={p:[],u:[]});for(let j=0;j<9;j++)c.p.push(P[t+j]);const tu=t/3*2;for(let j=0;j<6;j++)c.u.push(U[tu+j]||0)}
+  ;await __CY();{const P=geo.c.p,U=geo.c.u,C={};for(let t=0;t<P.length;t+=9){const cx=(P[t]+P[t+3]+P[t+6])/3,cz=(P[t+2]+P[t+5]+P[t+8])/3,k=Math.floor(cx/300)+"_"+Math.floor(cz/300);const c=C[k]||(C[k]={p:[],u:[]});for(let j=0;j<9;j++)c.p.push(P[t+j]);const tu=t/3*2;for(let j=0;j<6;j++)c.u.push(U[tu+j]||0)}
     Object.values(C).forEach(c=>{c.nm="curb";const n0=WG.children.length;mk(c,mC,null);const me=WG.children[n0];if(me){me.geometry.computeBoundingSphere();LODS.push({m:me,c:me.geometry.boundingSphere.center.clone(),d:SMALL?80:300/* 125.6 מהירות: אבן שפה בגובה 15 ס״מ לא נראית מעבר ל־300 מ׳, והיא היתה 38% מכל המשולשים. 131.3: בטלפון 80 מ׳ — מעבר לזה היא מתחת לפיקסל */})}})}
-  const d=new THREE.Object3D();
+  ;await __CY();const d=new THREE.Object3D();
   // ---- topic 4 stage 3: junction markings (💡 as on Israeli roads: stop line, arrows) ----
-  {const car=ROADS.filter(rd=>!(rd.c===4||(rd.c<=1&&inPoly(rd.p[0][0],rd.p[0][1],OLD)&&inPoly(rd.p[rd.p.length-1][0],rd.p[rd.p.length-1][1],OLD))));
+  ;await __CY();{const car=ROADS.filter(rd=>!(rd.c===4||(rd.c<=1&&inPoly(rd.p[0][0],rd.p[0][1],OLD)&&inPoly(rd.p[rd.p.length-1][0],rd.p[rd.p.length-1][1],OLD))));
     const GR={};car.forEach((rd,k)=>rd.p.forEach(q=>{const key=Math.floor(q[0]/8)+"_"+Math.floor(q[1]/8);(GR[key]||(GR[key]=[])).push([q[0],q[1],k])}));
     const others=(x,n,k,r)=>{const o=new Set(),gx=Math.floor(x/8),gn=Math.floor(n/8),m=Math.ceil(r/8);for(let i=-m;i<=m;i++)for(let j=-m;j<=m;j++)(GR[(gx+i)+"_"+(gn+j)]||[]).forEach(p=>{if(p[2]!==k&&Math.hypot(p[0]-x,p[1]-n)<r)o.add(p[2])});return o};
     const yAt=(rd,i)=>(isNaN(rd.hs[i])?rd.h[i]:rd.hs[i])+0.15+0.04*rd.c+0.06;
@@ -505,15 +509,15 @@ function clip(P,U,M,own,outP,outU,t,R){
       if(box)box.addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(!b)return;set(b.dataset.k,b.getAttribute("aria-pressed")!=="true")})}
 
     window.__T4J={zebra:zebra.length,lights:lights.length,signs:signs.length,stops:stops.length,arrows:arrows.length,caps:caps.length}}
-  if(dash.length){const dm=new THREE.InstancedMesh(new THREE.BoxGeometry(3,0.04,0.15),mL,dash.length);dash.forEach((q,i)=>{d.rotation.set(0,q[3],0);d.position.set(q[0],q[1],-q[2]);d.updateMatrix();dm.setMatrixAt(i,d.matrix)});WG.add(dm)}
-  if(poles.length){const pm=new THREE.InstancedMesh(new THREE.CylinderGeometry(0.08,0.11,8,6),new THREE.MeshStandardMaterial({color:0x5d6166,metalness:0.6,roughness:0.4}),poles.length),hm=new THREE.InstancedMesh(new THREE.BoxGeometry(1.4,0.18,0.35),M.lamp,poles.length);
+  ;await __CY();if(dash.length){const dm=new THREE.InstancedMesh(new THREE.BoxGeometry(3,0.04,0.15),mL,dash.length);dash.forEach((q,i)=>{d.rotation.set(0,q[3],0);d.position.set(q[0],q[1],-q[2]);d.updateMatrix();dm.setMatrixAt(i,d.matrix)});WG.add(dm)}
+  ;await __CY();if(poles.length){const pm=new THREE.InstancedMesh(new THREE.CylinderGeometry(0.08,0.11,8,6),new THREE.MeshStandardMaterial({color:0x5d6166,metalness:0.6,roughness:0.4}),poles.length),hm=new THREE.InstancedMesh(new THREE.BoxGeometry(1.4,0.18,0.35),M.lamp,poles.length);
     poles.forEach((q,i)=>{d.rotation.set(0,q[3],0);d.position.set(q[0],q[1]+4,-q[2]);d.updateMatrix();pm.setMatrixAt(i,d.matrix);d.translateZ(-0.6);d.position.y=q[1]+8;d.updateMatrix();hm.setMatrixAt(i,d.matrix)});pm.castShadow=true;WG.add(pm,hm)}
-  ["a","p","c","s"].forEach(k=>{geo[k].p=[];geo[k].u=[]}); // free the raw arrays: the meshes keep their own Float32 copies
-})();
+  ;await __CY();["a","p","c","s"].forEach(k=>{geo[k].p=[];geo[k].u=[]}); // free the raw arrays: the meshes keep their own Float32 copies
+});
 
 // ---- landmarks (simple shapes at their real places) ----
-const TODAYG=new THREE.Group();WG.add(TODAYG);TODAYG.visible=false;
-(function(){const st=M.stoneL,wh=M.white,gold=new THREE.MeshStandardMaterial({color:0xd8a531,metalness:0.8,roughness:0.3,envMapIntensity:1}),lead=new THREE.MeshStandardMaterial({color:0x7c838a,metalness:0.5,roughness:0.5}),grey=new THREE.MeshStandardMaterial({color:0x9aa0a4,roughness:0.6});
+const TODAYG=new THREE.Group();__CITY(async function(){WG.add(TODAYG);});__CITY(async function(){TODAYG.visible=false;});
+__CITY(async function(){const st=M.stoneL,wh=M.white,gold=new THREE.MeshStandardMaterial({color:0xd8a531,metalness:0.8,roughness:0.3,envMapIntensity:1}),lead=new THREE.MeshStandardMaterial({color:0x7c838a,metalness:0.5,roughness:0.5}),grey=new THREE.MeshStandardMaterial({color:0x9aa0a4,roughness:0.6});
   const L=(x,n,info,parts,grp)=>{const g=new THREE.Group(),y=bldTop(x,n)>-1e3?Math.min(H(x,n),bldTop(x,n)):H(x,n);g.position.set(x,y,-n);parts(g);if(info.n.indexOf("כנסיי")===0){g.updateMatrixWorld(true);const bb=new THREE.Box3(),rm=[];g.children.forEach(o=>{if(!o.isMesh)return;bb.setFromObject(o);const sz=bb.getSize(new THREE.Vector3());if((bb.max.y-y>20&&Math.max(sz.x,sz.z)<12)||(o.geometry.type==="ConeGeometry"&&o.geometry.parameters.radius<6))rm.push(o)});rm.forEach(o=>g.remove(o))}g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.userData=info;PICK.push(o)}});(grp||WG).add(g)};
   const box=(g,w,h,d,x,y,z,m)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m||st);o.position.set(x,y+h/2,z);g.add(o);return o},cylr=(g,r,h,x,y,z,m,sg)=>{const o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,sg||20),m||st);o.position.set(x,y+h/2,z);g.add(o);return o},dome=(g,r,x,y,z,m,sy)=>{const o=new THREE.Mesh(new THREE.SphereGeometry(r,24,12,0,Math.PI*2,0,Math.PI/2),m||wh);o.position.set(x,y,z);o.scale.y=sy||1;g.add(o);return o},cone=(g,r,h,x,y,z,m,sg)=>{const o=new THREE.Mesh(new THREE.ConeGeometry(r,h,sg||16),m||grey);o.position.set(x,y+h/2,z);g.add(o);return o};
   // (rebuilt in detail: topic 3, area 3)
@@ -523,7 +527,7 @@ const TODAYG=new THREE.Group();WG.add(TODAYG);TODAYG.visible=false;
   // today's Temple Mount buildings — shown only in "today" floor mode
   L(-10,2,{n:"כיפת הסלע",r:"מצב \"היום\"",t:"📜 המבנה שעומד היום מעל הסלע. מוצג רק בתצוגת \"היום\", להשוואה."},g=>{const oc=new THREE.Mesh(new THREE.CylinderGeometry(27,27,11,8),new THREE.MeshStandardMaterial({color:0x3f7fb5,roughness:0.6}));oc.rotation.y=Math.PI/8;oc.position.y=5.5;g.add(oc);cylr(g,12,8,0,11,0,new THREE.MeshStandardMaterial({color:0x3f7fb5,roughness:0.6}),24);dome(g,12,0,19,0,gold,1.1)},TODAYG);
   L(36,-215,{n:"מסגד אל־אקצא",r:"מצב \"היום\"",t:"📜 המבנה שבדרום ההר היום. מוצג רק בתצוגת \"היום\"."},g=>{box(g,55,14,80,0,0,0);dome(g,9,0,14,30,grey,0.9)},TODAYG);
-})();
+});
 
 // ---- 141.1: the neighbourhoods on the skyline, outside the detailed area (Overture Maps buildings: OpenStreetMap + Microsoft ML Buildings, ODbL) ----
 /* 141.1 (גובה הגג: מעל אמצע המדרון, כמו בית מדורג על צלע ההר): מחוץ לאזור המפורט (ארמון הנציב, תלפיות, א־טור, הר הצופים, רחביה, טלביה ועוד) לא היו בניינים בכלל, וקו הרקיע נראה כמו גבעות ריקות.
@@ -534,7 +538,7 @@ const TODAYG=new THREE.Group();WG.add(TODAYG);TODAYG.visible=false;
    בדיקה לפני השינוי: מול מספר הקומות ב־OSM (293 בניינים) הנתון הזה טועה בממוצע ב־2.3 קומות, וההערכה לפי השטח ב־3.7. מול הגבהים המדודים של העירייה (400 בניינים באזור המפורט) הוא לא עדיף על ההערכה.
    לכן הוא רק מגביה: בניין שהגובה שלו היה משוער מקבל את מספר הקומות של החלקה רק כשהוא גבוה יותר (רוב השינויים: 4 קומות שהפכו ל־5 עד 12). בניין שהמפה נתנה לו קומות נשאר כמו שהיה. כ־8,000 בניינים בלי חלקה רשומה נשארים בהערכה */
 /* 141.7: גם בטלפון, בגרסה קלה: 4,000 הבניינים הגדולים (מעל 285 מ״ר), כל אחד כמלבן (10 משולשים), כ־40 אלף משולשים בסך הכול. נטען 8 שניות אחרי שהדגם עולה */
-setTimeout(()=>{fetch(SMALL?"bld_outer_s.bin":"bld_outer.bin").then(r=>r.ok?r.arrayBuffer():null).then(ab=>{if(!ab)return;const v=new DataView(ab);
+__CITY(async function(){/* 171.0: הקבצים הרחוקים נטענים אחרי שכל העיר נבנתה, כמו קודם */setTimeout(()=>__AFTER(()=>{fetch(SMALL?"bld_outer_s.bin":"bld_outer.bin").then(r=>r.ok?r.arrayBuffer():null).then(ab=>{if(!ab)return;const v=new DataView(ab);
   /* 141.8: חומר כמו בעיר (מקבל את אור הסביבה), צבע אבן חם, חלונות קטנים יותר, ובערך רבע מהמקומות בלי חלון, כמו בבניינים שבאזור המפורט. קודם השכונות מסביב נראו כהות יותר מהעיר, והגבול ביניהן בלט. 4 על 4 חלונות בתמונה אחת. בלילה חלק מהחלונות דולקים (141.3), כמו בבניינים שבאזור המפורט */
   const cv=document.createElement("canvas");cv.width=cv.height=256;const x=cv.getContext("2d"),cl=document.createElement("canvas");cl.width=cl.height=256;const xl=cl.getContext("2d");x.fillStyle="#dccaa6";x.fillRect(0,0,256,256);xl.fillStyle="#000";xl.fillRect(0,0,256,256);
   for(let i=0;i<4;i++)for(let j=0;j<4;j++){const win=(i*3+j*5)%4!==0;if(win){x.fillStyle="#968c7a";x.fillRect(i*64+26,j*64+22,12,18)}x.fillStyle="#cfbd9a";x.fillRect(i*64,j*64+58,64,6);if(win&&(i*7+j*5+i*j*3)%8<3){xl.fillStyle="#ffcf8a";xl.fillRect(i*64+26,j*64+22,12,18)}}
@@ -589,13 +593,13 @@ setTimeout(()=>{fetch(SMALL?"bld_outer_s.bin":"bld_outer.bin").then(r=>r.ok?r.ar
   const RM=new THREE.MeshStandardMaterial({vertexColors:true,roughness:0.85,side:THREE.DoubleSide,envMapIntensity:0.3});
   Q.forEach(G=>{if(!G.r.length)return;const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(G.r,3));g.setAttribute("color",new THREE.Float32BufferAttribute(G.rc,3));g.computeVertexNormals();g.computeBoundingSphere();
     const m=new THREE.Mesh(g,RM);m.name="skylineRoofs";m.matrixAutoUpdate=false;m.updateMatrix();m.userData={n:"גג רעפים",r:"OpenStreetMap (roof:shape=hipped, roof:material=roof_tiles) דרך Overture Maps, ODbL",t:"📜 גג רעפים בארבעה שיפועים, רק על בית שהמפה הפתוחה מסמנת כך: בתי הטמפלרים במושבה הגרמנית, הבתים בבקעה, בקטמון, בטלביה וברחביה, ובתי מאה שערים וגאולה. 💡 השיפוע (כ־30°) והבליטה מעבר לקיר הם מידות רגילות, לא מדידה."};WG.add(m)});window.__ROOF147={roofs:nh}
-}).catch(()=>{})},SMALL?8000:4000);
+}).catch(()=>{})}),SMALL?8000:4000);});
 /* 141.9: היערות, הפארקים והמטעים מסביב לעיר כעצים בתלת־ממד. עד עכשיו מחוץ לאזור המפורט היה רק צילום לוויין שטוח, ובקו הרקיע לא היה אף עץ.
    📜 היכן: השטחים המסומנים במפה הפתוחה כיער, חורש, פארק, גינה או מטע (Overture Maps, מתוך OpenStreetMap), וגם עצים בודדים המסומנים במפה.
    📜 בתוך השטחים עץ נשתל רק במקום שבו צילום הלוויין (Sentinel-2) כהה וירקרק, כלומר צמרות, ולא דשא, שביל או בניין. לא על כבישים, לא על בניינים, לא במגרשי ספורט ובבתי קברות.
    💡 סוג העץ משוער: ביער בעיקר אורן ירושלים, במטעים זיתים, בפארקים תערובת.
    קובץ trees_outer.bin: לכל עץ x,n (חצאי מטר) וסוג. מקרוב העץ הרגיל, מרחוק צורה פשוטה של 8 משולשים, ומעבר ל־1.4 ק״מ לא מצוירים. בטלפון רק שליש מהעצים */
-setTimeout(()=>{if(typeof TREES5==="undefined")return;fetch("trees_outer.bin").then(r=>r.ok?r.arrayBuffer():null).then(ab=>{if(!ab)return;const v=new DataView(ab),KS=["pine","olive","cypress","carob","shade"];
+__CITY(async function(){setTimeout(()=>__AFTER(()=>{if(typeof TREES5==="undefined")return;fetch("trees_outer.bin").then(r=>r.ok?r.arrayBuffer():null).then(ab=>{if(!ab)return;const v=new DataView(ab),KS=["pine","olive","cypress","carob","shade"];
   /* מקומות שכבר יש בהם עץ (עצי האזורים האחרים): לא שותלים שוב */
   const occ=new Set(),m4=new THREE.Matrix4(),p=new THREE.Vector3();WG.children.forEach(o=>{if(!o.isInstancedMesh||o.material!==TREES5.mat)return;for(let i=0;i<o.count;i++){o.getMatrixAt(i,m4);p.setFromMatrixPosition(m4);occ.add(Math.floor(p.x/5)+","+Math.floor(-p.z/5))}});
   const BY={};KS.forEach(k=>BY[k]=[]);const rnd=k=>{const s=Math.sin(k*12.9898+3.1)*43758.5453;return s-Math.floor(s)};let n0=0;
@@ -608,14 +612,14 @@ setTimeout(()=>{if(typeof TREES5==="undefined")return;fetch("trees_outer.bin").t
     const pos=Array.from(P.array),nor=Array.from(N.array);
     const b=new THREE.BufferGeometry();b.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));b.setAttribute("normal",new THREE.Float32BufferAttribute(nor,3));b.setAttribute("color",new THREE.Float32BufferAttribute(col,3));b.computeBoundingSphere();return b};
   const INF={n:"יערות ופארקים מסביב לעיר",r:"Overture Maps (OpenStreetMap), ODbL; Sentinel-2 cloudless 2016, EOX, CC BY 4.0",t:"📜 העצים עומדים בשטחים שמסומנים במפה הפתוחה כיער, חורש, פארק, גינה או מטע, ורק במקומות שבהם בצילום הלוויין רואים צמרות. 💡 סוג העץ משוער: ביער בעיקר אורן ירושלים, במטעים זיתים. 📷 ברחביה, בטלביה, במושבה האמריקאית ובשייח׳ ג׳ראח יש עצים גם לאורך הרחובות ובחצרות שבין הבתים (אורנים, ברושים, זיתים ועצי פרי), כמו שרואים בצילומי הרחוב (Mapillary). 💡 המקום של כל עץ שם משוער."};
-  KS.forEach(k=>{if(!BY[k].length)return;const m=TREES5.plant(WG,k,BY[k],INF);if(m){m.userData.farGeo=far(k);m.userData.lodR=SMALL?140:200;m.userData.farMax=1400;m.name="outerTrees"}});window.__TR141={trees:n0}}).catch(()=>{})},SMALL?9000:5000);
+  KS.forEach(k=>{if(!BY[k].length)return;const m=TREES5.plant(WG,k,BY[k],INF);if(m){m.userData.farGeo=far(k);m.userData.lodR=SMALL?140:200;m.userData.farMax=1400;m.name="outerTrees"}});window.__TR141={trees:n0}}).catch(()=>{})}),SMALL?9000:5000);});
 /* 143.0: הר הצופים: שמות המקומות הגדולים על ההר, לפי המפה הפתוחה (OpenStreetMap). 📜 גובה המגדל 56 מ׳ לפי המפה */
-__AFTER(()=>{try{const L=[["האוניברסיטה העברית",850,1600,34,{n:"האוניברסיטה העברית, הר הצופים",r:"📜 OpenStreetMap",t:"📜 הקמפוס של האוניברסיטה העברית על הר הצופים: הפקולטות למדעי הרוח, למשפטים ולמדעי החברה, ספריית בלומפילד, המכון לארכאולוגיה ומכון טרומן. 💡 גובה הבניינים משוער, חוץ מהמגדל."}],
+__CITY(async function(){__AFTER(()=>{try{const L=[["האוניברסיטה העברית",850,1600,34,{n:"האוניברסיטה העברית, הר הצופים",r:"📜 OpenStreetMap",t:"📜 הקמפוס של האוניברסיטה העברית על הר הצופים: הפקולטות למדעי הרוח, למשפטים ולמדעי החברה, ספריית בלומפילד, המכון לארכאולוגיה ומכון טרומן. 💡 גובה הבניינים משוער, חוץ מהמגדל."}],
   ["מגדל הר הצופים",1058,1651,64,{n:"מגדל הר הצופים",r:"📜 OpenStreetMap",t:"📜 המגדל של הקמפוס בהר הצופים, כ־56 מ׳ לפי המפה. נראה מכל העיר."}],
   ["הדסה הר הצופים",665,2120,36,{n:"בית החולים הדסה הר הצופים",r:"📜 OpenStreetMap",t:"📜 בית החולים הדסה בצפון הר הצופים. 💡 גובה הבניין משוער."}]];
-  L.forEach(([t,x,n,h,inf])=>{const q=G2S(x,n);label(t,q[0],H(x,n)+h,-q[1],null,inf)})}catch(e){console.warn("scopus labels",e)}});
+  L.forEach(([t,x,n,h,inf])=>{const q=G2S(x,n);label(t,q[0],H(x,n)+h,-q[1],null,inf)})}catch(e){console.warn("scopus labels",e)}});});
 /* 143.4: רחביה, טלביה והמושבה הגרמנית: שמות השכונות והמקומות הגדולים, לפי המפה הפתוחה (OpenStreetMap). 📜 הגבהים של המגדלים לפי המפה */
-__AFTER(()=>{try{const O="📜 OpenStreetMap",L=[["רחביה",-1880,-420,40,{n:"רחביה",r:O,t:"📜 שכונת גנים שתכנן ריכרד קאופמן בשנות העשרים של המאה העשרים: בתי אבן של שלוש וארבע קומות, חצרות עם עצים וחומות גן נמוכות. 📷 העצים ברחובות לפי צילומי הרחוב (Mapillary)."}],
+__CITY(async function(){__AFTER(()=>{try{const O="📜 OpenStreetMap",L=[["רחביה",-1880,-420,40,{n:"רחביה",r:O,t:"📜 שכונת גנים שתכנן ריכרד קאופמן בשנות העשרים של המאה העשרים: בתי אבן של שלוש וארבע קומות, חצרות עם עצים וחומות גן נמוכות. 📷 העצים ברחובות לפי צילומי הרחוב (Mapillary)."}],
   ["טלביה",-1560,-900,40,{n:"טלביה",r:O,t:"📜 שכונה של וילות אבן גדולות מימי המנדט, בין רחביה למושבה הגרמנית. 📷 העצים ברחובות לפי צילומי הרחוב (Mapillary)."}],
   ["קטמון",-2060,-1420,40,{n:"קטמון",r:O,t:"📜 שכונה בדרום־מערב ירושלים, מימי המנדט. 📷 לפי צילומי הרחוב (Mapillary): בתי אבן של שלוש עד חמש קומות, חומות גן נמוכות ועצים גבוהים, אורנים וברושים, ברחובות ובחצרות. 💡 המקום של כל עץ משוער."}],
   ["פארק המסילה",-1630,-1863,14,{n:"פארק המסילה",r:O,t:"📜 פארק ארוך על תוואי מסילת הרכבת הישנה, מהתחנה הראשונה דרומה, דרך המושבה הגרמנית ובקעה. 📷 לפי צילומי הרחוב (Mapillary): שביל הליכה ושביל אופניים, ועצים משני הצדדים. 💡 המקום של כל עץ משוער."}],
@@ -627,17 +631,17 @@ __AFTER(()=>{try{const O="📜 OpenStreetMap",L=[["רחביה",-1880,-420,40,{n:
   ["מלון המלך דוד",-1219,-403,42,{n:"מלון המלך דוד",r:O,t:"📜 המלון ברחוב המלך דוד, מול העיר העתיקה, כ־37 מ׳ לפי המפה."}],
   ["בית הכנסת הגדול",-1778,-245,32,{n:"בית הכנסת הגדול",r:O,t:"📜 בית הכנסת הגדול ברחוב המלך ג׳ורג׳."}],
   ["מגדל העיר",-1863,360,90,{n:"מגדל העיר",r:O,t:"📜 המגדל ברחוב המלך ג׳ורג׳, כ־85 מ׳ ו־21 קומות לפי המפה."}]];
-  L.forEach(([t,x,n,h,inf])=>{const q=G2S(x,n);label(t,q[0],H(x,n)+h,-q[1],null,inf)})}catch(e){console.warn("west labels",e)}});
+  L.forEach(([t,x,n,h,inf])=>{const q=G2S(x,n);label(t,q[0],H(x,n)+h,-q[1],null,inf)})}catch(e){console.warn("west labels",e)}});});
 /* 143.5: מרכז העיר: הכיכרות והגן הגדול, לפי המפה הפתוחה (OpenStreetMap) */
-__AFTER(()=>{try{const O="📜 OpenStreetMap",L=[["כיכר ציון",-1499,434,22,{n:"כיכר ציון",r:O,t:"📜 הכיכר במפגש רחוב יפו ומדרחוב בן יהודה, לב מרכז העיר. 📷 לפי צילומי הרחוב (Mapillary): ריצוף אבן, עצים ובתי קפה."}],
+__CITY(async function(){__AFTER(()=>{try{const O="📜 OpenStreetMap",L=[["כיכר ציון",-1499,434,22,{n:"כיכר ציון",r:O,t:"📜 הכיכר במפגש רחוב יפו ומדרחוב בן יהודה, לב מרכז העיר. 📷 לפי צילומי הרחוב (Mapillary): ריצוף אבן, עצים ובתי קפה."}],
   ["כיכר ספרא",-1102,258,22,{n:"כיכר ספרא",r:O,t:"📜 הכיכר של בניין העירייה, ליד רחוב יפו."}],
   ["כיכר החתולות",-1426,211,18,{n:"כיכר החתולות",r:O,t:"📜 כיכר קטנה ומרוצפת בין רחוב שלומציון המלכה לרחוב יואל משה סלומון."}],
   ["כיכר הדוידקה",-1922,733,20,{n:"כיכר הדוידקה",r:O,t:"📜 הכיכר ברחוב יפו, בין מרכז העיר לשוק מחנה יהודה."}],
   ["מגרש הרוסים",-1220,387,26,{n:"מגרש הרוסים",r:O,t:"📜 המתחם שבנתה רוסיה במאה התשע־עשרה מחוץ לחומות, היום מתחם של בתי משפט, מוזיאון ובילוי."}],
   ["גן העצמאות",-1586,-55,14,{n:"גן העצמאות",r:O,t:"📜 הגן הגדול של מרכז העיר, בין רחוב הלל לרחוב אגרון."}]];
-  L.forEach(([t,x,n,h,inf])=>{const q=G2S(x,n);label(t,q[0],H(x,n)+h,-q[1],null,inf)})}catch(e){console.warn("center labels",e)}});
+  L.forEach(([t,x,n,h,inf])=>{const q=G2S(x,n);label(t,q[0],H(x,n)+h,-q[1],null,inf)})}catch(e){console.warn("center labels",e)}});});
 /* 147.1–147.2: שמות לשכונות שכבר בנויות במודל ועד עכשיו היו בלי שם. 📜 המקום של כל שם: נקודת השכונה במפה הפתוחה (OpenStreetMap, דרך Overture Maps). רק שמות שכונות ומבני ציבור, לא בתים פרטיים */
-__AFTER(()=>{try{const O="📜 OpenStreetMap",N=(t,x,n,h,d)=>[t,x,n,h,{n:t,r:O,t:d}],L=[
+__CITY(async function(){__AFTER(()=>{try{const O="📜 OpenStreetMap",N=(t,x,n,h,d)=>[t,x,n,h,{n:t,r:O,t:d}],L=[
   N("שייח׳ ג׳ראח",-425,1854,30,"📜 שכונה בצפון ירושלים, לאורך הדרך לשכם. 📷 לפי צילומי הרחוב (Mapillary): חומות אבן לאורך המדרכות, ומעליהן חצרות עם אורנים, ברושים, זיתים ועצי פרי. 💡 המקום של כל עץ ושל כל קטע חומה משוער."),
   N("קתדרלת סנט ג׳ורג׳",-595,1088,26,"📜 הכנסייה והמתחם ברחוב שכם, ליד המושבה האמריקאית."),
   N("ואדי ג׳וז",122,1326,30,"📜 שכונה בראש נחל קדרון, מצפון־מזרח לעיר העתיקה."),
@@ -658,11 +662,11 @@ __AFTER(()=>{try{const O="📜 OpenStreetMap",N=(t,x,n,h,d)=>[t,x,n,h,{n:t,r:O,t
   N("א־טור",1315,363,30,"📜 הכפר שעל ראש הר הזיתים."),
   N("ארמון הנציב",128,-2613,30,"📜 הבניין על גבעת ארמון הנציב, מעל טיילת הס ושרובר."),
   N("תלפיות",-1245,-2769,30,"📜 שכונה בדרום ירושלים, מדרום לבקעה.")];
-  L.forEach(([t,x,n,h,inf])=>{const q=G2S(x,n);label(t,q[0],H(x,n)+h,-q[1],null,inf)})}catch(e){console.warn("147 labels",e)}});
+  L.forEach(([t,x,n,h,inf])=>{const q=G2S(x,n);label(t,q[0],H(x,n)+h,-q[1],null,inf)})}catch(e){console.warn("147 labels",e)}});});
 /* 143.2: הכבישים והשבילים מחוץ לאזור המפורט, בתלת־ממד. עד עכשיו הכבישים המפורטים נגמרו בקצה האזור המפורט באמצע הרחוב, ומשם היו רק פסים כהים בצילום הלוויין (שייח׳ ג׳ראח, המושבה האמריקאית, גבעת התחמושת, הר הצופים, תלפיות, רחביה).
    📜 קווי הכבישים, המדרכות והשבילים: Overture Maps (מתוך OpenStreetMap), עד 2 ק״מ ממרכז העיר. הרוחב לפי סוג הדרך. 💡 הרוחב והמדרכות (1.8 מ׳ לכל צד בכבישים) משוערים.
    הכביש מונח בדיוק על משטח הקרקע (אותם משולשים כמו הקרקע מחוץ לעיר). מצוירים רק החלקים הקרובים למצלמה (עד כ־700 מ׳ במחשב, 450 בטלפון): רחוק יותר ממילא רואים את הכביש בצילום הלוויין. בטלפון רק הכבישים, בלי מדרכות ושבילים */
-setTimeout(()=>{fetch("roads_outer.bin").then(r=>r.ok?r.arrayBuffer():null).then(ab=>{if(!ab)return;const v=new DataView(ab);
+__CITY(async function(){setTimeout(()=>__AFTER(()=>{fetch("roads_outer.bin").then(r=>r.ok?r.arrayBuffer():null).then(ab=>{if(!ab)return;const v=new DataView(ab);
   /* גובה משטח הקרקע החיצוני (12-ground: רשת 260×299, הקרקע 0.8 מ׳ מתחת ל־H), באותם משולשים */
   const X0=-2200,X1=2400,N0=-3000,N1=2200,SX=260,SN=299,dx=(X1-X0)/SX,dn=(N1-N0)/SN,hn=(i,j)=>H(X0+i*dx,N1-j*dn)-0.8;
   const mY=(x,n)=>{const fu=(x-X0)/dx,fv=(N1-n)/dn,i=Math.max(0,Math.min(SX-1,Math.floor(fu))),j=Math.max(0,Math.min(SN-1,Math.floor(fv))),u=fu-i,w=fv-j;
@@ -704,12 +708,12 @@ setTimeout(()=>{fetch("roads_outer.bin").then(r=>r.ok?r.arrayBuffer():null).then
     const m=new THREE.Mesh(g,mat);m.name="outerRoads";m.receiveShadow=true;m.matrixAutoUpdate=false;m.updateMatrix();m.visible=false;m.userData=INF;m.__t=t;WG.add(m);M.push(m)});
   /* רק אריחים קרובים למצלמה */const VR=(SMALL?450:700)+TS*0.71,p=new THREE.Vector3(),inv=new THREE.Matrix4();
   const upd=()=>{WG.updateMatrixWorld();inv.copy(WG.matrixWorld).invert();p.copy(camera.position).applyMatrix4(inv);/* p.x = x, p.z = -n */M.forEach(m=>{m.visible=Math.hypot(m.__t.x-p.x,m.__t.n+p.z)<VR})};upd();setInterval(upd,400);
-  window.__RD143={curb:CURB,tiles:M.length,tris:M.reduce((s,m)=>s+m.geometry.attributes.position.count/3,0)}}).catch(e=>console.warn("outer roads",e))},SMALL?10000:6000);
+  window.__RD143={curb:CURB,tiles:M.length,tris:M.reduce((s,m)=>s+m.geometry.attributes.position.count/3,0)}}).catch(e=>console.warn("outer roads",e))}),SMALL?10000:6000);});
 
 
 /* 164.3 (מורד הר הזיתים): מלון שבעת הקשתות בראש ההר. 📜 על שם שבע הקשתות בחזית המערבית שפונה אל העיר העתיקה והר הבית; טביעת הרגל של הבניין מ־OpenStreetMap כבר במודל.
    כאן נוספת רק החזית: שבע קשתות פתוחות לאורך החלק האמצעי של הקיר המערבי (בין 792,‎-190 ל־787,‎-231). 💡 רוחב הקשתות וגובהן (כ־5.5 מ׳ כל אחת, 6.5 מ׳ גובה) לפי התמונות, לא מדידה */
-(function(){const A=[792.1,-190.5],B=[786.8,-231],L=Math.hypot(B[0]-A[0],B[1]-A[1]),ux=(B[0]-A[0])/L,un=(B[1]-A[1])/L,ox=-un*0.35,on=ux*0.35/* החוצה, מערבה */;
+__CITY(async function(){const A=[792.1,-190.5],B=[786.8,-231],L=Math.hypot(B[0]-A[0],B[1]-A[1]),ux=(B[0]-A[0])/L,un=(B[1]-A[1])/L,ox=-un*0.35,on=ux*0.35/* החוצה, מערבה */;
   let g0=-1e9;for(let t=0;t<=1;t+=0.1)g0=Math.max(g0,H(A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t));const hh=6.5;
   const cv=document.createElement("canvas");cv.width=1024;cv.height=Math.round(1024*hh/L);const x=cv.getContext("2d"),W=cv.width,Hc=cv.height,aw=W/7;
   x.fillStyle="#d9c8a4";x.fillRect(0,0,W,Hc);for(let i=0;i<7;i++){const cx=(i+0.5)*aw,r=aw*0.36,top=Hc*0.18+r;x.fillStyle="#2a241c";x.beginPath();x.moveTo(cx-r,Hc);x.lineTo(cx-r,top);x.arc(cx,top,r,Math.PI,0);x.lineTo(cx+r,Hc);x.closePath();x.fill();
@@ -717,4 +721,4 @@ setTimeout(()=>{fetch("roads_outer.bin").then(r=>r.ok?r.arrayBuffer():null).then
   x.fillStyle="#cbb891";x.fillRect(0,0,W,Hc*0.07);const tx=new THREE.CanvasTexture(cv);tx.encoding=THREE.sRGBEncoding;tx.anisotropy=4;
   const g=new THREE.PlaneGeometry(L,hh),m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({map:tx,roughness:0.9,side:THREE.DoubleSide,envMapIntensity:0.35}));
   m.position.set((A[0]+B[0])/2+ox,g0+hh/2-0.2,-((A[1]+B[1])/2+on));m.rotation.y=Math.atan2(un,ux);
-  m.castShadow=true;m.receiveShadow=true;m.userData={n:"מלון שבעת הקשתות",r:"OpenStreetMap; תמונות",t:"📜 המלון בראש הר הזיתים, על שם שבע הקשתות בחזית שפונה אל העיר העתיקה. 💡 מידות הקשתות לפי התמונות"};WG.add(m);PICK.push(m);window.__ARCH164={L:+L.toFixed(1),y:+g0.toFixed(1)}})();
+  m.castShadow=true;m.receiveShadow=true;m.userData={n:"מלון שבעת הקשתות",r:"OpenStreetMap; תמונות",t:"📜 המלון בראש הר הזיתים, על שם שבע הקשתות בחזית שפונה אל העיר העתיקה. 💡 מידות הקשתות לפי התמונות"};WG.add(m);PICK.push(m);window.__ARCH164={L:+L.toFixed(1),y:+g0.toFixed(1)}});
