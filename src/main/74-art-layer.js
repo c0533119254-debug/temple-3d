@@ -204,8 +204,18 @@ try{(function(){const $=id=>document.getElementById(id),d=$("dr-view");if(!d||$(
 window.__sukVis=()=>SUK&&SUK.vis?SUK.vis():null;
 window.__toursText=()=>{const v=x=>{try{return typeof x==="function"?x():x}catch(e){return ""}},str=x=>{x=v(x);return typeof x==="string"&&x.trim()?x.trim():undefined};
   return Object.keys(STORIES).map(k=>{const S=STORIES[k];return{key:k,title:str(S.title)||k,steps:(S.steps||[]).map((st,i)=>{const o={n:i+1,title:str(st.title)||""};["cap","verse","verseRef","src","full"].forEach(f=>{const t=str(st[f]);if(t)o[f]=t});return o})}})};
-__DONE=true;__Q.splice(0).forEach(f=>{try{f()}catch(e){console.warn(e)}});
+/* 171.0: המקדש מוכן: המסך נפתח והתמונה מתחילה לזוז. העיר נבנית מיד אחר כך, בחתיכות קטנות, ובסוף רצים שוב המעברים שעוברים על כל הסצנה (ניקוי עצים מהכבישים, איחוד רשתות, צל בטלפון, גוון האור), כך שהתוצאה זהה לבנייה של הכול לפני הכניסה */
+__RDONE=true;__RQ.splice(0).forEach(f=>{try{f()}catch(e){console.warn(e)}});
 frame();
+(async()=>{/* העיר מתחילה להיבנות רק אחרי שמסך הטעינה נעלם (או אחרי 15 שניות לכל היותר), כדי שלא תעכב את הכניסה */await new Promise(r=>{const t0=performance.now(),w=()=>window.__LOADT||performance.now()-t0>15000?r():setTimeout(w,100);w()});await new Promise(r=>setTimeout(r,300));window.__CITY0=Math.round(performance.now());
+  for(const f of __CQ.splice(0).concat(__CQL.splice(0))){await new Promise(r=>setTimeout(r,0));__CY.t=performance.now();try{await f()}catch(e){console.warn("city",e)}}
+  try{__v6=Object.assign(__v6||{},{trees2:TREECLEAR()})}catch(e){console.warn("city trees",e)}
+  try{WG.children.forEach(ch=>{if(/^(dung_terminal|osm_drop)$/.test(ch.name))mergeGroupStatic(ch)})}catch(e){console.warn("city merge",e)}
+  try{ART.collect();applyTime()}catch(e){console.warn("city art",e)}
+  renderer.shadowMap.needsUpdate=true;
+  __DONE=true;__Q.splice(0).forEach(f=>{try{f()}catch(e){console.warn(e)}});
+  try{fixInst();if(SMALL)scene.traverse(o=>{if(o.isInstancedMesh)o.castShadow=false})}catch(e){console.warn("city inst",e)}
+  window.__CITYT=Math.round(performance.now())})();
 })();
 </script>
 

@@ -34,7 +34,7 @@ async function open(browser, ctxOpts, url) {
   const errs = [];
   pg.on("pageerror", (e) => errs.push(String(e).slice(0, 300)));
   await pg.goto(url || URL, { timeout: 120000, waitUntil: "domcontentloaded" });
-  await pg.waitForFunction(() => !document.getElementById("loading"), null, { timeout: 600000 }); // 167.5: אין כפתור כניסה, נכנסים לבד
+  await pg.waitForFunction(() => !document.getElementById("loading") && window.__CITYT, null, { timeout: 600000 }); // 167.5: אין כפתור כניסה, נכנסים לבד. 171.0: מחכים גם לסוף בניית העיר, שנבנית עכשיו אחרי הכניסה
   await pg.waitForSelector("#intro:not([hidden])", { timeout: 60000 }).catch(() => {});
   await pg.waitForTimeout(1200);
   await pg.evaluate(() => { const b = document.querySelector("#intro button:not(.pri)"); if (b && b.offsetParent) b.click(); });
@@ -213,7 +213,7 @@ const SEARCHES = [
         await o.pg.evaluate(() => { const c = [...document.querySelectorAll(".dr *")].filter((e) => e.offsetParent && e.textContent.trim().startsWith("עולה רגל")); const el = c[c.length - 1]; (el.closest("button,[role=button],li,div") || el).click(); });
         await o.pg.waitForFunction(() => document.body.classList.contains("touring"), null, { timeout: 60000 });
         await o.pg.reload({ waitUntil: "domcontentloaded" });
-        await o.pg.waitForFunction(() => !document.getElementById("loading"), null, { timeout: 600000 }); // 167.5: אין כפתור כניסה, נכנסים לבד
+        await o.pg.waitForFunction(() => !document.getElementById("loading") && window.__CITYT, null, { timeout: 600000 }); // 167.5: אין כפתור כניסה, נכנסים לבד. 171.0: מחכים גם לסוף בניית העיר, שנבנית עכשיו אחרי הכניסה
         await o.pg.waitForTimeout(4000);
         const st = await o.pg.evaluate(() => ({ ok: typeof window.__UI.shareURL() === "string" }));
         if (!st.ok) throw new Error("האתר לא חזר אחרי רענון");
