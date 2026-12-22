@@ -68,3 +68,27 @@ posed here, because it is not stated in those mishnayot.
   [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
   (see the repository's LICENSE.md, section C, and the headers of each file).
   Courtesy credit: the MakeHuman team / Data Collection AB.
+
+## Tour kohanim (174.0): Microsoft Rocketbox — `chars/kohen_rb.glb`, `chars/kohen_anims.json`
+
+- **What:** body, face, robe and textures of the tour kohanim since 174.0, four faces,
+  and two motion-capture clips (walk, standing idle).
+- **Source:** https://github.com/microsoft/Microsoft-Rocketbox
+  (`Assets/Avatars/Adults/Male_Adult_15` body and face; faces of `Male_Adult_02`, `_03`, `_05`;
+  `Assets/Animations/.../m_walk_neutral_01`, `m_idle_neutral_01`).
+- **License:** MIT (Copyright (c) 2020 Microsoft), see the repository's `LICENSE.md`.
+  Redistribution in this site is allowed under MIT; this notice keeps the copyright line.
+- **Modifications in this project** (`tools/people/rb/`): re-posed to a T-pose and bound to the
+  skeleton of `chars/kohen.glb` so the 170.x Mishnah clips play on it; cap, buttons, pocket and
+  sandals removed; robe lengthened to above the heel (Rambam, Klei HaMikdash 8:17);
+  avnet three fingers wide wound layer on layer (8:19) at the heart (10:2); mitznefet
+  wound "like a hat" (10:2). Textures resized to WebP, mesh quantized.
+- **174.1:** beards painted on the faces of `Male_Adult_02` and `_03` from the beard of `Male_Adult_05`
+  (same library); robe skirt re-weighted so a kneeling kohen does not spread it.
+
+## Tamid lamb (174.1): Microsoft Rocketbox — `chars/lamb_rb.glb`
+
+- **Source:** https://github.com/microsoft/Microsoft-Rocketbox `Assets/Animals/Sheep_White_01`.
+- **License:** MIT (Copyright (c) 2020 Microsoft), same as above.
+- **Modifications** (`tools/people/rb/sheep.mjs`, pose in `lamb_pose.json`): baked to two static poses,
+  standing and bound (legs gathered together under the belly); texture resized to WebP and lightened.

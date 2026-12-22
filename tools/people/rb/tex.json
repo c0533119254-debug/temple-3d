@@ -1,0 +1,33 @@
+{
+ "m204_body": {
+  "color": "/home/user/rbwork/body_color.webp",
+  "normal": "/home/user/rbwork/body_normal.webp",
+  "rough": 0.88,
+  "double": true
+ },
+ "m204_head": {
+  "color": "/home/user/rbwork/head_color.webp",
+  "normal": "/home/user/rbwork/head_normal.webp",
+  "rough": 0.7
+ },
+ "avnet": {
+  "color": "/home/user/rbwork/avnet.png",
+  "repeat": true,
+  "rough": 0.9
+ },
+ "m003_head": {
+  "color": "/home/user/rbwork/m003_head_color.webp",
+  "normal": "/home/user/rbwork/m003_head_normal.webp",
+  "rough": 0.7
+ },
+ "m009_head": {
+  "color": "/home/user/rbwork/m009_head_color.webp",
+  "normal": "/home/user/rbwork/m009_head_normal.webp",
+  "rough": 0.7
+ },
+ "m004_head": {
+  "color": "/home/user/rbwork/m004_head_color.webp",
+  "normal": "/home/user/rbwork/m004_head_normal.webp",
+  "rough": 0.7
+ }
+}

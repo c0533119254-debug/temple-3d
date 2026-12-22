@@ -76,6 +76,8 @@ const TOURFIGS=(function(){
   const g=new THREE.Group();g.name="TOURFIGS";g.visible=true;if(typeof group!=="undefined")group.add(g);
   const actors=[],mixers=[];
   let proto=null,clips={},bindQ=null,ready=false,H=1.72,fail=false;
+  /* 174.0 · כוהן מקצועי: גוף, פנים ובגד מספריית Microsoft Rocketbox (רישיון MIT), יושב על אותו שלד ועם אותן תנועות. ראו chars/ASSETS_LICENSES.md */
+  let rbProto=null,rbClips={},rbMats=null,RBSTRIDE=1.78;const RB_KINDS={kohen:1,gadolW:1};
   const SKIN=0xc4a07a, EYEL=0xf2efe8, EYEIRIS=0x3d4a3a;
   const robeCol={kohen:0xf4f0e4,gadolW:0xfbfaf3,gadolG:0x1b2a66,pilgrim:0xf2f0ea,pilgrim2:0x3e5c7a,levite:0xe8e2cf,king:0x6e2a43};
   const SKIN_BONES={Head:1,neck_01:1,hand_l:1,hand_r:1,foot_l:1,foot_r:1,ball_l:1,ball_r:1,ball_leaf_l:1,ball_leaf_r:1};
@@ -627,13 +629,14 @@ const TOURFIGS=(function(){
     });
     clips.Idle=clips.Idle;clips.Walk=clips.Walk;clips.Working=clips.Working;
   }
-  function clipOf(name){
-    if(!name)return clips.Idle;
-    return clips[name]||clips[name.replace(/\s/g,"")]||clips.Idle;
+  function clipOf(name,rb){
+    const C=rb&&rbClips.Idle?rbClips:clips;
+    if(!name)return C.Idle;
+    return C[name]||C[name.replace(/\s/g,"")]||C.Idle;
   }
-  function play(mixer,name,speed){
+  function play(mixer,name,speed,rb){
     mixer.stopAllAction();
-    const c=clipOf(name);
+    const c=clipOf(name,rb);
     if(!c)return null;
     const a=mixer.clipAction(c);a.reset();a.setLoop(THREE.LoopRepeat,Infinity);a.timeScale=speed||1;a.play();return a;
   }
@@ -656,10 +659,27 @@ const TOURFIGS=(function(){
       applySkinGroups(proto);
       bindQ=captureBind(proto);
       makeClips(proto);
-      ready=true;attach();
+      loadRB(ldr,s,()=>{ready=true;attach();
       window.__TOURFIGS_READY=true;try{ambient()}catch(e){console.warn("amb",e)}
       if(STORY&&STORY_API&&STORY_API.S&&STORY_API.S.def)try{api.onStep(STORY_API.S.def,STORY_API.S.i,STORY_API.S.def.steps[STORY_API.S.i])}catch(e){}
+      });
     },undefined,err=>{fail=true;console.warn("TOURFIGS load",err&&err.message||err)});
+  }
+  /* 174.0: הכוהן המקצועי נטען אחרי השלד הישן (נדרש לתנועות), ורק כשנכנסים לסיור. אם הקובץ לא נטען, הכוהנים נשארים בגוף הקודם */
+  function loadRB(ldr,s,done){
+    let fin=false;const end=()=>{if(!fin){fin=true;done();/* 174.1: הכבש של התמיד, אחרי הכוהנים */if(!window.__RBOFF&&window.__TMLAMB)try{ldr.load("chars/lamb_rb.glb",gl=>{try{gl.scene.traverse(o=>{if(o.isMesh&&o.material){o.material.envMapIntensity=0.5;if(o.material.map)o.material.map.anisotropy=4}});window.__LAMBRB=window.__TMLAMB(gl.scene)}catch(e){console.warn("lamb",e)}},undefined,()=>{})}catch(e){}}};
+    try{ldr.load("chars/kohen_rb.glb",gltf=>{try{
+      const p=gltf.scene;p.scale.setScalar(s);p.position.set(0,0,0);p.updateMatrixWorld(true);/* הרגליים בקובץ כבר בגובה 0 */
+      rbMats={};p.traverse(o=>{if(o.isSkinnedMesh){o.frustumCulled=false;const m=o.material;m.skinning=true;m.envMapIntensity=0.6;if(m.map)m.map.anisotropy=4;rbMats[m.name]=m}});
+      /* התנועות נבנו על השלד הישן. הרגליים של הגוף החדש קצרות מעט, ולכן גובה האגן בכריעה מוקטן באותו יחס (ציר z של העצם root הוא למעלה) */
+      const pu=findBone(proto,"pelvis"),pr=findBone(p,"pelvis");const d=pr&&pu?pr.position.clone().sub(pu.position):new THREE.Vector3(),kz=pr&&pu&&pu.position.z?pr.position.z/pu.position.z:1;
+      Object.keys(clips).forEach(k=>{const c=clips[k];if(!c)return;const c2=c.clone();c2.tracks.forEach(t=>{if(t.name==="pelvis.position")for(let i=0;i<t.values.length;i+=3){t.values[i]+=d.x;t.values[i+1]+=d.y;t.values[i+2]*=kz}});rbClips[k]=c2});
+      rbProto=p;window.__TOURFIGS_RB=true;
+      /* תנועות מצולמות (motion capture) מאותה ספרייה: הליכה ועמידה של אדם אמיתי, מותאמות לשלד. שאר העבודות נשארות כמו שנבנו לפי המשנה */
+      fetch("chars/kohen_anims.json").then(r=>r.json()).then(A=>{Object.keys(A).forEach(nm=>{const a=A[nm],T=[];for(let i=0;i<a.n;i++)T.push(i/a.fps);const tr=[];
+          Object.keys(a.tracks).forEach(b=>tr.push(new THREE.QuaternionKeyframeTrack(b+".quaternion",T,a.tracks[b])));tr.push(new THREE.VectorKeyframeTrack("pelvis.position",T,a.pelvis));
+          rbClips[nm]=new THREE.AnimationClip(nm,a.dur,tr);if(nm==="Walk"&&a.stride)RBSTRIDE=a.stride});end()}).catch(e=>{console.warn("RB anims",e);end()});
+      }catch(e){console.warn("RB",e);rbProto=null;end()}},undefined,err=>{console.warn("RB load",err&&err.message||err);end()})}catch(e){end()}
   }
   function attach(){if(typeof group!=="undefined"&&group){if(g.parent&&g.parent!==group)g.parent.remove(g);if(g.parent!==group)group.add(g)}else if(!g.parent&&typeof scene!=="undefined")scene.add(g)}
   function worldOf(u,v,y){const p=[COMP.X0+u*A,-(COMP.N0-v*A)];return new THREE.Vector3(p[0],y*A,p[1])}
@@ -699,14 +719,62 @@ const TOURFIGS=(function(){
       if(ACTS&&ACTS.yk)["hp","head","mit","tz","ephod"].forEach(k=>{if(ACTS.yk[k])ACTS.yk[k].visible=on})
     }catch(e){}
   }
+  /* 174.1: «בועה» קרובה. הכוהנים של הקהל בעזרה (דמויות פשוטות במופעים) מוחלפים בדמות המקצועית כשהמצלמה קרובה אליהם:
+     עד 8 במחשב ו־4 בטלפון, בטווח של כ־9 מ׳. הדמות הפשוטה של אותו אדם לא מצוירת (FIG.LOD ex), והחדשה הולכת באותו מקום ובאותו כיוון.
+     הלוויים נשארים בלבוש שלהם. ‎?rbb=0 מכבה */
+  const BUB={on:!/[?&]rbb=0/.test(location.search),K:SMALL?4:8,R:SMALL?8:9.5,sl:[],t:0,root:null,n:0};
+  const bv=new THREE.Vector3(),bv2=new THREE.Vector3(),bm=new THREE.Matrix4(),bfr=new THREE.Frustum(),bpm=new THREE.Matrix4(),bsp=new THREE.Sphere(new THREE.Vector3(),1.2);
+  const visW=o=>{for(let q=o;q;q=q.parent){if(!q.visible)return false;if(q.isScene)return true}return false};
+  function bubPos(e,i,out){const a=e.body.instanceMatrix.array,o=i*16;if(a[o]*a[o]+a[o+1]*a[o+1]+a[o+2]*a[o+2]<1e-4)return false;bm.fromArray(a,o).premultiply(e.body.matrixWorld);out.setFromMatrixPosition(bm);return true}
+  function bubFree(s){if(s.e&&s.e.ex){s.e.ex.delete(s.i);s.e.exD=true}s.e=null;s.key=null;s.root.visible=false}
+  function bubMake(){const body=cloneRig(rbProto),root=new THREE.Group();const heads=[];
+    body.traverse(o=>{if(o.isMesh){noSh(o);o.frustumCulled=false;if(o.material&&/_head$/.test(o.material.name))heads.push(o)}});
+    root.add(body);root.visible=false;BUB.root.add(root);const mixer=new THREE.AnimationMixer(body);
+    return{root,body,mixer,heads,e:null,i:-1,key:null,clip:null,act:null,lp:new THREE.Vector3(),sp:0,yaw:0}}
+  function bubClip(s,name,ts){const c=clipOf(name,true);if(!c)return;if(s.clip===name){if(s.act)s.act.timeScale=ts;return}const a=s.mixer.clipAction(c);a.reset();a.setLoop(THREE.LoopRepeat,Infinity);a.timeScale=ts;a.play();if(s.act&&s.act!==a&&s.root.visible)s.act.crossFadeTo(a,0.3,false);else if(s.act&&s.act!==a)s.act.stop();if(!s.root.visible)try{a.time=Math.random()*c.duration}catch(e){}s.act=a;s.clip=name}
+  function bubKoh(e,now){const b=e.body;if(!b.L)return null;if(!e.__kI||now-e.__kIt>2000){const a=[];for(let i=0;i<e.n;i++){const L=b.L[i];if(L&&L.role==="kohen")a.push(i)}e.__kI=a;e.__kIt=now}return e.__kI}
+  function bubTick(dt){
+    const off=!BUB.on||!rbProto||window.__RBOFF||typeof FIG==="undefined"||!FIG.LOD||!FIG.LOD.on||typeof camera==="undefined"||(typeof SHOW_PEOPLE!=="undefined"&&!SHOW_PEOPLE);
+    if(off){BUB.sl.forEach(s=>{if(s.key)bubFree(s)});BUB.n=0;return}
+    if(!BUB.root){BUB.root=new THREE.Group();BUB.root.name="rbBubble";scene.add(BUB.root)}
+    const now=performance.now(),cp=camera.position,R2=BUB.R*BUB.R,RO2=(BUB.R+1.5)*(BUB.R+1.5);
+    BUB.t-=dt;
+    if(BUB.t<=0){BUB.t=0.25;camera.updateMatrixWorld();bpm.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);bfr.setFromProjectionMatrix(bpm);
+      const cand=[],have=new Set(BUB.sl.filter(s=>s.key).map(s=>s.key));
+      for(const e of FIG.LOD.G){const I=bubKoh(e,now);if(!I||!I.length||!visW(e.body))continue;
+        for(const i of I){if(!bubPos(e,i,bv))continue;const d2=bv.distanceToSquared(cp),key=e.body.uuid+":"+i,h=have.has(key);if(d2>(h?RO2:R2))continue;bsp.center.copy(bv);bsp.center.y+=0.9;if(!h&&!bfr.intersectsSphere(bsp))continue;cand.push({e,i,key,d2:h?d2*0.7:d2})}}
+      cand.sort((a,b)=>a.d2-b.d2);const keep=new Set(cand.slice(0,BUB.K).map(c=>c.key));
+      BUB.sl.forEach(s=>{if(s.key&&!keep.has(s.key))bubFree(s)});
+      for(const c of cand.slice(0,BUB.K)){if(have.has(c.key)&&BUB.sl.some(s=>s.key===c.key))continue;
+        let s=BUB.sl.find(s=>!s.key);if(!s){if(BUB.sl.length>=BUB.K)break;s=bubMake();BUB.sl.push(s)}
+        s.e=c.e;s.i=c.i;s.key=c.key;if(!c.e.ex)c.e.ex=new Set();c.e.ex.add(c.i);c.e.exD=true;
+        let hsh=0;for(let q=0;q<c.key.length;q++)hsh=(hsh*31+c.key.charCodeAt(q))|0;s.heads.forEach((h,j)=>h.visible=j===Math.abs(hsh)%s.heads.length);
+        const L=c.e.body.L[c.i];s.root.scale.setScalar(L&&L.hs?Math.min(1.06,Math.max(0.94,L.hs/1.02)):1);
+        bubPos(c.e,c.i,s.lp);s.sp=0;s.clip=null;s.root.visible=false;s.fresh=true}}
+    let n=0;for(const s of BUB.sl){if(!s.key)continue;
+      if(!visW(s.e.body)||!bubPos(s.e,s.i,bv)){bubFree(s);continue}
+      const mv=bv.distanceTo(s.lp)/Math.max(dt,1e-3);s.sp=s.fresh?0:s.sp+(Math.min(mv,4)-s.sp)*Math.min(1,dt*6);
+      /* הכיוון: הדמות הפשוטה פונה אל +X שלה, החדשה אל +Z */
+      const m=bm.elements,fx=m[0],fz=m[2];s.yaw=Math.atan2(fx,fz);
+      s.root.position.copy(bv);s.root.rotation.y=s.yaw;s.lp.copy(bv);
+      if(s.sp>0.25)bubClip(s,"Walk",Math.max(0.4,Math.min(1.4,s.sp/RBSTRIDE)));else if(!s.fresh||s.clip==null)bubClip(s,s.sp>0.12&&s.clip==="Walk"?"Walk":"Idle",s.clip==="Walk"?Math.max(0.4,s.sp/RBSTRIDE):1);
+      s.mixer.update(dt);s.root.visible=true;s.fresh=false;n++}
+    BUB.n=n}
+  BUB.lod=()=>typeof FIG!=="undefined"&&FIG.LOD;window.__RBB=BUB;
   /* v112 */const noSh=o=>{try{Object.defineProperty(o,"castShadow",{get:()=>false,set:()=>{},configurable:true});o.receiveShadow=false}catch(e){}};
   function spawn(spec){
     if(!ready||!proto){api&&(api.lastErr="not ready");return null}
     try{
     const kind=spec.kind||"kohen";
     const root=new THREE.Group();
-    const body=cloneRig(proto);
-    body.traverse(o=>{
+    const rb=!!(rbProto&&RB_KINDS[kind]&&!spec.oldBody&&!window.__RBOFF);
+    const body=cloneRig(rb?rbProto:proto);
+    if(rb)body.traverse(o=>{if(o.isMesh){noSh(o);o.frustumCulled=false;
+      /* ⚖️ ביום הכיפורים הכהן הגדול באבנט של בוץ לבן (רמב״ם, כלי המקדש ח, ג) */
+      if(kind==="gadolW"&&o.material&&o.material.name==="avnet"){const m=o.material.clone();m.map=null;m.color.setHex(0xf3efe2);m.skinning=true;o.material=m}}});
+    /* 174.0: ארבעה פרצופים שונים (מאותה ספרייה). לכל כוהן אחד מהם, ולא כולם תאומים */
+    if(rb){const hs=[];body.traverse(o=>{if(o.isMesh&&o.material&&/_head$/.test(o.material.name))hs.push(o)});const pick=spec.face!=null?spec.face%hs.length:Math.floor(Math.random()*hs.length);hs.forEach((h,i)=>h.visible=i===pick)}
+    else body.traverse(o=>{
       if(o.isMesh){
         noSh(o); /* v112: בלי צללים לדמויות — מפת הצללים סטטית, וצל של דמות זזה קפץ/הבהב */
         if(o.isSkinnedMesh){
@@ -724,18 +792,18 @@ const TOURFIGS=(function(){
         }
       }
     });
-    let mh=false;try{mh=mhBody(body,kind)}catch(e){console.warn("mhBody",e)}if(!mh||kind==="gadolG")addKit(body,kind);if(!mh)try{newBody(body,kind)}catch(e){console.warn("newBody",e)}try{kitMerge(body)}catch(e){}
+    if(!rb){let mh=false;try{mh=mhBody(body,kind)}catch(e){console.warn("mhBody",e)}if(!mh||kind==="gadolG")addKit(body,kind);if(!mh)try{newBody(body,kind)}catch(e){console.warn("newBody",e)}try{kitMerge(body)}catch(e){}}
     root.add(body);
     const mixer=new THREE.AnimationMixer(body);
     let clipName=spec.clip||"Idle";
     if(spec.seq){const sq=compileSeq(spec);clipName=sq.ph[0].clip;}
     if(clipName==="Walk"&&spec.prop)clipName="WalkCarry";
     if(clipName==="Working"&&spec.prop)clipName="Carry";
-    const act=play(mixer,clipName,spec.speed||1);
-    const o={root,body,mixer,spec,t:spec.seq?(spec.t0||0):Math.random()*10,act,_clip:clipName};root.userData.fig=o;
+    const act=play(mixer,clipName,spec.speed||1,rb);
+    const o={rb,root,body,mixer,spec,t:spec.seq?(spec.t0||0):Math.random()*10,act,_clip:clipName};root.userData.fig=o;
     place(o);
     /* v114: קצב הצעדים לפי מהירות ההליכה בפועל (מחזור הליכה מלא = כ-1.78 מ׳), ופאזה אקראית כדי שלא יזוזו כולם יחד */
-    if(act&&spec.seq){act.time=0}else if(act){if(spec.path&&spec._len&&!spec.speed&&/Walk/.test(clipName))act.timeScale=Math.max(0.3,Math.min(1.3,(spec._len*A/(spec.period||8))/1.78));try{act.time=Math.random()*act.getClip().duration}catch(e){}}
+    if(act&&spec.seq){act.time=0}else if(act){if(spec.path&&spec._len&&!spec.speed&&/Walk/.test(clipName))act.timeScale=Math.max(0.3,Math.min(1.3,(spec._len*A/(spec.period||8))/(rb?RBSTRIDE:1.78)));try{act.time=Math.random()*act.getClip().duration}catch(e){}}
     try{mixer.update(0.02)}catch(e){}
     body.updateMatrixWorld(true);
     const prop=spec.prop?mkProp(spec.prop):null;
@@ -754,6 +822,10 @@ const TOURFIGS=(function(){
         }else{
           const hp=new THREE.Vector3();hand.getWorldPosition(hp);
           prop.position.copy(hp).add(new THREE.Vector3(0,0.03,0));prop.quaternion.identity();
+          /* 174.0: בגוף החדש הכלי יושב בתוך כף היד (בין שורש כף היד לאצבעות), והלהב של הסכין ממשיך את כיוון האצבעות */
+          if(rb){const sd=hand.name.slice(-1),mid=findBone(body,"middle_01_"+sd),th=findBone(body,"thumb_01_"+sd),pk=findBone(body,"pinky_01_"+sd);
+            if(mid){const mp=new THREE.Vector3();mid.getWorldPosition(mp);prop.position.copy(hp.clone().lerp(mp,0.75))}
+            if(spec.prop==="knife"&&mid){const a=new THREE.Vector3();mid.getWorldPosition(a);const ax=a.sub(hp);if(ax.lengthSq()>1e-8)prop.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),ax.normalize())}}
           hand.attach(prop);
         }
       }else root.add(prop);
@@ -775,7 +847,7 @@ const TOURFIGS=(function(){
     s.seq.forEach(p=>{const q=Object.assign({},p);q.from=pos.slice();if(p.to){const d=Math.hypot(p.to[0]-pos[0],p.to[1]-pos[1],p.to[2]-pos[2]);q.dur=p.dur||Math.max(0.3,d*A/(p.sp||0.8));pos=p.to.slice();if(!q.clip)q.clip="Walk"}else if(!q.clip)q.clip="Idle";
       q.at=pos.slice();q.t0=t;t+=q.dur||2;q.t1=t;q.pv0=p.prop!==undefined?!!p.prop:pv;pv=p.propOff!=null?false:p.propOn!=null?true:q.pv0;ph.push(q)});
     const a=ph[0].from,b=ph[ph.length-1].at;s._sq={ph,T:Math.max(t,s.cycle||0),closed:Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])<0.5};return s._sq}
-  function seqClip(o,name,sp){if(o._clip===name&&o.act)return;const c=clipOf(name);if(!c)return;const a=o.mixer.clipAction(c);a.reset();a.setLoop(THREE.LoopRepeat,Infinity);a.timeScale=/Walk/.test(name)?Math.max(0.3,Math.min(1.3,(sp||0.8)/1.78)):1;a.enabled=true;a.setEffectiveWeight(1);a.play();if(o.act&&o.act!==a)o.act.crossFadeTo(a,0.3,false);o.act=a;o._clip=name}
+  function seqClip(o,name,sp){if(o._clip===name&&o.act)return;const c=clipOf(name,o.rb);if(!c)return;const a=o.mixer.clipAction(c);a.reset();a.setLoop(THREE.LoopRepeat,Infinity);a.timeScale=/Walk/.test(name)?Math.max(0.3,Math.min(1.3,(sp||0.8)/(o.rb&&name==='Walk'?RBSTRIDE:1.78))):1;a.enabled=true;a.setEffectiveWeight(1);a.play();if(o.act&&o.act!==a)o.act.crossFadeTo(a,0.3,false);o.act=a;o._clip=name}
   function place(o,dt){
     const s=o.spec;let u=s.u,v=s.v,y=s.y,fu=s.fu,fv=s.fv,fade=1;
     if(s.seq){const sq=compileSeq(s);o.t=((o.t||0)%sq.T+sq.T)%sq.T;const t=o.t;let i=0;while(i<sq.ph.length-1&&t>=sq.ph[i].t1)i++;const p=sq.ph[i],f=Math.max(0,Math.min(1,(t-p.t0)/((p.t1-p.t0)||1)));
@@ -1075,6 +1147,7 @@ const TOURFIGS=(function(){
   let lastTk=0;
   function tick(dt0){ /* v112: זמן משלו, פעם אחת לפריים — נקרא משתי לולאות, ולפני כן הדמויות קודמו פעמיים (מהירות כפולה וקפיצות) */
     const nowT=performance.now();if(nowT-lastTk<8)return;const dt=lastTk?Math.min(0.1,(nowT-lastTk)/1000):0.016;lastTk=nowT;
+    try{bubTick(dt)}catch(e){if(!BUB.err){BUB.err=String(e&&e.message||e);console.warn("RBB",e)}}
     try{const P=window.__PAISF,tm=(!!STORY&&STORY_API.S.def===STORIES.tamid)||!!window.__DAYTM;if(P&&P.length&&P[0].visible===tm)P.forEach(m=>m.visible=!tm)}catch(e){}
     if(!g.visible)return;
     /* v115: דמות רחוקה — בלי עיניים וגבות (לא נראות ממרחק), ורחוקה מאוד — בלי חישוב שלד */
