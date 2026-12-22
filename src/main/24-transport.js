@@ -52,6 +52,7 @@ if(oP.length!==P.length){g.setAttribute("position",new THREE.Float32BufferAttrib
   if(poles.length){const pm=new THREE.InstancedMesh(new THREE.CylinderGeometry(0.12,0.16,6.6,6),new THREE.MeshStandardMaterial({color:0x5d6166,roughness:0.6,metalness:0.5}),poles.length),am=new THREE.InstancedMesh(new THREE.BoxGeometry(0.12,0.12,5),pm.material,poles.length);
     poles.forEach((p,i)=>{d.rotation.set(0,p[3],0);d.scale.set(1,1,1);d.position.set(p[0],p[1]+3.3,-p[2]);d.updateMatrix();pm.setMatrixAt(i,d.matrix);d.position.y=p[1]+6.4;d.updateMatrix();am.setMatrixAt(i,d.matrix)});g.add(pm,am)}
   // ---- stations: platforms, canopies, signs
+  /* 168.5 📜 בדיקה מול שכבת התחנות של הרכבת הקלה (over.org.il, 2026-12-22): 13 התחנות שבדגם הן תחנות עיליות גם שם, ובאותו מקום (0–2 מ׳). התחנות התת־קרקעיות המתוכננות (מאה שערים, צפניה, בר אילן, הר הצופים) מחוץ לקווים שבדגם. תחנת "שבטי ישראל" נמצאת 55 מ׳ אחרי הסוף של הקו האדום בדגם, ולכן לא נוספה */
   const canM=new THREE.MeshStandardMaterial({color:0xdfe6ea,roughness:0.25,metalness:0.3,transparent:true,opacity:0.75,emissive:0x000000}),platM=new THREE.MeshStandardMaterial({color:0xcfc8b8,roughness:0.85}),postM=new THREE.MeshStandardMaterial({color:0x3b3f45,roughness:0.5,metalness:0.6});
   const PLAT=[],CAN=[],POST=[],WAITSPOTS={};
   const TAG={RED:"אדום",BROWN:"חום",YELLOW:"צהוב",BLUE:"כחול",TEAL:"תכלת"},onL=(s,q)=>!s.l||!TAG[q.id]||s.l.includes(TAG[q.id]);/* 126.5: תחנה שייכת רק לקווים שבשלט שלה (העירייה של האדום לא נהיית תחנה של הצהוב שעובר קרוב) */
