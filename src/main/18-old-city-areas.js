@@ -1,5 +1,6 @@
 // ---- topic 3, area 1: Jaffa Gate and the Citadel (Tower of David) ----
-(function(){try{
+/* 171.0: עותק של האבן לשווקים המקורים נלקח כאן, לפני המקדש ושכבת הצבע, כמו קודם. העיר נבנית עכשיו אחרי הכניסה */const __stoneLv=M.stoneL.clone();
+__CITY(async function(){try{
 const GS={wall:[],light:[],dark:[],lead:[],pave:[]};
 const LCAP=113.5*0.48-1; // landmarks stay below the top of the Heikhal (smallest amah)
 const add=(k,geo,x,y,n,rot,rx)=>{geo=geo.index?geo.toNonIndexed():geo;const m=new THREE.Matrix4();m.makeRotationY(rot||0);if(rx)m.multiply(new THREE.Matrix4().makeRotationX(rx));m.setPosition(x,y,-n);geo.applyMatrix4(m);if(geo.attributes.uv2)geo.deleteAttribute("uv2");GS[k].push(geo)};
@@ -90,10 +91,10 @@ const MAT={wall:M.wall,light:M.stoneL,dark:M.dark,lead:new THREE.MeshStandardMat
 Object.keys(GS).forEach(k=>{if(!GS[k].length)return;const mg=THREE.BufferGeometryUtils.mergeBufferGeometries(GS[k],false);if(!mg)return;const m=new THREE.Mesh(mg,MAT[k]);m.castShadow=k!=="pave";m.receiveShadow=true;m.userData=info;WG.add(m);PICK.push(m)});
 // the gate parts get their own info: a separate pick box around the gatehouse
 if(window.__JG){const J=window.__JG,b=new THREE.Mesh(new THREE.BoxGeometry(17,20,15),new THREE.MeshBasicMaterial({visible:false}));const c=J;b.position.set(c.x,lg(c.x,c.n)+9,-c.n);b.rotation.y=J.rot;b.userData=infoG;WG.add(b);PICK.push(b)}
-}catch(e){console.warn("area1",e)}})();
+}catch(e){console.warn("area1",e)}});
 
 // ---- topic 3, area 2: the covered markets (three parallel souqs + the roofed part of David Street) ----
-(function(){try{
+__CITY(async function(){try{
 const GS={stone:[],vault:[],dark:[],pave:[],g0:[],g1:[],g2:[],g3:[],wood:[]};let stallT=0;
 const add=(k,geo,x,y,n,rot)=>{geo=geo.index?geo.toNonIndexed():geo;const m=new THREE.Matrix4().makeRotationY(rot||0);m.setPosition(x,y,-n);geo.applyMatrix4(m);if(geo.attributes.uv2)geo.deleteAttribute("uv2");GS[k].push(geo)};
 const gy=(x,n)=>Math.min(TY(x,n),H(x,n)+0.5);
@@ -124,17 +125,17 @@ add("stone",wbox(37,9,23,4),-455.5,gy(-455.5,-123.5)+3.5,-123.5,0);
 add("stone",wbox(12,8.5,62,4),-378,gy(-378,-95)+3.2,-95,0);
 // David Street: the roofed eastern part, between the shops (thin frontage on both sides)
 lane([[-566,-153],[-538,-152],[-530,-155],[-513,-162],[-506,-164],[-484,-169],[-475,-169],[-466,-168],[-457,-164],[-442,-163],[-436,-161]],3.6,0,3.6,{dense:true});
-const sM=M.stoneL,vM=sM.clone();vM.side=THREE.DoubleSide;
+const sM=M.stoneL,vM=__stoneLv.clone();vM.side=THREE.DoubleSide;
 const gm=c=>new THREE.MeshStandardMaterial({color:c,roughness:0.85});
 const MAT={stone:sM,vault:vM,dark:M.dark,pave:M.pave,g0:gm(0x7a2a12),g1:gm(0x9a6614),g2:gm(0x44521c),g3:gm(0x24395a),wood:M.wood};window.__STALLS=(window.__STALLS||0)+stallT;
 const NAMES=[["שוק הקצבים",-429.5,-88],["שוק הבשמים",-411.5,-88],["שוק הצורפים",-393,-88]];
 const info={n:"השווקים המקורים",r:"בין רחוב דוד לרחוב השלשלת וחאן א־זית",t:"📜 שלושה שווקים מקבילים ומקורים, מימי הצלבנים (המאה ה־12), על הקו של הקרדו הרומי. ממערב למזרח: שוק הקצבים (אל־לחאמין), שוק הבשמים (אל־עטארין) ושוק הצורפים (אל־ח׳וואג׳את). 📜 התקרה היא קמרון אבן עם פתחי אור. 💡 החנויות והסחורה מצוירות בפשטות. גם החלק המזרחי של רחוב דוד מקורה."};
 Object.keys(GS).forEach(k=>{if(!GS[k].length)return;const mg=THREE.BufferGeometryUtils.mergeBufferGeometries(GS[k],false);if(!mg)return;const m=new THREE.Mesh(mg,MAT[k]);m.castShadow=k==="stone"||k==="vault";m.receiveShadow=true;m.userData=info;WG.add(m);PICK.push(m)});
 window.__SOUQN=NAMES;
-}catch(e){console.warn("area2",e)}})();
+}catch(e){console.warn("area2",e)}});
 
 // ---- topic 3, area 3: the Church of the Holy Sepulchre and the Muristan (no religious symbols, by request) ----
-(function(){try{
+__CITY(async function(){try{
 const GS={stone:[],light:[],dark:[],lead:[],pave:[],white:[],water:[]};
 const add=(k,geo,x,y,n,rot)=>{geo=geo.index?geo.toNonIndexed():geo;const m=new THREE.Matrix4().makeRotationY(rot||0);m.setPosition(x,y,-n);geo.applyMatrix4(m);if(geo.attributes.uv2)geo.deleteAttribute("uv2");GS[k].push(geo)};
 const off=(x,n,rot,a,b)=>[x+Math.cos(rot)*a-Math.sin(rot)*b,n+Math.sin(rot)*a+Math.cos(rot)*b];
@@ -197,10 +198,10 @@ const MAT={stone:M.stoneL,light:M.stone||M.stoneL,dark:M.dark,lead:new THREE.Mes
 const put=(G,info)=>Object.keys(G).forEach(k=>{if(!G[k].length)return;const mg=THREE.BufferGeometryUtils.mergeBufferGeometries(G[k],false);if(!mg)return;const m=new THREE.Mesh(mg,MAT[k]);m.castShadow=k!=="pave"&&k!=="water";m.receiveShadow=true;m.userData=info;WG.add(m);PICK.push(m)});
 const fountain={light:[],water:[]};["light","water"].forEach(k=>{fountain[k]=GS[k].splice(GS[k].length-(k==="water"?1:8))});
 put(GS,infoS);put(GR,infoR);put(fountain,infoM);
-}catch(e){console.warn("area3",e)}})();
+}catch(e){console.warn("area3",e)}});
 
 // ---- topic 3, area 4: the Jewish Quarter (Hurva, Ramban, Tiferet Yisrael finished, the Cardo) ----
-(function(){try{
+__CITY(async function(){try{
 const LCAP=113.5*0.48-1;
 const GS={};const add=(k,geo,x,y,n,rot)=>{geo=geo.index?geo.toNonIndexed():geo;const m=new THREE.Matrix4().makeRotationY(rot||0);m.setPosition(x,y,-n);geo.applyMatrix4(m);if(geo.attributes.uv2)geo.deleteAttribute("uv2");const T=cur?cur.GS:GS;(T[k]=T[k]||[]).push(geo)};let cur=null;
 const off=(x,n,rot,a,b)=>[x+Math.cos(rot)*a-Math.sin(rot)*b,n+Math.sin(rot)*a+Math.cos(rot)*b];
@@ -276,10 +277,10 @@ begin({n:"ארבעת בתי הכנסת הספרדיים",r:"הרובע היהו�
 [[-339,-336],[-333,-344],[-345,-344],[-327,-336]].forEach(d=>{const t=bldTop(d[0],d[1]),y=t>-1e3?t:G(d[0],d[1])+6;cyl("stone",d[0],d[1],y-0.3,2.4,1.1,16);dome("white",d[0],d[1],y+0.8,2.3,0.9)});
 const MAT={stone:M.stoneL,light:M.stone||M.stoneL,dark:M.dark,white:new THREE.MeshStandardMaterial({color:0xebe5d6,roughness:0.65}),lead:new THREE.MeshStandardMaterial({color:0x8d949b,metalness:0.45,roughness:0.45})};
 groups.forEach(G=>Object.keys(G.GS).forEach(k=>{if(!G.GS[k].length)return;const mg=THREE.BufferGeometryUtils.mergeBufferGeometries(G.GS[k],false);if(!mg)return;const m=new THREE.Mesh(mg,MAT[k]);m.castShadow=true;m.receiveShadow=true;m.userData=G.info;WG.add(m);PICK.push(m)}));
-}catch(e){console.warn("area4",e)}})();
+}catch(e){console.warn("area4",e)}});
 
 // ---- topic 3, area 5: Zion Gate, the Armenian Quarter, Mount Zion (no religious symbols, by request) ----
-(function(){try{
+__CITY(async function(){try{
 const LCAP=113.5*0.48-1;let cur=null;const groups=[],GS={};
 const add=(k,geo,x,y,n,rot)=>{geo=geo.index?geo.toNonIndexed():geo;const m=new THREE.Matrix4().makeRotationY(rot||0);m.setPosition(x,y,-n);geo.applyMatrix4(m);if(geo.attributes.uv2)geo.deleteAttribute("uv2");const T=cur?cur.GS:GS;(T[k]=T[k]||[]).push(geo)};
 const begin=info=>{cur={info,GS:{}};groups.push(cur)};
@@ -329,10 +330,10 @@ begin({n:"קבר דוד וחדר הסעודה",r:"הר ציון",t:"⚖️ לפ�
   const mx=-580,mn=-683,mt=bldTop(mx,mn),my=mt>-1e3?mt:G(mx,mn)+8,mh=Math.min(10,LCAP-my-1);if(mh>3){add("stone",wbox(2.6,mh*0.8,2.6,4),mx,my+mh*0.4,mn,0);cyl("stone",mx,mn,my+mh*0.8,1.2,mh*0.12,8);dome("lead",mx,mn,my+mh*0.92,1.25,1.1)}}
 const MAT={chip:new THREE.MeshStandardMaterial({color:0x5a5248,roughness:1}),wall:M.wall,stone:M.stoneL,light:M.stone||M.stoneL,dark:M.dark,lead:new THREE.MeshStandardMaterial({color:0x7f878e,metalness:0.45,roughness:0.5})};
 groups.forEach(G=>Object.keys(G.GS).forEach(k=>{if(!G.GS[k].length)return;const mg=THREE.BufferGeometryUtils.mergeBufferGeometries(G.GS[k],false);if(!mg)return;const m=new THREE.Mesh(mg,MAT[k]);m.castShadow=true;m.receiveShadow=true;m.userData=G.info;WG.add(m);PICK.push(m)}));
-}catch(e){console.warn("area5",e)}})();
+}catch(e){console.warn("area5",e)}});
 
 // ---- topic 3, area 6: the Muslim Quarter by the Mount — the Cotton Merchants' market and the arches of Chain Street ----
-(function(){try{
+__CITY(async function(){try{
 const GS={stone:[],vault:[],dark:[],pave:[],g0:[],g1:[],g2:[],g3:[],wood:[]};let stallT=0;
 const add=(k,geo,x,y,n,rot)=>{geo=geo.index?geo.toNonIndexed():geo;const m=new THREE.Matrix4().makeRotationY(rot||0);m.setPosition(x,y,-n);geo.applyMatrix4(m);if(geo.attributes.uv2)geo.deleteAttribute("uv2");GS[k].push(geo)};
 const gy=(x,n)=>Math.min(TY(x,n),H(x,n)+0.5);
@@ -357,14 +358,14 @@ lane([[-207,-1],[-160,-1],[-124,-1.5]],4.0,5.2,4.6);
 const span=(x,n,rot,w)=>{const y=gy(x,n),r=w/2+0.1;[1,-1].forEach(s=>{const p=off(x,n,rot,0,s*(r+0.4));add("stone",wbox(1.2,4.6,0.9,3),p[0],y+2.3,p[1],rot)});
   const ar=new THREE.TorusGeometry(r+0.3,0.45,6,14,Math.PI);ar.rotateY(Math.PI/2);ar.scale(1,0.9,1);add("stone",ar,x,y+4.4,n,rot);add("stone",wbox(1.4,2.6,w+2.4,3),x,y+4.4+r+0.9,n,rot)};
 [[-250,-123.4],[-300,-131.1],[-352,-140.2]].forEach(q=>span(q[0],q[1],-0.17,4.6));
-const sM=M.stoneL,vM=sM.clone();vM.side=THREE.DoubleSide;const gm=c=>new THREE.MeshStandardMaterial({color:c,roughness:0.85});
+const sM=M.stoneL,vM=__stoneLv.clone();vM.side=THREE.DoubleSide;const gm=c=>new THREE.MeshStandardMaterial({color:c,roughness:0.85});
 const MAT={stone:sM,vault:vM,dark:M.dark,pave:M.pave,g0:gm(0x7a2a12),g1:gm(0x9a6614),g2:gm(0x44521c),g3:gm(0x24395a),wood:M.wood};window.__STALLS=(window.__STALLS||0)+stallT;
 const info={n:"שוק הכותנה (סוק אל־קטאנין)",r:"הרובע המוסלמי, ליד הר הבית",t:"📜 שוק מקורה ומפואר מהתקופה הממלוכית, שבנה המושל תנכיז בשנת 1336. 📜 קמרון גבוה, שתי קומות של חנויות, ופתחי אור בתקרה. השוק מוביל ישר אל שער סוחרי הכותנה של הר הבית. 💡 ברחוב השלשלת נוספו קשתות מעל הרחוב, כמו שיש בו היום."};
 Object.keys(GS).forEach(k=>{if(!GS[k].length)return;const mg=THREE.BufferGeometryUtils.mergeBufferGeometries(GS[k],false);if(!mg)return;const m=new THREE.Mesh(mg,MAT[k]);m.castShadow=k==="stone"||k==="vault";m.receiveShadow=true;m.userData=info;WG.add(m);PICK.push(m)});
-}catch(e){console.warn("area6",e)}})();
+}catch(e){console.warn("area6",e)}});
 
 // ---- topic 3, area 7: Damascus Gate, Khan al-Zeit, the Via Dolorosa, St Anne, Lions Gate and Herod's Gate ----
-(function(){try{
+__CITY(async function(){try{
 const LCAP=113.5*0.48-1;let cur=null;const groups=[],GS={};
 const add=(k,geo,x,y,n,rot)=>{geo=geo.index?geo.toNonIndexed():geo;const m=new THREE.Matrix4().makeRotationY(rot||0);m.setPosition(x,y,-n);geo.applyMatrix4(m);if(geo.attributes.uv2)geo.deleteAttribute("uv2");const T=cur?cur.GS:GS;(T[k]=T[k]||[]).push(geo)};
 const begin=info=>{cur={info,GS:{}};groups.push(cur)};
@@ -420,13 +421,13 @@ begin({n:"קשת אקה הומו",r:"ויה דולורוזה",t:"📜 קשת ר�
 begin({n:"כנסיית סנט אן",r:"ליד שער האריות",t:"📜 כנסייה צלבנית מהמאה ה־12, אחת השמורות בארץ, ולידה שרידי בריכת בית חסדא. 📜 בכנסייה יש כיפה קטנה מעל מרכזה, והאקוסטיקה שלה מפורסמת. 💡 בלי סמלים."});
 {const x=102,n=377;let t=-1e4;for(let a=-6;a<=6;a+=2)for(let b=-6;b<=6;b+=2)t=Math.max(t,bldTop(x+a,n+b));const y=t>-1e3?t:G(x,n)+12,hh=Math.min(6,LCAP-y-0.5);
   if(hh>1.5){cyl("stone",x,n,y-0.3,3.6,hh*0.45+0.3,12);for(let i=0;i<8;i++){const a=i*Math.PI/4,p=[x+Math.cos(a)*3.5,n+Math.sin(a)*3.5];archOn("dark",p[0],p[1],a,y+hh*0.08,0.6,hh*0.3,0.5,0.25)}dome("lead",x,n,y+hh*0.45,3.6,hh*0.55/3.6)}}
-const sM=M.stoneL,vM=sM.clone();vM.side=THREE.DoubleSide;const gm=c=>new THREE.MeshStandardMaterial({color:c,roughness:0.85});
+const sM=M.stoneL,vM=__stoneLv.clone();vM.side=THREE.DoubleSide;const gm=c=>new THREE.MeshStandardMaterial({color:c,roughness:0.85});
 const MAT={wall:M.wall,stone:sM,vault:vM,light:M.stone||M.stoneL,dark:M.dark,pave:M.pave,lead:new THREE.MeshStandardMaterial({color:0x7f878e,metalness:0.45,roughness:0.5}),g0:gm(0x7a2a12),g1:gm(0x9a6614),g2:gm(0x44521c),g3:gm(0x24395a)};
 groups.forEach(G=>Object.keys(G.GS).forEach(k=>{if(!G.GS[k].length)return;const mg=THREE.BufferGeometryUtils.mergeBufferGeometries(G.GS[k],false);if(!mg)return;const m=new THREE.Mesh(mg,MAT[k]);m.castShadow=k!=="pave";m.receiveShadow=true;m.userData=G.info;WG.add(m);PICK.push(m)}));
-}catch(e){console.warn("area7",e)}})();
+}catch(e){console.warn("area7",e)}});
 
 // ---- topic 3, area 8: the walls — crenellated towers all around, and the New Gate ----
-(function(){try{
+__CITY(async function(){try{
 const LCAP=113.5*0.48-1;const GS={wall:[],dark:[],light:[]};
 const add=(k,geo,x,y,n,rot)=>{geo=geo.index?geo.toNonIndexed():geo;const m=new THREE.Matrix4().makeRotationY(rot||0);m.setPosition(x,y,-n);geo.applyMatrix4(m);if(geo.attributes.uv2)geo.deleteAttribute("uv2");GS[k].push(geo)};
 const off=(x,n,rot,a,b)=>[x+Math.cos(rot)*a-Math.sin(rot)*b,n+Math.sin(rot)*a+Math.cos(rot)*b];
@@ -447,18 +448,18 @@ wallTowers().forEach(T=>{if(T.top==null)return;const x=T.x,n=T.n,ang=T.ang,top=T
 const info={n:"חומות העיר העתיקה",r:"נבנו בימי סולימאן, 1537–1541",t:"📜 החומות של היום, באורך של כ־4 ק״מ, עם כ־34 מגדלים ושבעה שערים פתוחים. 📜 בראש החומות ובראש המגדלים יש שיניים (צינה) וחרכי ירי. 📜 המגדלים עומדים במקומות שלהם לפי קו החומה במפה (OpenStreetMap), שבו כל מגדל בולט החוצה. 📜 השער החדש נפתח רק בשנת 1889."};
 const MAT={wall:M.wall,dark:M.dark,light:M.stone||M.stoneL};
 Object.keys(GS).forEach(k=>{if(!GS[k].length)return;const mg=THREE.BufferGeometryUtils.mergeBufferGeometries(GS[k],false);if(!mg)return;const m=new THREE.Mesh(mg,MAT[k]);m.castShadow=true;m.receiveShadow=true;m.userData=info;WG.add(m);PICK.push(m)});
-}catch(e){console.warn("area8",e)}})();
+}catch(e){console.warn("area8",e)}});
 
 // ---- topic 3: the Southern Steps before the Double (Huldah) Gate, 64 m wide, rising 6.8 m ----
-(function(){return;try{const GS=[];const ox=0.1743,on=-0.9847,R=0.1752;
+__CITY(async function(){return;try{const GS=[];const ox=0.1743,on=-0.9847,R=0.1752;
   for(let k=0;k<30;k++){const tc=6+0.7*k+0.35,top=HUL-(k+1)*6.8/30,bot=HUL-8.2,g=wbox(64,top-bot,0.74,4),m=new THREE.Matrix4().makeRotationY(R);m.setPosition(45+ox*tc,(top+bot)/2,-(-237.15+on*tc));g.applyMatrix4(m);if(g.attributes.uv2)g.deleteAttribute("uv2");GS.push(g.index?g.toNonIndexed():g)}
   const mg=THREE.BufferGeometryUtils.mergeBufferGeometries(GS,false);if(!mg)return;const me=new THREE.Mesh(mg,M.pave||M.stone2||M.wall);me.receiveShadow=true;me.castShadow=true;
-  me.userData={n:"המדרגות הדרומיות",r:"חפירות העופל; מדידות וורן וכספי",t:"📜 מדרגות רחבות, כ־64 מטר, שעולות מהרחוב שמדרום להר אל שערי חולדה. 📜 מפתן השערים בגובה 725.4 מטר, והמדרגות עולות אליו כ־6.8 מטר. 💡 במודל יש 30 מדרגות שוות. במציאות המדרגות לא שוות: מדרגה צרה ומדרגה רחבה לסירוגין."};WG.add(me);PICK.push(me)}catch(e){console.warn("ssteps",e)}})();
+  me.userData={n:"המדרגות הדרומיות",r:"חפירות העופל; מדידות וורן וכספי",t:"📜 מדרגות רחבות, כ־64 מטר, שעולות מהרחוב שמדרום להר אל שערי חולדה. 📜 מפתן השערים בגובה 725.4 מטר, והמדרגות עולות אליו כ־6.8 מטר. 💡 במודל יש 30 מדרגות שוות. במציאות המדרגות לא שוות: מדרגה צרה ומדרגה רחבה לסירוגין."};WG.add(me);PICK.push(me)}catch(e){console.warn("ssteps",e)}});
 
 // ---- 125.5 (תמונות Mapillary): חנויות בקומת הרחוב של רחובות השוק ----
 // 📜 בתמונות הרחוב (Mapillary, 2018–2023) ברחוב דוד, ברחוב השלשלת, בחאן א־זית, בוויה דולורוזה ובמוריסטן, קומת הרחוב היא שורה של חנויות פתוחות:
 // פתח כהה, סחורה על דוכן לפני הפתח, תריס מתכת מגולגל מעל, ולפעמים סוכך בד. בדגם היה שם קיר עם חלונות. השווקים המקורים (אזור 2) כבר בנויים עם חנויות ולא נוגעים בהם.
-(function(){try{
+__CITY(async function(){try{
   const SP=[[[-720,-165],[-631,-142.5],[-568,-142.5],[-510,-139],[-478,-137],[-440,-122]],[[-440,-125],[-300,-131],[-120,-117]],[[-462,400],[-424,80],[-418,20]],[[-120,296],[-300,300],[-424,290]],[[-545,-30],[-518,-60],[-490,-90]],[[-462,400],[-350,300]],
     /* 141.2 (תמונות Mapillary 2015–2023 ברובע הנוצרי): רחוב הנוצרים (חארת א־נסארה), מרחוב דוד צפונה עד ליד כנסיית הקבר, הוא רחוב שוק עם חנויות משני הצדדים, ובדגם היו בו רק קירות */
     [[-538,-140],[-534,-94],[-545,-77],[-546,-34],[-537,5],[-535,31]]];
@@ -501,12 +502,12 @@ Object.keys(GS).forEach(k=>{if(!GS[k].length)return;const mg=THREE.BufferGeometr
     if(f.o3<(f.w>=4?0.45:0.3)&&f.w>=2.6){const p=P(0,-0.42);d.position.set(p[0],f.g+Hh+0.05,-p[1]);d.rotation.set(0,f.a,0.3);d.scale.set(0.85,0.04,W+0.2);d.updateMatrix();awn.setMatrixAt(ai,d.matrix);awn.setColorAt(ai,col.setHex(f.o<0.5?0x9c3b2c:0x2e5f7a));ai++}});
   awn.count=ai;hang.count=hi;rod.count=ri;goods.count=gi;shutC.count=ci;seam.count=si;roll.count=rli;window.__ROLL=rli;window.__HANG=hi;window.__SHUTC=ci;[dark,shut,goods,awn,hang,rod,shutC,seam,roll].forEach(m=>{m.frustumCulled=false;m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true;m.userData={n:"חנויות ברחובות השוק",r:"תמונות רחוב (Mapillary, 2018–2023)",t:"📜 ברחובות השוק של העיר העתיקה (רחוב דוד, השלשלת, חאן א־זית, ויה דולורוזה, המוריסטן, רחוב הנוצרים) קומת הרחוב היא שורה של חנויות פתוחות, עם סחורה לפני הפתח, תריס מתכת מעל, ולפעמים סוכך. 📜 ליד הפתח תלויה סחורה על מוטות: בגדים, צעיפים, שטיחים ותיקים. 📜 חלק מהחנויות סגורות בדלתות מתכת כפולות וצבועות (ירוק, טורקיז, כתום, כחול), וחלק בתריס גלילה אפור. 💡 צבעי הסחורה ומקום כל חנות בדיוק הם השלמה."};WG.add(m);PICK.push(m)});
 
-}catch(e){console.warn("shops",e)}})();
+}catch(e){console.warn("shops",e)}});
 
 // ---- 126.3 (תמונות Mapillary): כיכר החורבה וכיכר עומר אל־חטאב ----
 // 📜 כיכר החורבה בתמונות: רחבה מרוצפת באבן בהירה עם פסים של אבן אדמדמה, עצים גדולים בערוגות אבן עגולות, ספסלים ופנסים. בדגם היה שם חול.
 // 📜 כיכר עומר אל־חטאב (בתוך שער יפו): רחבה מרוצפת, פנסים גבוהים ודקים, ושמשיות וסחורה לפני החנויות שבצד הצפוני.
-(function(){try{
+__CITY(async function(){try{
   const inB=(x,n)=>{const L=CB.b.get(cbK(Math.floor(x/CB.st),Math.floor(n/CB.st)));if(!L)return false;for(const o of L){if(x<o.xa||x>o.xb||n<o.na||n>o.nb)continue;if(inPoly(x,n,o.p))return true}return false};
   const clear=(x,n,r)=>{for(let a=0;a<6.283;a+=0.785)if(inB(x+Math.cos(a)*r,n+Math.sin(a)*r))return false;return !inB(x,n)};
   const d=new THREE.Object3D(),MAT=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:0.85},o||{}));
@@ -538,11 +539,11 @@ Object.keys(GS).forEach(k=>{if(!GS[k].length)return;const mg=THREE.BufferGeometr
         const rx=x+px*sg*(fd-0.6),rn=n+pn*sg*(fd-0.6);RK.push([rx,surfY(rx,rn)+0.8,rn,Math.atan2(-ux,un),1.6,1.6,0.45])}}
     put(LP,lampM,OI);put(LH,MAT(0x2a2d30,{metalness:0.5}),OI);put(UP,MAT(0xdddddd,{metalness:0.4}),OI,new THREE.CylinderGeometry(0.5,0.5,1,6),false);
     put(UC,MAT(0xf3efe6,{side:THREE.DoubleSide}),OI,new THREE.ConeGeometry(0.5,1,8,1,true));put(RK,MAT(0xa8432f),OI);window.__SQ=Object.assign(window.__SQ||{},{lamps:LP.length,umb:UP.length})}
-}catch(e){console.warn("squares",e)}})();
+}catch(e){console.warn("squares",e)}});
 
 // ---- 126.6 (תמונות Mapillary): רחוב דוד צר, מדורג ומקורה ----
 // 📜 בתמונות: רחוב צר (כ־3 מ׳), יורד במדרגות רחבות ונמוכות, ובחלקו המזרחי מקורה בקמרון אבן עם קשתות מחודדות. 💡 תחילת הקירוי (כ־35 מ׳ מזרחה לשער יפו) ופתחי האור בגג הם השלמה.
-(function(){try{
+__CITY(async function(){try{
   const DI={n:"רחוב דוד",r:"תמונות רחוב (Mapillary, 2015–2023)",t:"📜 רחוב השוק הראשי משער יפו מזרחה: צר, כ־3 מ׳, יורד במדרגות רחבות ונמוכות, עם חנויות משני הצדדים, ובחלקו המזרחי מקורה בקמרון אבן עם קשתות מחודדות. 💡 המקום שבו מתחיל הקירוי ופתחי האור בגג הם השלמה."};
   const inB=(x,n)=>{const Lb=CB.b.get(cbK(Math.floor(x/CB.st),Math.floor(n/CB.st)));if(!Lb)return false;for(const o of Lb){if(x<o.xa||x>o.xb||n<o.na||n>o.nb)continue;if(inPoly(x,n,o.p))return true}return false};
   const W=2.8,L=DAVID_ST,d=new THREE.Object3D(),RF=[],RB=[],ST=[],VA=[];
@@ -559,11 +560,11 @@ Object.keys(GS).forEach(k=>{if(!GS[k].length)return;const mg=THREE.BufferGeometr
         RB.push([cx,top-1.45,cn,ang,0.5,2.6,sp-0.25])}}}
   const put=(list,mat,geo)=>{if(!list.length)return;const m=new THREE.InstancedMesh(geo||new THREE.BoxGeometry(1,1,1),mat,list.length);list.forEach((q,i)=>{d.position.set(q[0],q[1],-q[2]);d.rotation.set(0,q[3],0);d.scale.set(q[4],q[5],q[6]);d.updateMatrix();m.setMatrixAt(i,d.matrix)});m.instanceMatrix.needsUpdate=true;m.castShadow=true;m.receiveShadow=true;m.userData=DI;WG.add(m);PICK.push(m)};
   const VM=new THREE.MeshStandardMaterial({color:0xcdbd9c,roughness:0.9}),RM=new THREE.MeshStandardMaterial({color:0xb9a684,roughness:0.9});const HC=()=>{const v=new THREE.CylinderGeometry(0.5,0.5,1,14,1,true,0,Math.PI);v.rotateZ(Math.PI/2);return v};put(VA,new THREE.MeshStandardMaterial({color:0xcdbd9c,roughness:0.95,side:THREE.DoubleSide}),HC());put(RF,VM);put(RB,new THREE.MeshStandardMaterial({color:0xb9a684,roughness:0.9,side:THREE.DoubleSide}),HC());put(ST,M.pave||M.stoneL);
-}catch(e){console.warn("david st",e)}})();
+}catch(e){console.warn("david st",e)}});
 
 // ---- 126.8: עיר דוד — בריכת השילוח, רחוב העולים, מקוואות, מעיין הגיחון וגן המלך (תוכנית: city-of-david/תוכנית-עיר-דוד.md) ----
 // 📜 נחמיה ג, טו: "ואת חומת ברכת השלח לגן המלך ועד המעלות היורדות מעיר דויד". הקואורדינטות ב־COD8 (10-setup).
-(function(){try{
+__CITY(async function(){try{
   const C=COD8,PL=C.pool,U=PL.U,A=PL.A,MAT=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:0.88},o||{}));
   const I=(n,r,t)=>({n,r,t});
   const INF={
@@ -638,10 +639,10 @@ Object.keys(GS).forEach(k=>{if(!GS[k].length)return;const mg=THREE.BufferGeometr
     L("בריכת השילוח",PL.c[0],PL.c[1],y0+9,INF.pool);L("מעיין הגיחון",C.gihon[0],C.gihon[1],(C.gihonY||0)+10,INF.gihon);L("גן המלך",33,-918,TY(33,-918)+9,INF.garden);
     const mid=C.way[14];L("רחוב העולים",mid[0],mid[1],TY(mid[0],mid[1])+8,INF.street)}catch(e){console.warn("cod labels",e)}});
   window.__COD8={mik:MIK.length,lamps:LP.length,steps:GS.light.length,trees:C.trees,y0,streets:SR.length};
-}catch(e){console.warn("cityOfDavid",e)}})();
+}catch(e){console.warn("cityOfDavid",e)}});
 
 // ---- 126.9: מקום המשואות בראש הר הזיתים (📜 ראש השנה ב, ד: "ומאין היו משיאין משואות? מהר המשחה לסרטבא") ----
-(function(){try{
+__CITY(async function(){try{
   let best=null;for(let r=0;r<=90;r+=6)for(let a=0;a<6.283;a+=r?6/r:7){const x=840+Math.cos(a)*r,n=50+Math.sin(a)*r;const L=CB.b.get(cbK(Math.floor(x/CB.st),Math.floor(n/CB.st)));let inb=false;if(L)for(const o of L)if(x>=o.xa&&x<=o.xb&&n>=o.na&&n<=o.nb&&inPoly(x,n,o.p))inb=true;if(inb||onRoad(x,n))continue;const h=TY(x,n);if(!best||h>best[2])best=[x,n,h]}
   if(!best)return;const [x,n]=best;let g=1e9;for(let a=0;a<6.283;a+=0.785)g=Math.min(g,TY(x+Math.cos(a)*5,n+Math.sin(a)*5));
   const inf={n:"מקום המשואות",r:"ראש השנה ב, ב-ד",t:"📜 \"ומאין היו משיאין משואות? מהר המשחה לסרטבא\" (ראש השנה ב, ד). 📜 כך הודיעו לכל הגולה שבית הדין קידש את החודש: \"מביאין כלונסות של ארז ארוכין וקנים ועצי שמן ונעורת של פשתן... ומוליך ומביא ומעלה ומוריד, עד שהוא רואה את חבירו שהוא עושה כן בראש ההר השני\" (ראש השנה ב, ג). 📜 המשנה מספרת שאחר כך החליפו את המשואות בשלוחים (ראש השנה ב, ב). 💡 כאן מוצג המקום בראש ההר, עם רחבת אבן, כלונסות ארז ועצים מוכנים. אם ידליקו משואות בזמן הבא, זו הצעה."};
@@ -654,7 +655,7 @@ Object.keys(GS).forEach(k=>{if(!GS[k].length)return;const mg=THREE.BufferGeometr
   cwAdd(x,n,0,12,12,g-1,best[2]+0.5);
   __AFTER(()=>{try{const q=G2S(x,n);label("מקום המשואות",q[0],best[2]+12,-q[1],null,inf)}catch(e){console.warn("beacon label",e)}});
   window.__BEACON=best;
-}catch(e){console.warn("beacon",e)}})();
+}catch(e){console.warn("beacon",e)}});
 
 /* 126.1 (בדיקה חוזרת 35): מידות הקרדו החפור, וגובה ההליכה בתוכו (קואורדינטות גאוגרפיות x מזרח, n צפון) */
 function cardoGeom(){if(cardoGeom.C)return cardoGeom.C;const cx=-418,cn=-329,L=Math.hypot(0.03,1),vx=0.03/L,vn=1/L,ux=vn,un=-vx,hw=10,hl=12,stw=2,su=3.6;
@@ -665,7 +666,7 @@ function cardoY(x,n){const C=cardoGeom.C;if(!C)return null;const dx=x-C.cx,dn=n-
   if(Math.abs(u-C.su)<=C.stw&&v>C.hl-C.run){const t=(v-(C.hl-C.run))/C.run;return C.floor+(C.stTop-C.floor)*t}return C.floor}
 
 // ---- 127.5: מדרחוב ממילא — משער יפו צפון־מערבה, בין שתי שורות חנויות (תמונות Mapillary, CC BY-SA 4.0) ----
-(function(){try{
+__CITY(async function(){try{
   const C=MAM10,MAT=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:0.88},o||{}));
   const INF={n:"מדרחוב ממילא",r:"💡 תמונות רחוב Mapillary (CC BY-SA 4.0); צילום לוויין",t:"מדרחוב אבן רחב בין ממילא לשער יפו. משני הצדדים שורות חנויות מאבן ירושלמית, עם פתחים מקושתים בקומת הרחוב. לאורך הרחוב יש פנסים, עצים באדניות ובתי קפה עם שמשיות, ובריצוף יש עיגולי אבן גדולים. 💡 בדגם כאן מתחילה דרך העולים מממילא אל שער השלשלת: מי שבא מהמערב עובר במדרחוב, נכנס בשער יפו ועולה ברחוב דוד אל הר הבית."};
   const inB=(x,n)=>{const L=CB.b.get(cbK(Math.floor(x/CB.st),Math.floor(n/CB.st)));if(!L)return false;for(const o of L){if(x<o.xa||x>o.xb||n<o.na||n>o.nb)continue;if(inPoly(x,n,o.p))return true}return false};
@@ -697,10 +698,10 @@ function cardoY(x,n){const C=cardoGeom.C;if(!C)return null;const dx=x-C.cx,dn=n-
     put(TL,MAT(0x2a2d30,{metalness:0.5}),new THREE.CylinderGeometry(0.5,0.5,1,6));put(TBS,MAT(0x2a2d30,{metalness:0.5}),new THREE.CylinderGeometry(0.5,0.5,1,12));put(CUP,MAT(0xf4f1ea,{roughness:0.5}),new THREE.CylinderGeometry(0.5,0.4,1,8))}
   __AFTER(()=>{try{const p=P(C.L*0.45,0),q=G2S(p[0],p[1]);label("מדרחוב ממילא",q[0],top(p[0],p[1])+9,-q[1],null,INF)}catch(e){console.warn("mamilla label",e)}});
   window.__MAM10={shops,rings,lamps:LP.length,trees:TR.length,cafes:UP.length,cafeChairs};
-}catch(e){console.warn("mamilla",e)}})();
+}catch(e){console.warn("mamilla",e)}});
 // ---- 127.8: גיא בן הינום — בריכת הסולטן, שביל בקרקעית הגיא, חורשה לפי צילום הלוויין וטרסות בגיא התחתון ----
 // 📜 ירמיהו לא, מ: "וכל העמק הפגרים והדשן ... עד נחל קדרון ... קדש לה'". 💡 העיצוב הוא הצעה.
-(function(){try{
+__CITY(async function(){try{
   const C=HIN11,P=C.P,MAT=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:0.88},o||{})),r=rng(1278);
   const INFP={n:"בריכת הסולטן",r:"צילום לוויין; מודל גובה",t:"📜 בריכה עתיקה בקרקעית גיא בן הינום. הסכר בצדה הדרומי, שהדרך לחברון עוברת עליו, נבנה מחדש בימי סולימאן (1536). היום הבריכה יבשה וקרקעיתה מדשאה, וכך היא בדגם."};
   const INFV={n:"גיא בן הינום",r:"ירמיהו לא, מ; ירמיהו ז, לא; 💡 הצעה",t:"📜 \"וכל העמק הפגרים והדשן וכל השדמות עד נחל קדרון ... קדש לה', לא ינתש ולא יהרס עוד לעולם\" (ירמיהו לא, מ). בימי הבית הראשון עבדו כאן עבודה זרה (\"במות התפת אשר בגיא בן הנם\", ירמיהו ז, לא). לפי הנבואה, בעתיד הגיא הוא חלק מהעיר הקדושה. 💡 בדגם: חורשת אורנים במקומות שבהם יש עצים היום (לפי צילום הלוויין), שביל אבן בקרקעית הגיא, ובגיא התחתון טרסות אבן עם זיתים ותאנים. אין כאן קברים."};
@@ -733,9 +734,9 @@ function cardoY(x,n){const C=cardoGeom.C;if(!C)return null;const dx=x-C.cx,dn=n-
   __AFTER(()=>{try{const q=G2S(cx,(P.n0+P.n1)/2);label("בריכת הסולטן",q[0],TY(cx,(P.n0+P.n1)/2)+10,-q[1],null,INFP);const v=[-700,-1000],q2=G2S(v[0],v[1]);label("גיא בן הינום",q2[0],TY(v[0],v[1])+16,-q2[1],null,INFV)}catch(e){console.warn("hinnom label",e)}});
   HIN11.LOW=LOW;/* 129.8: לשימוש בעצי הלוויין בדרום, כדי לא לשתול על הטרסות */
   window.__HIN11={lamps:LP.length,benches,trees:nT,orchard:OL,terraces:WL.length};
-}catch(e){console.warn("hinnom",e)}})();
+}catch(e){console.warn("hinnom",e)}});
 /* 129.7: משכנות שאננים וימין משה, לפי תמונות Mapillary והלוויין: מעקה משונן על הגג השטוח של השורה הארוכה, ושמות לשכונות */
-(function(){try{const INFM={n:"משכנות שאננים",r:"📜 היסטוריה; תמונות Mapillary ולוויין",t:"📜 השכונה הראשונה מחוץ לחומות העיר העתיקה, נבנתה בשנת 1860 ביוזמת משה מונטיפיורי. שורה ארוכה של דירות בקומה אחת עם גג שטוח ומעקה משונן, מול הר ציון."},
+__CITY(async function(){try{const INFM={n:"משכנות שאננים",r:"📜 היסטוריה; תמונות Mapillary ולוויין",t:"📜 השכונה הראשונה מחוץ לחומות העיר העתיקה, נבנתה בשנת 1860 ביוזמת משה מונטיפיורי. שורה ארוכה של דירות בקומה אחת עם גג שטוח ומעקה משונן, מול הר ציון."},
   INFY={n:"ימין משה",r:"📜 היסטוריה; תמונות Mapillary ולוויין",t:"📜 שכונה שנבנתה בשנות ה־90 של המאה ה־19 ליד משכנות שאננים, על שם משה מונטיפיורי. בתים נמוכים מאבן עם גגות רעפים אדומים, וסמטאות מדרגות מרוצפות בין הגינות."};
   const MER=[];YM12.M.forEach(B=>{const p=B.pts;for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length],L=Math.hypot(b[0]-a[0],b[1]-a[1]),k=Math.floor(L/1.6);for(let j=0;j<k;j++){const t=(j+0.5)/k;MER.push([a[0]+(b[0]-a[0])*t,B.y,a[1]+(b[1]-a[1])*t,Math.atan2(b[1]-a[1],b[0]-a[0])])}}});
   if(MER.length){const d=new THREE.Object3D(),m=new THREE.InstancedMesh(new THREE.BoxGeometry(0.75,0.7,0.45),new THREE.MeshStandardMaterial({color:0xd9ccb0,roughness:0.9}),MER.length);
@@ -751,25 +752,25 @@ function cardoY(x,n){const C=cardoGeom.C;if(!C)return null;const dx=x-C.cx,dn=n-
     [[4.5,0],[8,Math.PI/2],[8,-Math.PI/2]].forEach(([wy,a])=>{const w=new THREE.Mesh(new THREE.BoxGeometry(0.7,1.1,0.3),dk);w.position.set(Math.sin(a)*3.25,wy,Math.cos(a)*3.25);w.rotation.y=a;g.add(w)});
     g.rotation.y=Math.PI/2/* הכנפיים לכיוון מזרח, אל העיר העתיקה */;g.position.set(mx,y,-mn);g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.userData=INFW}});WG.add(g);g.traverse(o=>{if(o.isMesh)PICK.push(o)})}
   __AFTER(()=>{try{const a=[-993,-760],q=G2S(a[0],a[1]);label("משכנות שאננים",q[0],TY(a[0],a[1])+12,-q[1],null,INFM);const b=[-1015,-640],q2=G2S(b[0],b[1]);label("ימין משה",q2[0],TY(b[0],b[1])+16,-q2[1],null,INFY);const c=YM12.mill,q3=G2S(c[0],c[1]);label("טחנת הרוח",q3[0],TY(c[0],c[1])+17,-q3[1],null,INFW)}catch(e){console.warn("ym label",e)}});
-  window.__YM12={mish:YM12.M.length,merlons:MER.length}}catch(e){console.warn("yemin moshe",e)}})();
+  window.__YM12={mish:YM12.M.length,merlons:MER.length}}catch(e){console.warn("yemin moshe",e)}});
 /* 129.8: דרך חברון ואבו טור, לפי צילום הלוויין (sat19) ותמונות Mapillary: בפארקים ובגינות יש עצים, ובמודל הייתה שם קרקע ריקה. כל עץ נשתל רק במקום שבו רואים צמרת ירוקה בלוויין (משבצת של 5 מ׳), ורק במקום פנוי. 💡 סוג העץ משוער */
-(function(){try{const B=atob("3vty+t77mvre+5763vs4/N77evze+3783vuE/N77kvze+5j85Pts+uT7hvrk+5765Puk+uT78vvk+y785Ptc/OT7cPzk+3T85Pt6/OT7hPzk+5L85Pum/Oj7hvro+4r66Puk+uj7qPro+2L76PuY++j72vvo+9776Pvk++j76Pvo+/L76Pv4++j7Lvzo+zT86Pt+/Oj7iPzo+4786PuS/Oj7mPzo+6z87vuK+u776Pvu+/L77vtm/O77iPzu+4787vuY/O77rPzy+zr78vuU+/L7DPzy+xD88vsW/PL7JPzy+yr88vuE/PL7kvzy+5j88vuc/Pj71vr4+wb8+PsM/Pj7EPz4+xb8+Psa/Pj7IPz4+yT8+Ptc/Pj7YPz4+5j8+Puc/Pz7zPr8+9D6/PvW+vz75Pr8++r6/Pvu+vz79Pr8+/j6/Pv++vz75Pv8+wb8/PsM/Pz7EPz8+yD8/Psk/AL8xvoC/Mz6AvzQ+gL8wPsC/DT8Avxm/AL8avwG/Ir7BvwC/Ab8DPwG/Cr8Bvw+/Ab8YPwG/Gb8Bvx+/Ab8jvwG/JL8BvyY/Ab8nPwM/BL7DPxi+wz8ZvsM/AL8DPwG/Az8DPwM/Cr8DPwu/Az8NPwM/Dj8DPw+/Az8ZvwM/H78DPyO/Az8kvwM/Jj8DPym/BD8lPoQ/BL7EPxi+xD8ZvsQ/Pz7EPwC/BD8DPwQ/DT8EPw4/BD8PvwQ/H78EPyE/BD8kvwQ/Jj8EPyi/BD8pvwW/Jj7FvxC/Bb8TPwW/H78FvyE/Bb8kvwW/Jj8Fvyi/Bb8pvwW/Kz8Gvyu+hr8gPsa/IT7Gvz4+xr8EPwa/Cr8GvxM/Br8Uvwa/HD8Gvx0/Br8hPwa/JL8GvyY/Br8nPwa/KL8IPyA+yD8hPsg/AL8IPxM/CD8Uvwg/HT8IPyc/CT8/Psk/AL8JPwk/CT8SPwk/GD8JPxm/CT8dPwk/Hr8JPx+/CT8hPwk/JL8KvzM+ir80Poq/Pz7KvwC/Cr8Bvwq/Bb8Kvwk/Cr8Qvwq/Ej8Kvx6/Cr8fvwq/Jz8Kvys/C780Pou/Pz7LvwG/C78DPwu/D78LvxC/C78evwu/H78NPxo+jT8bPo0/P76NPwg/DT8OPw0/D78NPx6/DT8iPw4/GL6OPxo+jj8bPo4/HL6OPxO+zj8OPw4/D78OPxW/Dj8YPw4/H78PvyG+j78ivo+/Az7Pvwa/D78IPw+/Dj8Pvxc/D78YPw+/Gb8Pvx+/D78iPw+/I78QvyA+kL8hvpC/Ir6Qvya+kL8+PtC/Pz7Qvxc/EL8ZvxI/Ir6SPya+kj8UvtI/Pj7SPz8+0j8AvxI/Fz8TPza+kz8IPtM/Hb7TPyi/FL8YvpS/Gb7UvyY/Fb8YvpW/LL6XPzQ+lz81vpc/Cb7XPwq+2D8vPpg/ND6YPzu+mD89Ppm/GL6avza+nD8YPxw/Gb8dPxi+nT8aPp0/Gz6dPxy+nT8dvp0/Hz6dPyA+nT8Fvt0/Bz7dPwG/HT8YPx0/Gb8evx2+nr8Fvt6/J77fvx2+n78hvp+/CD8hPx2+oT8OvuI/Gj6iPx2+oj8fPqI/CD7iPww+4j8dvuI/Lb7jvxs+o78dvqO/LL6jvwI+478JvuO/DT7jvx2+478tvuO/DT8jvw4/JL8aPqS/Gz6kvxy+pL8dvqS/Hz6kvyQ+pL8svqS/Az7kvw0+5L8PvuS/Dj8kvw+/JL8pvyS/Kz8mPxi+pj8cvqY/Hb6mPy8+pj8CPuY/Dr7mPw++5j8lPuY/Jj7mPym/Jz8bPqc/HL6nPx2+pz8fPqc/ID6nPyG+pz8rvqc/LL6nPy4+pz8vPqc/AL7nPyU+5z8mPuc/ND7nPzU+5z82vuc/DT8nPx6/Jz8kvyc/Jj8ovxs+qL8cvqi/Hb6ovyu+qL8svqi/Lj6ovz++qL8Evui/Bb7ovwc+6L8Kvui/DD7ovxi+6L8ovui/Kj7ovzG+6L8yvui/AL8ovwQ/KL8Lvyi/JL8ovyY/Kb8rvqm/Lj6pvwS+6b8Fvum/Bz7pvxc+6b8Fvym/Cr8pvys/Kz8pPqs/Lj6rPzM+qz89Pqs/Bz7rPxs+6z8hPus/AL8rPwa/Kz8SPys/Fz8rPys/LD8kPqw/Lj6sPzM+rD80Pqw/Nb6sPzg+rD85Pqw/O76sPwq+7D8Ovuw/GL7sPyE+7D8ivuw/I77sPyU+7D8Gvyw/FL8sPyE/LD8pvyw/Kz8tvyy+rb8vPq2/ML6tvza+rb86vq2/Cr7tvww+7b8NPu2/Dr7tvw++7b8cPu2/I77tvyU+7b8ovu2/Kj7tvxg/Lb8Zvy2/Gr8tvyO/Lb8kvy2/Kz8uvx8+rr8uPq6/Lz6uvzC+rr82vq6/OD6uvwq+7r8RPu6/Ej7uvx6+7r8nvu6/KL7uvyo+7r8Pvy6/Fz8uvxg/Lr8Zvy6/Ij8uvyO/Lr8kvy6/Kz8wPzC+sD84PrA/DD7wPw0+8D8SPvA/FL7wPxs+8D8rPvA/LL7wPxS/MD8VvzA/Fz8wPxg/MD8hPzA/Ij8wPyO/MD8kvzA/Kz8xPxy+sT8pPrE/ML6xPwM+8T8EvvE/Bb7xPww+8T8NPvE/Dr7xPxE+8T8SPvE/E77xPxS+8T8rPvE/LL7xPz4+8T8JPzE/Cr8xPwu/MT8QvzE/Ej8xPxM/MT8UvzE/HT8xPx6/MT8fvzE/IT8xPyI/MT8jvzE/Kb8xPys/Mr8bPrK/HL6yvx2+sr8fPrK/ID6yvyu+sr8/vrK/Cr7yvww+8r8OvvK/D77yvxE+8r8SPvK/E77yvxS+8r8dvvK/Hr7yvyA+8r8ivvK/J77yvyi+8r8rPvK/LL7yvz4+8r8GvzK/CT8yvw0/Mr8OPzK/D78yvxC/Mr8SPzK/Ez8yvxS/Mr8VvzK/HD8yvx0/Mr8evzK/H78yvyE/Mr8iPzK/Jz8yvym/Mr8rPzO/Gz6zvx2+s78fPrO/ID6zvy4+s784PrO/OT6zvww+878PvvO/ET7zvxI+878WPvO/HD7zvx2+878gPvO/Jj7zvye+878IPzO/C78zvw0/M78OPzO/D78zvxC/M78SPzO/Ez8zvxw/M78dPzO/Hr8zvx+/M78hPzO/I78zvyS/M78mPzO/Jz8zvym/NT8dvrU/ID61PzG+tT84PrU/Pj61Pww+9T8OvvU/D771PxE+9T8SPvU/E771Pxw+9T8dvvU/Hr71PyA+9T8mPvU/J771Pyy+9T85PvU/Cr81Pwu/NT8NPzU/Dj81PxI/NT8TPzU/FL81Px0/NT8evzU/H781PyE/NT8iPzU/I781PyS/NT8mPzY/GL62Pxy+tj8dvrY/Hz62Pzg+tj85PrY/Pj62Pwq+9j8MPvY/D772PxE+9j8cPvY/Hb72Pye+9j8rPvY/LL72Pwq/Nj8LvzY/DT82PxI/Nj8TPzY/FL82Pxw/Nj8dPzY/Hr82Px+/Nj8hPzY/Ij82PyO/Nj8kvze/GL63vx2+t78fPre/Lz63vzC+t785Pre/Or63vww+978ivve/I773vyU+978mPve/J773vyi+978qPve/Kz73vyy+978wPve/PL73vwg/N78Pvze/EL83vxM/N78Uvze/Fb83vxc/N78YPze/Gb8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"),r=rng(1298),INF={n:"עצים בדרום העיר",r:"צילום לוויין; 💡 סוג העץ משוער",t:"העצים נשתלו לפי הצמרות הירוקות שרואים בצילום הלוויין, בפארקים ובגינות של דרך חברון ואבו טור. 💡 סוג כל עץ משוער."},
+__CITY(async function(){try{const B=atob("3vty+t77mvre+5763vs4/N77evze+3783vuE/N77kvze+5j85Pts+uT7hvrk+5765Puk+uT78vvk+y785Ptc/OT7cPzk+3T85Pt6/OT7hPzk+5L85Pum/Oj7hvro+4r66Puk+uj7qPro+2L76PuY++j72vvo+9776Pvk++j76Pvo+/L76Pv4++j7Lvzo+zT86Pt+/Oj7iPzo+4786PuS/Oj7mPzo+6z87vuK+u776Pvu+/L77vtm/O77iPzu+4787vuY/O77rPzy+zr78vuU+/L7DPzy+xD88vsW/PL7JPzy+yr88vuE/PL7kvzy+5j88vuc/Pj71vr4+wb8+PsM/Pj7EPz4+xb8+Psa/Pj7IPz4+yT8+Ptc/Pj7YPz4+5j8+Puc/Pz7zPr8+9D6/PvW+vz75Pr8++r6/Pvu+vz79Pr8+/j6/Pv++vz75Pv8+wb8/PsM/Pz7EPz8+yD8/Psk/AL8xvoC/Mz6AvzQ+gL8wPsC/DT8Avxm/AL8avwG/Ir7BvwC/Ab8DPwG/Cr8Bvw+/Ab8YPwG/Gb8Bvx+/Ab8jvwG/JL8BvyY/Ab8nPwM/BL7DPxi+wz8ZvsM/AL8DPwG/Az8DPwM/Cr8DPwu/Az8NPwM/Dj8DPw+/Az8ZvwM/H78DPyO/Az8kvwM/Jj8DPym/BD8lPoQ/BL7EPxi+xD8ZvsQ/Pz7EPwC/BD8DPwQ/DT8EPw4/BD8PvwQ/H78EPyE/BD8kvwQ/Jj8EPyi/BD8pvwW/Jj7FvxC/Bb8TPwW/H78FvyE/Bb8kvwW/Jj8Fvyi/Bb8pvwW/Kz8Gvyu+hr8gPsa/IT7Gvz4+xr8EPwa/Cr8GvxM/Br8Uvwa/HD8Gvx0/Br8hPwa/JL8GvyY/Br8nPwa/KL8IPyA+yD8hPsg/AL8IPxM/CD8Uvwg/HT8IPyc/CT8/Psk/AL8JPwk/CT8SPwk/GD8JPxm/CT8dPwk/Hr8JPx+/CT8hPwk/JL8KvzM+ir80Poq/Pz7KvwC/Cr8Bvwq/Bb8Kvwk/Cr8Qvwq/Ej8Kvx6/Cr8fvwq/Jz8Kvys/C780Pou/Pz7LvwG/C78DPwu/D78LvxC/C78evwu/H78NPxo+jT8bPo0/P76NPwg/DT8OPw0/D78NPx6/DT8iPw4/GL6OPxo+jj8bPo4/HL6OPxO+zj8OPw4/D78OPxW/Dj8YPw4/H78PvyG+j78ivo+/Az7Pvwa/D78IPw+/Dj8Pvxc/D78YPw+/Gb8Pvx+/D78iPw+/I78QvyA+kL8hvpC/Ir6Qvya+kL8+PtC/Pz7Qvxc/EL8ZvxI/Ir6SPya+kj8UvtI/Pj7SPz8+0j8AvxI/Fz8TPza+kz8IPtM/Hb7TPyi/FL8YvpS/Gb7UvyY/Fb8YvpW/LL6XPzQ+lz81vpc/Cb7XPwq+2D8vPpg/ND6YPzu+mD89Ppm/GL6avza+nD8YPxw/Gb8dPxi+nT8aPp0/Gz6dPxy+nT8dvp0/Hz6dPyA+nT8Fvt0/Bz7dPwG/HT8YPx0/Gb8evx2+nr8Fvt6/J77fvx2+n78hvp+/CD8hPx2+oT8OvuI/Gj6iPx2+oj8fPqI/CD7iPww+4j8dvuI/Lb7jvxs+o78dvqO/LL6jvwI+478JvuO/DT7jvx2+478tvuO/DT8jvw4/JL8aPqS/Gz6kvxy+pL8dvqS/Hz6kvyQ+pL8svqS/Az7kvw0+5L8PvuS/Dj8kvw+/JL8pvyS/Kz8mPxi+pj8cvqY/Hb6mPy8+pj8CPuY/Dr7mPw++5j8lPuY/Jj7mPym/Jz8bPqc/HL6nPx2+pz8fPqc/ID6nPyG+pz8rvqc/LL6nPy4+pz8vPqc/AL7nPyU+5z8mPuc/ND7nPzU+5z82vuc/DT8nPx6/Jz8kvyc/Jj8ovxs+qL8cvqi/Hb6ovyu+qL8svqi/Lj6ovz++qL8Evui/Bb7ovwc+6L8Kvui/DD7ovxi+6L8ovui/Kj7ovzG+6L8yvui/AL8ovwQ/KL8Lvyi/JL8ovyY/Kb8rvqm/Lj6pvwS+6b8Fvum/Bz7pvxc+6b8Fvym/Cr8pvys/Kz8pPqs/Lj6rPzM+qz89Pqs/Bz7rPxs+6z8hPus/AL8rPwa/Kz8SPys/Fz8rPys/LD8kPqw/Lj6sPzM+rD80Pqw/Nb6sPzg+rD85Pqw/O76sPwq+7D8Ovuw/GL7sPyE+7D8ivuw/I77sPyU+7D8Gvyw/FL8sPyE/LD8pvyw/Kz8tvyy+rb8vPq2/ML6tvza+rb86vq2/Cr7tvww+7b8NPu2/Dr7tvw++7b8cPu2/I77tvyU+7b8ovu2/Kj7tvxg/Lb8Zvy2/Gr8tvyO/Lb8kvy2/Kz8uvx8+rr8uPq6/Lz6uvzC+rr82vq6/OD6uvwq+7r8RPu6/Ej7uvx6+7r8nvu6/KL7uvyo+7r8Pvy6/Fz8uvxg/Lr8Zvy6/Ij8uvyO/Lr8kvy6/Kz8wPzC+sD84PrA/DD7wPw0+8D8SPvA/FL7wPxs+8D8rPvA/LL7wPxS/MD8VvzA/Fz8wPxg/MD8hPzA/Ij8wPyO/MD8kvzA/Kz8xPxy+sT8pPrE/ML6xPwM+8T8EvvE/Bb7xPww+8T8NPvE/Dr7xPxE+8T8SPvE/E77xPxS+8T8rPvE/LL7xPz4+8T8JPzE/Cr8xPwu/MT8QvzE/Ej8xPxM/MT8UvzE/HT8xPx6/MT8fvzE/IT8xPyI/MT8jvzE/Kb8xPys/Mr8bPrK/HL6yvx2+sr8fPrK/ID6yvyu+sr8/vrK/Cr7yvww+8r8OvvK/D77yvxE+8r8SPvK/E77yvxS+8r8dvvK/Hr7yvyA+8r8ivvK/J77yvyi+8r8rPvK/LL7yvz4+8r8GvzK/CT8yvw0/Mr8OPzK/D78yvxC/Mr8SPzK/Ez8yvxS/Mr8VvzK/HD8yvx0/Mr8evzK/H78yvyE/Mr8iPzK/Jz8yvym/Mr8rPzO/Gz6zvx2+s78fPrO/ID6zvy4+s784PrO/OT6zvww+878PvvO/ET7zvxI+878WPvO/HD7zvx2+878gPvO/Jj7zvye+878IPzO/C78zvw0/M78OPzO/D78zvxC/M78SPzO/Ez8zvxw/M78dPzO/Hr8zvx+/M78hPzO/I78zvyS/M78mPzO/Jz8zvym/NT8dvrU/ID61PzG+tT84PrU/Pj61Pww+9T8OvvU/D771PxE+9T8SPvU/E771Pxw+9T8dvvU/Hr71PyA+9T8mPvU/J771Pyy+9T85PvU/Cr81Pwu/NT8NPzU/Dj81PxI/NT8TPzU/FL81Px0/NT8evzU/H781PyE/NT8iPzU/I781PyS/NT8mPzY/GL62Pxy+tj8dvrY/Hz62Pzg+tj85PrY/Pj62Pwq+9j8MPvY/D772PxE+9j8cPvY/Hb72Pye+9j8rPvY/LL72Pwq/Nj8LvzY/DT82PxI/Nj8TPzY/FL82Pxw/Nj8dPzY/Hr82Px+/Nj8hPzY/Ij82PyO/Nj8kvze/GL63vx2+t78fPre/Lz63vzC+t785Pre/Or63vww+978ivve/I773vyU+978mPve/J773vyi+978qPve/Kz73vyy+978wPve/PL73vwg/N78Pvze/EL83vxM/N78Uvze/Fb83vxc/N78YPze/Gb83vxq/N78cPze/HT83vx6/N78fvze/IT84vxi+uL8aPri/Hb64vx8+uL8gPri/Ib64vzq+uL87vri/Cr74vww++L8NPvi/Dr74vyE++L8ivvi/I774vyU++L8mPvi/J774vyi++L8qPvi/Kz74vy8++L8IPzi/CT84vxM/OL8Uvzi/Fb84vxm/OL8avzi/HD84vx0/OL8hPzo/GL66Pxo+uj8fPro/ID66PyG+uj87vro/BL76PwW++j8Ovvo/Hr76PyE++j8ivvo/I776PyU++j8mPvo/J776Pyi++j8rPvo/LL76Py2++j8DPzo/DT86Pw4/Oj8TPzo/FL86PxW/Oj8XPzo/GD86Pxm/Oj8avzo/HD87Px2+uz8fPrs/ID67PyQ+uz8lPrs/OD67Pzu+uz8Evvs/Cr77PyY++z8ovvs/Kj77Pys++z8svvs/CD87Pwk/Oz8Kvzs/C787Pw0/Oz8OPzs/EL87PxI/Oz8TPzs/FL87PxW/Oz8XPzs/GD87Pxm/Oz8avzs/HD87Px0/PL8bPry/Hz68vyA+vL8xvry/OD68vyE+/L8lPvy/Jj78vye+/L8ovvy/OT78vwQ/PL8Gvzy/CD88vwk/PL8Kvzy/C788vw0/PL8Qvzy/Ej88vxM/PL8Uvzy/Fb88vxc/PL8YPzy/Gb88vxq/PL8cPzy/HT89vxs+vb8cvr2/Hz69vyA+vb81vr2/Or69vz++vb8mPv2/KL79vwW/Pb8Gvz2/CD89vwk/Pb8Kvz2/C789vw0/Pb8Qvz2/Ej89vxM/Pb8Uvz2/Fb89vxc/Pb8YPz2/Gb89vxq/Pz8cvr8/Hb6/Px8+vz8gPr8/K76/PzW+vz85Pr8/Cb7/Pwq+/z8gPv8/I77/Pye+/z8ovv8/Kj7/PwW/Pz8Gvz8/CD8/Pwk/Pz8Kvz8/C78/Pw+/Pz8Qvz8/Ej8/PxM/Pz8Uvz8/Fb8/Pxc/Pz8YPz8/Gb8AP1y+gD9dvoA/Xz6AP2A+gD9kPoA/ZT6AP2y+gD9uPoA/bz6AP3Q+gD91voA/eD6AP3k+gD9gPsA/YT7AP2e+wD9ovsA/RD8AP0W/AD9GvwA/S78AP04/AD9PvwA/UL8AP1I/AD9TPwA/VL8AP1W/AD9XPwA/WD8AP1w/Ab9cvoG/Xb6Bv18+gb9kPoG/ZT6Bv2e+gb90PoG/db6Bv3k+gb9JvsG/Zj7Bv0a/Ab9IPwG/ST8Bv0q/Ab9NPwG/Tj8Bv0+/Ab9QvwG/Uj8Bv1M/Ab9UvwG/Vb8Bv1c/Ab9YPwK/Wz6Cv1y+gr9dvoK/Xz6Cv3Q+gr91voK/Zj7Cv3A+wr9GvwK/SD8Cv0k/Ar9LvwK/UL8Cv1I/Ar9TPwK/VL8EP18+hD9nvoQ/aT6EP3g+hD95PoQ/ZT7EP0a/BD9KvwQ/TT8EP1C/BD9SPwQ/Uz8EP2i/BD9pvwU/er6FP34+hT9FvsU/Vz7FP0k/BT9LvwU/T78FP1C/BT9SPwU/Vb8FP1c/BT9ovwU/ab8FP2s/Br9lPoa/Zr6Gv34+hr9/voa/Rb7Gv0m+xr9WPsa/Vz7Gv1s+xr9svsa/cD7Gv0G/Br9DPwa/RD8Gv0W/Br9IPwa/ST8Gv0q/Br9Lvwa/TT8Gv04/Br9Pvwa/UL8Gv1I/Br9XPwa/WD8Gv1m/B79lPoe/Zr6Hv3C+h79+Poe/Uj7Hv1Y+x79XPse/WL7Hv12+x79nvse/aL7Hv2o+x79rPse/bL7Hv3A+x79EPwe/SD8Hv0u/B79NPwe/Tj8Hv0+/B79Qvwe/Vz8Hv1g/CT9fPok/Zr6JP3C+iT9Avsk/UT7JP1I+yT9cPsk/Xb7JP2i+yT9qPsk/az7JP2y+yT9DPwk/Rr8JP0g/CT9JPwk/S78JP0+/Cj9Yvoo/Xb6KP18+ij9gPoo/Yb6KP1E+yj9SPso/VL7KP2Y+yj9nvso/aL7KP2o+yj9rPso/bL7KP22+yj9vPso/Qb8KP0M/Cj9Gvwo/SD8KP0k/Cj9Kvwo/S78KP00/Cj9OPwo/T78Lv1i+i79gPou/Yb6Lv2K+i79mvou/aT6Lv3k+i79SPsu/VL7Lv2i+y79rPsu/bL7Lv22+y79xvsu/Qz8Lv0W/C79Gvwu/SD8Lv0k/C79Kvwu/S78Lv00/C79OPwy/WL6Mv3M+jL91voy/dr6Mv00+zL9Tvsy/XD7Mv2i+zL9qPsy/az7Mv2y+zL9tvsy/bz7Mv3A+zL9xvsy/cr7Mv38+zL9DPwy/Rb8Mv0a/DL9IPwy/ST8Mv0q/DL9NPwy/Tj8Mv1I/DL9jvw4/dD6OP3W+jj9Avs4/TT7OP1Y+zj9nvs4/aL7OP2o+zj9xvs4/QL8OP0G/Dj9EPw4/Rb8OP0a/Dj9IPw4/ST8OP0q/Dj9Lvw4/TT8PP1i+jz9aPo8/Xb6PP2K+jz9kPo8/cL6PP3Q+jz94Po8/eT6PP1Y+zz9ovs8/aj7PP22+zz9vPs8/cD7PP3G+zz9Avw8/Qz8PP0Q/Dz9Fvw8/SD8PP0k/Dz9Kvw8/S78Qv1o+kL9dvpC/dr6Qv3g+kL9AvtC/Rb7Qv0c+0L9NPtC/bb7Qv28+0L9wPtC/cb7Qv3K+0L90PtC/fj7Qv38+0L9AvxC/Qz8Qv0Q/EL9FvxC/Rr8Qv0g/EL9JPxC/Sr8Qv1+/EL9hPxC/ab8Qv2s/Eb9FvtG/Rz7Rv0g+0b9JvtG/TT7Rv1Y+0b9tvtG/bz7Rv3A+0b9xvtG/cr7Rv3y+0b9+PtG/fz7Rv0C/Eb9EPxG/Rb8Rv0a/Eb9IPxG/ST8Rv1+/Ez9wvpM/Rz7TP0g+0z9TvtM/Xr7TP2K+0z9qPtM/bL7TP22+0z9vPtM/cD7TP3Q+0z98vtM/Qz8TP0Q/Ez9FvxM/Rr8TP0g/FD9bPpQ/ZT6UP0c+1D9IPtQ/Tr7UP2O+1D9svtQ/bb7UP3G+1D9yvtQ/Qb8UP0M/FD9EPxQ/Rb8UP0a/FD9KvxW/Wj6Vv1s+lb9cvpW/YD6Vv2G+lb9FvtW/Rz7Vv2O+1b9mPtW/cb7Vv3k+1b9AvxW/Qb8Vv0M/Fb9EPxW/Rb8Vv0a/Fr9bPpa/XL6Wv2A+lr9IPta/Z77Wv2i+1r9qPta/bL7Wv28+1r91Pta/QL8Wv0G/Fr9DPxa/RD8Wv0W/GD9bPpg/XL6YP2G+mD9rPtg/bb7YP28+2D9Bvxg/Qz8YP0Q/GD9nPxg/aL8ZP1y+mT9rvpk/cz6ZP3Q+mT9NPtk/aL7ZP2o+2T9tvtk/Qz8ZP2i/Gr9rvpq/bL6av3g+mr9HPtq/TT7av2O+2r9ovtq/aj7av2y+2r9tvtq/Wr8av1w/Gr9pvxu/Wz6bv2u+m79svpu/eD6bv3k+m79Ovtu/Y77bv2y+279tvtu/eT7bv3o+2797vt0/dT7dP3e+3T95Pt0/fz7eP1y+nj9pPp4/e76eP30+nj9lPt4/dT7eP3a+3j93vt4/eT7eP3o+3j98vt+/fT6fv0c+379Zvt+/dD7fv3a+3793vt+/ej7gv3k+oL9+PqC/f76gv2y+4L92vuC/Qz8gv1w/IL9ovyC/ab8iP34+oj9qPuI/XD8iP2i/Iz9cvqM/bz6jP2e+4z9ovuM/dr7jP0G/JL9cvqS/Uj7kv3a+5b9bPqW/XL6lv12+pb9SPuW/U77lv3a+5b93vuc/Wz6nP1y+pz95Pqc/Rz7nP0q+5z9dvuc/aL7nP3U+5z92vug/er6oP3u+qD9NPug/aL7pv0g+6b9NPum/Tr7pv0++6b9RPum/Z77pv3Q+6b91Pum/Yj8pv2O/Kb9kvyq/XL6qv24+qr9vPqq/Rz7qv0++6r9xvuq/e77qv2E/Kr9iPyq/Y78qv2S/Kr9mPyw/bz6sP3C+rD9mPy0/cb7tP3e+7T9kvy0/Zj8tP2c/Lr9jvy6/ZL8uv2Y/L79Ovu+/T77vv3A+8T9FvvE/aL7yP3W+sj92vrI/ZL8zv3a+s79gPvO/Z770v1y+tL9dvrS/Rb70v2e+9L90PvS/Zj80v2c/NL9rPzY/Xb62P18+tj95PrY/RL72P0g+9j9SPvY/U772P2m/Nj9rPzc/Xb63P0c+9z9Tvvc/az85v1w++b9lPvs/RL77P0+++z9nvvs/aL77P2i/Oz9pvzs/az88P2i+/D9ovzw/ab88P2s/Pb9bPv2/aL7+v2U+vr9WPv6/Vz7+v2E+/r9nvv6/aL7AP4M+wD+WPsA/lz7AP5i+wD+hPsE/gz7Cv4W+wr+HPsK/nD7Dv4c+w7+SPsO/lL7Dv6A+w7+evwO/n78Dv6E/A7+iPwO/o78FP5S+xT+hPsY/mj6GP7Q+hj+RPsY/oD7GP7Q+x7+yvsi/nz6Iv68+iL+Fvsi/pT7Iv6i+yL+hPwo/sz6KP4W+yj+2vso/oT8LP7Q+iz+1vos/nb7Mv5s+zL+5Ps2/mL7PP7k+jz+IPs8/jr7PP5E+zz+ovs8/o78QP4++0D+TvtA/or7QP6I/ED+jvxA/pL8Rv4++0b+bPtG/oD7Sv52+0r+evtK/tT7Sv7a+0r+3vtQ/nb7UP56+1D+1PtQ/tr7UP7k+1T+aPpU/mz6VP4g+1T+dvtU/nr7VP6A+1T+qPtU/pj8VP6c/Fr+IPta/oD7Wv6o+1r+rPta/uT7Wv6Y/Fr+nPxe/qz7Xv7e+2T+gPpk/kT7ZP7e+2j+fPpo/qL7aP6o+2j+rPtu/tD6bv5O+27+Uvtu/qj7bv6s+3L+SPty/k77cv5S+3L+mPty/p77cv6i+3L+qPt4/qL7eP7e+3z+hvp8/gz7fP6e+3z+ovt8/qj7gv6E+4L+nvuC/qL7gv6o+4L+rPuG/tb6hv7g+ob+nvuG/qL7hv6o+4z+4PqM/p77jP6i+4z+qPuM/qz7kP5i+5D+nvuQ/qL7kP6o+5D+rPuQ/rL7lv7M+pb+qPuW/qz7lv6y+5r+lPqg/rL6oP6i+w=="),r=rng(1298),INF={n:"עצים בדרום העיר",r:"צילום לוויין; 💡 סוג העץ משוער",t:"העצים נשתלו לפי הצמרות הירוקות שרואים בצילום הלוויין, בפארקים ובגינות של דרך חברון ואבו טור. 💡 סוג כל עץ משוער."},
   BY={pine:[],olive:[],cypress:[],carob:[]},cap=SMALL?600:1600,LOW=HIN11.LOW||[];let n0=0;
   for(let i=0;i+3<B.length&&n0<cap;i+=4){let x=B.charCodeAt(i)|(B.charCodeAt(i+1)<<8),n=B.charCodeAt(i+2)|(B.charCodeAt(i+3)<<8);if(x>32767)x-=65536;if(n>32767)n-=65536;
     if(n>-930&&x>-760)continue;/* הר ציון: כבר יש שם זיתים */if(LOW.length&&segDist(x,n,LOW)[0]<42)continue;/* טרסות גיא בן הינום */
     const tx=x+(r()-0.5)*2.5,tn=n+(r()-0.5)*2.5;if(inPoly(tx,tn,OLD)||!clearAt(tx,tn,2.2))continue;const v=r(),k=v<0.5?"pine":v<0.7?"olive":v<0.85?"cypress":"carob";BY[k].push([tx,TY(tx,tn),-tn,0.8+r()*0.4,r()*6.28]);n0++}
-  Object.keys(BY).forEach(k=>{if(BY[k].length)TREES5.plant(WG,k,BY[k],INF)});window.__SAT13={trees:n0}}catch(e){console.warn("south trees",e)}})();
+  Object.keys(BY).forEach(k=>{if(BY[k].length)TREES5.plant(WG,k,BY[k],INF)});window.__SAT13={trees:n0}}catch(e){console.warn("south trees",e)}});
 /* 129.9: מוסררה, רחוב הנביאים ומרכז העיר שמצפון לחומה, באותה שיטה: עץ רק במקום שבו רואים בלוויין צמרת ירוקה עם מרקם של עלווה (לא דשא סינתטי ולא פאנלים סולאריים), ורק במקום פנוי. בתוך החומה ובבתי הקברות לא שותלים. 💡 סוג העץ משוער */
-(function(){try{const B=atob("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"),r=rng(1299),INF={n:"עצים בצפון העיר",r:"צילום לוויין; תמונות Mapillary; 💡 סוג העץ משוער",t:"העצים נשתלו לפי הצמרות הירוקות שרואים בצילום הלוויין, בגינות ובחצרות של מוסררה, רחוב הנביאים ומרכז העיר. 💡 סוג כל עץ משוער."},
+__CITY(async function(){try{const B=atob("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"),r=rng(1299),INF={n:"עצים בצפון העיר",r:"צילום לוויין; תמונות Mapillary; 💡 סוג העץ משוער",t:"העצים נשתלו לפי הצמרות הירוקות שרואים בצילום הלוויין, בגינות ובחצרות של מוסררה, רחוב הנביאים ומרכז העיר. 💡 סוג כל עץ משוער."},
   BY={pine:[],olive:[],cypress:[],carob:[]},cap=SMALL?500:1100;let n0=0;
   for(let i=0;i+3<B.length&&n0<cap;i+=4){let x=B.charCodeAt(i)|(B.charCodeAt(i+1)<<8),n=B.charCodeAt(i+2)|(B.charCodeAt(i+3)<<8);if(x>32767)x-=65536;if(n>32767)n-=65536;
     const tx=x+(r()-0.5)*2.5,tn=n+(r()-0.5)*2.5;if(inPoly(tx,tn,OLD)||inPoly(tx,tn,MOUNT_BIG)||MAM10.zone(tx,tn)||!clearAt(tx,tn,2.2))continue;const v=r(),k=v<0.45?"pine":v<0.7?"olive":v<0.85?"cypress":"carob";BY[k].push([tx,TY(tx,tn),-tn,0.8+r()*0.4,r()*6.28]);n0++}
-  Object.keys(BY).forEach(k=>{if(BY[k].length)TREES5.plant(WG,k,BY[k],INF)});window.__SAT14={trees:n0}}catch(e){console.warn("north trees",e)}})();
+  Object.keys(BY).forEach(k=>{if(BY[k].length)TREES5.plant(WG,k,BY[k],INF)});window.__SAT14={trees:n0}}catch(e){console.warn("north trees",e)}});
 
 // ---- 160.0 (סרטוני הליכה בעיר העתיקה, 2025, ותמונות Mapillary): הסמטאות שבין רחובות השוק ----
 // 📜 בסרטונים: בסמטאות יש דלתות קטנות בקיר האבן (ברובע המוסלמי צבועות טורקיז, ירוק וכחול; ברובע היהודי והארמני עץ חום ומתכת כהה), פנסים על זרועות ברזל בקירות,
 // ובסמטאות הצרות קשתות אבן מעל הרחוב (חלקן נושאות חדר מעל). בדגם היו שם קירות חלקים בלבד. 💡 המקום של כל דלת, פנס וקשת הוא השלמה לפי צפיפות שנראית בסרטונים.
-(function(){try{
+__CITY(async function(){try{
   const inB=(x,n)=>{const L=CB.b.get(cbK(Math.floor(x/CB.st),Math.floor(n/CB.st)));if(!L)return false;for(const o of L){if(x<o.xa||x>o.xb||n<o.na||n>o.nb)continue;if(inPoly(x,n,o.p))return true}return false};
   const MK=window.__MKTP||[],GR=new Map();MK.forEach(p=>{const k=Math.floor(p[0]/6)+"_"+Math.floor(p[1]/6);(GR.get(k)||GR.set(k,[]).get(k)).push(p)});
   const nearShop=(x,n)=>{const gx=Math.floor(x/6),gn=Math.floor(n/6);for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)for(const p of GR.get((gx+i)+"_"+(gn+j))||[])if(Math.hypot(p[0]-x,p[1]-n)<4)return true;return false};
@@ -802,13 +803,13 @@ function cardoY(x,n){const C=cardoGeom.C;if(!C)return null;const dx=x-C.cx,dn=n-
     m.instanceMatrix.needsUpdate=true;m.castShadow=true;m.receiveShadow=true;m.frustumCulled=false;m.userData=INFO;WG.add(m);PICK.push(m)}
   put(AW,ARM);
   window.__ALLEY={doors:D.length,lamps:LL.length,arches:AR.length};
-}catch(e){console.warn("alleys 160",e)}})();
+}catch(e){console.warn("alleys 160",e)}});
 
 // ---- 160.1: החומה הרחבה ברובע היהודי (סרטון הליכה 2, הפרק "Hezekiah's Broad Wall"; תמונת Mapillary 2014; ויקיפדיה לפי חפירות אביגד) ----
 // 📜 בסרטון ובתמונת הרחוב: בור חפירה מתחת לרחוב, עם קירות תמך מאבן, מעקה מעמודי מתכת כחולים־אפורים, כבלי פלדה ומאחז נירוסטה, ובתוכו שרידי החומה: אבני שדה גסות
 // ומילוי, שהחלק העליון שלהן כ־2 מ׳ מתחת לרחוב. 📜 רוחב החומה כ־7 מ׳, ונשתמרה עד גובה כ־3.3 מ׳. המקום: הצומת שמצפון־מערב לרחוב פלוגת הכותל (ויקיפדיה; תמונת Mapillary מ־‎-353,-241 שמביטה צפונה אל הבור).
 // 💡 גודל הבור (12 על 12 מ׳) והכיוון המדויק של החומה בתוכו הם השלמה; בסרטון החומה חוצה את הבור באלכסון. העבודה כמו בקרדו: הבור מצויר קודם, ומסכת עומק מסתירה את פני הרחוב שמעליו.
-(function(){try{
+__CITY(async function(){try{
   const cx=-353,cn=-237,H=5.6,GS={soil:[],core:[],rub:[],wall:[],light:[],iron:[],steel:[]};let mn=1e9,mx=-1e9;for(let u=-H;u<=H;u+=1)for(let v=-H;v<=H;v+=1){const y=surfY(cx+u,cn+v);mn=Math.min(mn,y);mx=Math.max(mx,y)}
   const fl=Math.round((mn-3.8)*10)/10,top=(x,n)=>surfY(x,n),r=rng(1610);
   const put=(k,geo,x,n,y,a)=>{geo=geo.index?geo.toNonIndexed():geo;if(geo.attributes.uv2)geo.deleteAttribute("uv2");const m=new THREE.Matrix4().makeRotationY(a||0);m.setPosition(x,y,-n);geo.applyMatrix4(m);GS[k].push(geo)};
@@ -835,12 +836,12 @@ function cardoY(x,n){const C=cardoGeom.C;if(!C)return null;const dx=x-C.cx,dn=n-
     const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);
     const mk=new THREE.Mesh(g,new THREE.MeshBasicMaterial({colorWrite:false,side:THREE.DoubleSide}));mk.renderOrder=-1;mk.name="broadWallMask";mk.frustumCulled=false;WG.add(mk)}
   window.__BW={floor:fl,top:mx};
-}catch(e){console.warn("broad wall",e)}})();
+}catch(e){console.warn("broad wall",e)}});
 
 // ---- 160.2 (סרטון הליכה 1, הפרקים של שער שכם, שער הפרחים ושער האריות): צמחים בחומה ומעקה עם ערוגה סביב הרחבה של שער שכם ----
 // 📜 בסרטון: בין אבני החומה, בעיקר בחלק התחתון ובצד החיצוני, צומחים שיחים ירוקים קטנים (כמו צלף), ומעל הרחבה המדורגת של שער שכם יש מעקה מתכת ולאורכו ערוגת פרחים.
 // 💡 המקום של כל שיח הוא השלמה לפי הצפיפות שבסרטון.
-(function(){try{
+__CITY(async function(){try{
   const r=rng(1620),TU=[],d=new THREE.Object3D(),W=WALL_LINE,gaps=[[GATES.dung,8]].concat(WGAPS.map(q=>[q[0],q[1]+6]));
   for(let i=0;i<W.length-1;i++){const a=W[i],b=W[i+1],dx=b[0]-a[0],dn=b[1]-a[1],L=Math.hypot(dx,dn);if(L<0.5)continue;const ux=dx/L,un=dn/L,lx=-un,ln=ux;
     for(let s=1;s<L;s+=2.2){const x=a[0]+ux*s,n=a[1]+un*s;if(nearEdge(x,n,MOUNT)[0]<8||gaps.some(([g,h])=>Math.hypot(g[0]-x,g[1]-n)<h))continue;
@@ -865,9 +866,9 @@ function cardoY(x,n){const C=cardoGeom.C;if(!C)return null;const dx=x-C.cx,dn=n-
     Object.keys(GS).forEach(k=>{if(!GS[k].length)return;const mg=THREE.BufferGeometryUtils.mergeBufferGeometries(GS[k],false);if(!mg)return;const m=new THREE.Mesh(mg,MT[k]);m.receiveShadow=true;m.userData=inf;WG.add(m);PICK.push(m)});
     if(FL.length){const fm=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.28,0),new THREE.MeshStandardMaterial({roughness:0.9,flatShading:true}),FL.length),cc=new THREE.Color();FL.forEach((q,i)=>{d.position.set(q[0],q[1],-q[2]);d.rotation.set(0,r()*6,0);d.scale.set(1,0.8,1);d.updateMatrix();fm.setMatrixAt(i,d.matrix);fm.setColorAt(i,cc.setHex([0xd9b23a,0xe0d64f,0x5e8a3a,0xc9483a][i%4]))});fm.instanceMatrix.needsUpdate=true;fm.instanceColor.needsUpdate=true;fm.frustumCulled=false;fm.userData=inf;WG.add(fm);PICK.push(fm)}}
   window.__WALLPL=TU.length;
-}catch(e){console.warn("walls 160.2",e)}})();
+}catch(e){console.warn("walls 160.2",e)}});
 // ---- 160.3 · הכותל הקטן: קטע של הכותל המערבי של הר הבית בסוף רחוב שער הברזל ----
-(function(){try{
+__CITY(async function(){try{
   const d=new THREE.Object3D(),r=rng(16003),X0=-127,N0=44;
   let best=[1e9];for(let i=0;i<MOUNT.length;i++){const a=MOUNT[i],b=MOUNT[(i+1)%MOUNT.length],dx=b[0]-a[0],dn=b[1]-a[1],l2=dx*dx+dn*dn||1,t=Math.max(0,Math.min(1,((X0-a[0])*dx+(N0-a[1])*dn)/l2)),px=a[0]+dx*t,pn=a[1]+dn*t,e=Math.hypot(px-X0,pn-N0);if(e<best[0])best=[e,px,pn,Math.atan2(dn,dx)]}
   const wa=best[3],fx=Math.cos(wa),fn=Math.sin(wa);let ox=-fn,on=fx;if(inPoly(best[1]+ox*3,best[2]+on*3,MOUNT)){ox=-ox;on=-on}
@@ -887,10 +888,10 @@ function cardoY(x,n){const C=cardoGeom.C;if(!C)return null;const dx=x-C.cx,dn=n-
     inf={n:"הכותל הקטן",r:"נחמיה ג; מידות א, ג; תמונות Mapillary (2023)",t:"📜 קטע קצר של הכותל המערבי של הר הבית, בסוף רחוב שער הברזל, ליד השער. 📜 רואים בו אבנים גדולות מימי בית שני, עם שוליים מסותתים סביב בליטה במרכז, כמו בכותל ליד הרחבה הגדולה. 📜 היום מתפללים כאן בחצר קטנה בין הבתים. 💡 אורך הקטע (כ־9 מ׳), מספר השורות והגובה של החצר הם השלמה לפי תמונות."};
   Object.keys(GS).forEach(k=>{if(!GS[k].length)return;const mg=THREE.BufferGeometryUtils.mergeBufferGeometries(GS[k],false);if(!mg)return;const m=new THREE.Mesh(mg,MT[k]);m.castShadow=k!=="pave";m.receiveShadow=true;m.userData=inf;WG.add(m);PICK.push(m)});
   window.__KK={x:best[1],n:best[2],y0,top,stones:GS.ash.length};
-}catch(e){console.warn("kotel katan 160.3",e)}})();
+}catch(e){console.warn("kotel katan 160.3",e)}});
 // ---- 161.0 · מדרגות ברחובות המדרון של העיר העתיקה (לפי סרטוני ההליכה ו־Mapillary) ----
 // 📜 בסמטאות התלולות (רחוב השלשלת, רחוב הנוצרים, סמטאות הרובע היהודי ועוד) הרחוב יורד במדרגות רחבות ונמוכות. 💡 המקום של כל מדרגה מחושב מהשיפוע.
-(function(){try{
+__CITY(async function(){try{
   let RUN=0;const d=new THREE.Object3D(),ST=[],nearD=(x,n)=>{for(let i=0;i<DAVID_ST.length;i++){const q=DAVID_ST[i];if(Math.abs(q[0]-x)<6&&Math.abs(q[1]-n)<6)return true}return false};
   ROADS.forEach(rd=>{if(rd.c!==4||rd.w>6)return;const W=Math.max(2,Math.min(rd.w,4.5));let lastY=null,prev=[];RUN++;
     for(let i=0;i<rd.p.length-1;i++){const a=rd.p[i],b=rd.p[i+1],dx=b[0]-a[0],dn=b[1]-a[1],len=Math.hypot(dx,dn);if(len<1e-3)continue;const ux=dx/len,un=dn/len,ang=Math.atan2(dn,dx);
@@ -917,9 +918,9 @@ function cardoY(x,n){const C=cardoGeom.C;if(!C)return null;const dx=x-C.cx,dn=n-
       RL.forEach(([a,b],i)=>{A.set(a[0],a[1],-a[2]);B.set(b[0],b[1],-b[2]);d.position.copy(A);d.scale.set(1,1,1);d.up.copy(up);d.lookAt(B);d.scale.set(1,1,A.distanceTo(B));d.updateMatrix();rm.setMatrixAt(i,d.matrix)});
       const inf={n:"מאחז במדרגות",r:"סרטוני הליכה בעיר העתיקה (2025)",t:"📜 לאורך גרמי המדרגות בסמטאות הרובע היהודי יש מאחז מתכת ליד הקיר, כמו בסרטון. 💡 הצד של המאחז והמקום של כל עמוד הם השלמה."};
       [pm,rm].forEach(m=>{m.instanceMatrix.needsUpdate=true;m.frustumCulled=false;m.castShadow=false;m.userData=inf;WG.add(m);PICK.push(m)});window.__RAILS={posts:PO.length,rails:RL.length}}}
-}catch(e){console.warn("alley steps 161.0",e)}})();
+}catch(e){console.warn("alley steps 161.0",e)}});
 // ---- 161.2 · כיפות קטנות על הגגות של העיר העתיקה (כמו שרואים מטיילת הגגות בסרטון 2 ובתמונות) ----
-(function(){try{
+__CITY(async function(){try{
   const r=rng(16102),seen=new Set(),D=[],d=new THREE.Object3D();
   const edge=(x,n,p)=>{let m=1e9;for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length],dx=b[0]-a[0],dn=b[1]-a[1],l2=dx*dx+dn*dn||1,t=Math.max(0,Math.min(1,((x-a[0])*dx+(n-a[1])*dn)/l2));m=Math.min(m,Math.hypot(a[0]+dx*t-x,a[1]+dn*t-n))}return m};
   CB.b.forEach(L=>L.forEach(o=>{if(seen.has(o))return;seen.add(o);const p=o.p;if(!p||p.length<3)return;
@@ -933,10 +934,10 @@ function cardoY(x,n){const C=cardoGeom.C;if(!C)return null;const dx=x-C.cx,dn=n-
     D.forEach((q,i)=>{d.rotation.set(0,0,0);d.position.set(q[0],q[1]+0.35,-q[2]);d.scale.set(q[3],q[3]*0.62,q[3]);d.updateMatrix();mc.setMatrixAt(i,d.matrix);d.position.set(q[0],q[1]+0.175,-q[2]);d.scale.set(q[3]+0.08,0.35,q[3]+0.08);d.updateMatrix();md.setMatrixAt(i,d.matrix)});
     [mc,md].forEach(m=>{m.instanceMatrix.needsUpdate=true;m.castShadow=true;m.receiveShadow=true;m.frustumCulled=false;m.userData=info;WG.add(m);PICK.push(m)})}
   window.__DOMES=D.length;
-}catch(e){console.warn("roof domes 161.2",e)}})();
+}catch(e){console.warn("roof domes 161.2",e)}});
 // ---- 162.2 (סרטון הליכה 1, הרובע המוסלמי והנוצרי): מרפסות סגורות בסורג וצמחי בוגנוויליה על הקירות ----
 // 📜 בסרטון: מעל הסמטאות בולטות מרפסות קטנות וסגורות בסורג מתכת (ירוק, אפור), ועל חלק מהקירות מטפס צמח בוגנוויליה עם פרחים סגולים־ורודים.
-(function(){try{
+__CITY(async function(){try{
   const inB=(x,n)=>{const L=CB.b.get(cbK(Math.floor(x/CB.st),Math.floor(n/CB.st)));if(!L)return false;for(const o of L){if(x<o.xa||x>o.xb||n<o.na||n>o.nb)continue;if(inPoly(x,n,o.p))return true}return false};
   const r=rng(16202),BX=[],BF=[],BG=[],VN=[],FL=[],d=new THREE.Object3D(),seen=new Set();
   ROADS.forEach(rd=>{if(rd.c!==4||rd.w>6)return;let acc=0,nb=10+r()*20,nv=20+r()*30;
@@ -960,12 +961,12 @@ function cardoY(x,n){const C=cardoGeom.C;if(!C)return null;const dx=x-C.cx,dn=n-
   const ico=new THREE.IcosahedronGeometry(1,0);put(VN,new THREE.MeshStandardMaterial({roughness:0.95,flatShading:true}),ico,(q,i)=>[0x3f6b2e,0x4f7a36,0x355e28][i%3],true);
   put(FL,new THREE.MeshStandardMaterial({roughness:0.9,flatShading:true}),ico,(q,i)=>[0xb0306e,0xc23a85,0x9a2f7a,0xd0508f][i%4],true);
   window.__BALC={b:BX.length,v:VN.length,vp:VN.filter((_,i)=>i%400===5).map(q=>[Math.round(q[0]),Math.round(q[2])])};
-}catch(e){console.warn("balconies 162.2",e)}})();
+}catch(e){console.warn("balconies 162.2",e)}});
 // ---- 162.4 (סרטון הליכה 1, מהדקה 4 עד 15, ותמונות רחוב של Mapillary 2018–2024): מדרכת אבן רחבה לאורך החומה הצפונית מבחוץ ----
 // 📜 בסרטון ובתמונות: בין החומה לכביש יש מדרכה רחבה מאבן בהירה, משער שכם ועד הפינה הצפונית־מזרחית ומשם דרומה אל שער האריות.
 // 📜 במקומות מסוימים יוצא סלע טבעי ליד יסוד החומה, ולאורך המדרכה עומדים עצים צעירים. בדגם היה שם רק אדמה אפורה.
 // 💡 הרוחב נקבע לפי המרחק לכביש שבמפה, והמקום המדויק של כל עץ ושל כל סלע הוא השלמה.
-(function(){try{
+__CITY(async function(){try{
   const r=rng(16240),W=WALL_LINE,d=new THREE.Object3D();
   const inArea=(x,n)=>(n>380&&x>-470&&x<140)||(x>100&&n>330&&n<640);
   const gaps=[[GATES.damascus,24],[GATES.herod,9],[GATES.lions,12]];
@@ -1012,4 +1013,4 @@ function cardoY(x,n){const C=cardoGeom.C;if(!C)return null;const dx=x-C.cx,dn=n-
       RK.forEach((q,i)=>{d.position.set(q[0],q[1]+q[4]*0.2,-q[2]);d.rotation.set(r()*0.3,r()*6.28,r()*0.3);d.scale.set(q[3]*1.4,q[4],q[3]*1.1);d.updateMatrix();rm.setMatrixAt(i,d.matrix);rm.setColorAt(i,cc.setHex([0xe3d6b6,0xd8c9a6,0xe8dcc0,0xcfbf9c][i%4]))});
       rm.instanceMatrix.needsUpdate=true;rm.instanceColor.needsUpdate=true;rm.frustumCulled=false;rm.receiveShadow=true;rm.userData=inf;WG.add(rm);PICK.push(rm)}}
   window.__NWALK={area:Math.round(area),trees:TR.length,rocks:RK.length};
-}catch(e){console.warn("north wall walk 162.4",e)}})();
+}catch(e){console.warn("north wall walk 162.4",e)}});

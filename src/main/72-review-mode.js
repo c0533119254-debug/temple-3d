@@ -148,7 +148,7 @@ addEventListener("keydown",e=>{const a=document.activeElement;if(a&&/INPUT|TEXTA
 let STOPS=0;
 (function tick(){requestAnimationFrame(tick);if(!LIST.length||busyM)return;if(PLAYING&&performance.now()-shownAt>6000){if(idx>=LIST.length-1){setPlay(false);$("rvH").textContent+="\n— סוף הסיור —"}else go(1)}})();
 // build the list (Ezekiel per the Malbim), then start
-function start(){const ld=document.getElementById("loading");if(ld){setTimeout(start,300);return}
+function start(){const ld=document.getElementById("loading");if(ld||!window.__CITYT){setTimeout(start,300);return}/* 171.0: העיר נבנית אחרי הכניסה: מחכים לסופה, ומסתירים את התחבורה שנבנתה בינתיים */try{SHOW_TR=false;if(TRN){TRN.visible=false;TRN.stopRide&&TRN.stopRide()}}catch(e){}
   const intro=$("intro");if(intro)intro.hidden=true;try{closeInfo()}catch(e){}
   hideCity();calm();const m0=PLAN;
   const A1=stopsFor("ez");hideCity();

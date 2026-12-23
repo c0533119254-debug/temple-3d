@@ -79,7 +79,7 @@ function score(it,q){if(!q.length)return 1;let s=0;for(const w of q){let best=0;
 // --- search pill ---
 const sbox=mk("div","ui");sbox.id="sbox";sbox.innerHTML='<div class="row1"><button type="button" class="ib2 go" id="sgo" aria-label="חיפוש">'+I("search")+'</button><input id="sq" type="search" autocomplete="off" placeholder="חיפוש במקדש ובעיר" aria-label="חיפוש במודל"><button type="button" class="ib2" id="sx" aria-label="ניקוי" hidden>'+I("x")+'</button></div><div id="chips" role="group" aria-label="סינון מהיר"></div><div id="sres" hidden role="listbox"></div>';
 stage.appendChild(sbox);
-const sq=$("sq"),sres=$("sres"),chipBox=$("chips");let CHIP=null,IDX=null,SEL=-1,ROWS=[];
+const sq=$("sq"),sres=$("sres"),chipBox=$("chips");let CHIP=null,IDX=null,SEL=-1,ROWS=[];/* 171.0: אחרי שהעיר נבנתה, החיפוש נבנה מחדש עם המקומות שלה */__AFTER(()=>{IDX=null});
 CATS.forEach(c=>{const b=mk("button",null,I(c[1])+esc(c[0]));b.type="button";b.dataset.c=c[0];b.setAttribute("aria-pressed","false");b.onclick=()=>chip(CHIP===c[0]?null:c[0]);chipBox.appendChild(b)});
 function chip(c){CHIP=c;chipBox.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c===CHIP?"true":"false"));IDX=buildIndex();
   labels.forEach(L=>{if(L.force){L.force=false;L.el.classList.remove("hl")}});

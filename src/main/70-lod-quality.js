@@ -5,7 +5,7 @@ const frC=new THREE.Frustum(),pmC=new THREE.Matrix4(),spC=new THREE.Sphere(),las
 const KQ=QL==="low"?0.6:SMALL?0.7:1;let lastT=0,changed=false,shT=0;
 const tris=g=>(g.index?g.index.count:g.attributes.position.count)/3;
 const inScene=o=>{for(let q=o;q;q=q.parent)if(q===scene)return true;return false};
-function scan(){const c=[];scene.traverse(o=>{if(o.isInstancedMesh&&!done.has(o)&&o.count>=60&&!o.userData.train&&!o.userData.noLOD&&!o.__lodFar&&!o.__icull)c.push(o)});if(!c.length)return;
+function scan(){/* 171.0: מתחילים רק אחרי שהעיר נבנתה. קוד העיר משנה מטריצות (ניקוי עצים מהכבישים, הרמת צמחים), ורשת שכבר נכנסה לכאן הייתה חוזרת למצב הישן ונשארת בלי LOD */if(!window.__CITYT)return;const c=[];scene.traverse(o=>{if(o.isInstancedMesh&&!done.has(o)&&o.count>=60&&!o.userData.train&&!o.userData.noLOD&&!o.__lodFar&&!o.__icull)c.push(o)});if(!c.length)return;
   const v0=c.map(o=>o.instanceMatrix.version);c.forEach(o=>done.add(o));
   setTimeout(()=>{const ok=c.filter((o,i)=>o.instanceMatrix.version===v0[i]&&inScene(o));add(ok)},1200)}
 function add(list){const fresh=[];
