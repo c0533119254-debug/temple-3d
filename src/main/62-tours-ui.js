@@ -77,7 +77,7 @@ const TOURFIGS=(function(){
   const actors=[],mixers=[];
   let proto=null,clips={},bindQ=null,ready=false,H=1.72,fail=false;
   /* 174.0 · כוהן מקצועי: גוף, פנים ובגד מספריית Microsoft Rocketbox (רישיון MIT), יושב על אותו שלד ועם אותן תנועות. ראו chars/ASSETS_LICENSES.md */
-  let rbProto=null,rbClips={},rbMats=null,RBSTRIDE=1.78;const RB_KINDS={kohen:1,gadolW:1};
+  let rbProto=null,rbClips={},rbMats=null,RBSTRIDE=1.78,RBS=1;const RB_KINDS={kohen:1,gadolW:1};
   const SKIN=0xc4a07a, EYEL=0xf2efe8, EYEIRIS=0x3d4a3a;
   const robeCol={kohen:0xf4f0e4,gadolW:0xfbfaf3,gadolG:0x1b2a66,pilgrim:0xf2f0ea,pilgrim2:0x3e5c7a,levite:0xe8e2cf,king:0x6e2a43};
   const SKIN_BONES={Head:1,neck_01:1,hand_l:1,hand_r:1,foot_l:1,foot_r:1,ball_l:1,ball_r:1,ball_leaf_l:1,ball_leaf_r:1};
@@ -667,9 +667,9 @@ const TOURFIGS=(function(){
   }
   /* 174.0: הכוהן המקצועי נטען אחרי השלד הישן (נדרש לתנועות), ורק כשנכנסים לסיור. אם הקובץ לא נטען, הכוהנים נשארים בגוף הקודם */
   function loadRB(ldr,s,done){
-    let fin=false;const end=()=>{if(!fin){fin=true;done();/* 174.1: הכבש של התמיד, אחרי הכוהנים */if(!window.__RBOFF&&window.__TMLAMB)try{ldr.load("chars/lamb_rb.glb",gl=>{try{gl.scene.traverse(o=>{if(o.isMesh&&o.material){o.material.envMapIntensity=0.5;if(o.material.map)o.material.map.anisotropy=4}});window.__LAMBRB=window.__TMLAMB(gl.scene)}catch(e){console.warn("lamb",e)}},undefined,()=>{})}catch(e){}}};
-    try{ldr.load("chars/kohen_rb.glb",gltf=>{try{
-      const p=gltf.scene;p.scale.setScalar(s);p.position.set(0,0,0);p.updateMatrixWorld(true);/* הרגליים בקובץ כבר בגובה 0 */
+    let fin=false;const end=()=>{if(!fin){fin=true;done();/* 174.1: הכבש של התמיד, אחרי הכוהנים */if(!window.__RBOFF&&window.__TMLAMB)try{ldr.load("chars/lamb_rb.wasm",gl=>{try{gl.scene.traverse(o=>{if(o.isMesh&&o.material){o.material.envMapIntensity=0.5;if(o.material.map)o.material.map.anisotropy=4}});window.__LAMBRB=window.__TMLAMB(gl.scene)}catch(e){console.warn("lamb",e)}},undefined,()=>{})}catch(e){}}};
+    try{ldr.load("chars/kohen_rb.wasm",gltf=>{try{
+      const p=gltf.scene;RBS=s;p.scale.setScalar(s);p.position.set(0,0,0);p.updateMatrixWorld(true);/* הרגליים בקובץ כבר בגובה 0 */
       rbMats={};p.traverse(o=>{if(o.isSkinnedMesh){o.frustumCulled=false;const m=o.material;m.skinning=true;m.envMapIntensity=0.6;if(m.map)m.map.anisotropy=4;rbMats[m.name]=m}});
       /* התנועות נבנו על השלד הישן. הרגליים של הגוף החדש קצרות מעט, ולכן גובה האגן בכריעה מוקטן באותו יחס (ציר z של העצם root הוא למעלה) */
       const pu=findBone(proto,"pelvis"),pr=findBone(p,"pelvis");const d=pr&&pu?pr.position.clone().sub(pu.position):new THREE.Vector3(),kz=pr&&pu&&pu.position.z?pr.position.z/pu.position.z:1;
@@ -719,48 +719,84 @@ const TOURFIGS=(function(){
       if(ACTS&&ACTS.yk)["hp","head","mit","tz","ephod"].forEach(k=>{if(ACTS.yk[k])ACTS.yk[k].visible=on})
     }catch(e){}
   }
-  /* 174.1: «בועה» קרובה. הכוהנים של הקהל בעזרה (דמויות פשוטות במופעים) מוחלפים בדמות המקצועית כשהמצלמה קרובה אליהם:
+  /* 174.1: «בועה» קרובה. האנשים הפשוטים (דמויות במופעים) מוחלפים בדמות מקצועית כשהמצלמה קרובה אליהם:
      עד 8 במחשב ו־4 בטלפון, בטווח של כ־9 מ׳. הדמות הפשוטה של אותו אדם לא מצוירת (FIG.LOD ex), והחדשה הולכת באותו מקום ובאותו כיוון.
-     הלוויים נשארים בלבוש שלהם. ‎?rbb=0 מכבה */
-  const BUB={on:!/[?&]rbb=0/.test(location.search),K:SMALL?4:8,R:SMALL?8:9.5,sl:[],t:0,root:null,n:0};
-  const bv=new THREE.Vector3(),bv2=new THREE.Vector3(),bm=new THREE.Matrix4(),bfr=new THREE.Frustum(),bpm=new THREE.Matrix4(),bsp=new THREE.Sphere(new THREE.Vector3(),1.2);
+     174.2: לא רק כוהנים. לוי, גבר, אישה (חצאית ארוכה), חרדי (זקן, כובע שחור), ילד וילדה, מאותה ספרייה. כיפה, כובע ומטפחת לפי הלבוש של אותו אדם.
+     כל דמות נטענת רק כשצריך אותה בפעם הראשונה. נשארים בדמות הפשוטה: עמים (לבוש ארצם), טלית ותפילין, כוהן גדול, בגדי לבן של יום הכיפורים. ‎?rbb=0 מכבה */
+  const BUB={cv:0,ft:0.045,ke:0,on:!/[?&]rbb=0/.test(location.search),K:SMALL?4:8,R:SMALL?8:9.5,sl:[],t:0,root:null,n:0,M:{}};
+  const bv=new THREE.Vector3(),bm=new THREE.Matrix4(),bfr=new THREE.Frustum(),bpm=new THREE.Matrix4(),bsp=new THREE.Sphere(new THREE.Vector3(),1.2);
   const visW=o=>{for(let q=o;q;q=q.parent){if(!q.visible)return false;if(q.isScene)return true}return false};
   function bubPos(e,i,out){const a=e.body.instanceMatrix.array,o=i*16;if(a[o]*a[o]+a[o+1]*a[o+1]+a[o+2]*a[o+2]<1e-4)return false;bm.fromArray(a,o).premultiply(e.body.matrixWorld);out.setFromMatrixPosition(bm);return true}
+  /* איזו דמות: לפי הלבוש שהדמות הפשוטה כבר קיבלה (FIG.LOOK / KOH) */
+  const FB={JK:2,HT:10,RB:11,TL:16,TF:17,TI:6};const has=(L,k)=>(L.f>>FB[k])&1;
+  const PEO={w:["w02","w15"],m:["m02","m08","m14"],h:["h06","h03"],c:["cm1"],g:["cf1"],levi:["levi"]};
+  function bubKind(L){if(!L)return null;if(L.role)return L.role==="kohen"?"kohen":L.role==="levi"?"levi":null;if(L.nat||has(L,"TL")||has(L,"TF")||has(L,"RB"))return null;
+    if(L.who==="c")return L.girl?"g":"c";if(L.who==="w")return"w";if(L.who==="m")return has(L,"JK")||has(L,"HT")?"h":"m";return null}
+  function bubCls(e,now){const b=e.body;if(!b.L)return null;if(!e.__kI||now-e.__kIt>2000){const a=[];for(let i=0;i<e.n;i++){const k=bubKind(b.L[i]);if(k)a.push(i,k)}e.__kI=a;e.__kIt=now}return e.__kI}
+  /* כיפה, כובע שחור ומטפחת: צורות קטנות על עצם הראש */
+  const ACC=(()=>{const kip=new THREE.SphereGeometry(0.075,14,5,0,Math.PI*2,0,0.72);kip.translate(0,-0.075*Math.cos(0.72),0);kip.scale(1,0.85,1);kip.rotateX(-0.3);
+    const hat=new THREE.LatheGeometry([[0.001,0.135],[0.088,0.135],[0.098,0.115],[0.1,0.03],[0.105,0.012],[0.17,0.006],[0.172,0.0],[0.105,-0.002],[0.001,-0.002]].map(q=>new THREE.Vector2(q[0],q[1])),20);hat.scale(1,1,0.92);
+    const tic=new THREE.SphereGeometry(1,18,10,0,Math.PI*2,0,1.68);tic.rotateX(-0.25);
+    const M=c=>new THREE.MeshStandardMaterial({color:c,roughness:0.85,metalness:0});return{kip,hat,tic,hatM:M(0x0b0b0d),kipM:[M(0x0a0a0a),M(0xeeeeea),M(0x1a2050),M(0x6b5438)]}})();
+  function bubModel(nm){if(nm==="kohen")return rbProto?{p:rbProto,kohen:true}:null;let m=BUB.M[nm];if(m)return m.st===2?m:null;m=BUB.M[nm]={st:1};
+    try{new THREE.GLTFLoader().load("chars/people/"+nm+".wasm",gl=>{try{const p=gl.scene;p.scale.setScalar(RBS);p.position.set(0,0,0);p.updateMatrixWorld(true);
+      p.traverse(o=>{if(o.isSkinnedMesh){o.frustumCulled=false;const q=o.material;q.skinning=true;q.envMapIntensity=0.6;if(q.map)q.map.anisotropy=4}});
+      const bx=new THREE.Box3().setFromObject(p);m.h=bx.max.y-bx.min.y;const hb=findBone(p,"Head");let hm=null;p.traverse(o=>{if(!hm&&o.isMesh&&/_head$/.test(o.material.name))hm=o});
+      if(hb&&hm){const hbx=new THREE.Box3().setFromObject(hm),h0=hbx.clone(),c0=h0.getCenter(new THREE.Vector3()),s0=h0.getSize(new THREE.Vector3());/* הכיפה והכובע יושבים מעל השיער */const hy=hbx.max.y;p.traverse(o=>{if(o.isMesh&&/_opacity$/.test(o.material.name))hbx.union(new THREE.Box3().setFromObject(o))});hbx.max.y=Math.max(hy,Math.min(hbx.max.y,hy+0.012));{const hw=hb.getWorldPosition(new THREE.Vector3());hbx.max.y=Math.min(hbx.max.y,hw.y+0.235*m.h/1.70)}const c=hbx.getCenter(new THREE.Vector3()),sz=hbx.getSize(new THREE.Vector3());/* הגולגולת: רוחב הראש, בלי הצוואר */
+        /* 174.2: מיקום לפי מצב הקשירה של העור (bind), כי סיבוב העצם במנוחה שונה ממנו */const sk=hm.skeleton,bi=sk&&sk.boneInverses[sk.bones.indexOf(hb)];m.BM=bi?new THREE.Matrix4().multiplyMatrices(bi,hm.bindMatrix).multiply(new THREE.Matrix4().copy(hm.matrixWorld).invert()):new THREE.Matrix4().copy(hb.matrixWorld).invert();/* גובה הקרקפת במקום הכיפה, לפי הקודקודים עצמם */const ky=(o,x,z)=>{let y=-1e9;const P=o.geometry.attributes.position,v=new THREE.Vector3();for(let i=0;i<P.count;i++){v.fromBufferAttribute(P,i).applyMatrix4(o.matrixWorld);if(Math.abs(v.x-x)<0.025&&Math.abs(v.z-z)<0.025&&v.y>y)y=v.y}return y};const kx=c.x,kz2=c.z-0.03;let sy=ky(hm,kx,kz2);if(sy<-1e8)sy=hy;let ty=sy;p.traverse(o=>{if(o.isMesh&&/_opacity$/.test(o.material.name))ty=Math.max(ty,Math.min(sy+0.012,ky(o,kx,kz2)))});m.top=new THREE.Vector3(kx,ty-0.016,kz2);m.hat=new THREE.Vector3(c.x,hbx.max.y-0.092,c.z-0.008);/* המטפחת: לפי עצם הראש וגובה הדמות, ולא לפי השיער (יש תסרוקות נפוחות) */const hw=new THREE.Vector3().applyMatrix4(new THREE.Matrix4().copy(m.BM).invert()),u=m.h/1.70;m.tc=new THREE.Vector3(hw.x,hw.y+0.09*u,hw.z+0.005*u);m.hs=1;m.tr=[0.092*u,0.116*u,0.125*u]}
+      /* תנועות: ההליכה והעמידה המצולמות, וגובה האגן לפי השלד של הדמות */
+      const pk=findBone(rbProto,"pelvis"),pm=findBone(p,"pelvis"),d=pm.position.clone().sub(pk.position),kz=pk.position.z?pm.position.z/pk.position.z:1;m.clips={};
+      ["Walk","Idle"].forEach(k=>{const c=rbClips[k];if(!c)return;const c2=c.clone();c2.tracks.forEach(t=>{if(t.name==="pelvis.position")for(let i=0;i<t.values.length;i+=3){t.values[i]=(t.values[i]-pk.position.x)*kz+pm.position.x;t.values[i+1]=(t.values[i+1]-pk.position.y)*kz+pm.position.y;t.values[i+2]*=kz}});m.clips[k]=c2});
+      m.stride=RBSTRIDE*kz;m.p=p;m.st=2}catch(e){console.warn("RBB model",nm,e);m.st=3}},undefined,()=>{m.st=3})}catch(e){m.st=3}return null}
   function bubFree(s){if(s.e&&s.e.ex){s.e.ex.delete(s.i);s.e.exD=true}s.e=null;s.key=null;s.root.visible=false}
-  function bubMake(){const body=cloneRig(rbProto),root=new THREE.Group();const heads=[];
-    body.traverse(o=>{if(o.isMesh){noSh(o);o.frustumCulled=false;if(o.material&&/_head$/.test(o.material.name))heads.push(o)}});
-    root.add(body);root.visible=false;BUB.root.add(root);const mixer=new THREE.AnimationMixer(body);
-    return{root,body,mixer,heads,e:null,i:-1,key:null,clip:null,act:null,lp:new THREE.Vector3(),sp:0,yaw:0}}
-  function bubClip(s,name,ts){const c=clipOf(name,true);if(!c)return;if(s.clip===name){if(s.act)s.act.timeScale=ts;return}const a=s.mixer.clipAction(c);a.reset();a.setLoop(THREE.LoopRepeat,Infinity);a.timeScale=ts;a.play();if(s.act&&s.act!==a&&s.root.visible)s.act.crossFadeTo(a,0.3,false);else if(s.act&&s.act!==a)s.act.stop();if(!s.root.visible)try{a.time=Math.random()*c.duration}catch(e){}s.act=a;s.clip=name}
-  function bubKoh(e,now){const b=e.body;if(!b.L)return null;if(!e.__kI||now-e.__kIt>2000){const a=[];for(let i=0;i<e.n;i++){const L=b.L[i];if(L&&L.role==="kohen")a.push(i)}e.__kI=a;e.__kIt=now}return e.__kI}
+  function bubMake(){const root=new THREE.Group();root.visible=false;BUB.root.add(root);return{root,body:null,nm:null,mixer:null,heads:[],hair:[],e:null,i:-1,key:null,clip:null,act:null,lp:new THREE.Vector3(),sp:0,yaw:0}}
+  function bubBuild(s,nm,m){if(s.body){s.root.remove(s.body);try{s.mixer.stopAllAction();s.mixer.uncacheRoot(s.body)}catch(e){}}
+    const body=cloneRig(m.p);s.heads=[];s.hair=[];body.traverse(o=>{if(o.isMesh){noSh(o);o.frustumCulled=false;if(o.material&&/_head$/.test(o.material.name))s.heads.push(o);if(o.material&&/_opacity$/.test(o.material.name))s.hair.push(o)}});
+    s.root.add(body);s.body=body;s.nm=nm;s.m=m;s.mixer=new THREE.AnimationMixer(body);s.act=null;s.clip=null;s.kip=s.hat=s.tic=null;
+    const hb=findBone(body,"Head");if(hb&&m.top){const k=1;s.kip=new THREE.Mesh(ACC.kip,ACC.kipM[0]);
+      s.hat=new THREE.Mesh(ACC.hat,ACC.hatM);s.tic=new THREE.Mesh(ACC.tic,new THREE.MeshStandardMaterial({color:0x7a3b52,roughness:0.9}));
+      /* הצורות בנויות בכיוון העולם (Y למעלה); עצם הראש מסובב, ולכן מבטלים את הסיבוב שלו במנוחה */[[s.kip,m.top,null],[s.hat,m.hat,null],[s.tic,m.tc,m.tr]].forEach(([o,P,R])=>{const X=new THREE.Matrix4().makeTranslation(P.x,P.y,P.z);if(R)X.scale(new THREE.Vector3(R[0],R[1],R[2]));X.premultiply(m.BM);X.decompose(o.position,o.quaternion,o.scale);noSh(o);o.frustumCulled=false;o.visible=false;hb.add(o)})}}
+  function bubClip(s,name,ts){const c=s.m.kohen?clipOf(name,true):s.m.clips[name];if(!c)return;if(s.clip===name){if(s.act)s.act.timeScale=ts;return}const a=s.mixer.clipAction(c);a.reset();a.setLoop(THREE.LoopRepeat,Infinity);a.timeScale=ts;a.play();if(s.act&&s.act!==a&&s.root.visible)s.act.crossFadeTo(a,0.3,false);else if(s.act&&s.act!==a)s.act.stop();if(!s.root.visible)try{a.time=Math.random()*c.duration}catch(e){}s.act=a;s.clip=name}
+  function bubDress(s,L,hsh){const nm=s.nm,hs=s.heads;if(hs.length)hs.forEach((h,j)=>h.visible=j===hsh%hs.length);
+    const man=nm[0]==="m"||nm[0]==="h"||nm==="cm1";if(s.kip){const kp=man&&L&&(L.f>>9&1)&&!(L.f>>10&1);s.kip.visible=!!kp;if(kp)s.kip.material=ACC.kipM[Math.min(3,L.kip|0)];
+      s.hat.visible=!!(L&&nm[0]==="h"&&(L.f>>10&1));const ti=!!(L&&nm[0]==="w"&&(L.f>>6&1));s.tic.visible=ti;if(ti)s.tic.material.color.setHex(L.acc).convertSRGBToLinear();s.hair.forEach(o=>o.visible=!ti)}
+    const k=s.m.kohen?(L&&L.hs?Math.min(1.06,Math.max(0.94,L.hs/1.02)):1):(L&&L.hs&&s.m.h?Math.min(1.25,Math.max(0.6,1.70*L.hs/s.m.h)):1);s.root.scale.setScalar(k);s.kk=k}
   function bubTick(dt){
     const off=!BUB.on||!rbProto||window.__RBOFF||typeof FIG==="undefined"||!FIG.LOD||!FIG.LOD.on||typeof camera==="undefined"||(typeof SHOW_PEOPLE!=="undefined"&&!SHOW_PEOPLE);
     if(off){BUB.sl.forEach(s=>{if(s.key)bubFree(s)});BUB.n=0;return}
     if(!BUB.root){BUB.root=new THREE.Group();BUB.root.name="rbBubble";scene.add(BUB.root)}
     const now=performance.now(),cp=camera.position,R2=BUB.R*BUB.R,RO2=(BUB.R+1.5)*(BUB.R+1.5);
-    BUB.t-=dt;
-    if(BUB.t<=0){BUB.t=0.25;camera.updateMatrixWorld();bpm.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);bfr.setFromProjectionMatrix(bpm);
+    BUB.t-=dt;/* 174.2: מכשיר איטי מקבל פחות דמויות קרובות (לפי זמן הפריים הממוצע), כדי שהתנועה תישאר חלקה */BUB.ft+=(Math.min(dt,0.2)-BUB.ft)*0.08;const KE=BUB.kf!=null?BUB.kf:BUB.ft>0.06?0:BUB.ft>0.042?Math.ceil(BUB.K/4):BUB.ft>0.03?Math.ceil(BUB.K/2):BUB.K;BUB.ke=KE;
+    /* אין מקום לדמויות קרובות: לא סורקים בכלל את הקהל */if(!KE){BUB.sl.forEach(s=>{if(s.key)bubFree(s)});BUB.n=0;return}
+    /* המצלמה בטיסה (מעבר תחנה, קפיצה): לא מחליפים דמויות עד שהיא נעצרת */if(!BUB.cp0)BUB.cp0=cp.clone();BUB.cv+=(cp.distanceTo(BUB.cp0)/Math.max(dt,1e-3)-BUB.cv)*0.2;BUB.cp0.copy(cp);
+    if(BUB.t<=0&&BUB.cv>6){BUB.t=0.25}else if(BUB.t<=0){BUB.t=0.25;camera.updateMatrixWorld();bpm.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);bfr.setFromProjectionMatrix(bpm);
       const cand=[],have=new Set(BUB.sl.filter(s=>s.key).map(s=>s.key));
-      for(const e of FIG.LOD.G){const I=bubKoh(e,now);if(!I||!I.length||!visW(e.body))continue;
-        for(const i of I){if(!bubPos(e,i,bv))continue;const d2=bv.distanceToSquared(cp),key=e.body.uuid+":"+i,h=have.has(key);if(d2>(h?RO2:R2))continue;bsp.center.copy(bv);bsp.center.y+=0.9;if(!h&&!bfr.intersectsSphere(bsp))continue;cand.push({e,i,key,d2:h?d2*0.7:d2})}}
-      cand.sort((a,b)=>a.d2-b.d2);const keep=new Set(cand.slice(0,BUB.K).map(c=>c.key));
+      for(const e of FIG.LOD.G){const I=bubCls(e,now);if(!I||!I.length||!visW(e.body))continue;
+        for(let q=0;q<I.length;q+=2){const i=I[q];if(!bubPos(e,i,bv))continue;const d2=bv.distanceToSquared(cp),key=e.body.uuid+":"+i,h=have.has(key);if(d2>(h?RO2:R2))continue;bsp.center.copy(bv);bsp.center.y+=0.9;if(!h&&!bfr.intersectsSphere(bsp))continue;cand.push({e,i,kind:I[q+1],key,d2:h?d2*0.7:d2})}}
+      cand.sort((a,b)=>a.d2-b.d2);
+      /* רק מי שהדמות שלו כבר נטענה; את השאר מתחילים לטעון */
+      let hsh=0;const pick=[];for(const c of cand){if(pick.length>=KE)break;hsh=0;for(let q=0;q<c.key.length;q++)hsh=(hsh*31+c.key.charCodeAt(q))|0;hsh=Math.abs(hsh);c.h=hsh;
+        const list=c.kind==="kohen"?["kohen"]:PEO[c.kind];c.nm=list[hsh%list.length];/* מטפחת: רק דמות שהשיער שלה נאסף ונכנס מתחת למטפחת */if(c.kind==="w"&&has(c.e.body.L[c.i],"TI"))c.nm="w02";c.m=bubModel(c.nm);if(c.m)pick.push(c)}
+      const keep=new Set(pick.map(c=>c.key));
       BUB.sl.forEach(s=>{if(s.key&&!keep.has(s.key))bubFree(s)});
-      for(const c of cand.slice(0,BUB.K)){if(have.has(c.key)&&BUB.sl.some(s=>s.key===c.key))continue;
-        let s=BUB.sl.find(s=>!s.key);if(!s){if(BUB.sl.length>=BUB.K)break;s=bubMake();BUB.sl.push(s)}
+      /* דמות חדשה אחת בכל פעם (הבנייה וההכנה של החומר כבדות), כדי שלא תהיה עצירה */let nb=0;
+      for(const c of pick){if(BUB.sl.some(s=>s.key===c.key))continue;
+        let s=BUB.sl.find(s=>!s.key&&s.nm===c.nm);if(!s&&nb)continue;if(!s)s=BUB.sl.find(s=>!s.key);if(!s){if(BUB.sl.length>=BUB.K)break;s=bubMake();BUB.sl.push(s)}
+        if(s.nm!==c.nm){bubBuild(s,c.nm,c.m);nb++}
         s.e=c.e;s.i=c.i;s.key=c.key;if(!c.e.ex)c.e.ex=new Set();c.e.ex.add(c.i);c.e.exD=true;
-        let hsh=0;for(let q=0;q<c.key.length;q++)hsh=(hsh*31+c.key.charCodeAt(q))|0;s.heads.forEach((h,j)=>h.visible=j===Math.abs(hsh)%s.heads.length);
-        const L=c.e.body.L[c.i];s.root.scale.setScalar(L&&L.hs?Math.min(1.06,Math.max(0.94,L.hs/1.02)):1);
+        bubDress(s,c.e.body.L[c.i],c.h>>>3);
         bubPos(c.e,c.i,s.lp);s.sp=0;s.clip=null;s.root.visible=false;s.fresh=true}}
     let n=0;for(const s of BUB.sl){if(!s.key)continue;
       if(!visW(s.e.body)||!bubPos(s.e,s.i,bv)){bubFree(s);continue}
       const mv=bv.distanceTo(s.lp)/Math.max(dt,1e-3);s.sp=s.fresh?0:s.sp+(Math.min(mv,4)-s.sp)*Math.min(1,dt*6);
       /* הכיוון: הדמות הפשוטה פונה אל +X שלה, החדשה אל +Z */
-      const m=bm.elements,fx=m[0],fz=m[2];s.yaw=Math.atan2(fx,fz);
+      const m=bm.elements;s.yaw=Math.atan2(m[0],m[2]);
       s.root.position.copy(bv);s.root.rotation.y=s.yaw;s.lp.copy(bv);
-      if(s.sp>0.25)bubClip(s,"Walk",Math.max(0.4,Math.min(1.4,s.sp/RBSTRIDE)));else if(!s.fresh||s.clip==null)bubClip(s,s.sp>0.12&&s.clip==="Walk"?"Walk":"Idle",s.clip==="Walk"?Math.max(0.4,s.sp/RBSTRIDE):1);
+      const st=(s.m.kohen?RBSTRIDE:s.m.stride||RBSTRIDE)*(s.kk||1);
+      if(s.sp>0.25)bubClip(s,"Walk",Math.max(0.4,Math.min(1.4,s.sp/st)));else if(!s.fresh||s.clip==null)bubClip(s,s.sp>0.12&&s.clip==="Walk"?"Walk":"Idle",s.clip==="Walk"?Math.max(0.4,s.sp/st):1);
       s.mixer.update(dt);s.root.visible=true;s.fresh=false;n++}
     BUB.n=n}
-  BUB.lod=()=>typeof FIG!=="undefined"&&FIG.LOD;window.__RBB=BUB;
+  BUB.dress=bubDress;BUB.build=bubBuild;BUB.model=bubModel;BUB.lod=()=>typeof FIG!=="undefined"&&FIG.LOD;window.__RBB=BUB;
   /* v112 */const noSh=o=>{try{Object.defineProperty(o,"castShadow",{get:()=>false,set:()=>{},configurable:true});o.receiveShadow=false}catch(e){}};
   function spawn(spec){
     if(!ready||!proto){api&&(api.lastErr="not ready");return null}
